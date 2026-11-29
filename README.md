@@ -19,11 +19,17 @@ To keep supported foreground apps marked active while Windows reports they are p
 
 ## Run
 
+With Code Runner 0.12.2, open `focuscoach.py` and click **Run Code**. The workspace runs `run_focuscoach.py`, which starts the tracker in the background. Wait for the launcher to finish (the Output panel shows `[Done]` with Code Runner's default execution messages), then click **Run Code** again to request a graceful stop. Code Runner rejects clicks while the launcher command is still running. **Stop Code Run** controls that command and does not request tracker shutdown.
+
+To use the same toggle directly from PowerShell:
+
 ```powershell
-.\.venv\Scripts\python.exe focuscoach.py
+.\.venv\Scripts\python.exe run_focuscoach.py
 ```
 
-Press Ctrl+C to stop. FocusCoach saves its activity history in `focuscoach.db` and writes troubleshooting messages to `focuscoach.log` next to the script. The database may contain sensitive window titles; keep it private.
+Run that command again to stop FocusCoach. To run the tracker attached to the current terminal instead, use `focuscoach.py` directly and press Ctrl+C to stop it.
+
+FocusCoach writes `focuscoach.db`, `focuscoach.log`, and `focuscoach.startup.log` next to the script. If background startup fails, check `focuscoach.startup.log` for errors that occurred before normal logging started. Both the activity database and the logs may contain sensitive application names and window titles. Keep them private.
 
 ## Test
 
@@ -31,5 +37,4 @@ Press Ctrl+C to stop. FocusCoach saves its activity history in `focuscoach.db` a
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-The Windows smoke tests check the mutex across processes and import the optional media bindings if installed. For an interactive check, start FocusCoach, switch between apps for at least three seconds each, and confirm the changes appear in the terminal. With the media bindings installed, leave a supported browser playing in the foreground past the two minute idle threshold, then pause playback and confirm the window is marked idle after the threshold and settle period.
-
+The Windows smoke tests check that a second process can use the launcher to request a graceful stop and import the optional media bindings if installed. For an interactive check, start FocusCoach, switch between apps for at least three seconds each, and confirm the changes appear in `focuscoach.log`. With the media bindings installed, leave a supported browser playing in the foreground past the two minute idle threshold, then pause playback and confirm the window is marked idle after the threshold and settle period.
