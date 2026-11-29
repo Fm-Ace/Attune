@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -17,6 +19,7 @@ from tracker import STOP_EVENT_NAME
 BASE_DIR = Path(__file__).resolve().parent
 FOCUSCOACH_PATH = BASE_DIR / "focuscoach.py"
 LOG_PATH = BASE_DIR / "focuscoach.log"
+STARTUP_LOG_PATH = BASE_DIR / "focuscoach.startup.log"
 STARTUP_TIMEOUT = 5.0
 POLL_INTERVAL = 0.05
 
@@ -48,15 +51,13 @@ def request_stop() -> bool:
     return True
 
 
-def wait_for_start() -> bool:
-    """Wait until the background tracker has created its stop event."""
+def wait_for_start(child: subprocess.Popen, ready_path: Path) -> bool:
+    """Wait for this child to finish initializing."""
     deadline = time.monotonic() + STARTUP_TIMEOUT
 
-    while time.monotonic() < deadline:
-        event = _open_stop_event(win32con.SYNCHRONIZE)
-        if event is not None:
-            event.Close()
-            return True
+    while child.poll() is None and time.monotonic() < deadline:
+        if ready_path.is_dir():
+            return child.poll() is None
         time.sleep(POLL_INTERVAL)
 
     return False
@@ -69,24 +70,42 @@ def main() -> int:
             print("Stop requested. FocusCoach is shutting down.")
             return 0
 
-        subprocess.Popen(
-            [sys.executable, str(FOCUSCOACH_PATH)],
-            cwd=BASE_DIR,
-            stdin=subprocess.DEVNULL,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-            creationflags=subprocess.CREATE_NO_WINDOW,
-        )
+        with tempfile.TemporaryDirectory(prefix="focuscoach-") as directory:
+            ready_path = Path(directory) / "ready"
+            with STARTUP_LOG_PATH.open("ab") as diagnostics:
+                child = subprocess.Popen(
+                    [sys.executable, str(FOCUSCOACH_PATH)],
+                    cwd=BASE_DIR,
+                    stdin=subprocess.DEVNULL,
+                    stdout=subprocess.DEVNULL,
+                    stderr=diagnostics,
+                    env={**os.environ, "FOCUSCOACH_READY_PATH": str(ready_path)},
+                    creationflags=subprocess.CREATE_NO_WINDOW,
+                )
+            started = False
+            exit_code = None
+            try:
+                started = wait_for_start(child, ready_path)
+            finally:
+                if not started:
+                    exit_code = child.poll()
+                    if exit_code is None:
+                        child.terminate()
+                    child.wait()
     except (OSError, pywintypes.error) as error:
         print(f"Could not start or stop FocusCoach: {error}", file=sys.stderr)
         return 1
 
-    if wait_for_start():
-        print("FocusCoach started. Run Code again to stop it.")
+    if started:
+        print("FocusCoach started. Run the launcher again to stop it.")
         return 0
 
+    if exit_code is None:
+        reason = "did not become ready in time"
+    else:
+        reason = f"exited with code {exit_code} before becoming ready"
     print(
-        f"FocusCoach did not report that it started. Check {LOG_PATH}.",
+        f"FocusCoach {reason}. Check {STARTUP_LOG_PATH} and {LOG_PATH}.",
         file=sys.stderr,
     )
     return 1

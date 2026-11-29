@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import os
 import signal
 import sqlite3
 import sys
@@ -100,16 +101,22 @@ def main() -> int:
         return 1
 
     media = MediaPlaybackMonitor()
+    media_started = False
 
     try:
         # Keep media checks separate so they never slow down activity tracking.
         media.start()
+        media_started = True
         print("FocusCoach is running.")
         print(f"A change is saved after {SETTLE_SECONDS} seconds.")
         print("Playing media stays active while Windows reports it as playing.")
         print(f"Database: {DB_PATH}")
         print("Run FocusCoach again or press Ctrl+C to stop.\n")
         logger.info("FocusCoach is running. Database: %s", DB_PATH)
+
+        ready_path = os.environ.get("FOCUSCOACH_READY_PATH")
+        if ready_path:
+            Path(ready_path).mkdir()
 
         while not stop_requested():
             # Check twice per second; ActivityLog filters out very short app switches.
@@ -129,7 +136,8 @@ def main() -> int:
     finally:
         # Close the database, background thread, and named Windows handles.
         log.close()
-        media.stop()
+        if media_started:
+            media.stop()
         close_instance_handles()
 
     return 0

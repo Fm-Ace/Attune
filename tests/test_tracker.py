@@ -1,9 +1,13 @@
 import asyncio
 import importlib.util
+import os
+import sqlite3
 import sys
+import tempfile
 import types
 import unittest
-from unittest.mock import Mock, patch
+from pathlib import Path
+from unittest.mock import Mock, call, patch
 
 
 class TrackerTests(unittest.TestCase):
@@ -21,7 +25,10 @@ class TrackerTests(unittest.TestCase):
         self.tracker.close_instance_handles()
 
     def test_mutex_error_prevents_database_startup(self):
-        with patch.object(self.modules["win32event"], "CreateMutex", side_effect=OSError, create=True):
+        with (
+            patch.object(self.modules["win32event"], "CreateEvent", create=True),
+            patch.object(self.modules["win32event"], "CreateMutex", side_effect=OSError, create=True),
+        ):
             with patch.dict(sys.modules, {"tracker": self.tracker}):
                 spec = importlib.util.find_spec("focuscoach")
                 app = importlib.util.module_from_spec(spec)
@@ -36,6 +43,48 @@ class TrackerTests(unittest.TestCase):
                 log.assert_not_called()
                 setup_logging.assert_not_called()
                 stderr.write.assert_any_call("Could not check whether another copy of FocusCoach is running.")
+
+    def test_tracker_signals_readiness_only_after_initialization(self):
+        with patch.dict(sys.modules, {"tracker": self.tracker}):
+            spec = importlib.util.find_spec("focuscoach")
+            app = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(app)
+
+        for failure in ("database", "media", None):
+            with self.subTest(failure=failure), tempfile.TemporaryDirectory() as directory:
+                ready = Path(directory) / "ready"
+
+                def initialize_database(_):
+                    self.assertFalse(ready.exists())
+                    if failure == "database":
+                        raise sqlite3.OperationalError("unavailable")
+                    return Mock()
+
+                def start_media():
+                    self.assertFalse(ready.exists())
+                    if failure == "media":
+                        raise RuntimeError("unavailable")
+
+                with (
+                    patch.dict(os.environ, {"FOCUSCOACH_READY_PATH": str(ready)}),
+                    patch.object(app, "another_copy_is_running", return_value=False),
+                    patch.object(app, "setup_logging"),
+                    patch.object(app.signal, "signal"),
+                    patch.object(app, "ActivityLog", side_effect=initialize_database),
+                    patch.object(app, "MediaPlaybackMonitor", return_value=Mock(start=start_media)),
+                    patch.object(app, "close_instance_handles"),
+                    patch.object(app, "stop_requested", return_value=True),
+                    patch.object(app, "print", create=True),
+                    patch.object(app, "sys", types.SimpleNamespace(stdout=None, stderr=None)),
+                    patch.object(app, "logger"),
+                ):
+                    if failure == "media":
+                        with self.assertRaisesRegex(RuntimeError, "unavailable"):
+                            app.main()
+                    else:
+                        self.assertEqual(app.main(), 1 if failure else 0)
+
+                self.assertEqual(ready.is_dir(), failure is None)
 
     def test_second_launch_signals_existing_instance_to_stop(self):
         event = object()
@@ -52,6 +101,24 @@ class TrackerTests(unittest.TestCase):
 
         create_event.assert_called_once_with(None, True, False, "FocusCoach_Test_Stop")
         set_event.assert_called_once_with(event)
+
+    def test_event_is_ready_before_the_mutex_is_visible(self):
+        kernel = Mock()
+        event = self.modules["win32event"]
+        with (
+            patch.object(event, "CreateEvent", kernel.create_event, create=True),
+            patch.object(event, "CreateMutex", kernel.create_mutex, create=True),
+            patch.object(self.modules["win32api"], "GetLastError", kernel.get_last_error, create=True),
+            patch.object(self.modules["winerror"], "ERROR_ALREADY_EXISTS", 183, create=True),
+        ):
+            kernel.get_last_error.return_value = 0
+            self.assertFalse(self.tracker.another_copy_is_running())
+
+        self.assertEqual(kernel.mock_calls, [
+            call.create_event(None, True, False, self.tracker.STOP_EVENT_NAME),
+            call.create_mutex(None, False, self.tracker.MUTEX_NAME),
+            call.get_last_error(),
+        ])
 
     def test_stop_requested_checks_the_shared_event(self):
         event = object()

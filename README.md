@@ -19,7 +19,7 @@ To keep supported foreground apps marked active while Windows reports they are p
 
 ## Run
 
-Open `focuscoach.py` and click **Run Code**. Click **Run Code** again to request a graceful stop. The workspace config routes this file through `run_focuscoach.py`, a short-lived launcher, so Code Runner is ready for the next click while the tracker runs in the background.
+With Code Runner 0.12.2, open `focuscoach.py` and click **Run Code**. The workspace runs `run_focuscoach.py`, which starts the tracker in the background. Wait for the launcher to finish (the Output panel shows `[Done]` with Code Runner's default execution messages), then click **Run Code** again to request a graceful stop. Code Runner rejects clicks while the launcher command is still running. **Stop Code Run** controls that command and does not request tracker shutdown.
 
 To use the same toggle directly from PowerShell:
 
@@ -29,7 +29,7 @@ To use the same toggle directly from PowerShell:
 
 Run that command again to stop FocusCoach. To run the tracker attached to the current terminal instead, use `focuscoach.py` directly and press Ctrl+C to stop it.
 
-FocusCoach saves its activity history in `focuscoach.db` and its activity and troubleshooting logs in `focuscoach.log` next to the script. The database may contain sensitive window titles; keep it private.
+FocusCoach writes `focuscoach.db`, `focuscoach.log`, and `focuscoach.startup.log` next to the script. If background startup fails, check `focuscoach.startup.log` for errors that occurred before normal logging started. Both the activity database and the logs may contain sensitive application names and window titles. Keep them private.
 
 ## Test
 

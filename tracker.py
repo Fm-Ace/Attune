@@ -48,9 +48,9 @@ def another_copy_is_running() -> bool:
     global _instance_mutex, _stop_event
 
     try:
+        _stop_event = win32event.CreateEvent(None, True, False, STOP_EVENT_NAME)
         _instance_mutex = win32event.CreateMutex(None, False, MUTEX_NAME)
         already_running = win32api.GetLastError() == winerror.ERROR_ALREADY_EXISTS
-        _stop_event = win32event.CreateEvent(None, True, False, STOP_EVENT_NAME)
 
         if already_running:
             win32event.SetEvent(_stop_event)
@@ -73,7 +73,7 @@ def close_instance_handles() -> None:
     """Release the named Windows handles when this process is exiting."""
     global _instance_mutex, _stop_event
 
-    for handle in (_stop_event, _instance_mutex):
+    for handle in (_instance_mutex, _stop_event):
         if handle is not None:
             try:
                 handle.Close()
