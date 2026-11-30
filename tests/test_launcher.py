@@ -6,51 +6,52 @@ import unittest
 from pathlib import Path
 from unittest.mock import call, patch
 
-import run_focuscoach
+import run_attune
 
 
 class LauncherTests(unittest.TestCase):
     def setUp(self):
         directory = self.enterContext(tempfile.TemporaryDirectory())
-        self.enterContext(patch.object(run_focuscoach, "STARTUP_LOG_PATH", Path(directory) / "startup.log"))
+        self.enterContext(patch.object(run_attune, "BASE_DIR", Path(directory)))
+        self.enterContext(patch.object(run_attune, "STARTUP_LOG_PATH", Path(directory) / "startup.log"))
 
     def test_existing_tracker_receives_stop_without_spawning_another(self):
         with (
-            patch.object(run_focuscoach, "request_stop", return_value=True),
-            patch.object(run_focuscoach.subprocess, "Popen") as popen,
+            patch.object(run_attune, "request_stop", return_value=True),
+            patch.object(run_attune.subprocess, "Popen") as popen,
         ):
-            self.assertEqual(run_focuscoach.main(), 0)
+            self.assertEqual(run_attune.main(), 0)
 
         popen.assert_not_called()
 
     def test_new_tracker_is_spawned_and_launcher_waits_for_ready_signal(self):
         with (
-            patch.object(run_focuscoach, "request_stop", return_value=False),
-            patch.object(run_focuscoach.subprocess, "Popen") as popen,
-            patch.object(run_focuscoach, "wait_for_start", return_value=True) as wait_for_start,
+            patch.object(run_attune, "request_stop", return_value=False),
+            patch.object(run_attune.subprocess, "Popen") as popen,
+            patch.object(run_attune, "wait_for_start", return_value=True) as wait_for_start,
         ):
-            self.assertEqual(run_focuscoach.main(), 0)
+            self.assertEqual(run_attune.main(), 0)
 
         popen.assert_called_once()
         child = popen.return_value
         child_env = popen.call_args.kwargs["env"]
-        ready_path = Path(child_env["FOCUSCOACH_READY_PATH"])
+        ready_path = Path(child_env["ATTUNE_READY_PATH"])
         wait_for_start.assert_called_once_with(child, ready_path)
         child.terminate.assert_not_called()
         child.wait.assert_not_called()
         for stream in ("stdin", "stdout"):
-            self.assertEqual(popen.call_args.kwargs[stream], run_focuscoach.subprocess.DEVNULL)
+            self.assertEqual(popen.call_args.kwargs[stream], run_attune.subprocess.DEVNULL)
 
     def test_startup_timeout_stops_and_reaps_child(self):
         with (
-            patch.object(run_focuscoach, "request_stop", return_value=False),
-            patch.object(run_focuscoach.subprocess, "Popen") as popen,
-            patch.object(run_focuscoach, "wait_for_start", return_value=False),
+            patch.object(run_attune, "request_stop", return_value=False),
+            patch.object(run_attune.subprocess, "Popen") as popen,
+            patch.object(run_attune, "wait_for_start", return_value=False),
         ):
             child = popen.return_value
             child.poll.return_value = None
 
-            self.assertEqual(run_focuscoach.main(), 1)
+            self.assertEqual(run_attune.main(), 1)
 
         self.assertEqual(child.method_calls, [call.poll(), call.terminate(), call.wait()])
 
@@ -58,14 +59,14 @@ class LauncherTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             ready = Path(directory) / "ready"
             with (
-                patch.object(run_focuscoach, "_open_stop_event", return_value=object()) as stop,
-                patch.object(run_focuscoach.time, "sleep") as sleep,
-                patch.object(run_focuscoach.time, "monotonic", side_effect=[0, 0, 10]),
-                patch.object(run_focuscoach.subprocess, "Popen") as popen,
+                patch.object(run_attune, "_open_stop_event", return_value=object()) as stop,
+                patch.object(run_attune.time, "sleep") as sleep,
+                patch.object(run_attune.time, "monotonic", side_effect=[0, 0, 10]),
+                patch.object(run_attune.subprocess, "Popen") as popen,
             ):
                 child = popen.return_value
                 child.poll.return_value = None
-                self.assertFalse(run_focuscoach.wait_for_start(child, ready))
+                self.assertFalse(run_attune.wait_for_start(child, ready))
                 sleep.assert_called_once()
                 stop.assert_not_called()
 
@@ -73,12 +74,12 @@ class LauncherTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             ready = Path(directory) / "ready"
             ready.mkdir()
-            with patch.object(run_focuscoach.subprocess, "Popen") as popen:
+            with patch.object(run_attune.subprocess, "Popen") as popen:
                 child = popen.return_value
                 child.poll.return_value = None
-                self.assertTrue(run_focuscoach.wait_for_start(child, ready))
+                self.assertTrue(run_attune.wait_for_start(child, ready))
                 child.poll.return_value = 7
-                self.assertFalse(run_focuscoach.wait_for_start(child, ready))
+                self.assertFalse(run_attune.wait_for_start(child, ready))
 
     def test_early_exit_records_diagnostics_and_reaps_without_terminating(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -95,13 +96,13 @@ class LauncherTests(unittest.TestCase):
                 return child
 
             with (
-                patch.object(run_focuscoach, "request_stop", return_value=False),
-                patch.object(run_focuscoach, "FOCUSCOACH_PATH", child_script),
-                patch.object(run_focuscoach, "STARTUP_LOG_PATH", diagnostics, create=True),
-                patch.object(run_focuscoach.subprocess, "Popen", side_effect=spawn),
+                patch.object(run_attune, "request_stop", return_value=False),
+                patch.object(run_attune, "ATTUNE_PATH", child_script),
+                patch.object(run_attune, "STARTUP_LOG_PATH", diagnostics, create=True),
+                patch.object(run_attune.subprocess, "Popen", side_effect=spawn),
                 contextlib.redirect_stderr(io.StringIO()) as errors,
             ):
-                self.assertEqual(run_focuscoach.main(), 1)
+                self.assertEqual(run_attune.main(), 1)
 
             self.assertEqual(seen[0].returncode, 1)
             self.assertIn("startup diagnostic", diagnostics.read_text(encoding="utf-8"))

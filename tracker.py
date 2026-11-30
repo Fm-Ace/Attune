@@ -21,8 +21,8 @@ from activity_log import Activity
 logger = logging.getLogger(__name__)
 
 IDLE_AFTER = 120
-MUTEX_NAME = "FocusCoach_SingleInstance"
-STOP_EVENT_NAME = "FocusCoach_Stop"
+MUTEX_NAME = "Attune_SingleInstance"
+STOP_EVENT_NAME = "Attune_Stop"
 MAX_TITLE_LENGTH = 300
 PROTECTED_APP = "Protected app"
 UWP_HOST = "applicationframehost.exe"
@@ -58,7 +58,7 @@ def another_copy_is_running() -> bool:
         return already_running
     except pywintypes.error:
         close_instance_handles()
-        raise RuntimeError("Could not check whether another copy of FocusCoach is running.") from None
+        raise RuntimeError("Could not check whether another copy of Attune is running.") from None
 
 
 def stop_requested() -> bool:
@@ -162,7 +162,7 @@ class MediaPlaybackMonitor:
         self._stop = threading.Event()
         self._thread = threading.Thread(
             target=self._run,
-            name="FocusCoach media monitor",
+            name="Attune media monitor",
             daemon=True,
         )
 

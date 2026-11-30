@@ -11,7 +11,7 @@ from contextlib import closing
 from pathlib import Path
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
-DEFAULT_DATABASE = PROJECT_DIR / "focuscoach.db"
+DEFAULT_DATABASE = PROJECT_DIR / "attune.db"
 DEFAULT_OUTPUT = PROJECT_DIR / "ml" / "data" / "activities.csv"
 COLUMNS = ("id", "app", "title", "domain", "idle", "start_time", "end_time")
 
@@ -108,12 +108,18 @@ def export_data(database, output):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--db", type=Path, default=DEFAULT_DATABASE, help="SQLite database path")
+    parser.add_argument("--db", type=Path, help="SQLite database path (defaults to attune.db)")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT, help="CSV output path")
     args = parser.parse_args(argv)
 
     try:
-        exported, incomplete, invalid = export_data(args.db, args.output)
+        database = args.db
+        if database is None:
+            database = DEFAULT_DATABASE
+            legacy = database.with_name("focuscoach.db")
+            if not database.exists() and legacy.exists():
+                database = legacy
+        exported, incomplete, invalid = export_data(database, args.output)
     except (OSError, sqlite3.Error, ValueError, UnicodeError) as error:
         print(f"Export failed: {error}", file=sys.stderr)
         return 1

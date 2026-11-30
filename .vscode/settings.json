@@ -3,7 +3,8 @@
     "python-envs.defaultEnvManager": "ms-python.python:venv",
     "code-runner.runInTerminal": false,
     "code-runner.executorMapByGlob": {
-        "focuscoach.py": "\"$pythonPath\" -u \"$workspaceRoot\\run_focuscoach.py\""
+        "attune.py": "\"$pythonPath\" -u \"$workspaceRoot\\run_attune.py\"",
+        "focuscoach.py": "\"$pythonPath\" -u \"$workspaceRoot\\run_attune.py\""
     },
     "code-runner.executorMap": {
         "python": "\"$pythonPath\" -u $fullFileName"

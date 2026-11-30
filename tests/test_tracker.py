@@ -1,4 +1,5 @@
 import asyncio
+from contextlib import closing
 import importlib.util
 import os
 import sqlite3
@@ -30,7 +31,7 @@ class TrackerTests(unittest.TestCase):
             patch.object(self.modules["win32event"], "CreateMutex", side_effect=OSError, create=True),
         ):
             with patch.dict(sys.modules, {"tracker": self.tracker}):
-                spec = importlib.util.find_spec("focuscoach")
+                spec = importlib.util.find_spec("attune")
                 app = importlib.util.module_from_spec(spec)
                 spec.loader.exec_module(app)
             with (
@@ -42,11 +43,11 @@ class TrackerTests(unittest.TestCase):
                 self.assertEqual(app.main(), 1)
                 log.assert_not_called()
                 setup_logging.assert_not_called()
-                stderr.write.assert_any_call("Could not check whether another copy of FocusCoach is running.")
+                stderr.write.assert_any_call("Could not check whether another copy of Attune is running.")
 
     def test_tracker_signals_readiness_only_after_initialization(self):
         with patch.dict(sys.modules, {"tracker": self.tracker}):
-            spec = importlib.util.find_spec("focuscoach")
+            spec = importlib.util.find_spec("attune")
             app = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(app)
 
@@ -66,10 +67,11 @@ class TrackerTests(unittest.TestCase):
                         raise RuntimeError("unavailable")
 
                 with (
-                    patch.dict(os.environ, {"FOCUSCOACH_READY_PATH": str(ready)}),
+                    patch.dict(os.environ, {"ATTUNE_READY_PATH": str(ready)}),
                     patch.object(app, "another_copy_is_running", return_value=False),
                     patch.object(app, "setup_logging"),
                     patch.object(app.signal, "signal"),
+                    patch.object(app, "DB_PATH", Path(directory) / "attune.db"),
                     patch.object(app, "ActivityLog", side_effect=initialize_database),
                     patch.object(app, "MediaPlaybackMonitor", return_value=Mock(start=start_media)),
                     patch.object(app, "close_instance_handles"),
@@ -86,9 +88,50 @@ class TrackerTests(unittest.TestCase):
 
                 self.assertEqual(ready.is_dir(), failure is None)
 
+    def test_startup_initializes_new_or_migrates_legacy_database(self):
+        with patch.dict(sys.modules, {"tracker": self.tracker}):
+            spec = importlib.util.find_spec("attune")
+            app = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(app)
+
+        for upgrade in (False, True):
+            with self.subTest(upgrade=upgrade), tempfile.TemporaryDirectory() as directory:
+                database = Path(directory) / "attune.db"
+                legacy = database.with_name("focuscoach.db")
+                expected = []
+                if upgrade:
+                    app.ActivityLog(legacy).close()
+                    with closing(sqlite3.connect(legacy)) as db, db:
+                        db.execute(
+                            "INSERT INTO activity_log "
+                            "(app, title, domain, idle, start_time, end_time) "
+                            "VALUES ('Editor', 'Legacy', '', 0, 1, 2)"
+                        )
+                    expected = [("Legacy",)]
+                    before = legacy.read_bytes()
+
+                with (
+                    patch.object(app, "another_copy_is_running", return_value=False),
+                    patch.object(app, "setup_logging"),
+                    patch.object(app.signal, "signal"),
+                    patch.object(app, "DB_PATH", database),
+                    patch.object(app, "MediaPlaybackMonitor"),
+                    patch.object(app, "close_instance_handles"),
+                    patch.object(app, "stop_requested", return_value=True),
+                    patch.object(app, "print", create=True),
+                    patch.object(app, "sys", types.SimpleNamespace(stdout=None, stderr=None)),
+                    patch.dict(os.environ, {"ATTUNE_READY_PATH": ""}),
+                ):
+                    self.assertEqual(app.main(), 0)
+
+                with closing(sqlite3.connect(database)) as db:
+                    self.assertEqual(db.execute("SELECT title FROM activity_log").fetchall(), expected)
+                if upgrade:
+                    self.assertEqual(legacy.read_bytes(), before)
+
     def test_second_launch_signals_existing_instance_to_stop(self):
         event = object()
-        self.tracker.STOP_EVENT_NAME = "FocusCoach_Test_Stop"
+        self.tracker.STOP_EVENT_NAME = "Attune_Test_Stop"
 
         with (
             patch.object(self.modules["win32event"], "CreateEvent", return_value=event, create=True) as create_event,
@@ -99,7 +142,7 @@ class TrackerTests(unittest.TestCase):
         ):
             self.assertTrue(self.tracker.another_copy_is_running())
 
-        create_event.assert_called_once_with(None, True, False, "FocusCoach_Test_Stop")
+        create_event.assert_called_once_with(None, True, False, "Attune_Test_Stop")
         set_event.assert_called_once_with(event)
 
     def test_event_is_ready_before_the_mutex_is_visible(self):

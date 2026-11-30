@@ -11,8 +11,8 @@ class WindowsSmokeTests(unittest.TestCase):
     def test_second_process_uses_launcher_to_request_stop(self):
         import tracker
 
-        mutex_name = f"FocusCoach_Test_{uuid4().hex}"
-        event_name = f"FocusCoach_Stop_Test_{uuid4().hex}"
+        mutex_name = f"Attune_Test_{uuid4().hex}"
+        event_name = f"Attune_Stop_Test_{uuid4().hex}"
         with (
             patch.object(tracker, "MUTEX_NAME", mutex_name),
             patch.object(tracker, "STOP_EVENT_NAME", event_name),
@@ -22,9 +22,9 @@ class WindowsSmokeTests(unittest.TestCase):
                 child = subprocess.run(
                     [
                         sys.executable, "-c",
-                        "import sys, run_focuscoach; "
-                        "run_focuscoach.STOP_EVENT_NAME = sys.argv[1]; "
-                        "sys.exit(0 if run_focuscoach.request_stop() else 1)",
+                        "import sys, run_attune; "
+                        "run_attune.STOP_EVENT_NAME = sys.argv[1]; "
+                        "sys.exit(0 if run_attune.request_stop() else 1)",
                         event_name,
                     ],
                     capture_output=True, text=True, timeout=10,
@@ -37,8 +37,8 @@ class WindowsSmokeTests(unittest.TestCase):
     def test_concurrent_launch_keeps_stop_requested_before_first_launch_returns(self):
         import tracker
 
-        mutex_name = f"FocusCoach_Test_{uuid4().hex}"
-        event_name = f"FocusCoach_Stop_Test_{uuid4().hex}"
+        mutex_name = f"Attune_Test_{uuid4().hex}"
+        event_name = f"Attune_Stop_Test_{uuid4().hex}"
         real_get_last_error = tracker.win32api.GetLastError
 
         def request_stop_after_mutex_creation():
