@@ -129,6 +129,10 @@ class TrackerTests(unittest.TestCase):
                 if upgrade:
                     self.assertEqual(legacy.read_bytes(), before)
 
+    def test_ipc_names_match_legacy_tracker(self):
+        self.assertEqual(self.tracker.MUTEX_NAME, "FocusCoach_SingleInstance")
+        self.assertEqual(self.tracker.STOP_EVENT_NAME, "FocusCoach_Stop")
+
     def test_second_launch_signals_existing_instance_to_stop(self):
         event = object()
         self.tracker.STOP_EVENT_NAME = "Attune_Test_Stop"

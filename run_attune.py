@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import os
-import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -15,7 +14,6 @@ import win32con
 import win32event
 import winerror
 
-from database_migration import migrate_database
 from tracker import STOP_EVENT_NAME
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -72,8 +70,6 @@ def main() -> int:
             print("Stop requested. Attune is shutting down.")
             return 0
 
-        # A first-run backup can take longer than the tracker startup timeout.
-        migrate_database(BASE_DIR / "attune.db")
         with tempfile.TemporaryDirectory(prefix="attune-") as directory:
             ready_path = Path(directory) / "ready"
             with STARTUP_LOG_PATH.open("ab") as diagnostics:
@@ -96,7 +92,7 @@ def main() -> int:
                     if exit_code is None:
                         child.terminate()
                     child.wait()
-    except (OSError, sqlite3.Error, pywintypes.error) as error:
+    except (OSError, pywintypes.error) as error:
         print(f"Could not start or stop Attune: {error}", file=sys.stderr)
         return 1
 

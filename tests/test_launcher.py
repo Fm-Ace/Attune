@@ -42,6 +42,19 @@ class LauncherTests(unittest.TestCase):
         for stream in ("stdin", "stdout"):
             self.assertEqual(popen.call_args.kwargs[stream], run_attune.subprocess.DEVNULL)
 
+    def test_launcher_leaves_migration_to_tracker(self):
+        legacy = run_attune.BASE_DIR / "focuscoach.db"
+        legacy.write_bytes(b"not opened by the launcher")
+        with (
+            patch.object(run_attune, "request_stop", return_value=False),
+            patch.object(run_attune.subprocess, "Popen") as popen,
+            patch.object(run_attune, "wait_for_start", return_value=True),
+        ):
+            self.assertEqual(run_attune.main(), 0)
+
+        popen.assert_called_once()
+        self.assertFalse((run_attune.BASE_DIR / "attune.db").exists())
+
     def test_startup_timeout_stops_and_reaps_child(self):
         with (
             patch.object(run_attune, "request_stop", return_value=False),

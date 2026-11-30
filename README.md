@@ -41,7 +41,19 @@ Attune writes `attune.db`, `attune.log`, and `attune.startup.log` next to the sc
 
 <!-- coderabbit-ai-generated-section:v1:4fbce848d019ee69984cff37cd8a8ffbb957e43a82c4d2bf13883e9089645903 -->
 
-Stop the old tracker before starting Attune. On first start, if only `focuscoach.db` exists beside the scripts, Attune takes a SQLite backup into `attune.db` and leaves the original in place. If both exist, Attune uses the existing `attune.db` without merging or overwriting either file during migration. Previous logs remain in place. The exporter reads `attune.db` by default, or reads `focuscoach.db` if the new database has not been created yet. It does not migrate or modify either database. To select the old database explicitly, pass `--db focuscoach.db`.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:2ffd340a51d6254169924a5012d81aa791cabca3322441f1b913e1f14045651c -->
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:e57b0456e8f09ecad4875bb41cb40b85192bbfea6e8e000e9bf0aba2260f296c -->
+
+If the old tracker is still running, launching Attune requests a graceful stop. Once the old tracker has exited, launch Attune again. Both versions share the Windows single-instance guard, so Attune only migrates the database after it starts as the sole tracker. On first start, if only `focuscoach.db` exists beside the scripts, Attune takes a SQLite backup into `attune.db` and leaves the original in place. If both exist, Attune uses the existing `attune.db` without merging or overwriting either file during migration. Previous logs remain in place. The exporter reads `attune.db` by default, or reads `focuscoach.db` if the new database has not been created yet. It does not migrate or modify either database. To select the old database explicitly, pass `--db focuscoach.db`.
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 Existing commands and imports using `focuscoach.py` or `run_focuscoach.py` still work through compatibility wrappers. Use the new names for new shortcuts and scripts. If a large first backup exceeds the background launcher’s startup timeout, run `attune.py` directly to complete the migration, then stop it with Ctrl+C before using the launcher again.
 

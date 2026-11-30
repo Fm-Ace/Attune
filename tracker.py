@@ -21,8 +21,9 @@ from activity_log import Activity
 logger = logging.getLogger(__name__)
 
 IDLE_AFTER = 120
-MUTEX_NAME = "Attune_SingleInstance"
-STOP_EVENT_NAME = "Attune_Stop"
+# Share the Windows objects with pre-rename trackers during upgrades.
+MUTEX_NAME = "FocusCoach_SingleInstance"
+STOP_EVENT_NAME = "FocusCoach_Stop"
 MAX_TITLE_LENGTH = 300
 PROTECTED_APP = "Protected app"
 UWP_HOST = "applicationframehost.exe"
