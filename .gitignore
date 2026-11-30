@@ -8,7 +8,7 @@ __pycache__/
 venv/
 env/
 
-# FocusCoach activity data and logs (local/private)
+# Attune activity data and logs (local/private)
 *.db
 *.sqlite
 *.sqlite3

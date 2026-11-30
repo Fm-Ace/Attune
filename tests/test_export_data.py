@@ -87,7 +87,7 @@ class ExportDataTests(unittest.TestCase):
         script = project / "ml" / "export_data.py"
         script.parent.mkdir(parents=True)
         shutil.copyfile(export_data.__file__, script)
-        default_database = project / "focuscoach.db"
+        default_database = project / "attune.db"
         shutil.copyfile(self.database, default_database)
         before = hashlib.sha256(default_database.read_bytes()).digest()
         result = subprocess.run([sys.executable, str(script)], cwd=self.root, capture_output=True, text=True)
@@ -96,6 +96,23 @@ class ExportDataTests(unittest.TestCase):
         with (project / "ml" / "data" / "activities.csv").open(encoding="utf-8", newline="") as stream:
             self.assertEqual(float(next(csv.DictReader(stream))["duration_seconds"]), 2)
         self.assertEqual(hashlib.sha256(default_database.read_bytes()).digest(), before)
+
+    def test_default_export_can_read_legacy_database_before_first_start(self):
+        self.insert([(1, "Editor", "Legacy", "", 0, 10, 12)])
+        legacy = self.root / "focuscoach.db"
+        self.database.rename(legacy)
+        before = legacy.read_bytes()
+        new = self.root / "attune.db"
+        with (
+            patch.object(export_data, "DEFAULT_DATABASE", new),
+            redirect_stdout(io.StringIO()),
+        ):
+            self.assertEqual(export_data.main(["--output", str(self.output)]), 0)
+            self.assertEqual(self.read_csv()[0]["title"], "Legacy")
+            self.assertFalse(new.exists())
+            self.assertEqual(legacy.read_bytes(), before)
+            with redirect_stderr(io.StringIO()):
+                self.assertEqual(export_data.main(["--db", str(new), "--output", str(self.output)]), 1)
 
     def test_connection_is_read_only(self):
         self.insert([(1, "App", "Title", "", 0, 1, 2)])

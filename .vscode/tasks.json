@@ -2,11 +2,11 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "Run FocusCoach tracker",
+            "label": "Run Attune tracker",
             "type": "process",
             "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
             "args": [
-                "${workspaceFolder}\\focuscoach.py"
+                "${workspaceFolder}\\attune.py"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"
