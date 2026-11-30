@@ -55,7 +55,13 @@ If the old tracker is still running, launching Attune requests a graceful stop. 
 
 <!-- /coderabbit-ai-generated:v1 -->
 
-Existing commands and imports using `focuscoach.py` or `run_focuscoach.py` still work through compatibility wrappers. Use the new names for new shortcuts and scripts. If a large first backup exceeds the background launcher’s startup timeout, run `attune.py` directly to complete the migration, then stop it with Ctrl+C before using the launcher again.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:1a2d5950c348cdc9b8c0c4cc6a22911900bc8a04f751c627abdb4f363fe1bd87 -->
+
+If a large first backup exceeds the background launcher’s startup timeout, run `attune.py` directly to complete the migration, then stop it with Ctrl+C before using the launcher again.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 <!-- /coderabbit-ai-generated:v1 -->
 
