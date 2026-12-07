@@ -55,7 +55,7 @@ class PrepareDataTests(unittest.TestCase):
     def test_invalid_and_duplicate_rows_are_counted_separately(self):
         self.write_csv([
             (1, "Editor", "Title", "", 0, 1, 3, 2),
-            ("001", "Editor", "Title", "", 1, 1, 5, 4),
+            ("001", "Duplicate app", "Title", "", 1, 1, 5, 4),
             (1, "Bad idle app", "Title", "", "true", 1, 3, 2),
             ("no", "Editor", "Title", "", 0, 1, 3, 2),
             (0, "Editor", "Title", "", 0, 1, 3, 2),
@@ -71,21 +71,56 @@ class PrepareDataTests(unittest.TestCase):
         result = self.run_command("--input", self.source)
         self.assertEqual(result.returncode, 0, result.stderr)
         for line in (
-            "Total exported records: 13", "Valid records: 2",
-            "Invalid records: 11 (2 with the wrong number of fields)",
+            "Total exported records: 13", "Valid records: 1",
+            "Invalid records: 12 (2 with the wrong number of fields)",
             "Duplicate record IDs (occurrences after the first): 2",
             "Missing application names: 1", "Missing window titles: 2", "Missing domains: 13",
-            "Idle records (valid only): 1", "Non-idle records (valid only): 1",
-            "Median: 3", '"Editor": 2',
+            "Idle records (valid only): 0", "Non-idle records (valid only): 1",
+            "Minimum: 2", "Median: 2", "Average: 2", "Maximum: 2", '"Editor": 1',
         ):
             self.assertIn(line, result.stdout)
         self.assertNotIn("Bad idle app", result.stdout)
+        self.assertNotIn("Duplicate app", result.stdout)
+
+    def test_invalid_first_occurrence_still_reserves_id(self):
+        self.write_csv([
+            (1, "Editor", "Title", "", 2, 1, 3, 2),
+            (1, "Editor", "Title", "", 0, 1, 3, 2),
+        ])
+        result = self.run_command("--input", self.source)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("Valid records: 0", result.stdout)
+        self.assertIn("Duplicate record IDs (occurrences after the first): 1", result.stdout)
+
+    def test_duration_must_match_finite_elapsed_time(self):
+        self.write_csv([
+            (1, "Rounded", "Title", "", 0, 0.1, 0.3, 0.2),
+            (2, "Zero", "Title", "", 1, 10, 10, 0),
+            (3, "Mismatch", "Title", "", 1, 1, 3, 3),
+            (4, "Overflow", "Title", "", 0, -1e308, 1e308, 1e308),
+        ])
+        result = self.run_command("--input", self.source)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("Valid records: 2", result.stdout)
+        self.assertIn("Invalid records: 2", result.stdout)
+        self.assertIn("Median: 0.1", result.stdout)
+        self.assertNotIn("Mismatch", result.stdout)
+        self.assertNotIn("Overflow", result.stdout)
+
+    def test_median_of_large_finite_durations_stays_finite(self):
+        self.write_csv([
+            (1, "Editor", "Title", "", 0, 0, 1e308, 1e308),
+            (2, "Editor", "Title", "", 0, 0, 1.2e308, 1.2e308),
+        ])
+        result = self.run_command("--input", self.source)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("Median: 1.1e+308", result.stdout)
 
     def test_default_path_is_relative_to_the_script_and_empty_export_is_valid(self):
         script = self.root / "project" / "ml" / "prepare_data.py"
         default_source = script.parent / "data" / "activities.csv"
         default_source.parent.mkdir(parents=True)
-        shutil.copyfile(prepare_data.__file__, script)  # Keep the default-path check off the real export.
+        shutil.copyfile(prepare_data.__file__, script)  # Keep the default-path check off the real export
         self.write_csv([], path=default_source)
         result = self.run_command(script=script)
         self.assertEqual(result.returncode, 0, result.stderr)

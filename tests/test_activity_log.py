@@ -30,7 +30,7 @@ class ActivityLogTests(unittest.TestCase):
         self.assertIsNone(log.record(self.browser, 123))
         self.assertEqual(self.rows(), [(100, None, 100)])
 
-        # Let the next write succeed without changing the original gap boundary.
+        # Let the next write succeed without changing the original gap boundary
         log.db.execute("DROP TRIGGER fail_close")
         self.assertEqual(log.record(self.browser, 124), self.browser)
         self.assertEqual(self.rows(), [(100, 104, 100), (120, None, 120)])
@@ -58,7 +58,7 @@ class ActivityLogTests(unittest.TestCase):
             self.assertIsNone(log.record(self.editor, 100))
             self.assertEqual(log.record(self.editor, 103), self.editor)
             self.assertIsNone(log.record(self.browser, 104))
-            # Returning before the settle time cancels the pending switch.
+            # Returning before the settle time cancels the pending switch
             self.assertIsNone(log.record(self.editor, 105))
             self.assertIsNone(log.record(self.browser, 106))
             self.assertEqual(log.record(self.browser, 109), self.browser)
@@ -66,7 +66,7 @@ class ActivityLogTests(unittest.TestCase):
             self.assertEqual(log.record(self.browser, 123), self.browser)
             self.assertEqual(self.rows(), [(100, 106, 100), (106, 109, 106), (120, None, 120)])
 
-        # Reopen without graceful shutdown to exercise heartbeat recovery.
+        # Reopen without graceful shutdown to exercise heartbeat recovery
         recovered = ActivityLog(self.path)
         self.addCleanup(recovered.close)
         self.assertEqual(self.rows()[-1], (120, 120, 120))

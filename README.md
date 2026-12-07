@@ -65,6 +65,24 @@ If a large first backup exceeds the background launcher’s startup timeout, run
 
 <!-- /coderabbit-ai-generated:v1 -->
 
+<!-- coderabbit-ai-generated:v1 -->
+
+## Inspect your activity data
+
+Run these commands locally from the repository in PowerShell:
+
+```powershell
+.\.venv\Scripts\python.exe ml\export_data.py
+.\.venv\Scripts\python.exe ml\prepare_data.py inspect
+```
+
+The report summarizes the exported CSV: valid and invalid rows, duplicate IDs, missing fields,
+idle counts, duration statistics, and the most frequent apps. Later occurrences of an ID are
+excluded from valid statistics. The report omits window titles and domain values. Keep the
+raw export local because it can contain personal activity data.
+
+<!-- /coderabbit-ai-generated:v1 -->
+
 ## Test
 
 ```powershell

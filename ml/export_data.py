@@ -20,7 +20,7 @@ def decode_text(value):
     try:
         return value.decode("utf-8")
     except UnicodeDecodeError:
-        return value  # Keep invalid UTF-8 as bytes so validation can reject that record.
+        return value  # Keep invalid UTF-8 as bytes so validation can reject that record
 
 
 def column_affinity(declared_type):
@@ -51,14 +51,14 @@ def export_data(database, output):
     database = Path(database).resolve(strict=True)
     output = Path(output)
     output_resolved = output.resolve()
-    # Refuse aliases to the database or sidecars, including hard links.
+    # Refuse aliases to the database or sidecars such as hard links
     for protected in (database, *(Path(str(database) + suffix) for suffix in ("-journal", "-wal", "-shm"))):
         if output_resolved == protected or (output.exists() and protected.exists() and os.path.samefile(output, protected)):
             raise ValueError("Output must not overwrite the database or its SQLite files")
 
     with closing(sqlite3.connect(database.as_uri() + "?mode=ro", uri=True)) as connection:
         connection.text_factory = decode_text
-        connection.execute("BEGIN")  # Keep integrity, schema, and rows in the same read snapshot.
+        connection.execute("BEGIN")  # Check the database and read its rows in the same read snapshot
         if connection.execute("PRAGMA quick_check").fetchall() != [("ok",)]:
             raise ValueError("Database integrity check failed")
         table = connection.execute(
@@ -74,7 +74,7 @@ def export_data(database, output):
             "start_time": {"REAL", "INTEGER", "NUMERIC"},
             "end_time": {"REAL", "INTEGER", "NUMERIC"},
         }
-        # Check affinities rather than requiring one exact SQLite type spelling.
+        # Check affinities rather than requiring one exact SQLite type spelling
         if table != ("table",) or any(columns.get(name) not in types for name, types in expected.items()):
             raise ValueError("Incompatible activity_log schema")
 
@@ -93,15 +93,14 @@ def export_data(database, output):
                 writer.writerow((*COLUMNS, "duration_seconds"))
                 exported = incomplete = invalid = 0
                 for row in rows:
-                    if row[-1] is None:  # An open activity has no final duration yet.
+                    if row[-1] is None:  # An open activity has no final duration yet
                         incomplete += 1
                     elif not valid_record(row):
                         invalid += 1
                     else:
                         writer.writerow((*row, row[-1] - row[-2]))
                         exported += 1
-            # Leave any previous CSV intact until the new export is complete.
-            os.replace(temp_path, output)
+            os.replace(temp_path, output)  # Keep the previous CSV until the new export is complete
         finally:
             if temp_path is not None:
                 temp_path.unlink(missing_ok=True)
@@ -120,7 +119,7 @@ def main(argv=None):
         if database is None:
             database = DEFAULT_DATABASE
             legacy = database.with_name("focuscoach.db")
-            # Allow export before the first Attune startup performs migration.
+            # Allow export before the first Attune startup performs migration
             if not database.exists() and legacy.exists():
                 database = legacy
         exported, incomplete, invalid = export_data(database, args.output)

@@ -125,18 +125,17 @@ class ActivityLog:
 
         self._close_after_gap(now)
         self.last_call = now
-        if self._gap_end is None:  # Do not extend the heartbeat past an unresolved gap.
+        if self._gap_end is None:  # Do not extend the heartbeat past an unresolved gap
             self._heartbeat(now)
 
-        # An open row before a gap cannot absorb later activity.
+        # An open row before a gap cannot absorb later activity
         logged = self.logged if self._gap_end is None else None
         if same_activity(activity, logged):
             self.pending = None
             return None
 
         if self.pending is None or not same_activity(activity, self.pending.activity):
-            # A different candidate must start its own settling period.
-            self.pending = _Pending(activity, since=now)
+            self.pending = _Pending(activity, since=now)  # A new candidate restarts the settle timer
 
         if self._gap_end is not None or now - self.pending.since < SETTLE_SECONDS:
             return None
@@ -198,7 +197,7 @@ class ActivityLog:
     def _close_after_gap(self, now: float) -> None:
         if self.last_call is not None and not self.last_call <= now <= self.last_call + GAP_SECONDS:
             self.pending = None
-            # Another gap must not move the boundary of an earlier failed write.
+            # Another gap must not move the boundary of an earlier failed write
             if self._gap_end is None:
                 self._gap_end = self.last_call
 
@@ -218,7 +217,7 @@ class ActivityLog:
                     "UPDATE activity_log SET last_seen = ? WHERE id = ?",
                     (now, self.row_id),
                 )
-            self.last_heartbeat = now  # Advance the retry timer only once the update commits.
+            self.last_heartbeat = now  # Advance the retry timer only once the update commits
         except sqlite3.Error as error:
             self._report(error)
 
@@ -255,7 +254,7 @@ class ActivityLog:
             self._report(error)
             return False
 
-        self.row_id = new_id  # Update in-memory state only after the database commits.
+        self.row_id = new_id  # Update in-memory state only after the database commits
         self.logged = activity
         self.pending = None
         self.last_heartbeat = at
@@ -283,7 +282,7 @@ class ActivityLog:
     def _report(self, error: sqlite3.Error) -> None:
         """Log a database problem, but not 100 times a minute."""
         message = str(error)
-        now = time.monotonic()  # Clock adjustments should not affect error throttling.
+        now = time.monotonic()  # Clock adjustments should not affect error throttling
         last_message, last_time = self._last_error
 
         if message != last_message or now - last_time >= ERROR_REPEAT_SECONDS:

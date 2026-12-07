@@ -19,8 +19,7 @@ class WindowsSmokeTests(unittest.TestCase):
         import tracker
         import win32event
 
-        # Use isolated versions of the legacy names so the test cannot stop a live tracker.
-        suffix = uuid4().hex
+        suffix = uuid4().hex  # Isolate test IPC names from a live tracker
         with (
             tempfile.TemporaryDirectory() as directory,
             patch.object(tracker, "MUTEX_NAME", f"{tracker.MUTEX_NAME}_{suffix}"),
@@ -96,7 +95,7 @@ class WindowsSmokeTests(unittest.TestCase):
         real_get_last_error = tracker.win32api.GetLastError
 
         def request_stop_after_mutex_creation():
-            error = real_get_last_error()  # Save the mutex result before launching the competing process.
+            error = real_get_last_error()  # Save the mutex result before launching the competing process
             child = subprocess.run(
                 [
                     sys.executable, "-c",

@@ -80,7 +80,7 @@ def main() -> int:
         print(error, file=sys.stderr)
         return 1
 
-    if already_running:  # The existing tracker owns the database and handles shutdown.
+    if already_running:  # The existing tracker owns the database and handles shutdown
         print("Stop requested. Attune is shutting down.")
         close_instance_handles()
         return 0
@@ -94,7 +94,7 @@ def main() -> int:
             signal.signal(getattr(signal, name), stop_on_signal)
 
     try:
-        migrate_database(DB_PATH)  # Only the tracker that passed the single instance check can migrate.
+        migrate_database(DB_PATH)  # Only the tracker that passed the single instance check can migrate
         log = ActivityLog(DB_PATH)
     except (OSError, sqlite3.Error) as error:
         print(f"Could not open the database: {error}")
@@ -118,7 +118,7 @@ def main() -> int:
 
         ready_path = os.environ.get("ATTUNE_READY_PATH")
         if ready_path:
-            Path(ready_path).mkdir()  # Report readiness only after the database and media thread start.
+            Path(ready_path).mkdir()  # The log is open and the media thread start call returned
 
         while not stop_requested():
             # Check twice per second; ActivityLog filters out very short app switches.
