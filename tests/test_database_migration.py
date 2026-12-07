@@ -27,6 +27,7 @@ class MigrationTests(unittest.TestCase):
     def test_migration_includes_committed_wal_records_and_keeps_source(self):
         with closing(sqlite3.connect(self.old)) as old:
             old.execute("PRAGMA journal_mode=WAL")
+            # Keep the committed row in the WAL through the backup.
             old.execute("PRAGMA wal_autocheckpoint=0")
             old.execute("CREATE TABLE activity_log (id INTEGER PRIMARY KEY, title TEXT)")
             old.execute("INSERT INTO activity_log VALUES (7, 'Synthetic')")
@@ -39,7 +40,7 @@ class MigrationTests(unittest.TestCase):
         with closing(sqlite3.connect(self.new)) as new:
             self.assertEqual(new.execute("SELECT * FROM activity_log").fetchall(), [(7, "Synthetic")])
             new.execute("DELETE FROM activity_log")
-            new.commit()
+            new.commit()  # A later migration must not restore data removed from the new database.
             migrate_database(self.new)
             self.assertEqual(new.execute("SELECT * FROM activity_log").fetchall(), [])
 

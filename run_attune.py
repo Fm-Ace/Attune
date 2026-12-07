@@ -31,7 +31,8 @@ def _open_stop_event(access: int):
     except pywintypes.error as error:
         error_code = getattr(error, "winerror", None)
         if error_code is None and error.args:
-            error_code = error.args[0]
+            error_code = error.args[0]  # Some Windows exceptions expose the code only in their arguments.
+        # Only a missing event means the tracker is absent.
         if error_code == winerror.ERROR_FILE_NOT_FOUND:
             return None
         raise
@@ -57,7 +58,7 @@ def wait_for_start(child: subprocess.Popen, ready_path: Path) -> bool:
 
     while child.poll() is None and time.monotonic() < deadline:
         if ready_path.is_dir():
-            return child.poll() is None
+            return child.poll() is None  # A child that exited after signaling is no longer ready.
         time.sleep(POLL_INTERVAL)
 
     return False
@@ -71,6 +72,7 @@ def main() -> int:
             return 0
 
         with tempfile.TemporaryDirectory(prefix="attune-") as directory:
+            # Give each child its own signal; the shared stop event is not readiness.
             ready_path = Path(directory) / "ready"
             with STARTUP_LOG_PATH.open("ab") as diagnostics:
                 child = subprocess.Popen(
@@ -78,7 +80,7 @@ def main() -> int:
                     cwd=BASE_DIR,
                     stdin=subprocess.DEVNULL,
                     stdout=subprocess.DEVNULL,
-                    stderr=diagnostics,
+                    stderr=diagnostics,  # Capture failures before the tracker can open its normal log.
                     env={**os.environ, "ATTUNE_READY_PATH": str(ready_path)},
                     creationflags=subprocess.CREATE_NO_WINDOW,
                 )
@@ -91,7 +93,7 @@ def main() -> int:
                     exit_code = child.poll()
                     if exit_code is None:
                         child.terminate()
-                    child.wait()
+                    child.wait()  # Reap both early exits and children terminated on timeout.
     except (OSError, pywintypes.error) as error:
         print(f"Could not start or stop Attune: {error}", file=sys.stderr)
         return 1

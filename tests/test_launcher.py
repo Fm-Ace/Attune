@@ -81,7 +81,7 @@ class LauncherTests(unittest.TestCase):
                 child.poll.return_value = None
                 self.assertFalse(run_attune.wait_for_start(child, ready))
                 sleep.assert_called_once()
-                stop.assert_not_called()
+                stop.assert_not_called()  # The shared stop event cannot prove this child initialized.
 
     def test_signal_from_running_child_counts_as_ready(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -91,7 +91,7 @@ class LauncherTests(unittest.TestCase):
                 child = popen.return_value
                 child.poll.return_value = None
                 self.assertTrue(run_attune.wait_for_start(child, ready))
-                child.poll.return_value = 7
+                child.poll.return_value = 7  # Even a ready marker is stale once the child exits.
                 self.assertFalse(run_attune.wait_for_start(child, ready))
 
     def test_early_exit_records_diagnostics_and_reaps_without_terminating(self):

@@ -20,11 +20,11 @@ from activity_log import Activity
 
 logger = logging.getLogger(__name__)
 
-IDLE_AFTER = 120
+IDLE_AFTER = 120  # Treat two minutes without input as idle.
 # Share the Windows objects with pre-rename trackers during upgrades.
 MUTEX_NAME = "FocusCoach_SingleInstance"
 STOP_EVENT_NAME = "FocusCoach_Stop"
-MAX_TITLE_LENGTH = 300
+MAX_TITLE_LENGTH = 300  # Bound how much title text each activity stores.
 PROTECTED_APP = "Protected app"
 UWP_HOST = "applicationframehost.exe"
 
@@ -49,8 +49,10 @@ def another_copy_is_running() -> bool:
     global _instance_mutex, _stop_event
 
     try:
+        # Publish the stop signal before the mutex so a second launch can always find it.
         _stop_event = win32event.CreateEvent(None, True, False, STOP_EVENT_NAME)
         _instance_mutex = win32event.CreateMutex(None, False, MUTEX_NAME)
+        # Read the status before another Windows call can replace it.
         already_running = win32api.GetLastError() == winerror.ERROR_ALREADY_EXISTS
 
         if already_running:
@@ -79,7 +81,7 @@ def close_instance_handles() -> None:
             try:
                 handle.Close()
             except (AttributeError, pywintypes.error):
-                pass
+                pass  # One bad handle should not stop the other from closing.
 
     _stop_event = None
     _instance_mutex = None
@@ -99,7 +101,7 @@ def get_idle_seconds() -> float:
 def get_process_name(process_id: int) -> str:
     try:
         return psutil.Process(process_id).name()
-    except psutil.AccessDenied:
+    except psutil.AccessDenied:  # Keep the window sample even when its process is protected.
         return PROTECTED_APP
 
 
@@ -121,7 +123,7 @@ def get_real_uwp_process(window: int, host_process_id: int) -> int:
 def get_active_window() -> tuple[str, str] | None:
     try:
         window = win32gui.GetForegroundWindow()
-        if not window:
+        if not window:  # Windows can report no foreground window during a switch.
             return None
 
         _, process_id = win32process.GetWindowThreadProcessId(window)
@@ -133,6 +135,7 @@ def get_active_window() -> tuple[str, str] | None:
 
         title = clean_title(win32gui.GetWindowText(window)) or "Untitled window"
         return process_name, title
+    # The window or process may have disappeared while we read it.
     except (pywintypes.error, psutil.Error):
         return None
 
@@ -147,7 +150,7 @@ def get_browser_title(process_name: str, title: str) -> tuple[str, str]:
     browser_name, suffix = browser
     pattern = rf"\s+[-—–]\s+{re.escape(suffix)}\s*$"
     page_title = re.sub(pattern, "", title, flags=re.IGNORECASE).strip()
-    return page_title or title, ""
+    return page_title or title, ""  # The title bar does not supply a reliable domain.
 
 
 class MediaPlaybackMonitor:
@@ -159,7 +162,7 @@ class MediaPlaybackMonitor:
         self.check_every = check_every
         self._playing_apps: set[str] = set()
         self._playing_until = 0.0
-        self._lock = threading.Lock()
+        self._lock = threading.Lock()  # Protect the playback cache shared by the two threads.
         self._stop = threading.Event()
         self._thread = threading.Thread(
             target=self._run,
@@ -172,7 +175,7 @@ class MediaPlaybackMonitor:
 
     def stop(self) -> None:
         self._stop.set()
-        self._thread.join(timeout=2)
+        self._thread.join(timeout=2)  # Do not hold up shutdown if a Windows media call stalls.
 
     def is_playing_for(self, process_name: str) -> bool:
         app = process_name.casefold().removesuffix(".exe")
@@ -217,6 +220,7 @@ class MediaPlaybackMonitor:
 
                 with self._lock:
                     self._playing_apps = playing_apps
+                    # Let cached playback expire after a short run of failed reads.
                     self._playing_until = time.monotonic() + 3 * self.check_every
             except Exception as error:
                 logger.debug("Could not read media sessions: %s", error)

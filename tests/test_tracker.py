@@ -56,6 +56,7 @@ class TrackerTests(unittest.TestCase):
                 ready = Path(directory) / "ready"
 
                 def initialize_database(_):
+                    # Readiness must not be published while initialization is in progress.
                     self.assertFalse(ready.exists())
                     if failure == "database":
                         raise sqlite3.OperationalError("unavailable")
@@ -191,6 +192,7 @@ class TrackerTests(unittest.TestCase):
         ]
 
         def get_sessions():
+            # Only the first poll succeeds; later polls must age out the cache.
             if clock.return_value == 10.0:
                 return playing
             raise OSError("media query failed")
