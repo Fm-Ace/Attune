@@ -31,7 +31,19 @@ To use the same toggle directly from PowerShell:
 .\.venv\Scripts\python.exe run_attune.py
 ```
 
-Run that command again to stop Attune. To run the tracker attached to the current terminal instead, use `attune.py` directly and press Ctrl+C to stop it.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:cc771af0cd8e08a409c93360966f96bda1f9716c48baa4c8b66eab53457bc761 -->
+
+Run that command again to request a graceful stop. To run Attune in the foreground from PowerShell:
+
+```powershell
+.\.venv\Scripts\python.exe attune.py
+```
+
+Press Ctrl+C to stop the foreground tracker.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 Attune writes `attune.db`, `attune.log`, and `attune.startup.log` next to the script. If background startup fails, check `attune.startup.log` for errors that occurred before normal logging started. Both the activity database and the logs may contain sensitive application names and window titles. Keep them private.
 
