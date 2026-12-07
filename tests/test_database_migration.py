@@ -27,19 +27,19 @@ class MigrationTests(unittest.TestCase):
     def test_migration_includes_committed_wal_records_and_keeps_source(self):
         with closing(sqlite3.connect(self.old)) as old:
             old.execute("PRAGMA journal_mode=WAL")
-            old.execute("PRAGMA wal_autocheckpoint=0")
+            old.execute("PRAGMA wal_autocheckpoint=0")  # Leave the committed row in the WAL
             old.execute("CREATE TABLE activity_log (id INTEGER PRIMARY KEY, title TEXT)")
             old.execute("INSERT INTO activity_log VALUES (7, 'Synthetic')")
             old.commit()
             source_files = [self.old, self.root / "focuscoach.db-wal"]
-            before = [path.read_bytes() for path in source_files]
+            before = [path.read_bytes() for path in source_files]  # Verify that neither source file changes
             migrate_database(self.new)
             self.assertEqual([path.read_bytes() for path in source_files], before)
 
         with closing(sqlite3.connect(self.new)) as new:
             self.assertEqual(new.execute("SELECT * FROM activity_log").fetchall(), [(7, "Synthetic")])
             new.execute("DELETE FROM activity_log")
-            new.commit()
+            new.commit()  # A later migration must not restore data removed from the new database
             migrate_database(self.new)
             self.assertEqual(new.execute("SELECT * FROM activity_log").fetchall(), [])
 

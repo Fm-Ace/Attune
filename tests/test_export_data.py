@@ -86,7 +86,7 @@ class ExportDataTests(unittest.TestCase):
         project = self.root / "project"
         script = project / "ml" / "export_data.py"
         script.parent.mkdir(parents=True)
-        shutil.copyfile(export_data.__file__, script)
+        shutil.copyfile(export_data.__file__, script)  # Exercise defaults without touching project data
         default_database = project / "attune.db"
         shutil.copyfile(self.database, default_database)
         before = hashlib.sha256(default_database.read_bytes()).digest()
@@ -204,6 +204,7 @@ class ExportDataTests(unittest.TestCase):
         self.output.parent.mkdir(parents=True)
         self.output.write_text("original", encoding="utf-8")
         before = self.digest()
+        # Fail during publish after the temporary CSV was written
         with patch.object(export_data.os, "replace", side_effect=OSError("write failed")):
             with redirect_stderr(io.StringIO()) as stderr:
                 self.assertEqual(export_data.main(["--db", str(self.database), "--output", str(self.output)]), 1)
