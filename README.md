@@ -67,6 +67,28 @@ If a large first backup exceeds the background launcher’s startup timeout, run
 
 <!-- coderabbit-ai-generated:v1 -->
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:ed56ce5dcc1dee6f38f4bf488d585b45cf46efae003e7fe4b1d16b74495c3108 -->
+
+## Set your current task
+
+Run these commands in PowerShell from the repository:
+
+```powershell
+.\.venv\Scripts\python.exe set_task.py "Build Attune's ML classifier"
+.\.venv\Scripts\python.exe set_task.py --show
+.\.venv\Scripts\python.exe set_task.py --clear
+```
+
+The task persists across restarts. You can set or clear it while Attune is running.
+A task change that lasts two seconds starts a new activity row at the time it was
+first observed, even if the foreground window stays the same.
+
+Each activity stores its own snapshot in the nullable SQLite column `task_context`.
+Historical rows and rows recorded without a task have SQL NULL and export as blank
+cells in the CSV field of the same name.
+
 ## Inspect your activity data
 
 Run these commands locally from the repository in PowerShell:
@@ -76,10 +98,12 @@ Run these commands locally from the repository in PowerShell:
 .\.venv\Scripts\python.exe ml\prepare_data.py inspect
 ```
 
-The report summarizes the exported CSV: valid and invalid rows, duplicate IDs, missing fields,
-idle counts, duration statistics, and the most frequent apps. Later occurrences of an ID are
-excluded from valid statistics. The report omits window titles and domain values. Keep the
-raw export local because it can contain personal activity data.
+The report summarizes the exported CSV: valid and invalid rows, duplicate IDs, missing fields
+(including task context), idle counts, duration statistics, and the most frequent apps.
+Later occurrences of an ID are excluded from valid statistics. The report omits window
+titles and task text. Keep the raw export local because it can contain personal activity data.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 <!-- /coderabbit-ai-generated:v1 -->
 

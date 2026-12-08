@@ -11,8 +11,11 @@ import logging
 import re
 import sqlite3
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
+
+from database_migration import prepare_schema
+from task_state import get_current_task
 
 logger = logging.getLogger(__name__)
 
@@ -31,19 +34,17 @@ HEARTBEAT_SECONDS = 10
 # The same database error is only written to the log this often (seconds).
 ERROR_REPEAT_SECONDS = 30
 
-SCHEMA_VERSION = 1
-
 NUMBERS = re.compile(r"\d+")
 
 
 @dataclass(frozen=True)
 class Activity:
-    """One thing the user can be doing: an app, a window title, maybe a site."""
+    """One thing the user can be doing: an app and window title with optional task context."""
 
     app: str
     title: str
-    domain: str = ""
     idle: bool = False
+    task_context: str | None = None
 
     @property
     def signature(self) -> tuple:
@@ -53,13 +54,10 @@ class Activity:
         "(4) Inbox", or "main.py" and "*main.py", don't create new rows.
         """
         title = NUMBERS.sub("#", self.title).strip("*● ")
-        return (self.app, title, self.domain, self.idle)
+        return (self.app, title, self.task_context, self.idle)
 
     def __str__(self) -> str:
         text = f"[{self.app}] {self.title}"
-
-        if self.domain:
-            text += f" — {self.domain}"
 
         if self.idle:
             text += " (idle)"
@@ -86,9 +84,8 @@ class _Pending:
 class ActivityLog:
     """Turns a stream of "what is the user doing right now?" into rows.
 
-    Only one copy of the program may use the database at a time (see
-    another_copy_is_running in tracker.py). Opening it closes any row that a
-    crashed run left open.
+    Only one tracker may write activity rows at a time. Opening the log
+    closes any row that a crashed run left open.
     """
 
     def __init__(self, path: str | Path):
@@ -128,6 +125,14 @@ class ActivityLog:
         if self._gap_end is None:  # Do not extend the heartbeat past an unresolved gap
             self._heartbeat(now)
 
+        if activity is not None:
+            try:
+                task = get_current_task(self.db)
+            except sqlite3.Error as error:
+                self._report(error)
+                return None
+            activity = replace(activity, task_context=task)
+
         # An open row before a gap cannot absorb later activity
         logged = self.logged if self._gap_end is None else None
         if same_activity(activity, logged):
@@ -152,10 +157,8 @@ class ActivityLog:
 
     def _prepare_database(self) -> None:
         with self.db:
-            version = self.db.execute("PRAGMA user_version").fetchone()[0]
-
-            if version < SCHEMA_VERSION:
-                self._create_or_upgrade_table()
+            self.db.execute("BEGIN IMMEDIATE")  # Serialize schema changes with the task command
+            prepare_schema(self.db)
 
             # A crash leaves the last row without an end time. Close it where
             # the heartbeat last saw it; old rows without one get zero length.
@@ -166,33 +169,6 @@ class ActivityLog:
                 WHERE end_time IS NULL
                 """
             )
-
-    def _create_or_upgrade_table(self) -> None:
-        self.db.execute(
-            """
-            CREATE TABLE IF NOT EXISTS activity_log (
-                id         INTEGER PRIMARY KEY,
-                start_time REAL    NOT NULL,
-                end_time   REAL,
-                last_seen  REAL,
-                app        TEXT    NOT NULL,
-                title      TEXT    NOT NULL,
-                domain     TEXT    NOT NULL,
-                idle       INTEGER NOT NULL
-            )
-            """
-        )
-
-        # Databases made by older versions don't have the last_seen column.
-        columns = {row[1] for row in self.db.execute("PRAGMA table_info(activity_log)")}
-        if "last_seen" not in columns:
-            self.db.execute("ALTER TABLE activity_log ADD COLUMN last_seen REAL")
-
-        self.db.execute(
-            "CREATE INDEX IF NOT EXISTS idx_activity_log_start "
-            "ON activity_log (start_time)"
-        )
-        self.db.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
 
     def _close_after_gap(self, now: float) -> None:
         if self.last_call is not None and not self.last_call <= now <= self.last_call + GAP_SECONDS:
@@ -237,7 +213,7 @@ class ActivityLog:
                     cursor = self.db.execute(
                         """
                         INSERT INTO activity_log
-                            (start_time, last_seen, app, title, domain, idle)
+                            (start_time, last_seen, app, title, task_context, idle)
                         VALUES (?, ?, ?, ?, ?, ?)
                         """,
                         (
@@ -245,7 +221,7 @@ class ActivityLog:
                             at,
                             activity.app,
                             activity.title,
-                            activity.domain,
+                            activity.task_context,
                             int(activity.idle),
                         ),
                     )

@@ -40,8 +40,8 @@ class WindowsSmokeTests(unittest.TestCase):
                 with closing(sqlite3.connect(legacy_db)) as writer:
                     writer.execute(
                         "INSERT INTO activity_log "
-                        "(app, title, domain, idle, start_time, end_time) "
-                        "VALUES ('Editor', 'Final legacy activity', '', 0, 1, 2)"
+                        "(app, title, idle, start_time, end_time) "
+                        "VALUES ('Editor', 'Final legacy activity', 0, 1, 2)"
                     )
                     with patch.object(run_attune.subprocess, "Popen") as spawn:
                         self.assertEqual(run_attune.main(), 0)
