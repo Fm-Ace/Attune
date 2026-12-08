@@ -4,8 +4,10 @@ import sqlite3
 import subprocess
 import sys
 import tempfile
+import threading
 import unittest
-from contextlib import closing, redirect_stdout
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing, contextmanager, redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 from uuid import uuid4
@@ -60,6 +62,80 @@ class WindowsSmokeTests(unittest.TestCase):
             with closing(sqlite3.connect(attune.DB_PATH)) as migrated:
                 self.assertEqual(migrated.execute("SELECT title FROM activity_log").fetchall(),
                                  [("Final legacy activity",)])
+
+    def test_startup_waits_for_task_command_upgrade(self):
+        import attune
+        import database_lock
+        import set_task
+        import tracker
+        from task_state import get_current_task
+
+        for legacy_backup in (True, False):
+            with self.subTest(legacy_backup=legacy_backup), tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / "attune.db"
+                old_path = path.with_name("focuscoach.db") if legacy_backup else path
+                with closing(sqlite3.connect(old_path)) as db:
+                    db.executescript("""
+                        CREATE TABLE activity_log (id INTEGER PRIMARY KEY, start_time REAL,
+                            end_time REAL, last_seen REAL, app TEXT, title TEXT, domain TEXT, idle INTEGER);
+                        PRAGMA user_version = 1;
+                    """)
+                upgrade_paused = threading.Event()
+                resume_upgrade = threading.Event()
+                startup_waiting = threading.Event()
+                original = set_task.migrate_database if legacy_backup else set_task.prepare_schema
+
+                def pause_upgrade(*args):
+                    original(*args)
+                    upgrade_paused.set()
+                    if not resume_upgrade.wait(5):
+                        raise AssertionError("Test did not release the upgrade")
+
+                @contextmanager
+                def startup_lock():
+                    startup_waiting.set()
+                    with database_lock.database_startup_lock():
+                        yield
+
+                activity_log = attune.ActivityLog
+
+                def open_activity_log(db_path):
+                    log = activity_log(db_path)
+                    self.assertEqual(get_current_task(log.db), "Test task")
+                    return log
+
+                suffix = uuid4().hex
+                with (
+                    patch.object(database_lock, "DATABASE_LOCK_NAME", f"Attune_Test_DB_{suffix}"),
+                    patch.object(database_lock, "LOCK_TIMEOUT_MS", 8000),
+                    patch.object(tracker, "MUTEX_NAME", f"Attune_Test_Tracker_{suffix}"),
+                    patch.object(tracker, "STOP_EVENT_NAME", f"Attune_Test_Stop_{suffix}"),
+                    patch.object(set_task, "DB_PATH", path),
+                    patch.object(set_task, "migrate_database" if legacy_backup else "prepare_schema",
+                                 side_effect=pause_upgrade),
+                    patch.object(attune, "DB_PATH", path),
+                    patch.object(attune, "database_startup_lock", startup_lock),
+                    patch.object(attune, "setup_logging"),
+                    patch.object(attune.signal, "signal"),
+                    patch.object(attune, "MediaPlaybackMonitor"),
+                    patch.object(attune, "stop_requested", return_value=True),
+                    redirect_stdout(io.StringIO()) as output,
+                    ThreadPoolExecutor(max_workers=2) as workers,
+                ):
+                    with patch.object(attune, "ActivityLog", side_effect=open_activity_log) as open_log:
+                        try:
+                            task = workers.submit(set_task.main, ["Test task"])
+                            self.assertTrue(upgrade_paused.wait(5))
+                            startup = workers.submit(attune.main)
+                            self.assertTrue(startup_waiting.wait(5))
+                            open_log.assert_not_called()
+                            self.assertFalse(startup.done())
+                        finally:
+                            resume_upgrade.set()
+                        self.assertEqual(task.result(timeout=8), 0)
+                        self.assertEqual(startup.result(timeout=8), 0)
+                        open_log.assert_called_once_with(path)
+                    self.assertNotIn("Stop requested", output.getvalue())
 
     def test_second_process_uses_launcher_to_request_stop(self):
         import tracker

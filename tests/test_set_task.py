@@ -1,3 +1,4 @@
+import os
 import shutil
 import sqlite3
 import subprocess
@@ -22,15 +23,16 @@ class SetTaskTests(unittest.TestCase):
         self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
         self.project = self.root / "project"
         self.project.mkdir()
-        for name in ("set_task.py", "database_migration.py", "task_state.py"):
+        for name in ("set_task.py", "database_lock.py", "database_migration.py", "task_state.py"):
             shutil.copyfile(ROOT / name, self.project / name)
         self.database = self.project / "attune.db"
 
-    def run_task(self, *args, code=0):
+    def run_task(self, *args, code=0, encoding=None):
         # Run each command in a fresh process outside the script directory
         result = subprocess.run(
             [sys.executable, str(self.project / "set_task.py"), *args],
-            cwd=self.root, capture_output=True, text=True, timeout=15,
+            cwd=self.root, capture_output=True, text=True, timeout=15, encoding=encoding,
+            env={**os.environ, "PYTHONIOENCODING": encoding} if encoding else None,
         )
         self.assertEqual(result.returncode, code, result.stderr)
         return result
@@ -50,6 +52,14 @@ class SetTaskTests(unittest.TestCase):
         with closing(sqlite3.connect(self.database)) as db:
             self.assertIsNone(get_current_task(db))
             self.assertEqual(db.execute("SELECT COUNT(*) FROM app_state").fetchone()[0], 0)
+
+    def test_show_escapes_unicode_only_when_output_cannot_encode_it(self):
+        task = "数学"
+        self.run_task(task, encoding="cp1252")
+        self.assertEqual(self.run_task("--show", encoding="cp1252").stdout.strip(), r"\u6570\u5b66")
+        with closing(sqlite3.connect(self.database)) as db:
+            self.assertEqual(get_current_task(db), task)
+        self.assertEqual(self.run_task("--show", encoding="utf-8").stdout.strip(), task)
 
     def test_same_window_task_changes_settle_and_clear_without_recovery(self):
         log = ActivityLog(self.database)
