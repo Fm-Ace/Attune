@@ -13,7 +13,7 @@ from pathlib import Path
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_DATABASE = PROJECT_DIR / "attune.db"
 DEFAULT_OUTPUT = PROJECT_DIR / "ml" / "data" / "activities.csv"
-COLUMNS = ("id", "app", "title", "domain", "idle", "start_time", "end_time")
+COLUMNS = ("id", "app", "title", "task_context", "idle", "start_time", "end_time")
 
 
 def decode_text(value):
@@ -37,8 +37,10 @@ def column_affinity(declared_type):
 
 
 def valid_record(row):
-    row_id, app, title, domain, idle, start, end = row
-    if not isinstance(row_id, int) or not all(isinstance(value, str) for value in (app, title, domain)):
+    row_id, app, title, task_context, idle, start, end = row
+    if not isinstance(row_id, int) or not all(isinstance(value, str) for value in (app, title)):
+        return False
+    if task_context is not None and not isinstance(task_context, str):
         return False
     if not isinstance(idle, int) or idle not in (0, 1):
         return False
@@ -70,7 +72,7 @@ def export_data(database, output):
         }
         expected = {
             "id": {"INTEGER"}, "app": {"TEXT"}, "title": {"TEXT"},
-            "domain": {"TEXT"}, "idle": {"INTEGER"},
+            "idle": {"INTEGER"},
             "start_time": {"REAL", "INTEGER", "NUMERIC"},
             "end_time": {"REAL", "INTEGER", "NUMERIC"},
         }
@@ -78,8 +80,11 @@ def export_data(database, output):
         if table != ("table",) or any(columns.get(name) not in types for name, types in expected.items()):
             raise ValueError("Incompatible activity_log schema")
 
+        if "task_context" in columns and columns["task_context"] != "TEXT":
+            raise ValueError("Incompatible activity_log schema")
+        task_column = "task_context" if "task_context" in columns else "NULL"  # Legacy rows have no task
         rows = connection.execute(
-            "SELECT id, app, title, domain, idle, start_time, end_time "
+            f"SELECT id, app, title, {task_column}, idle, start_time, end_time "
             "FROM activity_log ORDER BY start_time, id"
         )
         output.parent.mkdir(parents=True, exist_ok=True)

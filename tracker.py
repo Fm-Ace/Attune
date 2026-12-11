@@ -140,17 +140,17 @@ def get_active_window() -> tuple[str, str] | None:
         return None
 
 
-def get_browser_title(process_name: str, title: str) -> tuple[str, str]:
+def get_browser_title(process_name: str, title: str) -> str:
     """Use the page title Windows already puts in the browser's title bar."""
     # The browser name is just a suffix; remove it to keep the actual page title.
     browser = BROWSERS.get(process_name.casefold())
     if not browser:
-        return title, ""
+        return title
 
-    browser_name, suffix = browser
+    _, suffix = browser
     pattern = rf"\s+[-—–]\s+{re.escape(suffix)}\s*$"
     page_title = re.sub(pattern, "", title, flags=re.IGNORECASE).strip()
-    return page_title or title, ""  # The title bar does not supply a reliable domain
+    return page_title or title
 
 
 class MediaPlaybackMonitor:
@@ -239,8 +239,8 @@ def get_current_activity(media: MediaPlaybackMonitor | None = None) -> Activity 
     idle = get_idle_seconds() >= IDLE_AFTER and not media_is_playing
 
     if process_name.casefold() in BROWSERS:
-        title, domain = get_browser_title(process_name, window_title)
-        return Activity(BROWSERS[process_name.casefold()][0], title, domain, idle)
+        title = get_browser_title(process_name, window_title)
+        return Activity(BROWSERS[process_name.casefold()][0], title, idle=idle)
 
     app = process_name.removesuffix(".exe")
-    return Activity(app, window_title, "", idle)
+    return Activity(app, window_title, idle=idle)

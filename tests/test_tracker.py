@@ -105,8 +105,8 @@ class TrackerTests(unittest.TestCase):
                     with closing(sqlite3.connect(legacy)) as db, db:
                         db.execute(
                             "INSERT INTO activity_log "
-                            "(app, title, domain, idle, start_time, end_time) "
-                            "VALUES ('Editor', 'Legacy', '', 0, 1, 2)"
+                            "(app, title, idle, start_time, end_time) "
+                            "VALUES ('Editor', 'Legacy', 0, 1, 2)"
                         )
                     expected = [("Legacy",)]
                     before = legacy.read_bytes()
@@ -129,6 +129,11 @@ class TrackerTests(unittest.TestCase):
                     self.assertEqual(db.execute("SELECT title FROM activity_log").fetchall(), expected)
                 if upgrade:
                     self.assertEqual(legacy.read_bytes(), before)
+
+    def test_browser_titles_have_no_second_value(self):
+        clean = self.tracker.get_browser_title
+        self.assertEqual(clean("CHROME.EXE", "Synthetic page - Google Chrome"), "Synthetic page")
+        self.assertEqual(clean("editor.exe", "Synthetic document"), "Synthetic document")
 
     def test_ipc_names_match_legacy_tracker(self):
         self.assertEqual(self.tracker.MUTEX_NAME, "FocusCoach_SingleInstance")

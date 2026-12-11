@@ -4,7 +4,7 @@ import unittest
 from contextlib import closing
 from pathlib import Path
 
-from database_migration import migrate_database
+from database_migration import migrate_database, prepare_schema
 
 
 class MigrationTests(unittest.TestCase):
@@ -52,3 +52,22 @@ class MigrationTests(unittest.TestCase):
             migrate_database(self.new)
         self.assertEqual(list(self.root.iterdir()), [self.old])
         self.assertEqual(self.old.read_bytes(), b"invalid database")
+
+    def test_failed_upgrade_rolls_back_schema_and_state(self):
+        with closing(sqlite3.connect(self.new)) as db:
+            db.executescript("""
+                PRAGMA user_version = 1;
+                CREATE TABLE activity_log (id INTEGER PRIMARY KEY, last_seen REAL, domain TEXT);
+                CREATE INDEX legacy_domain_index ON activity_log(domain);
+                INSERT INTO activity_log VALUES (5, 10, 'old value');
+            """)
+            # SQLite refuses to drop a column referenced by an index
+            with self.assertRaises(sqlite3.OperationalError), db:
+                db.execute("BEGIN IMMEDIATE")
+                prepare_schema(db)
+
+            self.assertEqual(db.execute("PRAGMA user_version").fetchone(), (1,))
+            self.assertEqual(db.execute("SELECT * FROM activity_log").fetchall(), [(5, 10, "old value")])
+            self.assertIsNone(db.execute(
+                "SELECT name FROM sqlite_master WHERE name = 'app_state'"
+            ).fetchone())
