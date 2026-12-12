@@ -6,6 +6,10 @@ import tempfile
 from contextlib import closing
 from pathlib import Path
 
+from task_state import ensure_state_table
+
+SCHEMA_VERSION = 2
+
 
 def migrate_database(destination: Path) -> None:
     source = destination.with_name("focuscoach.db")
@@ -41,3 +45,44 @@ def migrate_database(destination: Path) -> None:
                 os.link(snapshot, destination)  # A hard link will not replace an existing file
         except FileExistsError:
             pass
+
+
+def prepare_schema(db: sqlite3.Connection) -> None:
+    """Initialize or upgrade the database inside the caller's write transaction."""
+    version = db.execute("PRAGMA user_version").fetchone()[0]
+    if version > SCHEMA_VERSION:
+        raise sqlite3.OperationalError("Database schema is newer than this version of Attune")
+    ensure_state_table(db)
+    if version == SCHEMA_VERSION:
+        return
+
+    db.execute(
+        """
+        CREATE TABLE IF NOT EXISTS activity_log (
+            id         INTEGER PRIMARY KEY,
+            start_time REAL    NOT NULL,
+            end_time   REAL,
+            last_seen  REAL,
+            app        TEXT    NOT NULL,
+            title      TEXT    NOT NULL,
+            task_context TEXT,
+            idle       INTEGER NOT NULL
+        )
+        """
+    )
+
+    # Databases made by older versions don't have the last_seen column.
+    columns = {row[1] for row in db.execute("PRAGMA table_info(activity_log)")}
+    if "last_seen" not in columns:
+        db.execute("ALTER TABLE activity_log ADD COLUMN last_seen REAL")
+
+    if "task_context" not in columns:
+        db.execute("ALTER TABLE activity_log ADD COLUMN task_context TEXT")
+    if "domain" in columns:
+        db.execute("ALTER TABLE activity_log DROP COLUMN domain")
+
+    db.execute(
+        "CREATE INDEX IF NOT EXISTS idx_activity_log_start "
+        "ON activity_log (start_time)"
+    )
+    db.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")

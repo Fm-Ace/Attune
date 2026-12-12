@@ -12,6 +12,7 @@ from logging.handlers import RotatingFileHandler
 from pathlib import Path
 
 from activity_log import SETTLE_SECONDS, Activity, ActivityLog
+from database_lock import database_startup_lock
 from database_migration import migrate_database
 from tracker import (
     MediaPlaybackMonitor,
@@ -94,8 +95,9 @@ def main() -> int:
             signal.signal(getattr(signal, name), stop_on_signal)
 
     try:
-        migrate_database(DB_PATH)  # Only the tracker that passed the single instance check can migrate
-        log = ActivityLog(DB_PATH)
+        with database_startup_lock():
+            migrate_database(DB_PATH)
+            log = ActivityLog(DB_PATH)
     except (OSError, sqlite3.Error) as error:
         print(f"Could not open the database: {error}")
         logger.exception("Could not open the activity database")

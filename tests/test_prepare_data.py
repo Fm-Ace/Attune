@@ -9,7 +9,7 @@ from pathlib import Path
 from ml import prepare_data
 
 
-HEADER = ("id", "app", "title", "domain", "idle", "start_time", "end_time", "duration_seconds")
+HEADER = ("id", "app", "title", "task_context", "idle", "start_time", "end_time", "duration_seconds")
 
 
 class PrepareDataTests(unittest.TestCase):
@@ -31,7 +31,7 @@ class PrepareDataTests(unittest.TestCase):
 
     def test_report_is_read_only_and_does_not_disclose_activity_contents(self):
         self.write_csv([
-            (1, "Editor", "Private title,\nsecond line", "https://private.example/path", 0, 1, 3, 2),
+            (1, "Editor", "Private title,\nsecond line", "Private task text", 0, 1, 3, 2),
             (2, "Editor", "Another title", "", 1, 4, 8, 4),
             (3, "Browser", "Page title", " ", 0, 8, 20, 12),
         ])
@@ -39,15 +39,16 @@ class PrepareDataTests(unittest.TestCase):
         result = self.run_command("--input", self.source)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(result.stderr, "")
+        self.assertNotIn("domain", result.stdout.lower())
         for line in (
             "exported CSV records only", "Total exported records: 3", "Valid records: 3",
             "Invalid records: 0", "Missing application names: 0", "Missing window titles: 0",
-            "Missing domains: 2", "Idle records (valid only): 1", "Non-idle records (valid only): 2",
+            "Missing task context: 2", "Idle records (valid only): 1", "Non-idle records (valid only): 2",
             "Minimum: 2", "Median: 4", "Average: 6", "Maximum: 12",
         ):
             self.assertIn(line, result.stdout)
         self.assertLess(result.stdout.index('"Editor": 2'), result.stdout.index('"Browser": 1'))
-        for private in ("Private title", "second line", "Another title", "Page title", "private.example"):
+        for private in ("Private title", "second line", "Another title", "Page title", "Private task text"):
             self.assertNotIn(private, result.stdout)
         self.assertEqual(self.source.read_bytes(), before)
         self.assertEqual(list(self.root.iterdir()), [self.source])
@@ -74,7 +75,7 @@ class PrepareDataTests(unittest.TestCase):
             "Total exported records: 13", "Valid records: 1",
             "Invalid records: 12 (2 with the wrong number of fields)",
             "Duplicate record IDs (occurrences after the first): 2",
-            "Missing application names: 1", "Missing window titles: 2", "Missing domains: 13",
+            "Missing application names: 1", "Missing window titles: 2", "Missing task context: 13",
             "Idle records (valid only): 0", "Non-idle records (valid only): 1",
             "Minimum: 2", "Median: 2", "Average: 2", "Maximum: 2", '"Editor": 1',
         ):

@@ -10,7 +10,7 @@ from collections import Counter
 from pathlib import Path
 
 DEFAULT_INPUT = Path(__file__).resolve().parent / "data" / "activities.csv"
-COLUMNS = {"id", "app", "title", "domain", "idle", "start_time", "end_time", "duration_seconds"}
+COLUMNS = {"id", "app", "title", "task_context", "idle", "start_time", "end_time", "duration_seconds"}
 
 
 def record_id(value: str) -> int | None:
@@ -44,7 +44,7 @@ def valid_duration(row: dict[str, str]) -> float | None:
 
 def inspect_data(source: Path) -> None:
     total = duplicates = malformed = 0
-    missing = dict.fromkeys(("app", "title", "domain"), 0)
+    missing = dict.fromkeys(("app", "title", "task_context"), 0)
     idle = Counter()
     apps = Counter()
     durations = []
@@ -92,7 +92,7 @@ def inspect_data(source: Path) -> None:
     print(f"Duplicate record IDs (occurrences after the first): {duplicates}")
     print(f"Missing application names: {missing['app']}")
     print(f"Missing window titles: {missing['title']}")
-    print(f"Missing domains: {missing['domain']} (the tracker does not populate browser domains)")
+    print(f"Missing task context: {missing['task_context']}")
     print(f"Idle records (valid only): {idle['1']}")
     print(f"Non-idle records (valid only): {idle['0']}")
     if durations:

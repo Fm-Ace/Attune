@@ -27,7 +27,7 @@ class ExportDataTests(unittest.TestCase):
     def insert(self, rows):
         with closing(sqlite3.connect(self.database)) as connection, connection:
             connection.executemany(
-                "INSERT INTO activity_log (id, app, title, domain, idle, start_time, end_time) "
+                "INSERT INTO activity_log (id, app, title, task_context, idle, start_time, end_time) "
                 "VALUES (?, ?, ?, ?, ?, ?, ?)",
                 rows,
             )
@@ -41,8 +41,8 @@ class ExportDataTests(unittest.TestCase):
 
     def test_success_duration_order_incomplete_invalid_and_directory(self):
         self.insert([
-            (1, "Browser", "Later, title", "", 0, 110, 120.5),
-            (2, "Editor", 'Earlier "title"', "", 1, 100, 105),
+            (1, "Browser", "Later, title", "Synthetic task", 0, 110, 120.5),
+            (2, "Editor", 'Earlier "title"', None, 1, 100, 105),
             (3, "App", "Open", "", 0, 130, None),
             (4, "App", "Backwards", "", 0, 140, 139),
             (5, "App", "Idle invalid", "", 2, 150, 151),
@@ -60,12 +60,13 @@ class ExportDataTests(unittest.TestCase):
         self.assertEqual(stdout.getvalue(), "Exported 3 records; excluded 1 incomplete and 5 invalid records.\n")
         rows = self.read_csv()
         self.assertEqual(list(rows[0]), [
-            "id", "app", "title", "domain", "idle", "start_time", "end_time", "duration_seconds"
+            "id", "app", "title", "task_context", "idle", "start_time", "end_time", "duration_seconds"
         ])
         self.assertEqual([row["id"] for row in rows], ["2", "1", "9"])
         self.assertEqual([float(row["duration_seconds"]) for row in rows], [5, 10.5, 0])
         self.assertEqual(rows[0]["title"], 'Earlier "title"')
         self.assertEqual(rows[1]["title"], "Later, title")
+        self.assertEqual([row["task_context"] for row in rows[:2]], ["", "Synthetic task"])
         self.assertEqual(self.digest(), before)
 
     def test_script_from_another_working_directory(self):
@@ -98,9 +99,13 @@ class ExportDataTests(unittest.TestCase):
         self.assertEqual(hashlib.sha256(default_database.read_bytes()).digest(), before)
 
     def test_default_export_can_read_legacy_database_before_first_start(self):
-        self.insert([(1, "Editor", "Legacy", "", 0, 10, 12)])
         legacy = self.root / "focuscoach.db"
-        self.database.rename(legacy)
+        with closing(sqlite3.connect(legacy)) as db, db:
+            db.execute(
+                "CREATE TABLE activity_log (id INTEGER PRIMARY KEY, app TEXT, title TEXT, "
+                "domain TEXT, idle INTEGER, start_time REAL, end_time REAL)"
+            )
+            db.execute("INSERT INTO activity_log VALUES (1, 'Editor', 'Legacy', x'80', 0, 10, 12)")
         before = legacy.read_bytes()
         new = self.root / "attune.db"
         with (
@@ -109,6 +114,8 @@ class ExportDataTests(unittest.TestCase):
         ):
             self.assertEqual(export_data.main(["--output", str(self.output)]), 0)
             self.assertEqual(self.read_csv()[0]["title"], "Legacy")
+            self.assertEqual(self.read_csv()[0]["task_context"], "")
+            self.assertNotIn("domain", self.read_csv()[0])
             self.assertFalse(new.exists())
             self.assertEqual(legacy.read_bytes(), before)
             with redirect_stderr(io.StringIO()):
@@ -134,7 +141,7 @@ class ExportDataTests(unittest.TestCase):
     def test_invalid_utf8_row_is_excluded(self):
         with closing(sqlite3.connect(self.database)) as connection, connection:
             connection.execute(
-                "INSERT INTO activity_log (id, app, title, domain, idle, start_time, end_time) "
+                "INSERT INTO activity_log (id, app, title, task_context, idle, start_time, end_time) "
                 "VALUES (1, 'App', CAST(x'80' AS TEXT), '', 0, 1, 2)"
             )
         self.insert([(2, "App", "Valid", "", 0, 3, 4)])
@@ -164,14 +171,14 @@ class ExportDataTests(unittest.TestCase):
         wrong_types = self.root / "wrong-types.db"
         with closing(sqlite3.connect(wrong_types)) as db, db:
             db.execute(
-                "CREATE TABLE activity_log (id TEXT, app TEXT, title TEXT, domain TEXT, "
+                "CREATE TABLE activity_log (id TEXT, app TEXT, title TEXT, task_context TEXT, "
                 "idle INTEGER, start_time REAL, end_time REAL)"
             )
         view = self.root / "view.db"
         with closing(sqlite3.connect(view)) as db, db:
             db.execute(
                 "CREATE VIEW activity_log AS SELECT 1 AS id, 'app' AS app, 'title' AS title, "
-                "'' AS domain, 0 AS idle, 1 AS start_time, 2 AS end_time"
+                "'' AS task_context, 0 AS idle, 1 AS start_time, 2 AS end_time"
             )
         for source in (invalid, wrong_schema, wrong_types, view):
             with self.subTest(source=source.name):
