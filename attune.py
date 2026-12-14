@@ -14,6 +14,7 @@ from pathlib import Path
 from activity_log import SETTLE_SECONDS, Activity, ActivityLog
 from database_lock import database_startup_lock
 from database_migration import migrate_database
+from ml.predictions import Predictions
 from tracker import (
     MediaPlaybackMonitor,
     another_copy_is_running,
@@ -106,11 +107,15 @@ def main() -> int:
 
     media = MediaPlaybackMonitor()
     media_started = False
+    predictions = None
 
     try:
         # Keep media checks separate so they never slow down activity tracking.
         media.start()
         media_started = True
+        if os.environ.get("ATTUNE_ML") == "1":
+            predictions = Predictions(DB_PATH)
+            predictions.start()
         print("Attune is running.")
         print(f"A change is saved after {SETTLE_SECONDS} seconds.")
         print("Playing media stays active while Windows reports it as playing.")
@@ -126,6 +131,8 @@ def main() -> int:
             # Check twice per second; ActivityLog filters out very short app switches.
             started = log.record(read_activity(media))
             if started:
+                if predictions and started.task_context and not started.idle:
+                    predictions.submit(log.row_id)
                 print(started)
                 logger.info("%s", started)
             time.sleep(CHECK_INTERVAL)
@@ -142,6 +149,8 @@ def main() -> int:
         log.close()
         if media_started:
             media.stop()
+        if predictions:
+            predictions.close()
         close_instance_handles()
 
     return 0

@@ -68,12 +68,13 @@ class SetTaskTests(unittest.TestCase):
 
         self.run_task("First task")
         log.record(activity, 100)
-        started = log.record(activity, 102)
+        self.assertIsNone(log.record(activity, 102))
+        started = log.record(activity, 103)
         self.assertEqual(started.task_context, "First task")
         self.assertNotIn("First task", str(started))
 
         self.run_task("Brief change")
-        self.assertIsNone(log.record(activity, 103))
+        self.assertIsNone(log.record(activity, 103.5))
         self.run_task("First task")
         self.assertIsNone(log.record(activity, 104))
         self.assertIsNone(log.record(activity, 105))
@@ -81,17 +82,17 @@ class SetTaskTests(unittest.TestCase):
         self.run_task("Second task")
         self.assertIsNone(log.record(activity, 106))
         self.assertIsNone(log.record(activity, 107))
-        self.assertEqual(log.record(activity, 108).task_context, "Second task")
+        self.assertEqual(log.record(activity, 109).task_context, "Second task")
 
         self.run_task("--clear")
-        self.assertIsNone(log.record(activity, 109))
-        self.assertIsNone(log.record(activity, 111).task_context)
+        self.assertIsNone(log.record(activity, 110))
+        self.assertIsNone(log.record(activity, 113).task_context)
         self.assertEqual(log.db.execute(
             "SELECT app, title, start_time, end_time, task_context FROM activity_log ORDER BY id"
         ).fetchall(), [
             ("Editor", "tracker.py", 100, 106, "First task"),
-            ("Editor", "tracker.py", 106, 109, "Second task"),
-            ("Editor", "tracker.py", 109, None, None),
+            ("Editor", "tracker.py", 106, 110, "Second task"),
+            ("Editor", "tracker.py", 110, None, None),
         ])
 
     def test_prelaunch_command_migrates_v1_copy_and_preserves_every_other_field(self):

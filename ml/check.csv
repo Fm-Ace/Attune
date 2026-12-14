@@ -1,0 +1,25 @@
+task,app,title,expected
+Design a vegetable garden,chrome.exe,Tomato companion planting guide - YouTube,useful
+Learn Linux commands,chrome.exe,Tomato companion planting guide - YouTube,distracting
+Learn Linux commands,explorer.exe,This PC,neutral
+Resolve Git merge conflicts,chrome.exe,git rebase --continue after conflicts - Stack Overflow,useful
+Finish biology notes,chrome.exe,git rebase --continue after conflicts - Stack Overflow,distracting
+Finish biology notes,chrome.exe,New Tab,neutral
+Plan team retrospective,Teams.exe,Sprint retrospective agenda | Engineering,useful
+Prepare portfolio,Teams.exe,Sprint retrospective agenda | Engineering,distracting
+Plan team retrospective,msedge.exe,Pick an account,neutral
+Prepare biology notes,AcroRd32.exe,Cell structure and mitochondria.pdf,useful
+Build a bookshelf,AcroRd32.exe,Cell structure and mitochondria.pdf,distracting
+Build a bookshelf,explorer.exe,Quick access,neutral
+Mix a podcast,Audacity.exe,Podcast final mix.aup3 - Audacity,useful
+Learn Linux commands,Audacity.exe,Podcast final mix.aup3 - Audacity,distracting
+Mix a podcast,SystemSettings.exe,Microphone privacy settings,neutral
+Learn Linux commands,WindowsTerminal.exe,bash - Ubuntu,useful
+Plan team retrospective,chrome.exe,Highlights | Champions League,distracting
+Learn Linux commands,chrome.exe,Please wait...,neutral
+Build a bookshelf,msedge.exe,DIY bookcase dimensions and cut list,useful
+Mix a podcast,chrome.exe,Steam Summer Sale,distracting
+Build a bookshelf,notepad.exe,Untitled - Notepad,neutral
+Research electric cars,chrome.exe,EV battery range comparison - Reddit,useful
+Prepare biology notes,chrome.exe,EV battery range comparison - Reddit,distracting
+Research electric cars,explorer.exe,Desktop,neutral

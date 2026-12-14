@@ -1,0 +1,37 @@
+task,app,title,expected
+Plan a trip to Kyoto,chrome.exe,Kyoto in autumn - 4 day itinerary - YouTube,useful
+Prepare for chemistry lab,chrome.exe,Kyoto in autumn - 4 day itinerary - YouTube,distracting
+Edit a wedding video,explorer.exe,Downloads,neutral
+Fix login redirect bug,Code.exe,auth_callback.ts - webapp - Visual Studio Code,useful
+Prepare a quarterly sales report,Code.exe,auth_callback.ts - webapp - Visual Studio Code,distracting
+Fix login redirect bug,chrome.exe,New Tab,neutral
+Research running shoes,msedge.exe,Best marathon shoes compared - Reddit,useful
+Finish calculus homework,msedge.exe,Best marathon shoes compared - Reddit,distracting
+Research running shoes,chrome.exe,Sign in - Google Accounts,neutral
+Repair Bluetooth speakers,SystemSettings.exe,Bluetooth and devices,useful
+Write a cover letter,SystemSettings.exe,Bluetooth and devices,neutral
+Write a cover letter,Discord.exe,Friday raid plans - guild chat,distracting
+Review calculus derivatives,chrome.exe,Chain rule examples | Khan Academy,useful
+Plan a trip to Kyoto,chrome.exe,Chain rule examples | Khan Academy,distracting
+Review calculus derivatives,explorer.exe,This PC,neutral
+Create a monthly budget,EXCEL.EXE,June household expenses.xlsx - Excel,useful
+Write a cover letter,EXCEL.EXE,June household expenses.xlsx - Excel,distracting
+Create a monthly budget,chrome.exe,Untitled - Google Docs,neutral
+Organize Friday raid,Discord.exe,Friday raid plans - guild chat,useful
+Organize Friday raid,chrome.exe,Live election results - BBC News,distracting
+Organize Friday raid,Taskmgr.exe,Task Manager,neutral
+Analyze chess openings,firefox.exe,Sicilian Defense study - Lichess,useful
+Complete tax return,firefox.exe,Sicilian Defense study - Lichess,distracting
+Complete tax return,chrome.exe,Loading...,neutral
+Write a cover letter,WINWORD.EXE,Application letter - Word,useful
+Debug a React component,chrome.exe,Flash sale - wireless earbuds | Amazon,distracting
+Debug a React component,SystemSettings.exe,Display brightness,neutral
+Learn sourdough baking,chrome.exe,Starter feeding schedule - The Perfect Loaf,useful
+Prepare for chemistry lab,chrome.exe,Starter feeding schedule - The Perfect Loaf,distracting
+Learn sourdough baking,chrome.exe,Microsoft account verification,neutral
+Build a React dashboard,chrome.exe,useEffect - React documentation,useful
+Finish calculus homework,Spotify.exe,Top 50 Global - Spotify,distracting
+Build a React dashboard,explorer.exe,Home - File Explorer,neutral
+Prepare for chemistry lab,AcroRd32.exe,Acid base titration procedure.pdf,useful
+Write a cover letter,chrome.exe,Shorts - YouTube,distracting
+Prepare for chemistry lab,notepad.exe,Untitled - Notepad,neutral

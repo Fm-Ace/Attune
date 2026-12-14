@@ -47,12 +47,52 @@ Run these commands in PowerShell from the repository:
 ```
 
 The task persists across restarts. You can set or clear it while Attune is running.
-A task change that lasts two seconds starts a new activity row at the time it was
+A task change that lasts three seconds starts a new activity row at the time it was
 first observed, even if the foreground window stays the same.
 
 Each activity stores its own snapshot in the nullable SQLite column `task_context`.
 Historical rows and rows recorded without a task have SQL NULL and export as blank
 cells in the CSV field of the same name.
+
+## Suggest activity labels locally
+
+After creating the virtual environment above, run these once per computer:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-ml.txt
+.\.venv\Scripts\python.exe -m ml.setup_model
+```
+
+Set a task, then start Attune in this PowerShell window:
+
+```powershell
+.\.venv\Scripts\python.exe set_task.py "Learn Python web scraping"
+$env:ATTUNE_ML = "1"
+.\.venv\Scripts\python.exe attune.py
+```
+
+Press Ctrl+C to stop. Remove the setting with `Remove-Item Env:ATTUNE_ML`.
+The background worker compares each new window title with the task saved for that
+row. It skips idle activity, empty titles and missing tasks. Once set up, predictions
+run offline. If the model fails to load, tracking continues and logs the error.
+
+Open attune.db in a SQLite viewer and run:
+
+```sql
+SELECT a.id, a.app, p.label, p.similarity
+FROM activity_log AS a JOIN activity_predictions AS p ON a.id = p.activity_id
+ORDER BY a.id DESC LIMIT 20;
+```
+
+Similarity measures how closely the title matches the task. It isn't a probability.
+Navigation can be misclassified, so labels are suggestions only.
+
+Run `python -m ml.compare gte` or `python -m ml.compare leaf` in the activated
+environment to compare on synthetic data. Leaf downloads separately. Both models
+use the same navigation rules and choose their threshold on calibration.csv before
+scoring check.csv. GTE-small scored 21/24 and Leaf 22/24 on the development laptop.
+Set `$env:ATTUNE_TEST_MODEL = "1"` before running the suite to include the offline
+model test using a temporary activity database.
 
 ## Inspect your activity data
 
