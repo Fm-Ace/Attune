@@ -56,7 +56,9 @@ cells in the CSV field of the same name.
 
 ## Suggest activity labels locally
 
-After creating the virtual environment above, run these once per computer:
+Attune uses MongoDB's mdbr-leaf-mt (Leaf). If you previously used GTE-small,
+run setup again to download Leaf. Existing predictions keep their original
+model revision. After creating the virtual environment, run:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements-ml.txt
@@ -87,10 +89,22 @@ ORDER BY a.id DESC LIMIT 20;
 Similarity measures how closely the title matches the task. It isn't a probability.
 Navigation can be misclassified, so labels are suggestions only.
 
-Run `python -m ml.compare gte` or `python -m ml.compare leaf` in the activated
-environment to compare on synthetic data. Leaf downloads separately. Both models
-use the same navigation rules and choose their threshold on calibration.csv before
-scoring check.csv. GTE-small scored 21/24 and Leaf 22/24 on the development laptop.
+Run `python -m ml.compare leaf`, `python -m ml.compare gte` or
+`python -m ml.compare mini` in the activated environment. Each command downloads
+that encoder if needed. The comparison chooses a threshold using 36 rows in
+calibration.csv and tests it on 180 synthetic rows in workflows.csv. These cover
+30 tasks, including 30 windows reused under a different task. All models use
+the same navigation rules.
+
+| Model | Correct | Macro F1 | Useful windows flagged as distracting |
+| --- | ---: | ---: | ---: |
+| Leaf | 138/180 | 0.771 | 5/60 |
+| GTE-small | 132/180 | 0.744 | 10/60 |
+| all-MiniLM-L6-v2 | 128/180 | 0.722 | 3/60 |
+
+Leaf had the best overall score, but missed 27 of 90 distractions. Treat the
+results as a comparison on these examples, not an estimate for your activity.
+
 Set `$env:ATTUNE_TEST_MODEL = "1"` before running the suite to include the offline
 model test using a temporary activity database.
 

@@ -1,31 +1,20 @@
-"""Run from the project folder with python -m ml.compare gte or leaf."""
+"""Compare encoders on the same activities, with separate calibration data."""
 
 import csv
 import sys
 import time
+from collections import Counter
 from pathlib import Path
 
 import psutil
 
-from ml.classifier import label, load_encoder, load_similarity
+from ml.classifier import MODEL, REVISION, label, load_similarity, model_folder
 
-
-def load_leaf():
-    from huggingface_hub import snapshot_download
-    from safetensors.torch import load_file
-    from torch.nn.functional import cosine_similarity
-
-    folder = Path(snapshot_download("MongoDB/mdbr-leaf-mt",
-                                    revision="1ed41b22ce166d66c24f88ebfc340e1f03adb20f",
-                                    allow_patterns=["*.json", "vocab.txt", "*.safetensors"]))
-    encode = load_encoder(folder)
-    weights = load_file(folder / "2_Dense/model.safetensors")["linear.weight"]
-
-    def similarity(task, title):
-        query = encode("Represent this sentence for searching relevant passages: " + task)
-        return float(cosine_similarity(weights @ query, weights @ encode(title), dim=0))
-
-    return similarity
+MODELS = {
+    "leaf": (MODEL, REVISION),
+    "gte": ("thenlper/gte-small", "17e1f347d17fe144873b1201da91788898c639cd"),
+    "mini": ("sentence-transformers/all-MiniLM-L6-v2", "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"),
+}
 
 
 def examples(filename, similarity):
@@ -40,17 +29,26 @@ def correct(cases, cutoff):
 
 
 if __name__ == "__main__":
-    similarity = {"gte": load_similarity, "leaf": load_leaf}[sys.argv[1]]()
+    if len(sys.argv) != 2 or sys.argv[1] not in MODELS:
+        sys.exit("Run python -m ml.compare leaf, gte or mini")
+    model, revision = MODELS[sys.argv[1]]
+    model_folder(model, revision, download=True)
+    similarity = load_similarity(model, revision)
     training = list(examples("calibration.csv", similarity))
     # Keep the original threshold if it ties for first place.
     cutoff = max([0.78] + [n / 100 for n in range(101)], key=lambda c: correct(training, c))
     print("Cutoff", cutoff, "Calibration", correct(training, cutoff), flush=True)
     start = time.process_time()
-    cases = list(examples("check.csv", similarity))
+    cases = list(examples("workflows.csv", similarity))
     seconds = (time.process_time() - start) / len(cases)
     print("Correct", correct(cases, cutoff), "of", len(cases))
-    for row, score in cases:
-        guess = label(row["app"], row["title"], score, cutoff)
-        if guess != row["expected"]:
-            print(row["title"], row["expected"], "predicted", guess)
+    counts = Counter((row["expected"], label(row["app"], row["title"], score, cutoff))
+                     for row, score in cases)
+    assert sum(counts.values()) == 180
+    print(counts)
+    scores = []
+    for name in ("useful", "neutral", "distracting"):
+        total = sum(pair.count(name) * count for pair, count in counts.items())
+        scores.append(2 * counts[name, name] / total)
+    print("Macro F1", sum(scores) / len(scores))
     print("CPU ms per row", seconds * 1000, "Peak MiB", psutil.Process().memory_info().peak_wset / 2**20)

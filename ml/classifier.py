@@ -3,8 +3,8 @@
 import re
 from functools import lru_cache
 
-MODEL = "thenlper/gte-small"
-REVISION = "17e1f347d17fe144873b1201da91788898c639cd"
+MODEL = "MongoDB/mdbr-leaf-mt"
+REVISION = "1ed41b22ce166d66c24f88ebfc340e1f03adb20f"
 SYSTEM_APPS = {"systemsettings.exe", "taskmgr.exe", "securityhealthsystray.exe",
                "shellexperiencehost.exe"}
 NAVIGATION = re.compile(
@@ -14,7 +14,7 @@ NAVIGATION = re.compile(
 )
 
 
-def label(app, title, score, cutoff=0.78):
+def label(app, title, score, cutoff=0.52):
     """A window can be useful even if it's part of Windows itself."""
     if NAVIGATION.search(title.strip()):
         return "neutral"
@@ -30,7 +30,8 @@ def load_encoder(folder):
 
     torch.set_num_threads(1)
     tokenizer = AutoTokenizer.from_pretrained(folder, local_files_only=True)
-    model = AutoModel.from_pretrained(folder, local_files_only=True, use_safetensors=True).eval()
+    model = AutoModel.from_pretrained(folder, local_files_only=True, use_safetensors=True,
+                                      add_pooling_layer=False).eval()
 
     @lru_cache(maxsize=256)
     @torch.inference_mode()
@@ -41,14 +42,30 @@ def load_encoder(folder):
     return encode
 
 
-def load_similarity():
+def model_folder(model, revision, download=False):
     from huggingface_hub import snapshot_download
+
+    return snapshot_download(model, revision=revision, local_files_only=not download,
+                             max_workers=1, allow_patterns=[
+                                 "config.json", "model.safetensors", "tokenizer*.json",
+                                 "special_tokens_map.json", "vocab.txt", "2_Dense/model.safetensors",
+                             ])
+
+
+def load_similarity(model=MODEL, revision=REVISION):
+    from pathlib import Path
+    from safetensors.torch import load_file
     from torch.nn.functional import cosine_similarity
 
-    folder = snapshot_download(MODEL, revision=REVISION, local_files_only=True)
+    folder = Path(model_folder(model, revision))
     encode = load_encoder(folder)
+    # Leaf uses a search prompt for the task and projects both vectors before comparison.
+    weights = load_file(folder / "2_Dense/model.safetensors")["linear.weight"] if model == MODEL else None
 
     def similarity(task, title):
-        return float(cosine_similarity(encode(task), encode(title), dim=0))
+        if weights is None:
+            return float(cosine_similarity(encode(task), encode(title), dim=0))
+        query = encode("Represent this sentence for searching relevant passages: " + task)
+        return float(cosine_similarity(weights @ query, weights @ encode(title), dim=0))
 
     return similarity

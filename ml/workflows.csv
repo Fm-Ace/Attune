@@ -1,0 +1,181 @@
+task,app,title,expected
+Fix Attune idle timer,Code.exe,activity_log.py - Attune - Visual Studio Code,useful
+Fix Attune idle timer,chrome.exe,GetLastInputInfo function - Win32 apps - Microsoft Learn,useful
+Fix Attune idle timer,Figma.exe,Attune logo redesign - Figma,distracting
+Fix Attune idle timer,chrome.exe,VALORANT patch notes - Reddit,distracting
+Fix Attune idle timer,chrome.exe,New Tab - Google Chrome,neutral
+Prepare for SAT algebra,chrome.exe,Solving systems by substitution - Khan Academy,useful
+Prepare for SAT algebra,Acrobat.exe,SAT Math practice test 6.pdf,useful
+Prepare for SAT algebra,chrome.exe,SAT reading vocabulary flashcards - Quizlet,distracting
+Prepare for SAT algebra,msedge.exe,Inside a $5M mansion - YouTube,distracting
+Prepare for SAT algebra,explorer.exe,This PC,neutral
+File freelance taxes,EXCEL.EXE,2025 business mileage and receipts.xlsx,useful
+File freelance taxes,chrome.exe,Schedule C instructions - IRS,useful
+File freelance taxes,chrome.exe,Build a freelance portfolio - Wix,distracting
+File freelance taxes,chrome.exe,Best gaming monitors - Amazon,distracting
+File freelance taxes,explorer.exe,File Explorer,neutral
+Debug Stripe webhook signatures,Cursor.exe,verifySignature.ts — payments-api,useful
+Debug Stripe webhook signatures,chrome.exe,Invalid payload with express.json - Stack Overflow,useful
+Debug Stripe webhook signatures,chrome.exe,Stripe careers - open roles,distracting
+Debug Stripe webhook signatures,msedge.exe,TikTok LIVE,distracting
+Debug Stripe webhook signatures,SystemSettings.exe,Network & internet,neutral
+Book hotel in Boston,msedge.exe,Boston Back Bay hotels - Booking.com,useful
+Book hotel in Boston,chrome.exe,Distance from Hilton to convention center - Google Maps,useful
+Book hotel in Boston,chrome.exe,Boston Celtics vs Knicks recap - ESPN,distracting
+Book hotel in Boston,chrome.exe,Chess.com - Play Online,distracting
+Book hotel in Boston,chrome.exe,Choose an account - Google,neutral
+Write essay on Macbeth guilt,WINWORD.EXE,Lady Macbeth - draft 3.docx,useful
+Write essay on Macbeth guilt,chrome.exe,Out damned spot - Act 5 Scene 1 - Folger,useful
+Write essay on Macbeth guilt,chrome.exe,Macbeth movie bloopers - YouTube,distracting
+Write essay on Macbeth guilt,msedge.exe,Sneaker drop countdown - Nike,distracting
+Write essay on Macbeth guilt,notepad.exe,Untitled - Notepad,neutral
+Make a sour cherry pie,chrome.exe,Tart cherry filling recipe - King Arthur Baking,useful
+Make a sour cherry pie,msedge.exe,How to blind bake crust - YouTube,useful
+Make a sour cherry pie,chrome.exe,Cherry MX switches buying guide,distracting
+Make a sour cherry pie,chrome.exe,Steam Community :: Wallpaper Engine,distracting
+Make a sour cherry pie,explorer.exe,Open,neutral
+Configure nginx TLS,WindowsTerminal.exe,ubuntu@prod: /etc/nginx/sites-enabled,useful
+Configure nginx TLS,chrome.exe,Certbot instructions for Ubuntu - EFF,useful
+Configure nginx TLS,chrome.exe,Nginx developer salary - Glassdoor,distracting
+Configure nginx TLS,GTA5.exe,Grand Theft Auto V,distracting
+Configure nginx TLS,SecHealthUI.exe,Windows Security,neutral
+Prepare a Spanish oral exam,chrome.exe,Spanish conversation A2 - Dreaming Spanish,useful
+Prepare a Spanish oral exam,Anki.exe,Los verbos irregulares - Anki,useful
+Prepare a Spanish oral exam,chrome.exe,Spanish league standings - La Liga,distracting
+Prepare a Spanish oral exam,chrome.exe,Funny dogs compilation - YouTube,distracting
+Prepare a Spanish oral exam,SystemSettings.exe,Bluetooth & devices,neutral
+Cut trailer for documentary,Premiere.exe,Trailer_v07.prproj - Adobe Premiere Pro,useful
+Cut trailer for documentary,chrome.exe,J cut audio transitions in Premiere - YouTube,useful
+Cut trailer for documentary,chrome.exe,Official trailer - new Marvel movie,distracting
+Cut trailer for documentary,Discord.exe,Discord - general memes,distracting
+Cut trailer for documentary,explorer.exe,Save As,neutral
+Fix headphones crackling,SystemSettings.exe,Sound output - Headphones,useful
+Fix headphones crackling,chrome.exe,Realtek driver popping noises - Microsoft Community,useful
+Fix headphones crackling,chrome.exe,Wireless headphone giveaway - Instagram,distracting
+Fix headphones crackling,MinecraftLauncher.exe,Minecraft Launcher,distracting
+Fix headphones crackling,Taskmgr.exe,Task Manager,neutral
+Implement dark mode in React,Code.exe,ThemeProvider.tsx - dashboard,useful
+Implement dark mode in React,chrome.exe,prefers-color-scheme - MDN Web Docs,useful
+Implement dark mode in React,chrome.exe,React Native jobs - LinkedIn,distracting
+Implement dark mode in React,msedge.exe,r/aww - Reddit,distracting
+Implement dark mode in React,firefox.exe,about:blank,neutral
+Plan Paris museum trip,chrome.exe,Louvre timed entry tickets,useful
+Plan Paris museum trip,msedge.exe,Musée d'Orsay opening hours,useful
+Plan Paris museum trip,chrome.exe,Paris Fashion Week livestream,distracting
+Plan Paris museum trip,RocketLeague.exe,Rocket League,distracting
+Plan Paris museum trip,msedge.exe,Loading...,neutral
+Create Q4 revenue forecast,EXCEL.EXE,Q4 forecast model.xlsx - Excel,useful
+Create Q4 revenue forecast,Teams.exe,Sales pipeline assumptions - Finance - Teams,useful
+Create Q4 revenue forecast,chrome.exe,Q4 team holiday party - Outlook,distracting
+Create Q4 revenue forecast,msedge.exe,Netflix - Who's watching?,distracting
+Create Q4 revenue forecast,msedge.exe,Microsoft sign-in,neutral
+Learn jazz improvisation,chrome.exe,ii V I licks in all keys - YouTube,useful
+Learn jazz improvisation,MuseScore.exe,Autumn Leaves solo transcription,useful
+Learn jazz improvisation,chrome.exe,Jazz vs Lakers highlights - NBA,distracting
+Learn jazz improvisation,chrome.exe,Twitch - Browse,distracting
+Learn jazz improvisation,SystemSettings.exe,Volume mixer,neutral
+Research water pollution,chrome.exe,Microplastics in rivers - Google Scholar,useful
+Research water pollution,Acrobat.exe,EPA drinking water contamination report.pdf,useful
+Research water pollution,chrome.exe,Water cooling a gaming PC - YouTube,distracting
+Research water pollution,msedge.exe,Daily Wordle - NYT,distracting
+Research water pollution,explorer.exe,Downloads,neutral
+Prepare internship interview,chrome.exe,Behavioral interview questions for interns,useful
+Prepare internship interview,WINWORD.EXE,My STAR examples - Word,useful
+Prepare internship interview,chrome.exe,Intern salary memes - Reddit,distracting
+Prepare internship interview,chrome.exe,Fortnite item shop,distracting
+Prepare internship interview,explorer.exe,Recent files,neutral
+Build a Minecraft farm,javaw.exe,Minecraft 1.21 - Survival world,useful
+Build a Minecraft farm,chrome.exe,Automatic sugar cane farm tutorial - YouTube,useful
+Build a Minecraft farm,chrome.exe,Minecraft speedrun world record,distracting
+Build a Minecraft farm,msedge.exe,Twitter / Trending,distracting
+Build a Minecraft farm,Update.exe,Discord Updater,neutral
+Analyze customer churn,Code.exe,retention_cohorts.ipynb - Jupyter,useful
+Analyze customer churn,chrome.exe,Customer cancellation data - Looker Studio,useful
+Analyze customer churn,chrome.exe,Customer support job openings,distracting
+Analyze customer churn,chrome.exe,Steam - Store,distracting
+Analyze customer churn,TextInputHost.exe,Clipboard history,neutral
+Fix slow PostgreSQL queries,pgAdmin4.exe,Query Tool - EXPLAIN ANALYZE,useful
+Fix slow PostgreSQL queries,chrome.exe,PostgreSQL index performance tips,useful
+Fix slow PostgreSQL queries,chrome.exe,PostgreSQL conference afterparty photos,distracting
+Fix slow PostgreSQL queries,msedge.exe,F1 race highlights - YouTube,distracting
+Fix slow PostgreSQL queries,SystemSettings.exe,Windows Update,neutral
+Translate CV into French,WINWORD.EXE,CV français - Word,useful
+Translate CV into French,chrome.exe,Expérience professionnelle - Linguee,useful
+Translate CV into French,chrome.exe,French cooking with Jacques Pépin,distracting
+Translate CV into French,Discord.exe,Discord - #clips,distracting
+Translate CV into French,explorer.exe,Quick access,neutral
+Design a mobile checkout,Figma.exe,Checkout flow / iOS - Figma,useful
+Design a mobile checkout,chrome.exe,Payment form UX guidelines - Baymard,useful
+Design a mobile checkout,chrome.exe,Checkout my new desk setup - YouTube,distracting
+Design a mobile checkout,CandyCrush.exe,Candy Crush Saga,distracting
+Design a mobile checkout,explorer.exe,Desktop,neutral
+Study human anatomy,chrome.exe,Brachial plexus diagram - TeachMeAnatomy,useful
+Study human anatomy,Acrobat.exe,Upper limb muscles atlas.pdf,useful
+Study human anatomy,chrome.exe,Grey's Anatomy cast interviews,distracting
+Study human anatomy,chrome.exe,Cheap flights to Rome - Skyscanner,distracting
+Study human anatomy,chrome.exe,Print preview,neutral
+Organize birthday dinner,WhatsApp.exe,Mum - Saturday dinner headcount,useful
+Organize birthday dinner,chrome.exe,Table for 8 - OpenTable,useful
+Organize birthday dinner,chrome.exe,Celebrity birthday trivia quiz,distracting
+Organize birthday dinner,RobloxPlayerBeta.exe,Roblox,distracting
+Organize birthday dinner,chrome.exe,Just a moment...,neutral
+Repair broken CI pipeline,chrome.exe,Actions - failing unit tests - GitHub,useful
+Repair broken CI pipeline,Code.exe,windows-tests.yml - VS Code,useful
+Repair broken CI pipeline,chrome.exe,GitHub profile badges showcase,distracting
+Repair broken CI pipeline,chrome.exe,YouTube Shorts,distracting
+Repair broken CI pipeline,chrome.exe,Sign in - GitHub,neutral
+Create Blender character rig,blender.exe,hero_armature.blend - Blender,useful
+Create Blender character rig,chrome.exe,Weight painting elbows tutorial,useful
+Create Blender character rig,chrome.exe,Best kitchen blenders - Wirecutter,distracting
+Create Blender character rig,msedge.exe,Spotify - Discover Weekly,distracting
+Create Blender character rig,SystemSettings.exe,Display settings,neutral
+Study Newton's laws,chrome.exe,Free body diagrams practice - Physics Classroom,useful
+Study Newton's laws,OneNote.exe,Forces and acceleration - Class Notes,useful
+Study Newton's laws,chrome.exe,Newton vs Einstein rap battle,distracting
+Study Newton's laws,chrome.exe,Reddit - Popular,distracting
+Study Newton's laws,ShellExperienceHost.exe,Notification Center,neutral
+Edit wedding photos,Lightroom.exe,Wedding selects - Develop,useful
+Edit wedding photos,chrome.exe,Skin tone correction in Lightroom,useful
+Edit wedding photos,chrome.exe,Worst wedding fails compilation,distracting
+Edit wedding photos,Discord.exe,Discord - late night gaming,distracting
+Edit wedding photos,explorer.exe,Recycle Bin,neutral
+Prepare rent dispute letter,WINWORD.EXE,Letter to landlord - Word,useful
+Prepare rent dispute letter,Acrobat.exe,Tenancy agreement signed.pdf,useful
+Prepare rent dispute letter,chrome.exe,Apartments for rent in Tokyo,distracting
+Prepare rent dispute letter,Hades2.exe,Hades II,distracting
+Prepare rent dispute letter,msedge.exe,Enter your password,neutral
+Write unit tests for login,Code.exe,test_auth.py - backend,useful
+Write unit tests for login,chrome.exe,pytest monkeypatch documentation,useful
+Write unit tests for login,chrome.exe,Login screen UI inspiration - Dribbble,distracting
+Write unit tests for login,msedge.exe,Best plays of the week - Twitch,distracting
+Write unit tests for login,SearchHost.exe,Search,neutral
+Configure nginx TLS,Code.exe,activity_log.py - Attune - Visual Studio Code,distracting
+Prepare a Spanish oral exam,chrome.exe,Solving systems by substitution - Khan Academy,distracting
+Cut trailer for documentary,EXCEL.EXE,2025 business mileage and receipts.xlsx,distracting
+Fix headphones crackling,Cursor.exe,verifySignature.ts — payments-api,distracting
+Implement dark mode in React,msedge.exe,Boston Back Bay hotels - Booking.com,distracting
+Plan Paris museum trip,WINWORD.EXE,Lady Macbeth - draft 3.docx,distracting
+Create Q4 revenue forecast,chrome.exe,Tart cherry filling recipe - King Arthur Baking,distracting
+Learn jazz improvisation,WindowsTerminal.exe,ubuntu@prod: /etc/nginx/sites-enabled,distracting
+Research water pollution,chrome.exe,Spanish conversation A2 - Dreaming Spanish,distracting
+Prepare internship interview,Premiere.exe,Trailer_v07.prproj - Adobe Premiere Pro,distracting
+Build a Minecraft farm,SystemSettings.exe,Sound output - Headphones,distracting
+Analyze customer churn,Code.exe,ThemeProvider.tsx - dashboard,distracting
+Fix slow PostgreSQL queries,chrome.exe,Louvre timed entry tickets,distracting
+Translate CV into French,EXCEL.EXE,Q4 forecast model.xlsx - Excel,distracting
+Design a mobile checkout,chrome.exe,ii V I licks in all keys - YouTube,distracting
+Study human anatomy,chrome.exe,Microplastics in rivers - Google Scholar,distracting
+Organize birthday dinner,chrome.exe,Behavioral interview questions for interns,distracting
+Repair broken CI pipeline,javaw.exe,Minecraft 1.21 - Survival world,distracting
+Create Blender character rig,Code.exe,retention_cohorts.ipynb - Jupyter,distracting
+Study Newton's laws,pgAdmin4.exe,Query Tool - EXPLAIN ANALYZE,distracting
+Edit wedding photos,WINWORD.EXE,CV français - Word,distracting
+Prepare rent dispute letter,Figma.exe,Checkout flow / iOS - Figma,distracting
+Write unit tests for login,chrome.exe,Brachial plexus diagram - TeachMeAnatomy,distracting
+Fix Attune idle timer,WhatsApp.exe,Mum - Saturday dinner headcount,distracting
+Prepare for SAT algebra,chrome.exe,Actions - failing unit tests - GitHub,distracting
+File freelance taxes,blender.exe,hero_armature.blend - Blender,distracting
+Debug Stripe webhook signatures,chrome.exe,Free body diagrams practice - Physics Classroom,distracting
+Book hotel in Boston,Lightroom.exe,Wedding selects - Develop,distracting
+Write essay on Macbeth guilt,WINWORD.EXE,Letter to landlord - Word,distracting
+Make a sour cherry pie,Code.exe,test_auth.py - backend,distracting
