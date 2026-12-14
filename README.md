@@ -56,8 +56,8 @@ cells in the CSV field of the same name.
 
 ## Suggest activity labels locally
 
-Attune uses MongoDB's mdbr-leaf-mt (Leaf). If you previously used GTE-small,
-run setup again to download Leaf. Existing predictions keep their original
+Attune uses BAAI's bge-base-en-v1.5. If you used Leaf or GTE-small, run
+setup again to download BGE-base. Existing predictions keep their original
 model revision. After creating the virtual environment, run:
 
 ```powershell
@@ -89,21 +89,24 @@ ORDER BY a.id DESC LIMIT 20;
 Similarity measures how closely the title matches the task. It isn't a probability.
 Navigation can be misclassified, so labels are suggestions only.
 
-Run `python -m ml.compare leaf`, `python -m ml.compare gte` or
-`python -m ml.compare mini` in the activated environment. Each command downloads
-that encoder if needed. The comparison chooses a threshold using 36 rows in
-calibration.csv and tests it on 180 synthetic rows in workflows.csv. These cover
-30 tasks, including 30 windows reused under a different task. All models use
-the same navigation rules.
+Run `python -m ml.compare bge` in the activated environment. Replace `bge`
+with any key below to compare models. Each command downloads that model
+if needed. Use `--folder PATH` for an existing local model directory.
 
-| Model | Correct | Macro F1 | Useful windows flagged as distracting |
-| --- | ---: | ---: | ---: |
-| Leaf | 138/180 | 0.771 | 5/60 |
-| GTE-small | 132/180 | 0.744 | 10/60 |
-| all-MiniLM-L6-v2 | 128/180 | 0.722 | 3/60 |
+The benchmark chooses each threshold on 180 synthetic examples in workflows.csv.
+It then scores 100 other examples across 20 tasks in holdout.csv. Each task
+includes two useful windows, two distractions and one neutral window. The
+navigation rules were refined during development, so these results are for
+model selection, not an independent estimate of accuracy on personal data.
 
-Leaf had the best overall score, but missed 27 of 90 distractions. Treat the
-results as a comparison on these examples, not an estimate for your activity.
+| Model | Key | Correct | Distractions caught | Useful windows flagged |
+| --- | --- | ---: | ---: | ---: |
+| BGE-base | bge | 84/100 | 25/40 | 1/40 |
+| Leaf | leaf | 81/100 | 24/40 | 3/40 |
+| GTE-small | gte | 77/100 | 18/40 | 1/40 |
+| all-MiniLM-L6-v2 | mini | 77/100 | 19/40 | 2/40 |
+| MS MARCO MiniLM L6 | marco6 | 69/100 | 33/40 | 23/40 |
+| MS MARCO MiniLM L12 | marco12 | 68/100 | 34/40 | 25/40 |
 
 Set `$env:ATTUNE_TEST_MODEL = "1"` before running the suite to include the offline
 model test using a temporary activity database.

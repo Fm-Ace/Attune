@@ -44,6 +44,6 @@ class PredictionTests(unittest.TestCase):
                    0.9 if "Python" in task else 0.5):
             self.run_worker()
 
-    @unittest.skipUnless(os.environ.get("ATTUNE_TEST_MODEL") == "1", "Needs local Leaf weights")
+    @unittest.skipUnless(os.environ.get("ATTUNE_TEST_MODEL") == "1", "Needs local BGE weights")
     def test_local_model(self):
         self.run_worker()

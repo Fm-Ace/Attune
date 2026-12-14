@@ -1,0 +1,101 @@
+task,app,title,expected
+Fix Docker container networking,Code.exe,docker-compose.yml - api,useful
+Fix Docker container networking,chrome.exe,Containers cannot resolve hostnames - Stack Overflow,useful
+Fix Docker container networking,chrome.exe,Docker swag shop,distracting
+Fix Docker container networking,msedge.exe,Daily football trivia,distracting
+Fix Docker container networking,explorer.exe,File Explorer,neutral
+Learn portrait lighting,Photoshop.exe,Portrait retouch - studio.psd,useful
+Learn portrait lighting,chrome.exe,Rembrandt lighting setup - YouTube,useful
+Learn portrait lighting,chrome.exe,Studio tour - celebrity photographer's mansion,distracting
+Learn portrait lighting,msedge.exe,r/funny - Reddit,distracting
+Learn portrait lighting,explorer.exe,Save As,neutral
+Study mitosis for quiz,Anki.exe,Cell division - flashcards,useful
+Study mitosis for quiz,chrome.exe,Mitosis phases explained - Khan Academy,useful
+Study mitosis for quiz,chrome.exe,Quiz show funniest answers,distracting
+Study mitosis for quiz,msedge.exe,Pokémon wiki,distracting
+Study mitosis for quiz,chrome.exe,New Tab,neutral
+Find flights to Lisbon,chrome.exe,LHR to LIS round trip - Google Flights,useful
+Find flights to Lisbon,chrome.exe,TAP Air Portugal baggage fees,useful
+Find flights to Lisbon,chrome.exe,Lisbon nightlife vlog,distracting
+Find flights to Lisbon,msedge.exe,Steam Charts,distracting
+Find flights to Lisbon,chrome.exe,Choose an account,neutral
+Fix printer offline error,SystemSettings.exe,Printers & scanners,useful
+Fix printer offline error,chrome.exe,HP print spooler troubleshooting,useful
+Fix printer offline error,chrome.exe,3D printer timelapse compilation,distracting
+Fix printer offline error,msedge.exe,Best smartphone cases,distracting
+Fix printer offline error,SecHealthUI.exe,Windows Security,neutral
+Design a restaurant menu,Canva.exe,Dinner menu draft - Canva,useful
+Design a restaurant menu,chrome.exe,Free serif fonts for menus,useful
+Design a restaurant menu,chrome.exe,Restaurant nightmare reactions - YouTube,distracting
+Design a restaurant menu,msedge.exe,Twitch - Live,distracting
+Design a restaurant menu,chrome.exe,Print preview,neutral
+Prepare weekly status report,WINWORD.EXE,Weekly team update.docx,useful
+Prepare weekly status report,chrome.exe,Completed issues this week - Jira,useful
+Prepare weekly status report,chrome.exe,Weekly horoscope,distracting
+Prepare weekly status report,msedge.exe,Instagram Stories,distracting
+Prepare weekly status report,explorer.exe,Downloads,neutral
+Compare mortgage offers,EXCEL.EXE,Loan repayment scenarios.xlsx,useful
+Compare mortgage offers,chrome.exe,Fixed vs variable rates calculator,useful
+Compare mortgage offers,chrome.exe,Luxury home tours,distracting
+Compare mortgage offers,msedge.exe,Best new anime releases,distracting
+Compare mortgage offers,chrome.exe,Sign in,neutral
+Build a Discord bot,Code.exe,bot_commands.py - discord.py,useful
+Build a Discord bot,chrome.exe,Registering slash commands - Discord developer docs,useful
+Build a Discord bot,chrome.exe,Discord - random memes,distracting
+Build a Discord bot,msedge.exe,Steam Community,distracting
+Build a Discord bot,notepad.exe,Untitled - Notepad,neutral
+Practice guitar scales,GuitarPro.exe,Minor pentatonic.gp,useful
+Practice guitar scales,chrome.exe,Guitar scale exercises - YouTube,useful
+Practice guitar scales,chrome.exe,Most expensive guitars ever sold,distracting
+Practice guitar scales,msedge.exe,Basketball highlights,distracting
+Practice guitar scales,SystemSettings.exe,Sound settings,neutral
+Resolve merge conflicts in Git,WindowsTerminal.exe,git status - PowerShell,useful
+Resolve merge conflicts in Git,chrome.exe,Resolving merge conflicts - GitHub Docs,useful
+Resolve merge conflicts in Git,chrome.exe,GitHub trending games,distracting
+Resolve merge conflicts in Git,msedge.exe,Black Friday deals,distracting
+Resolve merge conflicts in Git,Taskmgr.exe,Task Manager,neutral
+Review a lease agreement,Acrobat.exe,Lease renewal 2026.pdf,useful
+Review a lease agreement,chrome.exe,Tenant rights - security deposit,useful
+Review a lease agreement,chrome.exe,Lease a BMW - deals,distracting
+Review a lease agreement,msedge.exe,Chess puzzles,distracting
+Review a lease agreement,explorer.exe,This PC,neutral
+Train for a half marathon,EXCEL.EXE,Running mileage plan.xlsx,useful
+Train for a half marathon,chrome.exe,Half marathon pacing calculator,useful
+Train for a half marathon,chrome.exe,Marathon game reveal trailer,distracting
+Train for a half marathon,msedge.exe,Movie reviews,distracting
+Train for a half marathon,explorer.exe,Quick access,neutral
+Create a game soundtrack,FL64.exe,Level 2 theme.flp,useful
+Create a game soundtrack,chrome.exe,Looping ambient music in FL Studio,useful
+Create a game soundtrack,chrome.exe,Guess the game soundtrack challenge,distracting
+Create a game soundtrack,msedge.exe,Reddit - Popular,distracting
+Create a game soundtrack,explorer.exe,Open,neutral
+Write a report on inflation,WINWORD.EXE,CPI analysis.docx,useful
+Write a report on inflation,chrome.exe,Consumer price index data - BLS,useful
+Write a report on inflation,chrome.exe,Balloon inflation race - Shorts,distracting
+Write a report on inflation,msedge.exe,Fantasy football league,distracting
+Write a report on inflation,explorer.exe,Recent files,neutral
+Fix Python memory leak,Code.exe,profile_heap.py - service,useful
+Fix Python memory leak,chrome.exe,tracemalloc - Python documentation,useful
+Fix Python memory leak,chrome.exe,Python vs alligator - wildlife documentary,distracting
+Fix Python memory leak,msedge.exe,Fashion trends,distracting
+Fix Python memory leak,TextInputHost.exe,Clipboard history,neutral
+Plan a hiking route,chrome.exe,Trail elevation map - AllTrails,useful
+Plan a hiking route,chrome.exe,Weather forecast for summit,useful
+Plan a hiking route,chrome.exe,Hiking fails compilation,distracting
+Plan a hiking route,msedge.exe,Speedrunning leaderboard,distracting
+Plan a hiking route,explorer.exe,Home - File Explorer,neutral
+Prepare a lesson on fractions,POWERPNT.EXE,Adding fractions.pptx,useful
+Prepare a lesson on fractions,chrome.exe,Equivalent fractions worksheets,useful
+Prepare a lesson on fractions,chrome.exe,Teacher prank videos,distracting
+Prepare a lesson on fractions,msedge.exe,Car auction live,distracting
+Prepare a lesson on fractions,chrome.exe,Loading...,neutral
+Set up two factor authentication,chrome.exe,Security - enable two-step verification,useful
+Set up two factor authentication,chrome.exe,Authenticator app setup instructions,useful
+Set up two factor authentication,chrome.exe,Two Factor - music video,distracting
+Set up two factor authentication,msedge.exe,NBA highlights,distracting
+Set up two factor authentication,SystemSettings.exe,Network and internet,neutral
+Edit a product demo,obs64.exe,OBS Studio - Screen capture,useful
+Edit a product demo,chrome.exe,How to trim screencasts in DaVinci Resolve,useful
+Edit a product demo,chrome.exe,Product demo fails - TikTok,distracting
+Edit a product demo,msedge.exe,Weekend getaways,distracting
+Edit a product demo,explorer.exe,Desktop,neutral
