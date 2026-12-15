@@ -5,6 +5,7 @@ import time
 
 import psutil
 
+from ml.policy import MIN_CHANGES, MIN_REVIEWS
 from training import WEEK, state
 
 logger = logging.getLogger(__name__)
@@ -107,8 +108,14 @@ class Scheduler:
         if settings["next_check"] > time.time():
             return
         if self.job is None:
-            if settings["generation"] - settings["last_generation"] < 50:
-                self.defer("Collecting reviews. Need 50 changes since the last evaluation.")
+            count = self.db.execute(
+                "SELECT COUNT(DISTINCT activity_id) FROM activity_reviews"
+            ).fetchone()[0]
+            if count < MIN_REVIEWS:
+                self.defer("Collecting reviews. Type samples to answer.")
+                return
+            if settings["generation"] - settings["last_generation"] < MIN_CHANGES:
+                self.defer(f"Collecting reviews. Need {MIN_CHANGES} changes since the last evaluation.")
                 return
             with self.db:
                 self.db.execute(

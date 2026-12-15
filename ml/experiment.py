@@ -1,11 +1,24 @@
 """Offline experiments only. Run with python -m ml.experiment."""
+
+import argparse
 import csv
-from pathlib import Path
 from collections import Counter
+from pathlib import Path
 
 import numpy as np
 
-from ml.classifier import HEAD, MODEL, REVISION, SIMILARITY, classify, features, label, load_encoder, model_folder
+from ml.classifier import (
+    HEAD,
+    MODEL,
+    REVISION,
+    SIMILARITY,
+    classify,
+    features,
+    label,
+    load_encoder,
+    model_folder,
+)
+from ml.fitting import ridge
 
 
 def read(name):
@@ -27,11 +40,11 @@ def embeddings(rows):
     return vectors
 
 
-def fit(rows, vectors):
+def fit(rows, vectors, penalty=3.0):
     """Fit ridge regression with NumPy. Neutral windows are handled by rules."""
     x = np.stack([features(vectors[r["task"]], vectors[r["title"]]) for r in rows])
     y = np.array([1 if r["expected"] == "useful" else -1 for r in rows])
-    return x.T @ np.linalg.solve(x @ x.T + 3 * np.eye(len(x)), y)
+    return ridge(x, y, penalty)
 
 
 def evaluate(rows, vectors, weights):
@@ -47,26 +60,47 @@ def evaluate(rows, vectors, weights):
     return counts
 
 
-if __name__ == "__main__":
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--penalty", type=float, default=3.0, help="Ridge regularization strength")
+    parser.add_argument(
+        "--output",
+        type=Path,
+        help="Write a new experimental .npy head without overwriting existing weights",
+    )
+    args = parser.parse_args()
+    if not np.isfinite(args.penalty) or args.penalty <= 0:
+        parser.error("Choose a positive finite penalty.")
+    if args.output and (args.output.suffix != ".npy" or args.output.exists()):
+        parser.error("Use a new .npy path. Existing files are never replaced.")
     groups = ["workflows", "holdout", "unseen", "verification"]
-    train = [r for name in groups + ["calibration", "check", "contrast"] for r in read(name)
-             if r["expected"] != "neutral"]
+    datasets = {name: read(name) for name in groups + ["calibration", "check", "contrast"]}
+    train = [r for rows in datasets.values() for r in rows if r["expected"] != "neutral"]
     test = read("audit")
     for key in ("task", "title"):
         assert not {r[key] for r in test} & {r[key] for r in train}
-    vectors = embeddings(train + test + [r for name in groups for r in read(name)])
+    vectors = embeddings(test + [r for rows in datasets.values() for r in rows])
     total = Counter()
     # Exclude repeated tasks and titles so training can't reuse a test example.
     for name in groups:
-        rows = read(name)
+        rows = datasets[name]
         tasks = {r["task"] for r in rows}
         titles = {r["title"] for r in rows}
         subset = [r for r in train if r["task"] not in tasks and r["title"] not in titles]
-        counts = evaluate(rows, vectors, fit(subset, vectors))
+        counts = evaluate(rows, vectors, fit(subset, vectors, args.penalty))
         print(name, counts)
         total.update(counts)
     print("Combined", total)
-    weights = fit(train, vectors)
+    weights = fit(train, vectors, args.penalty)
     print("Original", evaluate(test, vectors, None))
     print("Candidate", evaluate(test, vectors, weights))
-    np.testing.assert_allclose(weights, np.load(HEAD), atol=1e-4)
+    if args.penalty == 3:
+        np.testing.assert_allclose(weights, np.load(HEAD, allow_pickle=False), atol=1e-4)
+    if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        with args.output.open("xb") as stream:
+            np.save(stream, weights, allow_pickle=False)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,34 @@
+"""Map the classifier margin to estimated accuracy without loading Torch."""
+
+from math import exp
+
+# Fit by python -m ml.calibrate for the frozen activity-v1 classifier.
+CONFIDENCE_WEIGHTS = (0.126585, 2.965023, 1.625219)
+
+
+def model_confidence(margin, coefficients=CONFIDENCE_WEIGHTS):
+    """Estimate correctness separately for useful and distracting predictions."""
+    if margin is None:
+        return None
+    bias, distance, useful = coefficients
+    logit = bias + distance * abs(margin) + (useful if margin >= 0 else 0)
+    # Avoid implying precise odds or certainty from a small synthetic sample.
+    return min(0.95, round(20 / (1 + exp(-logit))) / 20)
+
+
+def fit_confidence(margin, correct, *, prior=None, penalty=1.0):
+    """Fit regularized logistic regression on distance and predicted class."""
+    import numpy as np
+
+    # Anchor small personal samples to the shipped calibration instead of zero.
+    center = np.zeros(3) if prior is None else np.asarray(prior, dtype=float)
+    x = np.column_stack((np.ones(len(margin)), abs(margin), margin >= 0))
+    weights = center.copy()
+    # Newton steps with an L2 penalty keep the fit finite even for perfect groups.
+    for _ in range(12):
+        probability = 1 / (1 + np.exp(np.clip(-x @ weights, -500, 500)))
+        gradient = x.T @ (probability - correct) + penalty * (weights - center)
+        curvature = probability * (1 - probability)
+        hessian = x.T @ (curvature[:, None] * x) + penalty * np.eye(3)
+        weights -= np.linalg.solve(hessian, gradient)
+    return weights

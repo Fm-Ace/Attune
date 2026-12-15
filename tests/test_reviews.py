@@ -3,8 +3,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from activity_log import ActivityLog, Activity, SETTLE_SECONDS
-from ml.predictions import model_confidence, predict
+from activity_log import SETTLE_SECONDS, Activity, ActivityLog
+from ml.confidence import model_confidence
+from ml.predictions import predict
 from review import command
 from reviews import Reviews
 from task_state import set_current_task
@@ -87,8 +88,9 @@ class ReviewTests(unittest.TestCase):
             self.assertEqual(scores, sorted(scores))
             self.assertLessEqual(max(scores), 0.95)
         with self.log.db:
-            self.log.db.execute("UPDATE prediction_details SET model_confidence = ? WHERE activity_id = 1",
-                                (64 / 98,))
+            self.log.db.execute(
+                "UPDATE prediction_details SET model_confidence = ? WHERE activity_id = 1", (64 / 98,)
+            )
         self.assertEqual(Reviews(self.path).get(1)["confidence"], 64 / 98)
         self.assertIn("~65%", command(self.reviews, "1"))
 

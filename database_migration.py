@@ -81,8 +81,5 @@ def prepare_schema(db: sqlite3.Connection) -> None:
     if "domain" in columns:
         db.execute("ALTER TABLE activity_log DROP COLUMN domain")
 
-    db.execute(
-        "CREATE INDEX IF NOT EXISTS idx_activity_log_start "
-        "ON activity_log (start_time)"
-    )
+    db.execute("CREATE INDEX IF NOT EXISTS idx_activity_log_start ON activity_log (start_time)")
     db.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")

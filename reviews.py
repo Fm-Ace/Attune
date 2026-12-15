@@ -4,7 +4,7 @@ import sqlite3
 from contextlib import closing
 from pathlib import Path
 
-from training import TrainingService
+from training import TrainingService, pending_sample
 
 LABELS = ("useful", "neutral", "distracting")
 
@@ -24,7 +24,7 @@ class Reviews:
 
     # Keep the original prediction even after a user changes their mind.
     _SELECT = """
-        SELECT coalesce(s.status='pending',0) AS pending, a.id, a.app, a.title, a.task_context, p.model_revision,
+        SELECT a.id, a.app, a.title, a.task_context, p.model_revision,
                p.label AS prediction, r.label AS review, r.reviewed_at,
                d.margin, d.model_confidence, d.matched_activity_id,
                COALESCE(d.personal_label, p.label) AS suggestion,
@@ -35,12 +35,18 @@ class Reviews:
                CASE WHEN r.id IS NULL AND d.personal_label IS NULL
                     THEN d.model_confidence END AS confidence
         FROM activity_predictions p JOIN activity_log a ON a.id = p.activity_id
-        LEFT JOIN review_samples s ON s.activity_id=a.id
         LEFT JOIN prediction_details d ON d.activity_id = a.id
         LEFT JOIN activity_reviews r ON r.id = (
             SELECT MAX(id) FROM activity_reviews WHERE activity_id = p.activity_id
         )
     """
+
+    @staticmethod
+    def _with_sample(db, record):
+        row = dict(record)
+        row["sample_id"] = pending_sample(db, row["app"], row["title"], row["task_context"])
+        row["pending"] = row["sample_id"] is not None
+        return row
 
     @staticmethod
     def _visible(row):
@@ -62,7 +68,7 @@ class Reviews:
         """Return the newest predicted activities as plain dictionaries."""
         with closing(self._connect()) as db:
             return [
-                self._visible(dict(row))
+                self._visible(self._with_sample(db, row))
                 for row in db.execute(self._SELECT + " ORDER BY p.activity_id DESC LIMIT ?", (limit,))
             ]
 
@@ -74,7 +80,7 @@ class Reviews:
             raise ValueError(
                 f"No saved prediction for #{activity_id}. Type recent to see available IDs."
             )
-        return dict(row)
+        return self._with_sample(db, row)
 
     def get(self, activity_id):
         """Show the task and window recorded at the time of the prediction."""
@@ -88,6 +94,8 @@ class Reviews:
         with closing(self._connect()) as db, db:
             db.execute("BEGIN IMMEDIATE")
             row = self._get(db, activity_id)
+            if row["pending"] and row["sample_id"] != activity_id:
+                raise ValueError(f"Answer or skip #{row['sample_id']} first.")
             if label == "confirm":
                 if row["pending"]:
                     raise ValueError("Choose u, n, d or skip for a blind sample.")

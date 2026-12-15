@@ -58,8 +58,13 @@ def export_data(database, output):
     output = Path(output)
     output_resolved = output.resolve()
     # Refuse aliases to the database or sidecars such as hard links
-    for protected in (database, *(Path(str(database) + suffix) for suffix in ("-journal", "-wal", "-shm"))):
-        if output_resolved == protected or (output.exists() and protected.exists() and os.path.samefile(output, protected)):
+    for protected in (
+        database,
+        *(Path(str(database) + suffix) for suffix in ("-journal", "-wal", "-shm")),
+    ):
+        if output_resolved == protected or (
+            output.exists() and protected.exists() and os.path.samefile(output, protected)
+        ):
             raise ValueError("Output must not overwrite the database or its SQLite files")
 
     with closing(sqlite3.connect(database.as_uri() + "?mode=ro", uri=True)) as connection:
@@ -75,13 +80,17 @@ def export_data(database, output):
             for row in connection.execute("PRAGMA table_info(activity_log)")
         }
         expected = {
-            "id": {"INTEGER"}, "app": {"TEXT"}, "title": {"TEXT"},
+            "id": {"INTEGER"},
+            "app": {"TEXT"},
+            "title": {"TEXT"},
             "idle": {"INTEGER"},
             "start_time": {"REAL", "INTEGER", "NUMERIC"},
             "end_time": {"REAL", "INTEGER", "NUMERIC"},
         }
         # Check affinities rather than requiring one exact SQLite type spelling
-        if table != ("table",) or any(columns.get(name) not in types for name, types in expected.items()):
+        if table != ("table",) or any(
+            columns.get(name) not in types for name, types in expected.items()
+        ):
             raise ValueError("Incompatible activity_log schema")
 
         if "task_context" in columns and columns["task_context"] != "TEXT":
@@ -136,7 +145,9 @@ def main(argv=None):
         print(f"Export failed: {error}", file=sys.stderr)
         return 1
 
-    print(f"Exported {exported} records; excluded {incomplete} incomplete and {invalid} invalid records.")
+    print(
+        f"Exported {exported} records; excluded {incomplete} incomplete and {invalid} invalid records."
+    )
     return 0
 
 

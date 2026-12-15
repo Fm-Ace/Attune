@@ -1,6 +1,5 @@
 """Compare encoders on the same activities, with separate calibration data."""
 
-import csv
 import argparse
 import time
 from collections import Counter
@@ -9,6 +8,7 @@ from pathlib import Path
 import psutil  # Measure the Python process's peak memory on Windows.
 
 from ml.classifier import MODEL, REVISION, label, load_similarity, model_folder
+from ml.experiment import read
 
 MODELS = {
     "leaf": ("MongoDB/mdbr-leaf-mt", "1ed41b22ce166d66c24f88ebfc340e1f03adb20f"),
@@ -40,17 +40,15 @@ def load_reranker(folder):
     return score
 
 
-def examples(filename, similarity):
+def examples(dataset, similarity):
     """Score each example once so different cutoffs can reuse the result."""
-    with Path(__file__).with_name(filename).open(encoding="utf-8-sig") as file:
-        for row in csv.DictReader(file):
-            yield row, similarity(row["task"], row["title"])
+    for row in read(dataset):
+        yield row, similarity(row["task"], row["title"])
 
 
 def correct(cases, cutoff):
     """Count how many labels match the CSV at this cutoff."""
-    return sum(label(row["app"], row["title"], score, cutoff) == row["expected"]
-               for row, score in cases)
+    return sum(label(row["app"], row["title"], score, cutoff) == row["expected"] for row, score in cases)
 
 
 if __name__ == "__main__":
@@ -64,16 +62,21 @@ if __name__ == "__main__":
         similarity = load_reranker(folder)
     else:
         similarity = load_similarity(model, revision, folder)
-    training = list(examples("workflows.csv", similarity))
+    training = list(examples("workflows", similarity))
     cutoff = max([n / 100 for n in range(101)], key=lambda c: correct(training, c))
     print("Cutoff", cutoff, "Calibration", correct(training, cutoff), flush=True)
     start = time.process_time()
-    cases = list(examples("holdout.csv", similarity))
+    cases = list(examples("holdout", similarity))
     seconds = (time.process_time() - start) / len(cases)
     print("Correct", correct(cases, cutoff), "of", len(cases))
-    counts = Counter((row["expected"], label(row["app"], row["title"], score, cutoff))
-                     for row, score in cases)
-    assert len(cases) == 100 and {row["expected"] for row, _ in cases} == {"useful", "neutral", "distracting"}
+    counts = Counter(
+        (row["expected"], label(row["app"], row["title"], score, cutoff)) for row, score in cases
+    )
+    assert len(cases) == 100 and {row["expected"] for row, _ in cases} == {
+        "useful",
+        "neutral",
+        "distracting",
+    }
     print(counts)
     scores = []
     for name in ("useful", "neutral", "distracting"):

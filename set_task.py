@@ -34,9 +34,11 @@ def main(argv: list[str] | None = None) -> int:
             with closing(sqlite3.connect(DB_PATH, timeout=5)) as db, db:
                 db.execute("BEGIN IMMEDIATE")
                 version = db.execute("PRAGMA user_version").fetchone()[0]
-                if not needs_backup and version < SCHEMA_VERSION and db.execute(
-                    "SELECT 1 FROM sqlite_master WHERE name = 'activity_log'"
-                ).fetchone():
+                if (
+                    not needs_backup
+                    and version < SCHEMA_VERSION
+                    and db.execute("SELECT 1 FROM sqlite_master WHERE name = 'activity_log'").fetchone()
+                ):
                     require_tracker_stopped(DB_PATH)
                 prepare_schema(db)  # Do not recover open activity rows from this command
                 if args.show:

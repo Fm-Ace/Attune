@@ -3,8 +3,8 @@
 import numpy as np
 
 from ml.classifier import HEAD, decision, features
+from ml.confidence import CONFIDENCE_WEIGHTS, fit_confidence, model_confidence
 from ml.experiment import embeddings, read
-from ml.predictions import CONFIDENCE_WEIGHTS, model_confidence
 
 
 def examples(rows, vectors, weights):
@@ -18,20 +18,6 @@ def examples(rows, vectors, weights):
     return np.array(samples).T
 
 
-def fit_confidence(margin, correct):
-    """Fit regularized logistic regression on distance and predicted class."""
-    x = np.column_stack((np.ones(len(margin)), abs(margin), margin >= 0))
-    weights = np.zeros(3)
-    # Newton steps with unit L2 penalty keep the fit finite even for perfect groups.
-    for _ in range(12):
-        probability = 1 / (1 + np.exp(-x @ weights))
-        gradient = x.T @ (probability - correct) + weights
-        curvature = probability * (1 - probability)
-        hessian = x.T @ (curvature[:, None] * x) + np.eye(3)
-        weights -= np.linalg.solve(hessian, gradient)
-    return weights
-
-
 def report(name, scores, correct):
     """Brier measures squared probability error. ECE combines ten-point bins."""
     error = scores - correct
@@ -40,14 +26,16 @@ def report(name, scores, correct):
     for band in np.unique(bins):
         selected = bins == band
         ece += abs(error[selected].sum()) / len(scores)
-        print(f"{scores[selected].mean():.1%} predicted, {correct[selected].mean():.1%} observed "
-              f"({selected.sum()} windows)")
+        print(
+            f"{scores[selected].mean():.1%} predicted, {correct[selected].mean():.1%} observed "
+            f"({selected.sum()} windows)"
+        )
     print(f"{name}: Brier {np.mean(error**2):.4f}, ECE {ece:.2%}")
 
 
 def compare(margin, correct):
     """Evaluate the exact old and new scores on the same decisions."""
-    old = np.select([abs(margin) < 0.2, abs(margin) < 0.5], [64/98, 150/162], 248/253)
+    old = np.select([abs(margin) < 0.2, abs(margin) < 0.5], [64 / 98, 150 / 162], 248 / 253)
     new = np.array([model_confidence(value) for value in margin])
     print(f"Scored {len(correct)} windows, accuracy {correct.mean():.1%}")
     report("Previous", old, correct)

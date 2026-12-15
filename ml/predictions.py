@@ -5,29 +5,16 @@ import random
 import sqlite3
 import time
 from contextlib import closing
-from math import exp
 from queue import Empty, Queue  # Pass saved row IDs to the worker in recording order.
 from threading import Event, Thread  # Signal failure without blocking the tracker.
 
 from ml.classifier import HEAD, REVISION, SIMILARITY, load_classifier
+from ml.confidence import model_confidence
+from ml.policy import SAMPLE_RATE
 from ml.scheduler import Scheduler
-from training import prepare_training, state
+from training import pending_sample, prepare_training, state
 
 logger = logging.getLogger(__name__)
-
-
-# Fit by python -m ml.calibrate for the frozen activity-v1 classifier.
-CONFIDENCE_WEIGHTS = (0.126585, 2.965023, 1.625219)
-
-
-def model_confidence(margin, coefficients=CONFIDENCE_WEIGHTS):
-    """Estimate correctness separately for useful and distracting predictions."""
-    if margin is None:
-        return None
-    bias, distance, useful = coefficients
-    logit = bias + distance * abs(margin) + (useful if margin >= 0 else 0)
-    # Avoid implying precise odds or certainty from a small synthetic sample.
-    return min(0.95, round(20 / (1 + exp(-logit))) / 20)
 
 
 def confidence_text(value, local=False):
@@ -84,7 +71,6 @@ def predict(db, row_id, classifier):
         return
 
     app, title, task = row
-    draw = random.random()
     # Encode outside the write lock. Read model pointers only after the vector is ready.
     started = time.perf_counter()
     values = classifier.vector(task, title) if hasattr(classifier, "vector") else None
@@ -97,7 +83,28 @@ def predict(db, row_id, classifier):
         if db.execute("SELECT 1 FROM activity_predictions WHERE activity_id=?", (row_id,)).fetchone():
             return
         settings = state(db)
-        sampled = settings["enabled"] and draw < 0.1
+        # Only explicit decisions count. Never teach the tracker its own guesses.
+        match = db.execute(
+            """
+            SELECT r.label, r.activity_id FROM activity_reviews r
+            JOIN activity_log a ON a.id = r.activity_id
+            WHERE a.app = ? AND a.title = ? AND a.task_context = ?
+            ORDER BY r.id DESC LIMIT 1
+        """,
+            (app, title, task),
+        ).fetchone()
+        # A repeat cannot add independent evidence. Do not ask twice, even after a skip.
+        pending = pending_sample(db, app, title, task) if settings["enabled"] else None
+        sampled = settings["enabled"] and not match and not pending and random.random() < SAMPLE_RATE
+        if sampled:
+            # Only a new context can be blind. An earlier prediction may already have been seen.
+            sampled = not db.execute(
+                """
+                SELECT 1 FROM activity_log a JOIN activity_predictions p ON p.activity_id=a.id
+                WHERE a.app=? AND a.title=? AND a.task_context=? LIMIT 1
+            """,
+                (app, title, task),
+            ).fetchone()
         revision = f"{REVISION}/{HEAD.stem}"
         if values is not None:
             from ml.retraining import live
@@ -116,26 +123,14 @@ def predict(db, row_id, classifier):
             score = float(values[SIMILARITY])
             if run:
                 revision += f"/local-{run}"
-        result = db.execute(
+        db.execute(
             """
             INSERT INTO activity_predictions (activity_id, label, similarity, model_revision)
-            VALUES (?, ?, ?, ?) ON CONFLICT(activity_id) DO NOTHING
+            VALUES (?, ?, ?, ?)
         """,
             (row_id, suggestion, score, revision),
         )
-        if not result.rowcount:
-            return
 
-        # Only explicit decisions count. Never teach the tracker its own guesses.
-        match = db.execute(
-            """
-            SELECT r.label, r.activity_id FROM activity_reviews r
-            JOIN activity_log a ON a.id = r.activity_id
-            WHERE a.app = ? AND a.title = ? AND a.task_context = ?
-            ORDER BY r.id DESC LIMIT 1
-        """,
-            (app, title, task),
-        ).fetchone()
         personal, source = match or (None, None)
         db.execute(
             """
@@ -146,9 +141,12 @@ def predict(db, row_id, classifier):
             (row_id, margin, confidence, personal, source),
         )
 
+        if pending:
+            return f"Blind review pending. Answer #{pending} first."
         if sampled:
             db.execute(
-                "INSERT INTO review_samples VALUES (?,?,0.1,'pending',NULL)", (row_id, time.time())
+                "INSERT INTO review_samples VALUES (?,?,?,'pending',NULL)",
+                (row_id, time.time(), SAMPLE_RATE),
             )
             return f"Blind sample. Type {row_id} u, {row_id} n, {row_id} d or {row_id} skip."
 

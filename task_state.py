@@ -13,6 +13,7 @@ def get_current_task(db: sqlite3.Connection) -> str | None:
 
 
 def set_current_task(db: sqlite3.Connection, task: str | None) -> None:
+    # A missing key is the unset state. Never save the literal string 'None'.
     if task is None:
         db.execute("DELETE FROM app_state WHERE key = 'current_task'")
     else:

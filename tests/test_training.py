@@ -57,11 +57,28 @@ class CommandTests(Database):
         command(self.store, "2 u")
         self.assertNotIn("answered", self.service.status()["samples"])
         self.assertEqual(self.service.pending(), [])
-        with self.assertRaisesRegex(ValueError, "400"):
+        with self.assertRaisesRegex(ValueError, "60"):
             command(self.store, "training evaluate")
         command(self.store, "training off")
         with self.assertRaises(ValueError):
             command(self.store, "training auto on")
+
+    def test_one_random_question_per_exact_context(self):
+        self.service.configure(enabled=True)
+        with patch("ml.predictions.random.random", return_value=0):
+            for i in range(4):
+                self.add(i)
+                self.db.execute("UPDATE activity_log SET title='Repeated tab' WHERE id=?", (i + 1,))
+                predict(self.db, i + 1, lambda *_: ("useful", 0.6, 0.2))
+                if i == 1:
+                    self.assertEqual(len(self.service.pending()), 1)
+                    self.assertIsNone(self.store.get(2)["prediction"])
+                    self.assertIn("Answer #1", command(self.store, "2"))
+                    with self.assertRaisesRegex(ValueError, "#1"):
+                        self.store.save(2, "confirm")
+                    self.service.skip(1)
+            self.assertEqual(self.service.pending(), [])
+            self.assertEqual(self.service.status()["samples"], {"skipped": 1})
 
 
 class Fixture:
@@ -88,10 +105,14 @@ class TrainingTests(Database):
         self.model = Fixture()
         self.service.configure(enabled=True, automatic=True)
 
-    def populate(self):
+    def populate(self, count=800, per_day=40):
         with self.db:
-            for i in range(800):
+            for i in range(count):
                 self.add(i)
+                self.db.execute(
+                    "UPDATE activity_log SET start_time=? WHERE id=?",
+                    ((19000 + i // per_day) * 86400, i + 1),
+                )
                 label = "useful" if i % 2 else "distracting"
                 self.db.execute(
                     "INSERT INTO activity_predictions VALUES (?, ?, 0.7, 'fixture')", (i + 1, label)
@@ -99,7 +120,7 @@ class TrainingTests(Database):
                 self.db.execute(
                     """INSERT INTO activity_reviews(activity_id,label,reviewed_at)
                     VALUES (?,?,datetime(?,'unixepoch'))""",
-                    (i + 1, label, (19000 + i // 40) * 86400),
+                    (i + 1, label, (19000 + i // per_day) * 86400),
                 )
                 self.db.execute(
                     "INSERT INTO review_samples VALUES (?,0,0.1,'answered',?)", (i + 1, i + 1)
@@ -116,9 +137,9 @@ class TrainingTests(Database):
         publish(self.db, settings, result.exception.value)
         return state(self.db)["trial"]
 
-    def batch(self, start, invert=False):
+    def batch(self, start, invert=False, count=100):
         with patch("ml.predictions.random.random", return_value=0):
-            for i in range(start, start + 100):
+            for i in range(start, start + count):
                 self.add(i)
                 predict(self.db, i + 1, self.model)
                 self.store.save(i + 1, "useful" if bool(i % 2) != invert else "distracting")
@@ -233,3 +254,31 @@ class TrainingTests(Database):
             self.service.clear_reviews()
         self.assertEqual(self.service.clear_reviews(confirm=True)["reviewed"], 0)
         self.assertIsNone(self.store.get(1)["review"])
+
+    def test_small_history_still_requires_a_fresh_trial(self):
+        from ml.retraining import check_trial
+
+        self.populate(count=60, per_day=12)
+        # Larger separation makes a reliable correction possible with few examples.
+        vector = self.model.vector
+        self.model.vector = lambda task, title: vector(task, title) * [10, 1, 1]
+        self.service.request_run()
+        trial = self.run_experiment()
+        self.assertIsNotNone(trial, self.service.status())
+        with self.db:
+            self.db.execute("UPDATE training_runs SET created=?", (time.time() - WEEK - 1,))
+        self.batch(800, count=23)
+        check_trial(self.db, state(self.db), self.model.weights)
+        self.assertIsNone(state(self.db)["active"])
+        self.batch(823, count=1)
+        with self.db:
+            self.db.execute("UPDATE activity_log SET task_context='same' WHERE id>800")
+        check_trial(self.db, state(self.db), self.model.weights)
+        self.assertIsNone(state(self.db)["active"])
+        self.assertIn("trial tasks", state(self.db)["reason"])
+        with self.db:
+            self.db.execute("UPDATE activity_log SET task_context='task '||((id-1)/4) WHERE id>800")
+        with self.db:
+            self.db.execute("UPDATE training_trials SET candidate_ms=10,baseline_ms=10")
+        check_trial(self.db, state(self.db), self.model.weights)
+        self.assertEqual(state(self.db)["active"], trial)

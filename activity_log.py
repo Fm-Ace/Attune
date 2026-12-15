@@ -92,7 +92,7 @@ class ActivityLog:
         self.db = sqlite3.connect(path, timeout=5)
 
         self.logged: Activity | None = None  # What the open row says.
-        self.row_id: int | None = None  # Id of the open row, if any.
+        self.row_id: int | None = None  # ID of the open row, if any.
         self.pending: _Pending | None = None
         self.last_call: float | None = None
         self._gap_end: float | None = None
@@ -256,7 +256,7 @@ class ActivityLog:
         )
 
     def _report(self, error: sqlite3.Error) -> None:
-        """Log a database problem, but not 100 times a minute."""
+        """Rate-limit repeated database errors while polling the foreground window."""
         message = str(error)
         now = time.monotonic()  # Clock adjustments should not affect error throttling
         last_message, last_time = self._last_error

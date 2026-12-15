@@ -9,6 +9,7 @@ LOCK_TIMEOUT_MS = 4000  # Report a busy database before the background launcher 
 
 @contextmanager
 def database_startup_lock():
+    """Use a Windows mutex so separate commands cannot migrate the same file at once."""
     if sys.platform != "win32":
         yield
         return

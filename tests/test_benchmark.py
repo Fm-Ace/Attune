@@ -1,0 +1,70 @@
+"""Check benchmark reproducibility without downloading the encoder."""
+
+import importlib.util
+import unittest
+
+has_numerics = importlib.util.find_spec("numpy") and importlib.util.find_spec("threadpoolctl")
+
+
+@unittest.skipUnless(has_numerics, "Install the numerical ML dependencies")
+class BenchmarkTests(unittest.TestCase):
+    def test_repeated_seeds_and_disjoint_groups(self):
+        import numpy as np
+
+        from ml.benchmark import sample, scored
+        from ml.experiment import read
+
+        rows = read("windows_fit")
+        rows, _ = scored(rows, np.zeros((len(rows), 3)), np.zeros(3))
+        for seed in range(20):
+            fit, cal = sample(rows, seed, 24, 12)
+            self.assertEqual(len(set(fit)), 24)
+            self.assertEqual(len(set(cal)), 12)
+            for field in ("title", "task"):
+                self.assertTrue({rows[i][field] for i in fit}.isdisjoint(rows[j][field] for j in cal))
+            repeat = sample(rows, seed, 24, 12)
+            np.testing.assert_array_equal(fit, repeat[0])
+            np.testing.assert_array_equal(cal, repeat[1])
+        with self.assertRaises(ValueError):
+            sample(rows, 0, 999, 12)
+
+    def test_full_history_preserves_the_previous_fit(self):
+        import numpy as np
+
+        from ml.confidence import fit_confidence
+        from ml.fitting import adjust, calibrate_local
+
+        rng = np.random.default_rng(2)
+        x = rng.normal(size=(150, 8))
+        base = np.ones(8)
+        labels = x[:, 0] > 0
+        target = np.where(labels, 1.0, -1.0)
+        old = base + x.T @ np.linalg.solve(x @ x.T + 10 * np.eye(len(x)), target - x @ base)
+        np.testing.assert_allclose(adjust(base, x, labels), old)
+        np.testing.assert_allclose(calibrate_local(x[:, 0], labels), fit_confidence(x[:, 0], labels))
+
+    def test_small_fit_limits_drift(self):
+        import numpy as np
+
+        from ml.confidence import CONFIDENCE_WEIGHTS, fit_confidence
+        from ml.fitting import adjust, calibrate_local
+
+        rng = np.random.default_rng(23)
+        x = rng.normal(size=(24, 6))
+        labels = x[:, 0] > 0
+        base = np.zeros(6)
+        self.assertLess(
+            np.linalg.norm(adjust(base, x, labels)), np.linalg.norm(adjust(base, x, labels, penalty=10))
+        )
+        m = x[:12, 0]
+        correct = np.ones(12)
+        self.assertLess(
+            np.linalg.norm(calibrate_local(m, correct) - CONFIDENCE_WEIGHTS),
+            np.linalg.norm(fit_confidence(m, correct) - CONFIDENCE_WEIGHTS),
+        )
+
+    def test_both_tracker_and_export_system_app_names_use_neutral_rules(self):
+        from ml.classifier import label
+
+        for name in ("Taskmgr.exe", "Taskmgr", "taskmgr.EXE"):
+            self.assertEqual(label(name, "Processes", 0.2), "neutral")

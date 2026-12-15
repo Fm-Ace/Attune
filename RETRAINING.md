@@ -40,15 +40,19 @@ training = reviews.training
 status = training.status()
 pending = training.pending(limit=10)
 
+
 # Call from the corresponding button handlers.
 def enable_training():
     return training.configure(enabled=True)
 
+
 def allow_activation():
     return training.configure(automatic=True)
 
+
 def answer(activity_id, label):
     return reviews.save(activity_id, label)
+
 
 def skip(activity_id):
     training.skip(activity_id)
@@ -65,7 +69,8 @@ check as Unix seconds, subject to power and activity. comparison contains the la
 completed evaluation and any trial metrics. Its matrices use useful, distracting,
 neutral in that order, with actual classes on rows and predictions on columns.
 
-When pending is true, Reviews.get and recent hide prediction, label, source,
+When pending is true, use sample_id as the ID to answer, even if a repeated
+window has a newer ID. Reviews.get and recent hide prediction, label, source,
 margin and confidence. Offer three choices and skip. Do not offer confirm.
 After answering, refresh from Reviews. Use model_revision to distinguish local
 runs (suffix /local-N) from the bundled model. Percentages describe the model,
@@ -73,29 +78,39 @@ even when a human or remembered choice overrides its suggestion.
 
 ## Data flow and selection
 
-1. The prediction worker draws a 10% sample before scoring. A blind answer
+1. The worker samples 10% of new app/title/task combinations without consulting
+   confidence. Repeats point to an unanswered question until it is resolved.
+   Skipping suppresses that exact question. A blind answer
    must be explicit. A later edit or undo invalidates blind provenance.
    Other explicit reviews can train the head. Model guesses never become targets.
-2. The scheduler checks weekly for at least 50 review changes since the last
+2. The scheduler checks weekly for at least 12 review changes since the last
    completed comparison. The existing tracker mutex ensures a single worker.
    It yields to queued predictions between feature vectors. It needs five minutes
    idle and AC power. Resuming desktop use pauses work. Shutdown drops transient
    vectors and the next eligible check can restart from a fresh snapshot.
 3. The snapshot uses the latest explicit review per activity, removes conflicts
    and collapses repeated normalized app/title/task triples. Split whole UTC
-   activity days chronologically into roughly 60% fit, 20% calibration and 20%
-   evaluation. Exclude earlier rows sharing tasks or titles with later groups,
-   late reviews past the split cutoff and previously used evaluation IDs.
-4. Require ten fit days, 150 binary training rows and 50 of each class. Use
-   at least 100 blind calibration rows and 150 fresh scored blind test rows,
-   with at least three days in each later group, 40 per binary test class and
-   15 test tasks. Require both prediction directions. **400 is a lower bound**.
-   Filtering, task repetition and the date split can require many more reviews.
-   If evidence stays sparse, exact matches remain the only personalization.
-5. Reuse the loaded BGE encoder. Fit a ridge correction to the bundled weights
-   with penalty 10 and up to 256 rows per class. Neutral rules stay fixed.
-   Fit separate confidence coefficients on calibration rows. Reject invalid
-   coefficients. The public synthetic audit is a regression check only.
+   activity days chronologically. For short histories the oldest 40% are for
+   fitting, the next 20% for calibration and the newest 40% for evaluation.
+   Histories with 400 or more reviewed rows and at least 17 days retain the
+   original 60/20/20 split. Remove earlier rows sharing tasks or titles with later
+   groups, late responses past a cutoff and previously used evaluation IDs.
+4. Apply these minimums after filtering. The earliest possible comparison takes
+   60 eligible reviews across five days. Most users will need more.
+
+| Stage | Eligible rows | Other requirements |
+| --- | ---: | --- |
+| Fit | 24 | Two days, at least six useful and six distracting, explicit reviews allowed |
+| Calibrate | 12 | Blind answers, two of each binary class, both prediction directions |
+| Evaluate | 24 | Fresh blind scored rows, two days, six tasks, six of each class and both prediction directions |
+| Silent trial | 24 more | Fresh distinct scored blind answers, six tasks, six of each class, seven days |
+
+5. Reuse BGE and fit a correction with at most 256 rows per class. With fewer
+   than 108 fit rows, increase regularization to limit the effect of each review.
+   With fewer than 100 calibration rows, anchor the logistic coefficients to the
+   bundled calibration. Larger datasets retain the original fitting formulas.
+   Neutral rules stay fixed. Recheck quality on held-out data before any switch.
+   See [the experiments guide](EXPERIMENTS.md) for the comparison and limitations.
 
 ## Release checks
 
@@ -106,12 +121,12 @@ even when a human or remembered choice overrides its suggestion.
   Brier score, and calibration error at most five points. Replay prior exact
   matches separately and reject fewer correct answers. Require no loss on the
   bundled audit. Rejected comparisons consume their evaluation IDs.
-- A passing candidate stays hidden for at least seven days and 100 additional
+- A passing candidate stays hidden for at least seven days and 24 additional
   distinct scored blind answers covering both classes. The worker uses the same
   vector for both heads. Compare quality again and reject a p95 slowdown over
   10% using common encoder time plus each head's decision time. This estimate
   excludes UI rendering and database writes. Only activate with automatic
-  activation enabled. Check fresh batches against the previous model afterward
+  activation enabled. Check fresh batches of at least 24 against the previous model afterward
   and roll back on regression. During a silent trial the active model serves
   as the comparison baseline.
 - Training uses one BLAS thread. The scheduler samples process working set

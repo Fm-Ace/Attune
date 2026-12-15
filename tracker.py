@@ -229,6 +229,7 @@ class MediaPlaybackMonitor:
 
 
 def get_current_activity(media: MediaPlaybackMonitor | None = None) -> Activity | None:
+    """Combine a foreground window snapshot with Windows input and playback state."""
     window = get_active_window()
     if window is None:
         return None

@@ -1,5 +1,4 @@
 import asyncio
-from contextlib import closing
 import importlib.util
 import os
 import sqlite3
@@ -7,6 +6,7 @@ import sys
 import tempfile
 import types
 import unittest
+from contextlib import closing
 from pathlib import Path
 from unittest.mock import Mock, call, patch
 
@@ -14,7 +14,15 @@ from unittest.mock import Mock, call, patch
 class TrackerTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        names = ("psutil", "pywintypes", "win32api", "win32event", "win32gui", "win32process", "winerror")
+        names = (
+            "psutil",
+            "pywintypes",
+            "win32api",
+            "win32event",
+            "win32gui",
+            "win32process",
+            "winerror",
+        )
         cls.modules = {name: types.ModuleType(name) for name in names}
         cls.modules["pywintypes"].error = OSError
         with patch.dict(sys.modules, cls.modules):
@@ -43,7 +51,9 @@ class TrackerTests(unittest.TestCase):
                 self.assertEqual(app.main(), 1)
                 log.assert_not_called()
                 setup_logging.assert_not_called()
-                stderr.write.assert_any_call("Could not check whether another copy of Attune is running.")
+                stderr.write.assert_any_call(
+                    "Could not check whether another copy of Attune is running."
+                )
 
     def test_tracker_signals_readiness_only_after_initialization(self):
         with patch.dict(sys.modules, {"tracker": self.tracker}):
@@ -55,14 +65,14 @@ class TrackerTests(unittest.TestCase):
             with self.subTest(failure=failure), tempfile.TemporaryDirectory() as directory:
                 ready = Path(directory) / "ready"
 
-                def initialize_database(_):
+                def initialize_database(_, ready=ready, failure=failure):
                     # Readiness must not be published while initialization is in progress
                     self.assertFalse(ready.exists())
                     if failure == "database":
                         raise sqlite3.OperationalError("unavailable")
                     return Mock()
 
-                def start_media():
+                def start_media(ready=ready, failure=failure):
                     self.assertFalse(ready.exists())
                     if failure == "media":
                         raise RuntimeError("unavailable")
@@ -144,7 +154,9 @@ class TrackerTests(unittest.TestCase):
         self.tracker.STOP_EVENT_NAME = "Attune_Test_Stop"
 
         with (
-            patch.object(self.modules["win32event"], "CreateEvent", return_value=event, create=True) as create_event,
+            patch.object(
+                self.modules["win32event"], "CreateEvent", return_value=event, create=True
+            ) as create_event,
             patch.object(self.modules["win32event"], "CreateMutex", return_value=object(), create=True),
             patch.object(self.modules["win32event"], "SetEvent", create=True) as set_event,
             patch.object(self.modules["win32api"], "GetLastError", return_value=183, create=True),
@@ -167,11 +179,14 @@ class TrackerTests(unittest.TestCase):
             kernel.get_last_error.return_value = 0
             self.assertFalse(self.tracker.another_copy_is_running())
 
-        self.assertEqual(kernel.mock_calls, [
-            call.create_event(None, True, False, self.tracker.STOP_EVENT_NAME),
-            call.create_mutex(None, False, self.tracker.MUTEX_NAME),
-            call.get_last_error(),
-        ])
+        self.assertEqual(
+            kernel.mock_calls,
+            [
+                call.create_event(None, True, False, self.tracker.STOP_EVENT_NAME),
+                call.create_mutex(None, False, self.tracker.MUTEX_NAME),
+                call.get_last_error(),
+            ],
+        )
 
     def test_stop_requested_checks_the_shared_event(self):
         event = object()
@@ -179,7 +194,9 @@ class TrackerTests(unittest.TestCase):
 
         with (
             patch.object(self.modules["win32event"], "WAIT_OBJECT_0", 0, create=True),
-            patch.object(self.modules["win32event"], "WaitForSingleObject", return_value=0, create=True) as wait,
+            patch.object(
+                self.modules["win32event"], "WaitForSingleObject", return_value=0, create=True
+            ) as wait,
         ):
             self.assertTrue(self.tracker.stop_requested())
 
@@ -206,13 +223,17 @@ class TrackerTests(unittest.TestCase):
 
         async def advance_clock(_):
             clock.return_value += 2
-            results.append(tuple(monitor.is_playing_for(app) for app in ("Chrome.exe", "MSEDGE.EXE", "rom.exe")))
+            results.append(
+                tuple(monitor.is_playing_for(app) for app in ("Chrome.exe", "MSEDGE.EXE", "rom.exe"))
+            )
             if len(results) == 2:
                 monitor._stop.set()
 
         manager.get_sessions.side_effect = get_sessions
         media = types.ModuleType("winrt.windows.media.control")
-        media.GlobalSystemMediaTransportControlsSessionManager = types.SimpleNamespace(request_async=request_async)
+        media.GlobalSystemMediaTransportControlsSessionManager = types.SimpleNamespace(
+            request_async=request_async
+        )
         media.GlobalSystemMediaTransportControlsSessionPlaybackStatus = types.SimpleNamespace(PLAYING=1)
         with (
             patch.dict(sys.modules, {media.__name__: media}),

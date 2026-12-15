@@ -49,9 +49,7 @@ def setup_logging() -> None:
         backupCount=2,
         encoding="utf-8",
     )
-    file.setFormatter(
-        logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s")
-    )
+    file.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s"))
     root.addHandler(file)
 
 

@@ -63,7 +63,7 @@ def inspect_data(source: Path) -> None:
             total += 1
             wrong_width = len(fields) != len(header)
             malformed += wrong_width
-            row = dict(zip(header, (value.strip() for value in fields)))
+            row = dict(zip(header, (value.strip() for value in fields), strict=False))
             for field in missing:  # Include invalid rows in the data quality counts
                 missing[field] += not row.get(field)
 

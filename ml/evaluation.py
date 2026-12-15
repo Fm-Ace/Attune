@@ -5,6 +5,8 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from ml.policy import CALIBRATION_ROWS, FIT_ROWS, MIN_PER_CLASS, MIN_TASKS, TEST_ROWS
+
 LABELS = ("useful", "distracting", "neutral")
 
 
@@ -55,8 +57,11 @@ def snapshot(db):
 def split(rows):
     """Keep repeated windows, tasks and titles from leaking across time boundaries."""
     days = sorted({r.day for r in rows})
-    require(len(days) >= 17, f"Need 17 reviewed days. Have {len(days)}.")
-    cal, test = days[len(days) * 3 // 5], days[len(days) * 4 // 5]
+    require(len(days) >= 5, f"Need five reviewed days. Have {len(days)}.")
+    # Reserve more of a short history for independent testing. Preserve the
+    # original 60/20/20 split once the history supports a full-size comparison.
+    fit_end = 3 if len(rows) >= 400 and len(days) >= 17 else 2
+    cal, test = days[len(days) * fit_end // 5], days[len(days) * (fit_end + 1) // 5]
     labels = defaultdict(set)
     for row in rows:
         labels[row.key].add(row.label)
@@ -70,6 +75,8 @@ def split(rows):
         for row in reversed(rows):
             if not start <= row.day < end or row.reviewed >= end:
                 continue
+            # A past holdout can become training data in a later run but never
+            # count twice as independent evidence for a model change.
             if name != "fit" and (not row.blind or row.used):
                 continue
             key = row.key
@@ -85,9 +92,9 @@ def split(rows):
 def check_counts(groups):
     """Apply minimums after rule filtering, deduplication and overlap removal."""
     for name, minimum, days, per_class in (
-        ("fit", 150, 10, 50),
-        ("calibration", 100, 3, 1),
-        ("test", 150, 3, 40),
+        ("fit", FIT_ROWS, 2, MIN_PER_CLASS),
+        ("calibration", CALIBRATION_ROWS, 1, 2),
+        ("test", TEST_ROWS, 2, MIN_PER_CLASS),
     ):
         rows = groups[name]
         counts = Counter(r.label for r in rows)
@@ -97,7 +104,9 @@ def check_counts(groups):
             min(counts[label] for label in LABELS[:2]) >= per_class,
             f"{name} needs {per_class} examples of each binary class.",
         )
-    require(len({normalize(r.task) for r in groups["test"]}) >= 15, "Need 15 test tasks.")
+    require(
+        len({normalize(r.task) for r in groups["test"]}) >= MIN_TASKS, f"Need {MIN_TASKS} test tasks."
+    )
 
 
 def macro_f1(matrix):
@@ -175,7 +184,9 @@ def replay(db, rows, predictions):
             "SELECT id,start_time FROM activity_log WHERE id IN (SELECT activity_id FROM review_samples)"
         )
     )
-    for row, (guess, _) in sorted(zip(rows, predictions), key=lambda pair: times[pair[0].id]):
+    for row, (guess, _) in sorted(
+        zip(rows, predictions, strict=True), key=lambda pair: times[pair[0].id]
+    ):
         while review and review[0] < times[row.id]:
             personal[tuple(review[1:4])] = review[4]
             review = next(history, None)

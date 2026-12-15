@@ -6,6 +6,8 @@ import time
 from contextlib import closing
 from pathlib import Path
 
+from ml.policy import MIN_CHANGES, MIN_REVIEWS, TRIAL_ROWS
+
 WEEK = 7 * 86400
 
 
@@ -23,6 +25,7 @@ def prepare_training(db):
         activity_id INTEGER PRIMARY KEY REFERENCES activity_predictions(activity_id) ON DELETE CASCADE,
         selected_at REAL, probability REAL, status TEXT, answer INTEGER REFERENCES activity_reviews(id)
         ON DELETE SET NULL)""")
+    db.execute("CREATE INDEX IF NOT EXISTS pending_samples ON review_samples(status, activity_id)")
     db.execute("""CREATE TABLE IF NOT EXISTS training_runs (
         id INTEGER PRIMARY KEY AUTOINCREMENT, created REAL, generation INTEGER,
         revision TEXT, weights BLOB, calibration TEXT, digest TEXT, metrics TEXT)""")
@@ -48,9 +51,22 @@ def prepare_training(db):
             END""")
 
 
+def pending_sample(db, app, title, task):
+    """A repeated window must not reveal the answer to a pending question."""
+    row = db.execute(
+        """
+        SELECT s.activity_id FROM review_samples s JOIN activity_log a ON a.id=s.activity_id
+        WHERE s.status='pending' AND a.app=? AND a.title=? AND a.task_context=?
+        ORDER BY s.activity_id LIMIT 1
+    """,
+        (app, title, task),
+    ).fetchone()
+    return row[0] if row else None
+
+
 def state(db):
     cursor = db.execute("SELECT * FROM training_state WHERE id=1")
-    return dict(zip((col[0] for col in cursor.description), cursor.fetchone()))
+    return dict(zip((col[0] for col in cursor.description), cursor.fetchone(), strict=True))
 
 
 def rollback(db, reason):
@@ -82,6 +98,8 @@ class TrainingService:
         with closing(self._connect()) as db, db:
             db.execute("BEGIN")
             result = state(db)
+            result["minimum_reviews"] = MIN_REVIEWS
+            result["minimum_trial_answers"] = TRIAL_ROWS
             result["samples"] = dict(
                 db.execute("SELECT status,count(*) FROM review_samples GROUP BY status")
             )
@@ -97,7 +115,7 @@ class TrainingService:
             ).fetchone()[0]
             result["trial_answers"] = db.execute(
                 """SELECT count(*) FROM training_trials t
-                JOIN review_samples s USING(activity_id) WHERE t.consumed=0 AND s.status='answered'
+                JOIN review_samples s USING(activity_id) WHERE t.consumed=0 AND s.status='answered' AND t.candidate_conf IS NOT NULL
                 AND t.run=coalesce(?,?)""",
                 (result["trial"], result["active"]),
             ).fetchone()[0]
@@ -150,13 +168,16 @@ class TrainingService:
     def request_run(self):
         with closing(self._connect()) as db, db:
             db.execute("BEGIN IMMEDIATE")
-            if not state(db)["enabled"]:
+            settings = state(db)
+            if not settings["enabled"]:
                 raise ValueError("Use training on first.")
-            if state(db)["trial"]:
+            if settings["trial"]:
                 raise ValueError("A silent trial is in progress. Answer samples or use training cancel.")
             count = db.execute("SELECT count(DISTINCT activity_id) FROM activity_reviews").fetchone()[0]
-            if count < 400:
-                raise ValueError(f"{count}/400 reviewed activities. Keep answering samples.")
+            if count < MIN_REVIEWS:
+                raise ValueError(f"{count}/{MIN_REVIEWS} reviewed activities. Keep answering samples.")
+            if settings["generation"] - settings["last_generation"] < MIN_CHANGES:
+                raise ValueError(f"Need {MIN_CHANGES} changes since the last comparison.")
             db.execute("""UPDATE training_state SET requested=1,next_check=0,
                 reason='Queued for five idle minutes on AC power'""")
         return self.status()

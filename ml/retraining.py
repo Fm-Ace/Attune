@@ -6,19 +6,21 @@ import time
 
 import numpy as np
 
-from ml.calibrate import fit_confidence
 from ml.classifier import REVISION, USEFUL_CUTOFF, decision
+from ml.confidence import CONFIDENCE_WEIGHTS, model_confidence
 from ml.evaluation import (
     check_counts,
     lower_bound,
     metrics,
+    normalize,
     regressions,
     replay,
     require,
     snapshot,
     split,
 )
-from ml.predictions import CONFIDENCE_WEIGHTS, model_confidence
+from ml.fitting import adjust, calibrate_local
+from ml.policy import MIN_PER_CLASS, MIN_TASKS, TRIAL_ROWS
 from training import WEEK, rollback, state
 
 
@@ -114,14 +116,6 @@ def live(db, settings, base, vector, app, title, row_id, sampled, shared_ms=0):
         return *score(load(db, base, None), app, title, vector), None
 
 
-def fit_adjustment(base, vectors, rows):
-    """Fit residuals from the bundled head each time, so errors cannot accumulate."""
-    x = np.stack([vectors[r.id] for r in rows])
-    targets = np.array([1 if r.label == "useful" else -1 for r in rows])
-    residuals = targets - x @ base
-    return base + x.T @ np.linalg.solve(x @ x.T + 10 * np.eye(len(rows)), residuals)
-
-
 def experiment(db, classifier, settings):
     """Yield after each encoding so live work always gets the next turn."""
     base = classifier.weights
@@ -149,14 +143,18 @@ def experiment(db, classifier, settings):
                 rows[i] for i in np.linspace(0, len(rows) - 1, min(256, len(rows)), dtype=int)
             )
         groups["fit"] = selected
-    weights = fit_adjustment(base, vectors, groups["fit"])
+    weights = adjust(
+        base,
+        np.stack([vectors[r.id] for r in groups["fit"]]),
+        [r.label == "useful" for r in groups["fit"]],
+    )
     yield
     cal = groups["calibration"]
     outputs = [decision(r.app, r.title, vectors[r.id], weights) for r in cal]
     require(len({guess for guess, _ in outputs}) == 2, "Need both calibration directions.")
-    coefficients = fit_confidence(
+    coefficients = calibrate_local(
         np.array([m for _, m in outputs]),
-        np.array([guess == r.label for r, (guess, _) in zip(cal, outputs)]),
+        np.array([guess == r.label for r, (guess, _) in zip(cal, outputs, strict=True)]),
     )
     record = pack(base, weights, coefficients)
     candidate = unpack(base, record)
@@ -169,7 +167,7 @@ def experiment(db, classifier, settings):
         guesses[name] = [score(model, r.app, r.title, vectors[r.id])[:2] for r in rows]
         results[name] = metrics(rows, guesses[name])
         yield
-    scored = [r for r, (_, conf) in zip(rows, guesses["candidate"]) if conf is not None]
+    scored = [r for r, (_, conf) in zip(rows, guesses["candidate"], strict=True) if conf is not None]
     check_counts({**groups, "test": scored})
     require(
         len({g for g, c in guesses["candidate"] if c is not None}) == 2,
@@ -254,7 +252,7 @@ def check_trial(db, settings, base):
         ORDER BY t.activity_id""",
         (run, phase),
     ).fetchall()
-    if len(entries) < 100:
+    if len(entries) < TRIAL_ROWS:
         return
     by_id = {r.id: r for r in snapshot(db) if r.blind and not r.used}
     chosen = {}
@@ -262,10 +260,21 @@ def check_trial(db, settings, base):
         if entry[0] in by_id:
             chosen[by_id[entry[0]].key] = entry
     entries = list(chosen.values())
-    if sum(e[3] is not None for e in entries) < 100:
+    scored = [by_id[e[0]] for e in entries if e[3] is not None]
+    if len(scored) < TRIAL_ROWS:
         return
     rows = [by_id[e[0]] for e in entries]
-    if not {"useful", "distracting"} <= {r.label for r in rows}:
+    # A burst of reviews for one task is poor evidence for a global change.
+    labels = [r.label for r in scored]
+    if (
+        min(labels.count("useful"), labels.count("distracting")) < MIN_PER_CLASS
+        or len({normalize(r.task) for r in scored}) < MIN_TASKS
+    ):
+        with db:
+            db.execute(
+                "UPDATE training_state SET reason=? WHERE coalesce(trial,active)=?",
+                (f"Need {MIN_TASKS} trial tasks and {MIN_PER_CLASS} examples per binary class.", run),
+            )
         return
     new = metrics(rows, [(e[1], e[3]) for e in entries])
     old = metrics(rows, [(e[2], e[4]) for e in entries])

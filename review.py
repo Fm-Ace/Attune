@@ -22,6 +22,8 @@ Benchmark scores use synthetic examples. Local scores use reviewed windows."""
 def describe(row):
     """Show the effective label first and keep the original visible."""
     if row["pending"]:
+        if row.get("sample_id", row["id"]) != row["id"]:
+            return f"#{row['id']} Blind review pending. Answer #{row['sample_id']} first."
         return f"#{row['id']} [{row['app']}] {row['title']} | {row['task_context']} | u/n/d/skip"
     status = confidence_text(row["model_confidence"], "/local-" in row["model_revision"])
     if row["source"] != "model":
@@ -79,9 +81,9 @@ def training_command(service, action):
         )
     return (
         f"Training {enabled} | Auto activation {automatic} | Model {active}\n"
-        f"{data['reviewed']} reviewed (400 minimum) | Blind samples: "
+        f"{data['reviewed']} reviewed ({data['minimum_reviews']} minimum) | Blind samples: "
         f"{counts.get('answered', 0)} answered, {counts.get('pending', 0)} pending, "
-        f"{counts.get('skipped', 0)} skipped | Trial answers: {data['trial_answers']}\n"
+        f"{counts.get('skipped', 0)} skipped | Trial answers: {data['trial_answers']}/{data['minimum_trial_answers']}\n"
         f"{summary}{data['reason']} Type training help for commands."
     )
 

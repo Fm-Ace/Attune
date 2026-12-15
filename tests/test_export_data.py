@@ -40,28 +40,33 @@ class ExportDataTests(unittest.TestCase):
         return hashlib.sha256(self.database.read_bytes()).digest()
 
     def test_success_duration_order_incomplete_invalid_and_directory(self):
-        self.insert([
-            (1, "Browser", "Later, title", "Synthetic task", 0, 110, 120.5),
-            (2, "Editor", 'Earlier "title"', None, 1, 100, 105),
-            (3, "App", "Open", "", 0, 130, None),
-            (4, "App", "Backwards", "", 0, 140, 139),
-            (5, "App", "Idle invalid", "", 2, 150, 151),
-            (6, "App", "Time invalid", "", 0, "bad", 160),
-            (7, "App", "Infinite", "", 0, 160, float("inf")),
-            (8, sqlite3.Binary(b"bad"), "Binary app", "", 0, 170, 180),
-            (9, "App", "Zero duration", "", 0, 190, 190),
-        ])
+        self.insert(
+            [
+                (1, "Browser", "Later, title", "Synthetic task", 0, 110, 120.5),
+                (2, "Editor", 'Earlier "title"', None, 1, 100, 105),
+                (3, "App", "Open", "", 0, 130, None),
+                (4, "App", "Backwards", "", 0, 140, 139),
+                (5, "App", "Idle invalid", "", 2, 150, 151),
+                (6, "App", "Time invalid", "", 0, "bad", 160),
+                (7, "App", "Infinite", "", 0, 160, float("inf")),
+                (8, sqlite3.Binary(b"bad"), "Binary app", "", 0, 170, 180),
+                (9, "App", "Zero duration", "", 0, 190, 190),
+            ]
+        )
         before = self.digest()
         stdout = io.StringIO()
         with redirect_stdout(stdout):
             result = export_data.main(["--db", str(self.database), "--output", str(self.output)])
 
         self.assertEqual(result, 0)
-        self.assertEqual(stdout.getvalue(), "Exported 3 records; excluded 1 incomplete and 5 invalid records.\n")
+        self.assertEqual(
+            stdout.getvalue(), "Exported 3 records; excluded 1 incomplete and 5 invalid records.\n"
+        )
         rows = self.read_csv()
-        self.assertEqual(list(rows[0]), [
-            "id", "app", "title", "task_context", "idle", "start_time", "end_time", "duration_seconds"
-        ])
+        self.assertEqual(
+            list(rows[0]),
+            ["id", "app", "title", "task_context", "idle", "start_time", "end_time", "duration_seconds"],
+        )
         self.assertEqual([row["id"] for row in rows], ["2", "1", "9"])
         self.assertEqual([float(row["duration_seconds"]) for row in rows], [5, 10.5, 0])
         self.assertEqual(rows[0]["title"], 'Earlier "title"')
@@ -75,10 +80,15 @@ class ExportDataTests(unittest.TestCase):
         script = Path(export_data.__file__).resolve()
         result = subprocess.run(
             [sys.executable, str(script), "--db", str(self.database), "--output", str(self.output)],
-            cwd=self.root, capture_output=True, text=True,
+            cwd=self.root,
+            capture_output=True,
+            check=False,
+            text=True,
         )
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(result.stdout, "Exported 1 records; excluded 0 incomplete and 0 invalid records.\n")
+        self.assertEqual(
+            result.stdout, "Exported 1 records; excluded 0 incomplete and 0 invalid records.\n"
+        )
         self.assertEqual(float(self.read_csv()[0]["duration_seconds"]), 3.5)
         self.assertEqual(self.digest(), before)
 
@@ -91,9 +101,13 @@ class ExportDataTests(unittest.TestCase):
         default_database = project / "attune.db"
         shutil.copyfile(self.database, default_database)
         before = hashlib.sha256(default_database.read_bytes()).digest()
-        result = subprocess.run([sys.executable, str(script)], cwd=self.root, capture_output=True, text=True)
+        result = subprocess.run(
+            [sys.executable, str(script)], cwd=self.root, capture_output=True, check=False, text=True
+        )
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(result.stdout, "Exported 1 records; excluded 0 incomplete and 0 invalid records.\n")
+        self.assertEqual(
+            result.stdout, "Exported 1 records; excluded 0 incomplete and 0 invalid records.\n"
+        )
         with (project / "ml" / "data" / "activities.csv").open(encoding="utf-8", newline="") as stream:
             self.assertEqual(float(next(csv.DictReader(stream))["duration_seconds"]), 2)
         self.assertEqual(hashlib.sha256(default_database.read_bytes()).digest(), before)
@@ -183,7 +197,9 @@ class ExportDataTests(unittest.TestCase):
         for source in (invalid, wrong_schema, wrong_types, view):
             with self.subTest(source=source.name):
                 with redirect_stderr(io.StringIO()):
-                    self.assertEqual(export_data.main(["--db", str(source), "--output", str(self.output)]), 1)
+                    self.assertEqual(
+                        export_data.main(["--db", str(source), "--output", str(self.output)]), 1
+                    )
                 self.assertEqual(self.output.read_text(encoding="utf-8"), "original")
 
     def test_output_cannot_target_database_or_hardlink(self):
@@ -194,7 +210,9 @@ class ExportDataTests(unittest.TestCase):
         for target in (self.database, alias):
             with self.subTest(target=target):
                 with redirect_stderr(io.StringIO()):
-                    self.assertEqual(export_data.main(["--db", str(self.database), "--output", str(target)]), 1)
+                    self.assertEqual(
+                        export_data.main(["--db", str(self.database), "--output", str(target)]), 1
+                    )
                 self.assertEqual(self.digest(), before)
 
     def test_sqlite_sidecar_paths_are_protected(self):
@@ -202,7 +220,9 @@ class ExportDataTests(unittest.TestCase):
         for suffix in ("-journal", "-wal", "-shm"):
             target = Path(str(self.database) + suffix)
             with self.subTest(suffix=suffix), redirect_stderr(io.StringIO()):
-                self.assertEqual(export_data.main(["--db", str(self.database), "--output", str(target)]), 1)
+                self.assertEqual(
+                    export_data.main(["--db", str(self.database), "--output", str(target)]), 1
+                )
                 self.assertFalse(target.exists())
         self.assertEqual(self.digest(), before)
 
@@ -212,9 +232,13 @@ class ExportDataTests(unittest.TestCase):
         self.output.write_text("original", encoding="utf-8")
         before = self.digest()
         # Fail during publish after the temporary CSV was written
-        with patch.object(export_data.os, "replace", side_effect=OSError("write failed")):
-            with redirect_stderr(io.StringIO()) as stderr:
-                self.assertEqual(export_data.main(["--db", str(self.database), "--output", str(self.output)]), 1)
+        with (
+            patch.object(export_data.os, "replace", side_effect=OSError("write failed")),
+            redirect_stderr(io.StringIO()) as stderr,
+        ):
+            self.assertEqual(
+                export_data.main(["--db", str(self.database), "--output", str(self.output)]), 1
+            )
         self.assertIn("write failed", stderr.getvalue())
         self.assertEqual(self.output.read_text(encoding="utf-8"), "original")
         self.assertEqual(list(self.output.parent.iterdir()), [self.output])

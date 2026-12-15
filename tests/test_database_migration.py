@@ -32,7 +32,9 @@ class MigrationTests(unittest.TestCase):
             old.execute("INSERT INTO activity_log VALUES (7, 'Synthetic')")
             old.commit()
             source_files = [self.old, self.root / "focuscoach.db-wal"]
-            before = [path.read_bytes() for path in source_files]  # Verify that neither source file changes
+            before = [
+                path.read_bytes() for path in source_files
+            ]  # Verify that neither source file changes
             migrate_database(self.new)
             self.assertEqual([path.read_bytes() for path in source_files], before)
 
@@ -68,6 +70,6 @@ class MigrationTests(unittest.TestCase):
 
             self.assertEqual(db.execute("PRAGMA user_version").fetchone(), (1,))
             self.assertEqual(db.execute("SELECT * FROM activity_log").fetchall(), [(5, 10, "old value")])
-            self.assertIsNone(db.execute(
-                "SELECT name FROM sqlite_master WHERE name = 'app_state'"
-            ).fetchone())
+            self.assertIsNone(
+                db.execute("SELECT name FROM sqlite_master WHERE name = 'app_state'").fetchone()
+            )

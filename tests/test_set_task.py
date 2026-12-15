@@ -31,7 +31,12 @@ class SetTaskTests(unittest.TestCase):
         # Run each command in a fresh process outside the script directory
         result = subprocess.run(
             [sys.executable, str(self.project / "set_task.py"), *args],
-            cwd=self.root, capture_output=True, text=True, timeout=15, encoding=encoding,
+            cwd=self.root,
+            capture_output=True,
+            check=False,
+            text=True,
+            timeout=15,
+            encoding=encoding,
             env={**os.environ, "PYTHONIOENCODING": encoding} if encoding else None,
         )
         self.assertEqual(result.returncode, code, result.stderr)
@@ -87,13 +92,16 @@ class SetTaskTests(unittest.TestCase):
         self.run_task("--clear")
         self.assertIsNone(log.record(activity, 110))
         self.assertIsNone(log.record(activity, 113).task_context)
-        self.assertEqual(log.db.execute(
-            "SELECT app, title, start_time, end_time, task_context FROM activity_log ORDER BY id"
-        ).fetchall(), [
-            ("Editor", "tracker.py", 100, 106, "First task"),
-            ("Editor", "tracker.py", 106, 110, "Second task"),
-            ("Editor", "tracker.py", 110, None, None),
-        ])
+        self.assertEqual(
+            log.db.execute(
+                "SELECT app, title, start_time, end_time, task_context FROM activity_log ORDER BY id"
+            ).fetchall(),
+            [
+                ("Editor", "tracker.py", 100, 106, "First task"),
+                ("Editor", "tracker.py", 106, 110, "Second task"),
+                ("Editor", "tracker.py", 110, None, None),
+            ],
+        )
 
     def test_prelaunch_command_migrates_v1_copy_and_preserves_every_other_field(self):
         legacy = self.database.with_name("focuscoach.db")
@@ -122,13 +130,18 @@ class SetTaskTests(unittest.TestCase):
             columns = {row[1]: row[2] for row in db.execute("PRAGMA table_info(activity_log)")}
             self.assertNotIn("domain", columns)
             self.assertEqual(columns["task_context"], "TEXT")
-            self.assertEqual(db.execute(
-                "SELECT id, app, title, idle, start_time, end_time, last_seen, task_context "
-                "FROM activity_log ORDER BY id"
-            ).fetchall(), [
-                (17, "Editor", "Old note", 0, 10, 15, 14, None),
-                (18, "Editor", "Open note", 1, 20, None, 22, None),
-            ])
-            self.assertEqual(db.execute("PRAGMA index_info(idx_activity_log_start)").fetchone()[2], "start_time")
+            self.assertEqual(
+                db.execute(
+                    "SELECT id, app, title, idle, start_time, end_time, last_seen, task_context "
+                    "FROM activity_log ORDER BY id"
+                ).fetchall(),
+                [
+                    (17, "Editor", "Old note", 0, 10, 15, 14, None),
+                    (18, "Editor", "Open note", 1, 20, None, 22, None),
+                ],
+            )
+            self.assertEqual(
+                db.execute("PRAGMA index_info(idx_activity_log_start)").fetchone()[2], "start_time"
+            )
             self.assertEqual(get_current_task(db), "New task")
         self.assertEqual(legacy.read_bytes(), original)

@@ -1,6 +1,12 @@
 # Attune
 
-Attune is a Windows desktop App designed to improve Focus and Workflow that records the foreground app, window title, and idle status in a local SQLite database, For ML to decide if its a distracting activity, its neutral or its not. This project is complex and is still in the works, but the Final project will be worth it!
+Attune records the foreground app, window title and idle time on Windows.
+Set a task to get local suggestions of useful, neutral or distracting.
+The tracker works without a model. Reviews and optional retraining stay on this PC.
+
+- [Set a task](#set-your-current-task) and [start predictions](#suggest-activity-labels-locally).
+- [Correct a prediction](#correct-a-prediction) or [enable optional training](#automatic-retraining).
+- [Reproduce and compare models](EXPERIMENTS.md) or [connect a UI](RETRAINING.md#ui-integration).
 
 ## Setup
 
@@ -32,7 +38,8 @@ Run that command again to stop Attune. To run the tracker attached to the curren
 Attune writes `attune.db`, `attune.log`, and `attune.startup.log` next to the script. If background startup fails, check `attune.startup.log` for errors that occurred before normal logging started. Both the activity database and the logs may contain sensitive application names and window titles. Keep them private.
 
 ## Upgrading from FocusCoach
-cker is still running, launching Attune requests a graceful stop. Once the old tracker has exited, launch Attune again. Both versions share the Windows single-instance guard, so Attune only migrates the database after it starts as the sole tracker. On first start, if only `focuscoach.db` exists beside the scripts, Attune takes a SQLite backup into `attune.db` and leaves the original in place. If both exist, Attune uses the existing `attune.db` without merging or overwriting either file during migration. Previous logs remain in place. The exporter reads `attune.db` by default, or reads `focuscoach.db` if the new database has not been created yet. It does not migrate or modify either database. To select the old database explicitly, pass `--db focuscoach.db`.
+
+If the old tracker is still running, launching Attune requests a graceful stop. Once the old tracker has exited, launch Attune again. Both versions share the Windows single-instance guard, so Attune only migrates the database after it starts as the sole tracker. On first start, if only `focuscoach.db` exists beside the scripts, Attune takes a SQLite backup into `attune.db` and leaves the original in place. If both exist, Attune uses the existing `attune.db` without merging or overwriting either file during migration. Previous logs remain in place. The exporter reads `attune.db` by default, or reads `focuscoach.db` if the new database has not been created yet. It does not migrate or modify either database. To select the old database explicitly, pass `--db focuscoach.db`.
 
 If a large first backup exceeds the background launcher’s startup timeout, run `attune.py` directly to complete the migration, then stop it with Ctrl+C before using the launcher again.
 
@@ -236,13 +243,15 @@ There is no new encoder to download.
 1. In **Run Attune with predictions**, type `training on` to start sampling.
 2. Type `training auto on` if you want approved models to switch automatically.
 3. Type `samples` to see pending windows. Answer with `42 u`, `42 n`, `42 d`
-   or `42 skip`, using the displayed ID. About one in ten new predictions stays
-   hidden until you answer or skip. Type `training` for progress.
+   or `42 skip`, using the displayed ID. Attune samples 10% of new app/title/task combinations.
+   Repeats share one question until you answer or skip it. Type `training` for progress.
 
-The tracker checks weekly while plugged in and idle. Expect at least 400
-eligible reviews across multiple weeks before a comparison. A passing model
-still needs seven days and 100 additional scored blind answers before activation.
-Until then, exact-match corrections work immediately. Both settings start off.
+One explicit correction already personalizes an exact match. Learning across
+different windows requires at least **60 eligible reviews** over five or more
+days. A candidate must then pass a seven-day silent trial with at least **24
+fresh scored answers**. Repeated titles, overlapping tasks, skipped questions
+and class imbalance can increase the number needed. The tracker checks weekly
+while plugged in and idle. Training and activation both start off.
 
 Use `training rollback` to undo an activation or `training off` to return to
 the bundled classifier and stop collecting samples. See the [training guide](RETRAINING.md)
@@ -270,6 +279,3 @@ titles and task text. Keep the raw export local because it can contain personal 
 ```
 
 The Windows smoke tests check that a second process can use the launcher to request a graceful stop and import the optional media bindings if installed. For an interactive check, start Attune, switch between apps for at least three seconds each, and confirm the changes appear in `attune.log`. With the media bindings installed, leave a supported browser playing in the foreground past the two minute idle threshold, then pause playback and confirm the window is marked idle after the threshold and settle period.
-
-
-<!-- /coderabbit-ai-generated:v1 -->

@@ -16,10 +16,11 @@ from uuid import uuid4
 @unittest.skipUnless(sys.platform == "win32", "Requires Windows and the project dependencies")
 class WindowsSmokeTests(unittest.TestCase):
     def test_upgrade_stops_legacy_tracker_before_migrating(self):
+        import win32event
+
         import attune
         import run_attune
         import tracker
-        import win32event
 
         suffix = uuid4().hex  # Isolate test IPC names from a live tracker
         with (
@@ -48,8 +49,9 @@ class WindowsSmokeTests(unittest.TestCase):
                     with patch.object(run_attune.subprocess, "Popen") as spawn:
                         self.assertEqual(run_attune.main(), 0)
                         spawn.assert_not_called()
-                    self.assertEqual(win32event.WaitForSingleObject(legacy_event, 0),
-                                     win32event.WAIT_OBJECT_0)
+                    self.assertEqual(
+                        win32event.WaitForSingleObject(legacy_event, 0), win32event.WAIT_OBJECT_0
+                    )
                     self.assertEqual(attune.main(), 0)
                     self.assertFalse(attune.DB_PATH.exists())
                     writer.commit()
@@ -60,8 +62,10 @@ class WindowsSmokeTests(unittest.TestCase):
             with patch.object(attune, "stop_requested", return_value=True):
                 self.assertEqual(attune.main(), 0)
             with closing(sqlite3.connect(attune.DB_PATH)) as migrated:
-                self.assertEqual(migrated.execute("SELECT title FROM activity_log").fetchall(),
-                                 [("Final legacy activity",)])
+                self.assertEqual(
+                    migrated.execute("SELECT title FROM activity_log").fetchall(),
+                    [("Final legacy activity",)],
+                )
 
     def test_startup_waits_for_task_command_upgrade(self):
         import attune
@@ -85,21 +89,26 @@ class WindowsSmokeTests(unittest.TestCase):
                 startup_waiting = threading.Event()
                 original = set_task.migrate_database if legacy_backup else set_task.prepare_schema
 
-                def pause_upgrade(*args):
+                def pause_upgrade(
+                    *args,
+                    original=original,
+                    upgrade_paused=upgrade_paused,
+                    resume_upgrade=resume_upgrade,
+                ):
                     original(*args)
                     upgrade_paused.set()
                     if not resume_upgrade.wait(5):
                         raise AssertionError("Test did not release the upgrade")
 
                 @contextmanager
-                def startup_lock():
+                def startup_lock(startup_waiting=startup_waiting):
                     startup_waiting.set()
                     with database_lock.database_startup_lock():
                         yield
 
                 activity_log = attune.ActivityLog
 
-                def open_activity_log(db_path):
+                def open_activity_log(db_path, activity_log=activity_log):
                     log = activity_log(db_path)
                     self.assertEqual(get_current_task(log.db), "Test task")
                     return log
@@ -111,8 +120,11 @@ class WindowsSmokeTests(unittest.TestCase):
                     patch.object(tracker, "MUTEX_NAME", f"Attune_Test_Tracker_{suffix}"),
                     patch.object(tracker, "STOP_EVENT_NAME", f"Attune_Test_Stop_{suffix}"),
                     patch.object(set_task, "DB_PATH", path),
-                    patch.object(set_task, "migrate_database" if legacy_backup else "prepare_schema",
-                                 side_effect=pause_upgrade),
+                    patch.object(
+                        set_task,
+                        "migrate_database" if legacy_backup else "prepare_schema",
+                        side_effect=pause_upgrade,
+                    ),
                     patch.object(attune, "DB_PATH", path),
                     patch.object(attune, "database_startup_lock", startup_lock),
                     patch.object(attune, "setup_logging"),
@@ -150,13 +162,17 @@ class WindowsSmokeTests(unittest.TestCase):
             try:
                 child = subprocess.run(
                     [
-                        sys.executable, "-c",
+                        sys.executable,
+                        "-c",
                         "import sys, run_attune; "
                         "run_attune.STOP_EVENT_NAME = sys.argv[1]; "
                         "sys.exit(0 if run_attune.request_stop() else 1)",
                         event_name,
                     ],
-                    capture_output=True, text=True, timeout=10,
+                    capture_output=True,
+                    check=False,
+                    text=True,
+                    timeout=10,
                 )
                 self.assertEqual(child.returncode, 0, child.stderr)
                 self.assertTrue(tracker.stop_requested())
@@ -174,14 +190,19 @@ class WindowsSmokeTests(unittest.TestCase):
             error = real_get_last_error()  # Save the mutex result before launching the competing process
             child = subprocess.run(
                 [
-                    sys.executable, "-c",
+                    sys.executable,
+                    "-c",
                     "import sys, tracker; "
                     "tracker.MUTEX_NAME, tracker.STOP_EVENT_NAME = sys.argv[1:]; "
                     "try_result = tracker.another_copy_is_running(); "
                     "tracker.close_instance_handles(); sys.exit(0 if try_result else 1)",
-                    mutex_name, event_name,
+                    mutex_name,
+                    event_name,
                 ],
-                capture_output=True, text=True, timeout=10,
+                capture_output=True,
+                check=False,
+                text=True,
+                timeout=10,
             )
             self.assertEqual(child.returncode, 0, child.stderr)
             return error
@@ -189,7 +210,9 @@ class WindowsSmokeTests(unittest.TestCase):
         with (
             patch.object(tracker, "MUTEX_NAME", mutex_name),
             patch.object(tracker, "STOP_EVENT_NAME", event_name),
-            patch.object(tracker.win32api, "GetLastError", side_effect=request_stop_after_mutex_creation),
+            patch.object(
+                tracker.win32api, "GetLastError", side_effect=request_stop_after_mutex_creation
+            ),
         ):
             try:
                 self.assertFalse(tracker.another_copy_is_running())

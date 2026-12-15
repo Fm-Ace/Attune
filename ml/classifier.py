@@ -10,14 +10,19 @@ HEAD = Path(__file__).with_name("activity-v1.npy")
 # The last two training features are cosine similarity and a constant bias.
 SIMILARITY = -2
 USEFUL_CUTOFF = 0.1
-SYSTEM_APPS = {"systemsettings.exe", "taskmgr.exe", "securityhealthsystray.exe",
-               "shellexperiencehost.exe"}
+SYSTEM_APPS = {
+    "systemsettings.exe",
+    "taskmgr.exe",
+    "securityhealthsystray.exe",
+    "shellexperiencehost.exe",
+}
 NAVIGATION = re.compile(
     r"^(new tab|untitled|loading|sign in|home|this pc|downloads|desktop|blank page|"
     r"recycle bin|quick access|about:blank|recent files|choose an account|just a moment)\b"
     r"|account verification|password manager|^documents - file explorer$"
     r"|^(file explorer|open|save as|print preview|clipboard history|windows security|"
-    r"notification center|microsoft sign-in|enter your password|search)$", re.I
+    r"notification center|microsoft sign-in|enter your password|search)$",
+    re.IGNORECASE,
 )
 
 
@@ -25,7 +30,8 @@ def label(app, title, score, cutoff=0.55):
     """Baseline for benchmarks. The trained classifier shares its neutral rules."""
     if NAVIGATION.search(title.strip()):
         return "neutral"
-    if app.lower() in SYSTEM_APPS and score < cutoff + 0.04:
+    # The tracker strips .exe while older exports and benchmarks retain it.
+    if app.casefold().removesuffix(".exe") + ".exe" in SYSTEM_APPS and score < cutoff + 0.04:
         return "neutral"
     return "useful" if score >= cutoff else "distracting"
 
@@ -38,8 +44,12 @@ def load_encoder(folder, use_cls=False):
 
     torch.set_num_threads(1)
     tokenizer = AutoTokenizer.from_pretrained(folder, local_files_only=True)
-    model = AutoModel.from_pretrained(folder, local_files_only=True, use_safetensors=True,
-                                      add_pooling_layer=not (folder / "2_Dense").exists()).eval()
+    model = AutoModel.from_pretrained(
+        folder,
+        local_files_only=True,
+        use_safetensors=True,
+        add_pooling_layer=not (folder / "2_Dense").exists(),
+    ).eval()
 
     @lru_cache(maxsize=256)
     @torch.inference_mode()
@@ -56,11 +66,20 @@ def model_folder(model, revision, download=False):
     """Find a pinned Hugging Face model locally. Only setup and benchmarks download."""
     from huggingface_hub import snapshot_download
 
-    return snapshot_download(model, revision=revision, local_files_only=not download,
-                             max_workers=1, allow_patterns=[
-                                 "config.json", "model.safetensors", "tokenizer*.json",
-                                 "special_tokens_map.json", "vocab.txt", "2_Dense/model.safetensors",
-                             ])
+    return snapshot_download(
+        model,
+        revision=revision,
+        local_files_only=not download,
+        max_workers=1,
+        allow_patterns=[
+            "config.json",
+            "model.safetensors",
+            "tokenizer*.json",
+            "special_tokens_map.json",
+            "vocab.txt",
+            "2_Dense/model.safetensors",
+        ],
+    )
 
 
 def features(task, title):
@@ -68,7 +87,7 @@ def features(task, title):
     import numpy as np
 
     # The saved weights depend on this order and the 10x scale for shared features.
-    return np.r_[title, abs(task - title), 10 * task * title, task @ title, 1.]
+    return np.r_[title, abs(task - title), 10 * task * title, task @ title, 1.0]
 
 
 def decision(app, title, values, weights):
@@ -108,6 +127,7 @@ def load_classifier():
     # The idle trainer and shadow evaluator reuse this encoder and its cache.
     def audit():
         from ml.experiment import read
+
         return read("audit")
 
     predict.audit = audit
@@ -122,7 +142,7 @@ def load_similarity(model=MODEL, revision=REVISION, folder=None):
     from torch.nn.functional import cosine_similarity
 
     folder = Path(folder or model_folder(model, revision))
-    encode = load_encoder(folder, use_cls=model == "BAAI/bge-base-en-v1.5")
+    encode = load_encoder(folder, use_cls=model == MODEL)
     # Leaf uses a search prompt for the task and projects both vectors before comparison.
     weights = None
     if model == "MongoDB/mdbr-leaf-mt":
