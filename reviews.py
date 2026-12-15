@@ -16,15 +16,6 @@ class Reviews:
         self.uri = Path(path).resolve().as_uri() + "?mode=rw"
         with closing(self._connect()) as db, db:
             prepare(db)
-            db.execute("""
-                CREATE TABLE IF NOT EXISTS activity_reviews (
-                    id INTEGER PRIMARY KEY,
-                    activity_id INTEGER NOT NULL REFERENCES activity_predictions(activity_id),
-                    label TEXT NOT NULL CHECK(label IN ('useful','neutral','distracting')),
-                    reviewed_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-                )
-            """)
-            db.execute("CREATE INDEX IF NOT EXISTS reviews_by_activity ON activity_reviews(activity_id, id)")
 
     def _connect(self):
         db = sqlite3.connect(self.uri, uri=True)
@@ -36,8 +27,16 @@ class Reviews:
     _SELECT = """
         SELECT a.id, a.app, a.title, a.task_context, p.model_revision,
                p.label AS prediction, r.label AS review, r.reviewed_at,
-               COALESCE(r.label, p.label) AS label
+               d.margin, d.model_confidence, d.matched_activity_id,
+               COALESCE(d.personal_label, p.label) AS suggestion,
+               COALESCE(r.label, d.personal_label, p.label) AS label,
+               CASE WHEN r.id IS NOT NULL THEN 'review'
+                    WHEN d.personal_label IS NOT NULL THEN 'personal'
+                    ELSE 'model' END AS source,
+               CASE WHEN r.id IS NULL AND d.personal_label IS NULL
+                    THEN d.model_confidence END AS confidence
         FROM activity_predictions p JOIN activity_log a ON a.id = p.activity_id
+        LEFT JOIN prediction_details d ON d.activity_id = a.id
         LEFT JOIN activity_reviews r ON r.id = (
             SELECT MAX(id) FROM activity_reviews WHERE activity_id = p.activity_id
         )
@@ -62,14 +61,14 @@ class Reviews:
             return self._get(db, activity_id)
 
     def save(self, activity_id, label):
-        """Set a label, or pass 'confirm' to accept the original suggestion."""
+        """Set a label, or pass 'confirm' to accept the displayed suggestion."""
         if label not in (*LABELS, "confirm"):
             raise ValueError("Choose useful, neutral, distracting or confirm.")
         with closing(self._connect()) as db, db:
             db.execute("BEGIN IMMEDIATE")
             row = self._get(db, activity_id)
             if label == "confirm":
-                label = row["prediction"]
+                label = row["suggestion"]
             if row["review"] != label:
                 db.execute("INSERT INTO activity_reviews (activity_id, label) VALUES (?, ?)",
                            (activity_id, label))

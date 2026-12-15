@@ -5,18 +5,27 @@ import sys
 from pathlib import Path
 from threading import Thread
 
+from ml.predictions import confidence_text
 from reviews import LABELS, Reviews
 
 HELP = """Type a command and press Enter. Replace 42 with an activity ID.
   recent    List predictions       42       Show the task and window
   42 u      Useful                 42 n     Neutral
-  42 d      Distracting            42 ok    Confirm the model's label
-  42 undo   Undo the last review   help     Show commands"""
+  42 d      Distracting            42 ok    Confirm the suggestion
+  42 undo   Undo the last review   help     Show commands
+Reviews apply to future matches of the same app, title and task.
+Percentages estimate model accuracy on synthetic examples only."""
 
 
 def describe(row):
     """Show the effective label first and keep the original visible."""
-    status = f"reviewed, model: {row['prediction']}" if row["review"] else "model"
+    status = confidence_text(row["model_confidence"])
+    if row["source"] != "model":
+        status = f"model: {row['prediction']}, {status}"
+        if row["matched_activity_id"]:
+            status = f"personal: {row['suggestion']} from #{row['matched_activity_id']}, {status}"
+        if row["review"]:
+            status = f"reviewed, {status}"
     return f"#{row['id']} {row['label']} ({status}) [{row['app']}] {row['title']}"
 
 

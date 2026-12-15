@@ -71,11 +71,17 @@ def features(task, title):
     return np.r_[title, abs(task - title), 10 * task * title, task @ title, 1.]
 
 
-def classify(app, title, values, weights):
-    """Handle navigation first, then use the trained score for the other two labels."""
+def decision(app, title, values, weights):
+    """Return the label and signed distance from the decision threshold."""
     if label(app, title, values[SIMILARITY]) == "neutral":
-        return "neutral"
-    return "useful" if values @ weights >= USEFUL_CUTOFF else "distracting"
+        return "neutral", None
+    margin = float(values @ weights) - USEFUL_CUTOFF
+    return ("useful" if margin >= 0 else "distracting"), margin
+
+
+def classify(app, title, values, weights):
+    """Keep the label-only interface for offline benchmarks."""
+    return decision(app, title, values, weights)[0]
 
 
 def load_classifier():
@@ -91,9 +97,10 @@ def load_classifier():
         return vector / np.linalg.norm(vector)
 
     def predict(app, title, task):
-        """Return the suggested label and raw similarity stored in SQLite."""
+        """Keep semantic similarity separate from the classifier margin."""
         values = features(normalized(task), normalized(title))
-        return classify(app, title, values, weights), float(values[SIMILARITY])
+        suggestion, margin = decision(app, title, values, weights)
+        return suggestion, float(values[SIMILARITY]), margin
 
     return predict
 

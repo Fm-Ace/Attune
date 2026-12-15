@@ -1,9 +1,10 @@
+import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
 
 from activity_log import ActivityLog, Activity, SETTLE_SECONDS
-from ml.predictions import predict
+from ml.predictions import model_confidence, predict
 from review import command
 from reviews import Reviews
 from task_state import set_current_task
@@ -22,7 +23,7 @@ class ReviewTests(unittest.TestCase):
             activity = Activity("Chrome", "Guitar chords")
             self.log.record(activity, at)
             self.log.record(activity, at + SETTLE_SECONDS)
-            predict(self.log.db, self.log.row_id, lambda *_: ("useful", 0.7))
+            predict(self.log.db, self.log.row_id, lambda *_: ("useful", 0.7, 0.2))
 
     def test_correct_confirm_and_undo_across_connections(self):
         self.assertIn("Study geometry", command(self.reviews, "#2"))
@@ -45,3 +46,49 @@ class ReviewTests(unittest.TestCase):
             with self.subTest(line=line), self.assertRaises(ValueError):
                 command(self.reviews, line)
         self.assertTrue(all(row["review"] is None for row in self.reviews.recent()))
+
+    def repeat(self, task="Learn guitar", app="Chrome", title="Guitar chords"):
+        at = 120 + self.log.row_id * 10
+        with self.log.db:
+            set_current_task(self.log.db, task)
+        activity = Activity(app, title)
+        self.log.record(activity, at)
+        self.log.record(activity, at + SETTLE_SECONDS)
+        predict(self.log.db, self.log.row_id, lambda *_: ("useful", 0.7, 0.6))
+        return self.reviews.get(self.log.row_id)
+
+    def test_exact_match_only_and_latest_review_wins(self):
+        self.reviews.save(1, "distracting")
+        self.assertEqual(self.repeat(app="Edge")["source"], "model")
+        self.assertEqual(self.repeat(title="Chords")["source"], "model")
+        self.assertEqual(self.repeat(task="Study geometry")["source"], "model")
+        row = self.repeat()
+        self.assertEqual(row["label"], "distracting")
+        self.assertEqual(row["matched_activity_id"], 1)
+        self.assertEqual(row["prediction"], "useful")
+        self.assertIsNone(row["confidence"])
+        self.assertAlmostEqual(row["model_confidence"], 248 / 253)
+        self.assertIn("from #1", command(self.reviews, str(row["id"])))
+        self.assertEqual(self.reviews.save(row["id"], "confirm")["review"], "distracting")
+        self.reviews.save(row["id"], "neutral")
+        self.repeat(title="Another")
+        self.assertEqual(self.repeat()["label"], "neutral")
+        self.reviews.undo(row["id"])
+        self.reviews.undo(row["id"])
+        self.reviews.undo(1)
+        self.repeat(title="Another")
+        self.assertEqual(self.repeat()["source"], "model")
+        self.assertEqual(self.reviews.get(row["id"])["label"], "distracting")
+
+    def test_confidence_and_old_database(self):
+        for margin, expected in [(None, None), (0, 64/98), (-0.2, 150/162), (0.5, 248/253)]:
+            self.assertEqual(model_confidence(margin), expected)
+        self.assertEqual(self.reviews.get(1)["confidence"], 150/162)
+        self.assertIsNone(self.reviews.save(1, "neutral")["confidence"])
+        with sqlite3.connect(self.path) as db:
+            db.execute("DROP TABLE prediction_details")
+        db.close()
+        old = Reviews(self.path)
+        self.assertIsNone(old.get(2)["confidence"])
+        self.assertIn("unrated", command(old, "2"))
+        self.assertEqual(old.get(1)["label"], "neutral")

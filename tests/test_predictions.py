@@ -41,7 +41,7 @@ class PredictionTests(unittest.TestCase):
 
     def test_worker_uses_saved_task_and_skips_idle_and_missing_tasks(self):
         def classify(app, title, task):
-            return ("useful", 0.9) if "Python" in task else ("distracting", 0.5)
+            return ("useful", 0.9, 0.7) if "Python" in task else ("distracting", 0.5, -0.3)
 
         with patch("ml.predictions.load_classifier", return_value=classify):
             self.run_worker()

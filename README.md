@@ -81,7 +81,7 @@ Match the activity ID to its prediction, even after switching apps:
 
 ```text
 #42 [chrome.exe] Python web scraping tutorial
-#42 Prediction: useful
+#42 Prediction: useful (~98% benchmark confidence)
 ```
 
 Press Ctrl+C to stop. Remove the setting with `Remove-Item Env:ATTUNE_ML`.
@@ -99,13 +99,44 @@ Use your own activity ID in place of 42. Tracking continues while you type.
 | `recent` | List the last ten predictions with IDs and current labels |
 | `42` | Check the window, saved task and original prediction |
 | `42 u`, `42 n`, `42 d` | Mark useful, neutral or distracting |
-| `42 ok` | Accept the original prediction |
+| `42 ok` | Confirm the suggestion shown when #42 was predicted, including a personal suggestion |
 | `42 undo` | Undo the last review for this ID |
 | `help` | Show the shortcuts |
 
 With the tracker stopped or in the background, run `python review.py recent`
 or `python review.py 42 d` from the project folder. Reviews stay in the local
-database. They apply to one activity and don't retrain the model.
+database. The latest explicit review wins on future exact matches of app,
+title and task. Changing the task leaves other contexts alone. Undo the
+review on its original ID to stop using it or restore a previous preference.
+Past predictions stay as recorded. A prediction alone never creates a preference.
+
+For example, after `42 d`, the next visit to the same tutorial might show
+
+```text
+#57 Prediction: distracting (personal, from #42) | model: useful (~98% benchmark confidence)
+```
+
+The percentage belongs to BGE's original guess. There is no percentage for a
+personal decision, a neutral rule or an older prediction without a saved score.
+Personalization works immediately without changing the model weights.
+
+### How reliable are the scores?
+
+The percentage estimates how often the classifier was correct on synthetic
+windows at a similar distance from its decision threshold. Each of seven
+groups was scored using weights fitted without that group's tasks or titles.
+Run `python -m ml.calibrate` offline after model setup to reproduce the counts.
+
+| Absolute margin | Terminal estimate | Cross-validation | Separate audit |
+| --- | ---: | ---: | ---: |
+| Under 0.2 | ~65% | 64/98 | 9/11 |
+| 0.2 to under 0.5 | ~93% | 150/162 | 18/22 |
+| 0.5 or higher | ~98% | 248/253 | 46/46 |
+
+These are rough group averages. The lower two bands both scored about 82%
+on the small audit sample. Check ambiguous suggestions yourself. Accuracy
+on your own sessions is unknown. Recheck these bands when changing weights
+or the decision threshold.
 
 ### Connect a Python UI
 
@@ -122,10 +153,16 @@ updated = reviews.save(42, "useful")  # Or "neutral", "distracting", "confirm"
 restored = reviews.undo(42)
 ```
 
-Render each dictionary by `id`. Display `label` as the current value,
-`prediction` as the original and `review` as the user's choice (None until
-reviewed). Replace the selected row with the result of save or undo. Show
+Render each dictionary by `id`. Replace the selected row with the result of save or undo. Show
 ValueError messages inline and allow retry on sqlite3.Error.
+
+| Field | UI use |
+| --- | --- |
+| `label`, `source` | Current label and its source (`model`, `personal` or `review`) |
+| `confidence` | Fraction from 0 to 1 for the current model label. Hide when None |
+| `suggestion`, `matched_activity_id` | Original suggestion and the activity it borrowed from, if any |
+| `prediction`, `model_confidence`, `margin` | Underlying model label, estimated accuracy and signed classifier score relative to the threshold |
+| `review`, `reviewed_at` | Explicit choice and UTC time, both None until reviewed |
 
 To inspect original predictions in a SQLite viewer, run:
 
@@ -170,10 +207,8 @@ model test using a temporary activity database.
 
 1. **Sample unreviewed activities.** Ask for confirmations as well as corrections
    on a random sample so accuracy estimates include correct predictions.
-2. **Measure confidence.** Save the classifier's raw score for future rows.
-   Use reviewed examples from separate days to map scores to observed accuracy.
-   Check whether labels shown as 80% confident are right about 8 times in 10.
-   Until there is enough data, show "unrated" for new or rule-based labels.
+2. **Validate confidence locally.** Compare benchmark estimates with observed
+   accuracy on randomly reviewed windows across separate days.
 3. **Improve the classifier.** Train on earlier reviewed sessions. Reserve later
    sessions and unfamiliar tasks for evaluation. Track useful work flagged by
    mistake, distractions missed and neutral errors separately. Compare against
