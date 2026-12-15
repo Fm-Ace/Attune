@@ -7,6 +7,9 @@ from pathlib import Path
 MODEL = "BAAI/bge-base-en-v1.5"
 REVISION = "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a"
 HEAD = Path(__file__).with_name("activity-v1.npy")
+# The last two training features are cosine similarity and a constant bias.
+SIMILARITY = -2
+USEFUL_CUTOFF = 0.1
 SYSTEM_APPS = {"systemsettings.exe", "taskmgr.exe", "securityhealthsystray.exe",
                "shellexperiencehost.exe"}
 NAVIGATION = re.compile(
@@ -19,7 +22,7 @@ NAVIGATION = re.compile(
 
 
 def label(app, title, score, cutoff=0.55):
-    """A window can be useful even if it's part of Windows itself."""
+    """Baseline for benchmarks. The trained classifier shares its neutral rules."""
     if NAVIGATION.search(title.strip()):
         return "neutral"
     if app.lower() in SYSTEM_APPS and score < cutoff + 0.04:
@@ -29,8 +32,9 @@ def label(app, title, score, cutoff=0.55):
 
 def load_encoder(folder, use_cls=False):
     """Load once, then reuse recent titles and tasks while Attune is running."""
-    import torch
-    from transformers import AutoModel, AutoTokenizer
+    # Import ML libraries here so the tracker can run without them installed.
+    import torch  # Runs the encoder on one CPU thread.
+    from transformers import AutoModel, AutoTokenizer  # Text to tokens, then tokens to vectors.
 
     torch.set_num_threads(1)
     tokenizer = AutoTokenizer.from_pretrained(folder, local_files_only=True)
@@ -40,6 +44,7 @@ def load_encoder(folder, use_cls=False):
     @lru_cache(maxsize=256)
     @torch.inference_mode()
     def encode(text):
+        """BGE uses the first token. The other encoders average all tokens."""
         tokens = tokenizer(text, return_tensors="pt", truncation=True, max_length=128)
         hidden = model(**tokens).last_hidden_state
         return hidden[0, 0] if use_cls else hidden.mean(1)[0]
@@ -48,6 +53,7 @@ def load_encoder(folder, use_cls=False):
 
 
 def model_folder(model, revision, download=False):
+    """Find a pinned Hugging Face model locally. Only setup and benchmarks download."""
     from huggingface_hub import snapshot_download
 
     return snapshot_download(model, revision=revision, local_files_only=not download,
@@ -58,37 +64,43 @@ def model_folder(model, revision, download=False):
 
 
 def features(task, title):
-    """Keep the title and compare it with the task one dimension at a time."""
+    """Build the same NumPy input for training and live predictions."""
     import numpy as np
 
+    # The saved weights depend on this order and the 10x scale for shared features.
     return np.r_[title, abs(task - title), 10 * task * title, task @ title, 1.]
 
 
 def classify(app, title, values, weights):
-    if label(app, title, values[-2]) == "neutral":
+    """Handle navigation first, then use the trained score for the other two labels."""
+    if label(app, title, values[SIMILARITY]) == "neutral":
         return "neutral"
-    return "useful" if values @ weights >= 0.1 else "distracting"
+    return "useful" if values @ weights >= USEFUL_CUTOFF else "distracting"
 
 
 def load_classifier():
+    """Load BGE and the small set of weights trained for Attune once per worker."""
     import numpy as np
 
     encode = load_encoder(Path(model_folder(MODEL, REVISION)), use_cls=True)
     weights = np.load(HEAD, allow_pickle=False)
 
     def normalized(text):
+        """Give each vector unit length so its dot product measures similarity."""
         vector = encode(text).numpy()
         return vector / np.linalg.norm(vector)
 
     def predict(app, title, task):
+        """Return the suggested label and raw similarity stored in SQLite."""
         values = features(normalized(task), normalized(title))
-        return classify(app, title, values, weights), float(values[-2])
+        return classify(app, title, values, weights), float(values[SIMILARITY])
 
     return predict
 
 
 def load_similarity(model=MODEL, revision=REVISION, folder=None):
-    from safetensors.torch import load_file
+    """Build the similarity-only scorer used by ml.compare."""
+    from safetensors.torch import load_file  # Reads Leaf's optional projection weights.
     from torch.nn.functional import cosine_similarity
 
     folder = Path(folder or model_folder(model, revision))

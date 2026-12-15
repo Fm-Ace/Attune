@@ -17,6 +17,7 @@ COLUMNS = ("id", "app", "title", "task_context", "idle", "start_time", "end_time
 
 
 def decode_text(value):
+    """Keep broken text detectable instead of silently replacing characters."""
     try:
         return value.decode("utf-8")
     except UnicodeDecodeError:
@@ -24,6 +25,7 @@ def decode_text(value):
 
 
 def column_affinity(declared_type):
+    """Apply SQLite's type rules when checking older databases."""
     declared_type = declared_type.upper()
     if "INT" in declared_type:
         return "INTEGER"
@@ -37,6 +39,7 @@ def column_affinity(declared_type):
 
 
 def valid_record(row):
+    """Check the text, idle flag and time span before exporting a row."""
     row_id, app, title, task_context, idle, start, end = row
     if not isinstance(row_id, int) or not all(isinstance(value, str) for value in (app, title)):
         return False
@@ -50,6 +53,7 @@ def valid_record(row):
 
 
 def export_data(database, output):
+    """Replace the CSV only after all completed rows have been processed."""
     database = Path(database).resolve(strict=True)
     output = Path(output)
     output_resolved = output.resolve()

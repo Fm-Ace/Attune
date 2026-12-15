@@ -73,6 +73,17 @@ $env:ATTUNE_ML = "1"
 .\.venv\Scripts\python.exe attune.py
 ```
 
+In VS Code, **Terminal → Run Task → Run Attune with predictions** starts
+the foreground tracker using the project's `.venv`. Stop any background
+tracker first. Code Runner's **Run Code** toggle hides terminal output.
+
+Match the activity ID to its prediction, even after switching apps:
+
+```text
+#42 [chrome.exe] Python web scraping tutorial
+#42 Prediction: useful
+```
+
 Press Ctrl+C to stop. Remove the setting with `Remove-Item Env:ATTUNE_ML`.
 The background worker compares each new window title with the task saved for that
 row. It skips idle activity, empty titles and missing tasks. Once set up, predictions
@@ -116,6 +127,22 @@ model selection, not an independent estimate of accuracy on personal data.
 
 Set `$env:ATTUNE_TEST_MODEL = "1"` before running the suite to include the offline
 model test using a temporary activity database.
+
+## Next steps for predictions
+
+1. **Review and correct by activity ID.** Show the saved task and window locally.
+   Allow confirm, change and undo. Store decisions separately with their time
+   and model version so the original suggestion stays available for comparison.
+   Include a random sample of uncorrected rows to avoid measuring only mistakes.
+2. **Measure confidence.** Save the classifier's raw score for future rows.
+   Use reviewed examples from separate days to map scores to observed accuracy.
+   Check whether labels shown as 80% confident are right about 8 times in 10.
+   Until there is enough data, show "unrated" for new or rule-based labels.
+3. **Improve the classifier.** Train on earlier reviewed sessions. Reserve later
+   sessions and unfamiliar tasks for evaluation. Track useful work flagged by
+   mistake, distractions missed and neutral errors separately. Compare against
+   the current version before switching. Keep CPU under 5% at five-second
+   intervals and peak RAM under 1 GB. Keep the prior weights for rollback.
 
 ## Inspect your activity data
 

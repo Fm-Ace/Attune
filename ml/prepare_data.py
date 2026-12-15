@@ -14,6 +14,7 @@ COLUMNS = {"id", "app", "title", "task_context", "idle", "start_time", "end_time
 
 
 def record_id(value: str) -> int | None:
+    """Accept positive IDs written with ordinary decimal digits."""
     if not value.isascii() or not value.isdecimal():
         return None
     try:
@@ -24,6 +25,7 @@ def record_id(value: str) -> int | None:
 
 
 def valid_duration(row: dict[str, str]) -> float | None:
+    """Return seconds only when the duration agrees with both timestamps."""
     values = [row[field] for field in ("start_time", "end_time", "duration_seconds")]
     if any("_" in value for value in values):  # Reject Python digit separators in exported numbers
         return None
@@ -43,6 +45,7 @@ def valid_duration(row: dict[str, str]) -> float | None:
 
 
 def inspect_data(source: Path) -> None:
+    """Summarize activity quality without printing titles or task descriptions."""
     total = duplicates = malformed = 0
     missing = dict.fromkeys(("app", "title", "task_context"), 0)
     idle = Counter()

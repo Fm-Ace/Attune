@@ -6,7 +6,7 @@ import time
 from collections import Counter
 from pathlib import Path
 
-import psutil
+import psutil  # Measure the Python process's peak memory on Windows.
 
 from ml.classifier import MODEL, REVISION, label, load_similarity, model_folder
 
@@ -21,6 +21,7 @@ MODELS = {
 
 
 def load_reranker(folder):
+    """Score a task and title together using a local MS MARCO model."""
     import torch
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
@@ -40,12 +41,14 @@ def load_reranker(folder):
 
 
 def examples(filename, similarity):
+    """Score each example once so different cutoffs can reuse the result."""
     with Path(__file__).with_name(filename).open(encoding="utf-8-sig") as file:
         for row in csv.DictReader(file):
             yield row, similarity(row["task"], row["title"])
 
 
 def correct(cases, cutoff):
+    """Count how many labels match the CSV at this cutoff."""
     return sum(label(row["app"], row["title"], score, cutoff) == row["expected"]
                for row, score in cases)
 

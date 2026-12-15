@@ -69,6 +69,24 @@ def read_activity(media: MediaPlaybackMonitor) -> Activity | None:
         return None
 
 
+def show_activity(activity, row_id, predictions):
+    """Print the ID before queuing work so a delayed result is easy to match."""
+    logger.info("%s", activity)
+    if not predictions:
+        print(activity)
+        return
+
+    print(f"#{row_id} {activity}")
+    if activity.idle:
+        return
+    if not activity.task_context:
+        print(f"#{row_id} No prediction (no task set).")
+    elif not activity.title.strip():
+        print(f"#{row_id} No prediction (empty window title).")
+    else:
+        predictions.submit(row_id)
+
+
 def main() -> int:
     """Start Attune; launching it again requests a graceful stop."""
     # Some Windows terminals use an encoding that cannot print every page title.
@@ -114,6 +132,7 @@ def main() -> int:
         media.start()
         media_started = True
         if os.environ.get("ATTUNE_ML") == "1":
+            print("Loading the local activity classifier...")
             predictions = Predictions(DB_PATH)
             predictions.start()
         print("Attune is running.")
@@ -131,18 +150,11 @@ def main() -> int:
             # Check twice per second; ActivityLog filters out very short app switches.
             started = log.record(read_activity(media))
             if started:
-                if predictions and started.task_context and not started.idle:
-                    predictions.submit(log.row_id)
-                print(started)
-                logger.info("%s", started)
+                show_activity(started, log.row_id, predictions)
             time.sleep(CHECK_INTERVAL)
 
-        print("\nAttune stopped.")
-        logger.info("Attune stopped.")
-
     except KeyboardInterrupt:
-        print("\nAttune stopped.")
-        logger.info("Attune stopped.")
+        pass  # Finish pending predictions before announcing shutdown.
 
     finally:
         # Close the database, background thread, and named Windows handles.
@@ -153,6 +165,8 @@ def main() -> int:
             predictions.close()
         close_instance_handles()
 
+    print("\nAttune stopped.")
+    logger.info("Attune stopped.")
     return 0
 
 

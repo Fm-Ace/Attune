@@ -5,15 +5,17 @@ from collections import Counter
 
 import numpy as np
 
-from ml.classifier import HEAD, MODEL, REVISION, classify, features, label, load_encoder, model_folder
+from ml.classifier import HEAD, MODEL, REVISION, SIMILARITY, classify, features, label, load_encoder, model_folder
 
 
 def read(name):
+    """Read a labeled CSV from the same directory as this script."""
     with Path(__file__).with_name(name + ".csv").open(encoding="utf-8-sig") as file:
         return list(csv.DictReader(file))
 
 
 def embeddings(rows):
+    """Encode each distinct title and task once across all evaluation rounds."""
     encode = load_encoder(Path(model_folder(MODEL, REVISION)), use_cls=True)
     vectors = {}
     for row in rows:
@@ -26,17 +28,20 @@ def embeddings(rows):
 
 
 def fit(rows, vectors):
+    """Fit ridge regression with NumPy. Neutral windows are handled by rules."""
     x = np.stack([features(vectors[r["task"]], vectors[r["title"]]) for r in rows])
     y = np.array([1 if r["expected"] == "useful" else -1 for r in rows])
     return x.T @ np.linalg.solve(x @ x.T + 3 * np.eye(len(x)), y)
 
 
 def evaluate(rows, vectors, weights):
+    """Count expected and predicted label pairs for the baseline or trained model."""
     counts = Counter()
     for r in rows:
         x = features(vectors[r["task"]], vectors[r["title"]])
-        guess = label(r["app"], r["title"], x[-2])
-        if weights is not None:
+        if weights is None:
+            guess = label(r["app"], r["title"], x[SIMILARITY])
+        else:
             guess = classify(r["app"], r["title"], x, weights)
         counts[r["expected"], guess] += 1
     return counts
@@ -51,6 +56,7 @@ if __name__ == "__main__":
         assert not {r[key] for r in test} & {r[key] for r in train}
     vectors = embeddings(train + test + [r for name in groups for r in read(name)])
     total = Counter()
+    # Exclude repeated tasks and titles so training can't reuse a test example.
     for name in groups:
         rows = read(name)
         tasks = {r["task"] for r in rows}
