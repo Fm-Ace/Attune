@@ -6,7 +6,7 @@ from contextlib import closing
 from queue import Queue
 from threading import Event, Thread
 
-from ml.classifier import REVISION, label, load_similarity
+from ml.classifier import HEAD, REVISION, load_classifier
 
 logger = logging.getLogger(__name__)
 
@@ -22,7 +22,7 @@ def prepare(db):
     """)
 
 
-def predict(db, row_id, similarity):
+def predict(db, row_id, classifier):
     # The current task may have changed while the model was loading.
     row = db.execute("""
         SELECT app, title, task_context FROM activity_log
@@ -32,12 +32,12 @@ def predict(db, row_id, similarity):
         return
 
     app, title, task = row
-    score = similarity(task, title)
+    suggestion, score = classifier(app, title, task)
     with db:
         db.execute("""
             INSERT INTO activity_predictions (activity_id, label, similarity, model_revision)
             VALUES (?, ?, ?, ?) ON CONFLICT(activity_id) DO NOTHING
-        """, (row_id, label(app, title, score), score, REVISION))
+        """, (row_id, suggestion, score, f"{REVISION}/{HEAD.stem}"))
 
 
 class Predictions:
@@ -62,13 +62,13 @@ class Predictions:
 
     def _run(self):
         try:
-            similarity = load_similarity()
+            classifier = load_classifier()
             with closing(sqlite3.connect(self.path)) as db:
                 db.execute("PRAGMA foreign_keys = ON")
                 prepare(db)
                 while (row_id := self.rows.get()) is not None:
                     try:
-                        predict(db, row_id, similarity)
+                        predict(db, row_id, classifier)
                     except sqlite3.Error:
                         logger.exception("Could not save an activity prediction.")
         except Exception:

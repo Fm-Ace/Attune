@@ -1,0 +1,126 @@
+task,app,title,expected
+Set up a home NAS,chrome.exe,TrueNAS - Create storage pool,useful
+Set up a home NAS,chrome.exe,SMB share permissions - Synology Knowledge Center,useful
+Set up a home NAS,chrome.exe,Inside a $100000 home server room - YouTube,distracting
+Set up a home NAS,Code.exe,WeatherCard.tsx - forecast-client,distracting
+Set up a home NAS,explorer.exe,Quick access,neutral
+Write about the fall of Rome,WINWORD.EXE,Western empire essay draft.docx,useful
+Write about the fall of Rome,chrome.exe,476 CE - The Metropolitan Museum of Art,useful
+Write about the fall of Rome,chrome.exe,Rome Total War mod rankings,distracting
+Write about the fall of Rome,EXCEL.EXE,Warehouse stock discrepancies.xlsx,distracting
+Write about the fall of Rome,chrome.exe,Sign in - Microsoft,neutral
+Learn to knit socks,firefox.exe,Heel turn for beginners - YouTube,useful
+Learn to knit socks,chrome.exe,Sock pattern - Ravelry,useful
+Learn to knit socks,chrome.exe,Knitting drama thread - Reddit,distracting
+Learn to knit socks,Anki.exe,Korean 1000 words - Anki,distracting
+Learn to knit socks,chrome.exe,New Tab,neutral
+Refactor payment checkout tests,Code.exe,checkout.spec.ts - storefront,useful
+Refactor payment checkout tests,chrome.exe,Mocking payment provider responses - Playwright,useful
+Refactor payment checkout tests,chrome.exe,Best checkout animations - Dribbble,distracting
+Refactor payment checkout tests,obs64.exe,OBS Studio - Audio Input Capture,distracting
+Refactor payment checkout tests,explorer.exe,Open,neutral
+Price a used car,EXCEL.EXE,Used Corolla comparisons.xlsx,useful
+Price a used car,chrome.exe,2019 Toyota Corolla trade in value - Kelley Blue Book,useful
+Price a used car,chrome.exe,Corolla drifting compilation - YouTube,distracting
+Price a used car,WINWORD.EXE,Research funding application.docx,distracting
+Price a used car,explorer.exe,This PC,neutral
+Plan a vegetarian meal prep week,Notion.exe,Weekly lunch plan,useful
+Plan a vegetarian meal prep week,chrome.exe,Batch cooking lentils and beans - BBC Good Food,useful
+Plan a vegetarian meal prep week,chrome.exe,Vegan vs carnivore debate live,distracting
+Plan a vegetarian meal prep week,msedge.exe,Road signs practice questions,distracting
+Plan a vegetarian meal prep week,SecHealthUI.exe,Windows Security,neutral
+Learn probability distributions,AcroRd32.exe,Binomial and Poisson exercises.pdf,useful
+Learn probability distributions,chrome.exe,Expected value of a random variable - Khan Academy,useful
+Learn probability distributions,chrome.exe,Winning the lottery using probability - Shorts,distracting
+Learn probability distributions,Code.exe,newsletter.html - campaign,distracting
+Learn probability distributions,explorer.exe,Downloads,neutral
+Build a weather app,Code.exe,WeatherCard.tsx - forecast-client,useful
+Build a weather app,chrome.exe,OpenWeather API documentation,useful
+Build a weather app,chrome.exe,Storm chasers extreme footage - YouTube,distracting
+Build a weather app,EXCEL.EXE,Solar costs and monthly savings.xlsx,distracting
+Build a weather app,Taskmgr.exe,Task Manager,neutral
+Reconcile inventory counts,EXCEL.EXE,Warehouse stock discrepancies.xlsx,useful
+Reconcile inventory counts,chrome.exe,Physical inventory report - Shopify,useful
+Reconcile inventory counts,chrome.exe,Warehouse clearance sale - Amazon,distracting
+Reconcile inventory counts,chrome.exe,Rook endgame drills - Lichess,distracting
+Reconcile inventory counts,explorer.exe,Print preview,neutral
+Study Korean vocabulary,Anki.exe,Korean 1000 words - Anki,useful
+Study Korean vocabulary,chrome.exe,Naver Korean-English Dictionary,useful
+Study Korean vocabulary,chrome.exe,Korean drama best moments - Netflix,distracting
+Study Korean vocabulary,SubtitleEdit.exe,lecture_en.srt - Subtitle Edit,distracting
+Study Korean vocabulary,chrome.exe,Microsoft sign-in,neutral
+Fix microphone detection in OBS,obs64.exe,OBS Studio - Audio Input Capture,useful
+Fix microphone detection in OBS,chrome.exe,Windows microphone permissions - Microsoft Support,useful
+Fix microphone detection in OBS,chrome.exe,Top streamers OBS setups tier list,distracting
+Fix microphone detection in OBS,idea64.exe,OrderService.java - IntelliJ IDEA,distracting
+Fix microphone detection in OBS,explorer.exe,Clipboard history,neutral
+Draft a grant proposal,WINWORD.EXE,Research funding application.docx,useful
+Draft a grant proposal,chrome.exe,Grant submission guidelines - Foundation portal,useful
+Draft a grant proposal,chrome.exe,Grant winner interviews - red carpet photos,distracting
+Draft a grant proposal,Teams.exe,Fundraising committee - donor invitations,distracting
+Draft a grant proposal,explorer.exe,Save As,neutral
+Prepare for a driving theory test,msedge.exe,Road signs practice questions,useful
+Prepare for a driving theory test,chrome.exe,Stopping distances - Highway Code,useful
+Prepare for a driving theory test,chrome.exe,Worst driving test fails,distracting
+Prepare for a driving theory test,chrome.exe,Forwarding and POP IMAP - Gmail,distracting
+Prepare for a driving theory test,explorer.exe,File Explorer,neutral
+Design a newsletter in HTML,Code.exe,newsletter.html - campaign,useful
+Design a newsletter in HTML,chrome.exe,Email client CSS support - Can I email,useful
+Design a newsletter in HTML,chrome.exe,Top newsletters by subscriber revenue,distracting
+Design a newsletter in HTML,MuseScore.exe,Bass groove exercises.mscz,distracting
+Design a newsletter in HTML,explorer.exe,Recent files,neutral
+Calculate solar panel payback,EXCEL.EXE,Solar costs and monthly savings.xlsx,useful
+Calculate solar panel payback,chrome.exe,Residential electricity rates - Utility portal,useful
+Calculate solar panel payback,chrome.exe,Solar eclipse timelapse - YouTube,distracting
+Calculate solar panel payback,rstudio.exe,survey_cleaning.R - RStudio,distracting
+Calculate solar panel payback,SystemSettings.exe,Network and internet,neutral
+Practice chess endgames,chrome.exe,Rook endgame drills - Lichess,useful
+Practice chess endgames,chrome.exe,King and pawn opposition - Chessable,useful
+Practice chess endgames,chrome.exe,Chess streamer reacts to cheating allegations,distracting
+Practice chess endgames,firefox.exe,Office chair lumbar support comparison,distracting
+Practice chess endgames,explorer.exe,Desktop,neutral
+Edit subtitles for a lecture,SubtitleEdit.exe,lecture_en.srt - Subtitle Edit,useful
+Edit subtitles for a lecture,chrome.exe,Sync captions to audio - Help Center,useful
+Edit subtitles for a lecture,chrome.exe,Bad subtitles compilation,distracting
+Edit subtitles for a lecture,Scrivener.exe,Detective draft - Chapter 4,distracting
+Edit subtitles for a lecture,SystemSettings.exe,Volume mixer,neutral
+Debug a Java crash,idea64.exe,OrderService.java - IntelliJ IDEA,useful
+Debug a Java crash,chrome.exe,NullPointerException stack trace - Stack Overflow,useful
+Debug a Java crash,chrome.exe,Java developer compensation - Glassdoor,distracting
+Debug a Java crash,chrome.exe,Replacing a worn faucet washer - YouTube,distracting
+Debug a Java crash,chrome.exe,About:blank,neutral
+Plan a museum fundraiser,Teams.exe,Fundraising committee - donor invitations,useful
+Plan a museum fundraiser,chrome.exe,Nonprofit event venue quotes - Gmail,useful
+Plan a museum fundraiser,chrome.exe,Museum heist gameplay walkthrough,distracting
+Plan a museum fundraiser,chrome.exe,TrueNAS - Create storage pool,distracting
+Plan a museum fundraiser,chrome.exe,Loading...,neutral
+Configure email forwarding,chrome.exe,Forwarding and POP IMAP - Gmail,useful
+Configure email forwarding,chrome.exe,Set up automatic forwarding - Google Help,useful
+Configure email forwarding,chrome.exe,Funniest forwarded email chains,distracting
+Configure email forwarding,WINWORD.EXE,Western empire essay draft.docx,distracting
+Configure email forwarding,chrome.exe,Choose an account,neutral
+Learn bass guitar,MuseScore.exe,Bass groove exercises.mscz,useful
+Learn bass guitar,chrome.exe,Playing slap bass for beginners - YouTube,useful
+Learn bass guitar,chrome.exe,Bass fishing tournament highlights,distracting
+Learn bass guitar,firefox.exe,Heel turn for beginners - YouTube,distracting
+Learn bass guitar,explorer.exe,Search,neutral
+Analyze a survey in R,rstudio.exe,survey_cleaning.R - RStudio,useful
+Analyze a survey in R,chrome.exe,Weighted survey responses - tidyverse docs,useful
+Analyze a survey in R,chrome.exe,Paid survey side hustles - Reddit,distracting
+Analyze a survey in R,Code.exe,checkout.spec.ts - storefront,distracting
+Analyze a survey in R,explorer.exe,Untitled - Notepad,neutral
+Choose an ergonomic chair,firefox.exe,Office chair lumbar support comparison,useful
+Choose an ergonomic chair,chrome.exe,Seat depth adjustment guide - Steelcase,useful
+Choose an ergonomic chair,chrome.exe,Gaming chair destruction challenge,distracting
+Choose an ergonomic chair,EXCEL.EXE,Used Corolla comparisons.xlsx,distracting
+Choose an ergonomic chair,explorer.exe,Notification Center,neutral
+Write a mystery novel,Scrivener.exe,Detective draft - Chapter 4,useful
+Write a mystery novel,chrome.exe,How to structure a whodunit - Writing Excuses,useful
+Write a mystery novel,chrome.exe,Unsolved mysteries marathon - Netflix,distracting
+Write a mystery novel,Notion.exe,Weekly lunch plan,distracting
+Write a mystery novel,explorer.exe,Recycle Bin,neutral
+Fix a leaking tap,chrome.exe,Replacing a worn faucet washer - YouTube,useful
+Fix a leaking tap,chrome.exe,Plumbing parts - ceramic cartridge sizes,useful
+Fix a leaking tap,chrome.exe,Plumber prank compilation,distracting
+Fix a leaking tap,AcroRd32.exe,Binomial and Poisson exercises.pdf,distracting
+Fix a leaking tap,chrome.exe,Just a moment...,neutral

@@ -40,8 +40,10 @@ class PredictionTests(unittest.TestCase):
         self.assertEqual(rows, [(first, "useful"), (second, "distracting")])
 
     def test_worker_uses_saved_task_and_skips_idle_and_missing_tasks(self):
-        with patch("ml.predictions.load_similarity", return_value=lambda task, title:
-                   0.9 if "Python" in task else 0.5):
+        def classify(app, title, task):
+            return ("useful", 0.9) if "Python" in task else ("distracting", 0.5)
+
+        with patch("ml.predictions.load_classifier", return_value=classify):
             self.run_worker()
 
     @unittest.skipUnless(os.environ.get("ATTUNE_TEST_MODEL") == "1", "Needs local BGE weights")

@@ -2,9 +2,11 @@
 
 import re
 from functools import lru_cache
+from pathlib import Path
 
 MODEL = "BAAI/bge-base-en-v1.5"
 REVISION = "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a"
+HEAD = Path(__file__).with_name("activity-v1.npy")
 SYSTEM_APPS = {"systemsettings.exe", "taskmgr.exe", "securityhealthsystray.exe",
                "shellexperiencehost.exe"}
 NAVIGATION = re.compile(
@@ -55,8 +57,37 @@ def model_folder(model, revision, download=False):
                              ])
 
 
+def features(task, title):
+    """Keep the title and compare it with the task one dimension at a time."""
+    import numpy as np
+
+    return np.r_[title, abs(task - title), 10 * task * title, task @ title, 1.]
+
+
+def classify(app, title, values, weights):
+    if label(app, title, values[-2]) == "neutral":
+        return "neutral"
+    return "useful" if values @ weights >= 0.1 else "distracting"
+
+
+def load_classifier():
+    import numpy as np
+
+    encode = load_encoder(Path(model_folder(MODEL, REVISION)), use_cls=True)
+    weights = np.load(HEAD, allow_pickle=False)
+
+    def normalized(text):
+        vector = encode(text).numpy()
+        return vector / np.linalg.norm(vector)
+
+    def predict(app, title, task):
+        values = features(normalized(task), normalized(title))
+        return classify(app, title, values, weights), float(values[-2])
+
+    return predict
+
+
 def load_similarity(model=MODEL, revision=REVISION, folder=None):
-    from pathlib import Path
     from safetensors.torch import load_file
     from torch.nn.functional import cosine_similarity
 

@@ -1,0 +1,101 @@
+task,app,title,expected
+Learn CPR for lifeguard course,chrome.exe,Rescue breaths and chest compressions - Red Cross,useful
+Learn CPR for lifeguard course,chrome.exe,Pool rescue demonstration - YouTube,useful
+Learn CPR for lifeguard course,chrome.exe,Bondi Rescue funniest moments,distracting
+Learn CPR for lifeguard course,WindowsTerminal.exe,robocopy D:\Projects E:\Backup,distracting
+Learn CPR for lifeguard course,chrome.exe,New Tab,neutral
+Debug Redis timeout,Code.exe,cache_client.py - backend,useful
+Debug Redis timeout,chrome.exe,Connection pool exhaustion - Redis docs,useful
+Debug Redis timeout,chrome.exe,Redis vs MongoDB meme compilation,distracting
+Debug Redis timeout,firefox.exe,World Rugby - Laws of the Game,distracting
+Debug Redis timeout,Taskmgr.exe,Task Manager,neutral
+Create a family tree,chrome.exe,Ancestry - census records 1930,useful
+Create a family tree,chrome.exe,Genealogy research guide - National Archives,useful
+Create a family tree,chrome.exe,Celebrity family secrets revealed,distracting
+Create a family tree,msedge.exe,Supermarket - shopping basket,distracting
+Create a family tree,explorer.exe,This PC,neutral
+Plan a ski holiday,EXCEL.EXE,Ski trip costs.xlsx,useful
+Plan a ski holiday,chrome.exe,Lift pass rates - Whistler Blackcomb,useful
+Plan a ski holiday,chrome.exe,Ski crash highlights - YouTube,distracting
+Plan a ski holiday,Audacity.exe,Industrial revolution episode 4.aup3,distracting
+Plan a ski holiday,explorer.exe,Save As,neutral
+Prepare for accounting exam,OneNote.exe,Balance sheet exercises - Accounting,useful
+Prepare for accounting exam,chrome.exe,Debits and credits practice questions,useful
+Prepare for accounting exam,chrome.exe,How much accountants really earn - TikTok,distracting
+Prepare for accounting exam,Anki.exe,Ionic vs covalent bonds - Anki,distracting
+Prepare for accounting exam,explorer.exe,Open,neutral
+Make a short animated film,blender.exe,Scene03_walkcycle.blend,useful
+Make a short animated film,chrome.exe,Keyframe interpolation tutorial - Blender Manual,useful
+Make a short animated film,chrome.exe,Top animated movies ranked - IMDb,distracting
+Make a short animated film,Teams.exe,Volunteer rota - Cycling fundraiser,distracting
+Make a short animated film,explorer.exe,Documents - File Explorer,neutral
+Draft a privacy policy,WINWORD.EXE,Data retention and consent.docx,useful
+Draft a privacy policy,chrome.exe,Website privacy notice template,useful
+Draft a privacy policy,chrome.exe,Privacy scandal reaction video - Twitch,distracting
+Draft a privacy policy,Code.exe,RecipeCard.vue - frontend,distracting
+Draft a privacy policy,chrome.exe,Sign in,neutral
+Automate file backups,WindowsTerminal.exe,robocopy D:\Projects E:\Backup,useful
+Automate file backups,chrome.exe,Scheduling a PowerShell script - Microsoft Learn,useful
+Automate file backups,chrome.exe,Ultimate home lab tour - YouTube,distracting
+Automate file backups,EXCEL.EXE,Actuals vs planned spend.xlsx,distracting
+Automate file backups,SecHealthUI.exe,Windows Security,neutral
+Learn the rules of rugby,firefox.exe,World Rugby - Laws of the Game,useful
+Learn the rules of rugby,chrome.exe,How scoring works in rugby union,useful
+Learn the rules of rugby,chrome.exe,Rugby players funniest interviews,distracting
+Learn the rules of rugby,chrome.exe,Open chords for beginners - JustinGuitar,distracting
+Learn the rules of rugby,explorer.exe,Recent files,neutral
+Order groceries for dinner,msedge.exe,Supermarket - shopping basket,useful
+Order groceries for dinner,chrome.exe,Pasta recipe ingredients - BBC Food,useful
+Order groceries for dinner,chrome.exe,Grocery store prank video,distracting
+Order groceries for dinner,SystemSettings.exe,Wi-Fi network settings,distracting
+Order groceries for dinner,chrome.exe,Choose an account,neutral
+Prepare a history podcast,Audacity.exe,Industrial revolution episode 4.aup3,useful
+Prepare a history podcast,chrome.exe,Factory working conditions in Victorian England,useful
+Prepare a history podcast,chrome.exe,History podcast host feud - Reddit,distracting
+Prepare a history podcast,POWERPNT.EXE,Keynote slides - final.pptx,distracting
+Prepare a history podcast,SystemSettings.exe,Volume mixer,neutral
+Study chemical bonding,Anki.exe,Ionic vs covalent bonds - Anki,useful
+Study chemical bonding,chrome.exe,Lewis structures worksheet solutions,useful
+Study chemical bonding,chrome.exe,Chemistry teacher fails - Shorts,distracting
+Study chemical bonding,chrome.exe,Aphids on roses - RHS,distracting
+Study chemical bonding,explorer.exe,Print preview,neutral
+Organize charity bike ride,Teams.exe,Volunteer rota - Cycling fundraiser,useful
+Organize charity bike ride,chrome.exe,Route planning - Ride with GPS,useful
+Organize charity bike ride,chrome.exe,Tour de France stage highlights,distracting
+Organize charity bike ride,devenv.exe,main.cpp - PointersDemo - Visual Studio,distracting
+Organize charity bike ride,explorer.exe,Downloads,neutral
+Build a recipe website,Code.exe,RecipeCard.vue - frontend,useful
+Build a recipe website,chrome.exe,Schema.org Recipe markup examples,useful
+Build a recipe website,chrome.exe,Celebrity chef cooking competition - Netflix,distracting
+Build a recipe website,chrome.exe,Rescue breaths and chest compressions - Red Cross,distracting
+Build a recipe website,SystemSettings.exe,Network & internet,neutral
+Review project budget,EXCEL.EXE,Actuals vs planned spend.xlsx,useful
+Review project budget,chrome.exe,Vendor invoice summary - Outlook,useful
+Review project budget,chrome.exe,Budget gaming laptop deals,distracting
+Review project budget,Code.exe,cache_client.py - backend,distracting
+Review project budget,explorer.exe,Clipboard history,neutral
+Learn guitar chords,chrome.exe,Open chords for beginners - JustinGuitar,useful
+Learn guitar chords,chrome.exe,How to play a clean F barre chord,useful
+Learn guitar chords,chrome.exe,Guitar collection worth millions - YouTube,distracting
+Learn guitar chords,chrome.exe,Ancestry - census records 1930,distracting
+Learn guitar chords,explorer.exe,Desktop,neutral
+Repair WiFi connection,SystemSettings.exe,Wi-Fi network settings,useful
+Repair WiFi connection,chrome.exe,Troubleshoot wireless adapter errors - Microsoft Support,useful
+Repair WiFi connection,chrome.exe,Stealing public WiFi prank,distracting
+Repair WiFi connection,EXCEL.EXE,Ski trip costs.xlsx,distracting
+Repair WiFi connection,chrome.exe,Loading...,neutral
+Prepare conference talk,POWERPNT.EXE,Keynote slides - final.pptx,useful
+Prepare conference talk,chrome.exe,Speaker instructions - conference portal,useful
+Prepare conference talk,chrome.exe,Worst conference presentations compilation,distracting
+Prepare conference talk,OneNote.exe,Balance sheet exercises - Accounting,distracting
+Prepare conference talk,notepad.exe,Untitled - Notepad,neutral
+Identify garden pests,chrome.exe,Aphids on roses - RHS,useful
+Identify garden pests,chrome.exe,Garden insect identification guide,useful
+Identify garden pests,chrome.exe,Plants vs Zombies gameplay - Twitch,distracting
+Identify garden pests,blender.exe,Scene03_walkcycle.blend,distracting
+Identify garden pests,explorer.exe,Search,neutral
+Learn C++ pointers,devenv.exe,main.cpp - PointersDemo - Visual Studio,useful
+Learn C++ pointers,chrome.exe,Dereferencing raw pointers - cppreference,useful
+Learn C++ pointers,chrome.exe,C++ programmer jokes - Reddit,distracting
+Learn C++ pointers,WINWORD.EXE,Data retention and consent.docx,distracting
+Learn C++ pointers,explorer.exe,Quick access,neutral

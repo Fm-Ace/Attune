@@ -1,0 +1,101 @@
+task,app,title,expected
+Set up a VPN for work,chrome.exe,WireGuard client configuration,useful
+Set up a VPN for work,chrome.exe,VPN connection troubleshooting - IT Helpdesk,useful
+Set up a VPN for work,chrome.exe,Best VPNs for watching Netflix abroad,distracting
+Set up a VPN for work,EXCEL.EXE,Bathroom renovation budget.xlsx,distracting
+Set up a VPN for work,chrome.exe,New Tab,neutral
+Build a Python expense tracker,Code.exe,expenses.py - budget app,useful
+Build a Python expense tracker,chrome.exe,Python csv module documentation,useful
+Build a Python expense tracker,chrome.exe,How much Python engineers earn - YouTube,distracting
+Build a Python expense tracker,chrome.exe,ASL lesson 4 - Lifeprint,distracting
+Build a Python expense tracker,explorer.exe,File Explorer,neutral
+Learn first aid,msedge.exe,CPR training - Red Cross,useful
+Learn first aid,chrome.exe,What to do if someone is choking - NHS,useful
+Learn first aid,chrome.exe,Paramedic reacts to TV emergencies,distracting
+Learn first aid,Code.exe,EpisodesList.tsx - podcast-site,distracting
+Learn first aid,explorer.exe,Print preview,neutral
+Prepare client contract,WINWORD.EXE,Service agreement revision 2.docx,useful
+Prepare client contract,chrome.exe,Client contract terms - Outlook,useful
+Prepare client contract,chrome.exe,Contract negotiations in pro football - ESPN,distracting
+Prepare client contract,EXCEL.EXE,Pharmacy expenses 2026.xlsx,distracting
+Prepare client contract,explorer.exe,Open,neutral
+Study ancient Egypt,Acrobat.exe,Egyptian civilization lecture slides.pdf,useful
+Study ancient Egypt,chrome.exe,Rosetta Stone - British Museum,useful
+Study ancient Egypt,chrome.exe,Ancient aliens built the pyramids? - Reddit,distracting
+Study ancient Egypt,chrome.exe,Two bedroom apartments - Zillow,distracting
+Study ancient Egypt,explorer.exe,Downloads,neutral
+Organize a camping weekend,chrome.exe,Campsite reservations - Lake District,useful
+Organize a camping weekend,chrome.exe,Packing list for overnight camping - REI,useful
+Organize a camping weekend,chrome.exe,Scary camping stories podcast,distracting
+Organize a camping weekend,Krita.exe,Mountain landscape study.kra,distracting
+Organize a camping weekend,chrome.exe,Choose an account,neutral
+Fix broken CSS layout,Code.exe,styles.css - landing page,useful
+Fix broken CSS layout,chrome.exe,Aligning items in a flex container - MDN,useful
+Fix broken CSS layout,chrome.exe,CSS art speedrun - Twitch,distracting
+Fix broken CSS layout,chrome.exe,Replacing a chain - Park Tool,distracting
+Fix broken CSS layout,explorer.exe,Desktop,neutral
+Write a cover song arrangement,Ableton.exe,Cover arrangement v3 - Live,useful
+Write a cover song arrangement,chrome.exe,Transpose chords for a vocalist - YouTube,useful
+Write a cover song arrangement,chrome.exe,Top 10 worst song covers,distracting
+Write a cover song arrangement,WINWORD.EXE,Book review outline.docx,distracting
+Write a cover song arrangement,SystemSettings.exe,Volume mixer,neutral
+Study for cloud certification,chrome.exe,AWS Certified Cloud Practitioner mock exam,useful
+Study for cloud certification,chrome.exe,Understanding S3 storage classes - AWS,useful
+Study for cloud certification,chrome.exe,Cloud engineer day in the life vlog,distracting
+Study for cloud certification,WindowsTerminal.exe,pi@raspberrypi: rpicam-hello,distracting
+Study for cloud certification,chrome.exe,Sign in,neutral
+Plan a bathroom renovation,EXCEL.EXE,Bathroom renovation budget.xlsx,useful
+Plan a bathroom renovation,chrome.exe,How to measure floor tiles - Home Depot,useful
+Plan a bathroom renovation,chrome.exe,Luxury mansion bathroom tours,distracting
+Plan a bathroom renovation,POWERPNT.EXE,Glacier retreat slides.pptx,distracting
+Plan a bathroom renovation,explorer.exe,Save As,neutral
+Learn sign language,chrome.exe,ASL lesson 4 - Lifeprint,useful
+Learn sign language,chrome.exe,Fingerspelling exercises - YouTube,useful
+Learn sign language,chrome.exe,Sign language interpreter memes,distracting
+Learn sign language,Illustrator.exe,Business card front.ai,distracting
+Learn sign language,Taskmgr.exe,Task Manager,neutral
+Create a podcast website,Code.exe,EpisodesList.tsx - podcast-site,useful
+Create a podcast website,chrome.exe,Embedding audio in HTML - MDN,useful
+Create a podcast website,chrome.exe,Podcast host drama - X,distracting
+Create a podcast website,chrome.exe,WireGuard client configuration,distracting
+Create a podcast website,explorer.exe,Quick access,neutral
+Track medication spending,EXCEL.EXE,Pharmacy expenses 2026.xlsx,useful
+Track medication spending,chrome.exe,Prescription payment history - pharmacy portal,useful
+Track medication spending,chrome.exe,Drugstore makeup haul video,distracting
+Track medication spending,Code.exe,expenses.py - budget app,distracting
+Track medication spending,chrome.exe,Microsoft sign-in,neutral
+Find a new apartment,chrome.exe,Two bedroom apartments - Zillow,useful
+Find a new apartment,chrome.exe,Commute time from Riverside to campus - Maps,useful
+Find a new apartment,chrome.exe,Apartment makeover reality show,distracting
+Find a new apartment,msedge.exe,CPR training - Red Cross,distracting
+Find a new apartment,SecHealthUI.exe,Windows Security,neutral
+Learn landscape painting,Krita.exe,Mountain landscape study.kra,useful
+Learn landscape painting,chrome.exe,Painting atmospheric perspective tutorial,useful
+Learn landscape painting,chrome.exe,Most expensive landscape paintings ever sold,distracting
+Learn landscape painting,WINWORD.EXE,Service agreement revision 2.docx,distracting
+Learn landscape painting,explorer.exe,Recent files,neutral
+Repair a bicycle chain,chrome.exe,Replacing a chain - Park Tool,useful
+Repair a bicycle chain,chrome.exe,Bike chain length calculator,useful
+Repair a bicycle chain,chrome.exe,Mountain bike wipeouts - Shorts,distracting
+Repair a bicycle chain,Acrobat.exe,Egyptian civilization lecture slides.pdf,distracting
+Repair a bicycle chain,explorer.exe,Search,neutral
+Draft a book review,WINWORD.EXE,Book review outline.docx,useful
+Draft a book review,chrome.exe,Reviews and themes - Goodreads,useful
+Draft a book review,chrome.exe,BookTok drama compilation,distracting
+Draft a book review,chrome.exe,Campsite reservations - Lake District,distracting
+Draft a book review,notepad.exe,Untitled - Notepad,neutral
+Set up Raspberry Pi camera,WindowsTerminal.exe,pi@raspberrypi: rpicam-hello,useful
+Set up Raspberry Pi camera,chrome.exe,Camera software - Raspberry Pi documentation,useful
+Set up Raspberry Pi camera,chrome.exe,Raspberry Pi arcade cabinet showcase,distracting
+Set up Raspberry Pi camera,Code.exe,styles.css - landing page,distracting
+Set up Raspberry Pi camera,chrome.exe,Loading...,neutral
+Prepare geography presentation on glaciers,POWERPNT.EXE,Glacier retreat slides.pptx,useful
+Prepare geography presentation on glaciers,chrome.exe,Glacier mass balance data - USGS,useful
+Prepare geography presentation on glaciers,chrome.exe,Ice climbing accident footage,distracting
+Prepare geography presentation on glaciers,Ableton.exe,Cover arrangement v3 - Live,distracting
+Prepare geography presentation on glaciers,explorer.exe,This PC,neutral
+Design a business card,Illustrator.exe,Business card front.ai,useful
+Design a business card,chrome.exe,Print bleed and trim sizes - Adobe,useful
+Design a business card,chrome.exe,American Psycho business card scene,distracting
+Design a business card,chrome.exe,AWS Certified Cloud Practitioner mock exam,distracting
+Design a business card,chrome.exe,Just a moment...,neutral
