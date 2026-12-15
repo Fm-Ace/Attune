@@ -15,6 +15,7 @@ from activity_log import SETTLE_SECONDS, Activity, ActivityLog
 from database_lock import database_startup_lock
 from database_migration import migrate_database
 from ml.predictions import Predictions
+from review import start_terminal
 from tracker import (
     MediaPlaybackMonitor,
     another_copy_is_running,
@@ -132,6 +133,11 @@ def main() -> int:
         media.start()
         media_started = True
         if os.environ.get("ATTUNE_ML") == "1":
+            if sys.stdin and sys.stdin.isatty():
+                try:
+                    start_terminal(DB_PATH)
+                except sqlite3.Error:
+                    logger.exception("Could not start reviews. Use review.py to retry.")
             print("Loading the local activity classifier...")
             predictions = Predictions(DB_PATH)
             predictions.start()

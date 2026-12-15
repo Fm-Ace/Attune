@@ -89,7 +89,45 @@ The background worker compares each new window title with the task saved for tha
 row. It skips idle activity, empty titles and missing tasks. Once set up, predictions
 run offline. If the model fails to load, tracking continues and logs the error.
 
-Open attune.db in a SQLite viewer and run:
+### Correct a prediction
+
+Wait for the prediction line, type a command in the same terminal and press Enter.
+Use your own activity ID in place of 42. Tracking continues while you type.
+
+| Command | Action |
+| --- | --- |
+| `recent` | List the last ten predictions with IDs and current labels |
+| `42` | Check the window, saved task and original prediction |
+| `42 u`, `42 n`, `42 d` | Mark useful, neutral or distracting |
+| `42 ok` | Accept the original prediction |
+| `42 undo` | Undo the last review for this ID |
+| `help` | Show the shortcuts |
+
+With the tracker stopped or in the background, run `python review.py recent`
+or `python review.py 42 d` from the project folder. Reviews stay in the local
+database. They apply to one activity and don't retrain the model.
+
+### Connect a Python UI
+
+Use the same API as the terminal. Call it from a worker thread to keep the UI
+responsive during database writes. Start Attune once to create the database.
+
+```python
+from reviews import Reviews
+
+reviews = Reviews("attune.db")  # Use the absolute path if launched elsewhere.
+rows = reviews.recent(50)
+selected = reviews.get(42)
+updated = reviews.save(42, "useful")  # Or "neutral", "distracting", "confirm"
+restored = reviews.undo(42)
+```
+
+Render each dictionary by `id`. Display `label` as the current value,
+`prediction` as the original and `review` as the user's choice (None until
+reviewed). Replace the selected row with the result of save or undo. Show
+ValueError messages inline and allow retry on sqlite3.Error.
+
+To inspect original predictions in a SQLite viewer, run:
 
 ```sql
 SELECT a.id, a.app, p.label, p.similarity
@@ -130,10 +168,8 @@ model test using a temporary activity database.
 
 ## Next steps for predictions
 
-1. **Review and correct by activity ID.** Show the saved task and window locally.
-   Allow confirm, change and undo. Store decisions separately with their time
-   and model version so the original suggestion stays available for comparison.
-   Include a random sample of uncorrected rows to avoid measuring only mistakes.
+1. **Sample unreviewed activities.** Ask for confirmations as well as corrections
+   on a random sample so accuracy estimates include correct predictions.
 2. **Measure confidence.** Save the classifier's raw score for future rows.
    Use reviewed examples from separate days to map scores to observed accuracy.
    Check whether labels shown as 80% confident are right about 8 times in 10.

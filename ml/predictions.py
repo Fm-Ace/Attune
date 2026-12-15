@@ -74,7 +74,7 @@ class Predictions:
             with closing(sqlite3.connect(self.path)) as db:
                 db.execute("PRAGMA foreign_keys = ON")
                 prepare(db)
-                print("Predictions ready. Set a task with set_task.py to label active windows.", flush=True)
+                print("Predictions ready. Use set_task.py to set or change your task.", flush=True)
                 while (row_id := self.rows.get()) is not None:
                     try:
                         suggestion = predict(db, row_id, classifier)
