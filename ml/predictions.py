@@ -1,6 +1,7 @@
 """Suggest a label after the tracker has saved a new activity."""
 
 import logging
+from math import exp
 import sqlite3
 from contextlib import closing
 from queue import Queue  # Pass saved row IDs to the worker in recording order.
@@ -11,15 +12,18 @@ from ml.classifier import HEAD, REVISION, load_classifier
 logger = logging.getLogger(__name__)
 
 
+# Fit by python -m ml.calibrate for the frozen activity-v1 classifier.
+CONFIDENCE_WEIGHTS = (0.126585, 2.965023, 1.625219)
+
+
 def model_confidence(margin):
-    """Observed accuracy by absolute margin for activity-v1. See ml.calibrate."""
+    """Estimate correctness separately for useful and distracting predictions."""
     if margin is None:
         return None
-    if abs(margin) < 0.2:
-        return 64 / 98
-    if abs(margin) < 0.5:
-        return 150 / 162
-    return 248 / 253
+    bias, distance, useful = CONFIDENCE_WEIGHTS
+    logit = bias + distance * abs(margin) + (useful if margin >= 0 else 0)
+    # Avoid implying precise odds or certainty from a small synthetic sample.
+    return min(0.95, round(20 / (1 + exp(-logit))) / 20)
 
 
 def confidence_text(value):

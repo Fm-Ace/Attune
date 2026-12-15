@@ -81,7 +81,7 @@ Match the activity ID to its prediction, even after switching apps:
 
 ```text
 #42 [chrome.exe] Python web scraping tutorial
-#42 Prediction: useful (~98% benchmark confidence)
+#42 Prediction: useful (~95% benchmark confidence)
 ```
 
 Press Ctrl+C to stop. Remove the setting with `Remove-Item Env:ATTUNE_ML`.
@@ -113,7 +113,7 @@ Past predictions stay as recorded. A prediction alone never creates a preference
 For example, after `42 d`, the next visit to the same tutorial might show
 
 ```text
-#57 Prediction: distracting (personal, from #42) | model: useful (~98% benchmark confidence)
+#57 Prediction: distracting (personal, from #42) | model: useful (~95% benchmark confidence)
 ```
 
 The percentage belongs to BGE's original guess. There is no percentage for a
@@ -122,21 +122,44 @@ Personalization works immediately without changing the model weights.
 
 ### How reliable are the scores?
 
-The percentage estimates how often the classifier was correct on synthetic
-windows at a similar distance from its decision threshold. Each of seven
-groups was scored using weights fitted without that group's tasks or titles.
-Run `python -m ml.calibrate` offline after model setup to reproduce the counts.
+The percentage estimates how often BGE gets a similar decision right. It uses
+the distance from the decision threshold and which label won. In the fitting
+sample, close calls (absolute margin below 0.2) were correct for 29/32 useful
+predictions but only 19/37 distracting ones. The old bands treated them alike.
+Scores now round to five points and stop at 95%. Existing scores stay as recorded.
 
-| Absolute margin | Terminal estimate | Cross-validation | Separate audit |
-| --- | ---: | ---: | ---: |
-| Under 0.2 | ~65% | 64/98 | 9/11 |
-| 0.2 to under 0.5 | ~93% | 150/162 | 18/22 |
-| 0.5 or higher | ~98% | 248/253 | 46/46 |
+Run `python -m ml.calibrate` offline after setup to reproduce the fit and tests.
+The two windows CSVs contain **synthetic** desktop activity, with no user logs.
+Each has 32 tasks, four useful windows per task, two related diversions,
+two windows reused from other tasks as distractions and one navigation window.
+The sets share no tasks or titles. The repeated structure and balanced labels
+may differ from real usage. The neutral rules are deliberately easy here.
 
-These are rough group averages. The lower two bands both scored about 82%
-on the small audit sample. Check ambiguous suggestions yourself. Accuracy
-on your own sessions is unknown. Recheck these bands when changing weights
-or the decision threshold.
+On the 288-window test set, the unchanged classifier got 259 right including
+32 neutral rules. Confidence applies to the other 256. The old 65%, 93% and 98%
+groups scored 52/66, 71/84 and 104/106 respectively.
+
+| New mean estimate by ten-point interval | Observed accuracy | Correct |
+| ---: | ---: | ---: |
+| 55.0% | 50.0% | 5/10 |
+| 63.1% | 61.1% | 11/18 |
+| 73.2% | 73.5% | 25/34 |
+| 83.3% | 90.6% | 29/32 |
+| 93.1% | 96.9% | 157/162 |
+
+Both metrics below favor smaller values. Brier score averages squared errors
+against 1 for correct and 0 for wrong. Expected calibration error (ECE) is
+the count-weighted absolute gap between mean confidence and observed accuracy
+within fixed ten-point intervals. ECE depends on grouping and sample size.
+
+| Scored sample | Brier before and after | ECE before and after |
+| --- | ---: | ---: |
+| New test (256) | 0.1005 to 0.0829 | 6.09% to 3.69% |
+| Earlier audit (79) | 0.0694 to 0.0563 | 4.15% to 6.20% |
+
+The older audit shows more underconfidence at the high end. Treat scores as
+rough guidance. The smaller groups are noisy and personal accuracy is unknown.
+Refit the confidence coefficients if the classifier or cutoff changes.
 
 ### Connect a Python UI
 
@@ -203,17 +226,11 @@ model selection, not an independent estimate of accuracy on personal data.
 Set `$env:ATTUNE_TEST_MODEL = "1"` before running the suite to include the offline
 model test using a temporary activity database.
 
-## Next steps for predictions
+## Automatic retraining plan
 
-1. **Sample unreviewed activities.** Ask for confirmations as well as corrections
-   on a random sample so accuracy estimates include correct predictions.
-2. **Validate confidence locally.** Compare benchmark estimates with observed
-   accuracy on randomly reviewed windows across separate days.
-3. **Improve the classifier.** Train on earlier reviewed sessions. Reserve later
-   sessions and unfamiliar tasks for evaluation. Track useful work flagged by
-   mistake, distractions missed and neutral errors separately. Compare against
-   the current version before switching. Keep CPU under 5% at five-second
-   intervals and peak RAM under 1 GB. Keep the prior weights for rollback.
+See [the implementation plan](RETRAINING.md) for review sampling, offline
+training, evaluation, resource limits and rollback. Retraining is not enabled.
+Exact-match personalization continues to work independently.
 
 ## Inspect your activity data
 

@@ -67,7 +67,7 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(row["matched_activity_id"], 1)
         self.assertEqual(row["prediction"], "useful")
         self.assertIsNone(row["confidence"])
-        self.assertAlmostEqual(row["model_confidence"], 248 / 253)
+        self.assertAlmostEqual(row["model_confidence"], 0.95)
         self.assertIn("from #1", command(self.reviews, str(row["id"])))
         self.assertEqual(self.reviews.save(row["id"], "confirm")["review"], "distracting")
         self.reviews.save(row["id"], "neutral")
@@ -80,10 +80,22 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(self.repeat()["source"], "model")
         self.assertEqual(self.reviews.get(row["id"])["label"], "distracting")
 
+    def test_confidence_depends_on_direction_and_preserves_saved_scores(self):
+        self.assertLess(model_confidence(-0.1), model_confidence(0.1))
+        for sign in (-1, 1):
+            scores = [model_confidence(sign * i / 100) for i in range(1, 200)]
+            self.assertEqual(scores, sorted(scores))
+            self.assertLessEqual(max(scores), 0.95)
+        with self.log.db:
+            self.log.db.execute("UPDATE prediction_details SET model_confidence = ? WHERE activity_id = 1",
+                                (64 / 98,))
+        self.assertEqual(Reviews(self.path).get(1)["confidence"], 64 / 98)
+        self.assertIn("~65%", command(self.reviews, "1"))
+
     def test_confidence_and_old_database(self):
-        for margin, expected in [(None, None), (0, 64/98), (-0.2, 150/162), (0.5, 248/253)]:
+        for margin, expected in [(None, None), (0, 0.85), (-0.2, 0.65), (0.5, 0.95)]:
             self.assertEqual(model_confidence(margin), expected)
-        self.assertEqual(self.reviews.get(1)["confidence"], 150/162)
+        self.assertEqual(self.reviews.get(1)["confidence"], 0.9)
         self.assertIsNone(self.reviews.save(1, "neutral")["confidence"])
         with sqlite3.connect(self.path) as db:
             db.execute("DROP TABLE prediction_details")

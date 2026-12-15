@@ -1,0 +1,289 @@
+task,app,title,expected
+fix stripe webhooks in dev,chrome.exe,Listen for events with the Stripe CLI,useful
+fix stripe webhooks in dev,Code.exe,webhooks.ts - checkout - Visual Studio Code,useful
+fix stripe webhooks in dev,chrome.exe,400 signature verification failed - Stack Overflow,useful
+fix stripe webhooks in dev,WindowsTerminal.exe,stripe listen --forward-to localhost:3000 - Windows Terminal,useful
+fix stripe webhooks in dev,chrome.exe,Stripe vs Adyen salaries - Blind,distracting
+fix stripe webhooks in dev,chrome.exe,I built a $1M SaaS in 48 hours - YouTube,distracting
+fix stripe webhooks in dev,chrome.exe,Donor outreach - Google Sheets,distracting
+fix stripe webhooks in dev,blender.exe,Bridge edge loops - Blender Manual,distracting
+fix stripe webhooks in dev,chrome.exe,New Tab - Chrome,neutral
+prepare slides for Q2 churn review,chrome.exe,Retention by cohort - Looker Studio,useful
+prepare slides for Q2 churn review,POWERPNT.exe,Q2 customer losses.pptx - PowerPoint,useful
+prepare slides for Q2 churn review,slack.exe,#customer-success - Acme - Slack,useful
+prepare slides for Q2 churn review,EXCEL.exe,cancellations_jun.csv - Excel,useful
+prepare slides for Q2 churn review,chrome.exe,The worst startup pitches ever - YouTube,distracting
+prepare slides for Q2 churn review,chrome.exe,Sales director jobs in Austin - LinkedIn,distracting
+prepare slides for Q2 churn review,chrome.exe,Bus routes to North Campus - Maps,distracting
+prepare slides for Q2 churn review,powershell.exe,dig CNAME www - Windows PowerShell,distracting
+prepare slides for Q2 churn review,explorer.exe,Downloads - File Explorer,neutral
+finish my essay on Macbeth's guilt,chrome.exe,Act 2 Scene 2 - Folger Shakespeare Library,useful
+finish my essay on Macbeth's guilt,chrome.exe,Blood imagery and conscience - JSTOR,useful
+finish my essay on Macbeth's guilt,chrome.exe,English Lit draft 3 - Google Docs,useful
+finish my essay on Macbeth's guilt,chrome.exe,Lady Macbeth quotes about sleep - Google Search,useful
+finish my essay on Macbeth's guilt,chrome.exe,Macbeth 2015 cast - IMDb,distracting
+finish my essay on Macbeth's guilt,chrome.exe,Shakespeare insults ranked - Reddit,distracting
+finish my essay on Macbeth's guilt,notepad.exe,day 4 hydration notes - Notepad,distracting
+finish my essay on Macbeth's guilt,chrome.exe,Hiawatha timetable.pdf - Edge,distracting
+finish my essay on Macbeth's guilt,chrome.exe,Sign in - Microsoft,neutral
+replace leaking kitchen faucet,chrome.exe,Delta single handle installation manual.pdf,useful
+replace leaking kitchen faucet,chrome.exe,How to disconnect braided supply lines - YouTube,useful
+replace leaking kitchen faucet,chrome.exe,Basin wrench - The Home Depot,useful
+replace leaking kitchen faucet,ONENOTE.exe,Kitchen sink measurements - OneNote,useful
+replace leaking kitchen faucet,chrome.exe,Inside a $12 million chef's kitchen - YouTube,distracting
+replace leaking kitchen faucet,chrome.exe,Kitchen island inspiration - Pinterest,distracting
+replace leaking kitchen faucet,chrome.exe,Fix jitter in FixedUpdate - YouTube,distracting
+replace leaking kitchen faucet,chrome.exe,Glomerular filtration rate - Osmosis,distracting
+replace leaking kitchen faucet,chrome.exe,Open,neutral
+edit wedding photos for Mia,Lightroom.exe,Mia & Jo - Lightroom Classic,useful
+edit wedding photos for Mia,chrome.exe,Sync white balance across images - Adobe Support,useful
+edit wedding photos for Mia,Photoshop.exe,IMG_8432.CR3 @ 50% - Photoshop,useful
+edit wedding photos for Mia,chrome.exe,wedding delivery checklist - Notion,useful
+edit wedding photos for Mia,chrome.exe,Wedding fails caught on camera - YouTube,distracting
+edit wedding photos for Mia,chrome.exe,Used Sony A7 IV bodies - eBay,distracting
+edit wedding photos for Mia,EXCEL.exe,NaOH standardization results - Excel,distracting
+edit wedding photos for Mia,WINWORD.exe,Resume_final_v6.docx - Word,distracting
+edit wedding photos for Mia,chrome.exe,New Tab - Chrome,neutral
+practice French past tense,chrome.exe,Passé composé avec être - Français Facile,useful
+practice French past tense,chrome.exe,Imparfait vs passé composé quiz - Quizlet,useful
+practice French past tense,anki.exe,French verbs - Anki,useful
+practice French past tense,chrome.exe,Hier soir - exercices B1.pdf,useful
+practice French past tense,chrome.exe,French street food tour - YouTube,distracting
+practice French past tense,chrome.exe,Paris fashion week highlights - Instagram,distracting
+practice French past tense,chrome.exe,Training zones and weekly mileage - Garmin Connect,distracting
+practice French past tense,chrome.exe,Protein per serving canned lentils - USDA,distracting
+practice French past tense,explorer.exe,Downloads - File Explorer,neutral
+get unit tests passing in pytest,WindowsTerminal.exe,FAILED tests/test_cart.py::test_discount - Terminal,useful
+get unit tests passing in pytest,pycharm64.exe,fixtures.py - store - PyCharm,useful
+get unit tests passing in pytest,chrome.exe,How to mock datetime in Python - Stack Overflow,useful
+get unit tests passing in pytest,chrome.exe,pytest monkeypatch reference,useful
+get unit tests passing in pytest,chrome.exe,Python dev setup tour - YouTube,distracting
+get unit tests passing in pytest,chrome.exe,r/ProgrammerHumor - pytest be like,distracting
+get unit tests passing in pytest,chrome.exe,RNNoise vs Speex comparison - YouTube,distracting
+get unit tests passing in pytest,chrome.exe,Import database - phpMyAdmin,distracting
+get unit tests passing in pytest,chrome.exe,Sign in - Microsoft,neutral
+organize fundraiser for animal shelter,chrome.exe,Donor outreach - Google Sheets,useful
+organize fundraiser for animal shelter,chrome.exe,Volunteer signups for Saturday - Gmail,useful
+organize fundraiser for animal shelter,chrome.exe,Spring Paws benefit flyer - Canva,useful
+organize fundraiser for animal shelter,chrome.exe,Nonprofit fundraising permits - City Hall,useful
+organize fundraiser for animal shelter,chrome.exe,Cute shelter dog transformations - TikTok,distracting
+organize fundraiser for animal shelter,chrome.exe,Adoptable kittens near me - Petfinder,distracting
+organize fundraiser for animal shelter,Acrobat.exe,Scan_0027.pdf - Acrobat Reader,distracting
+organize fundraiser for animal shelter,chrome.exe,G major two octaves - StudyBass,distracting
+organize fundraiser for animal shelter,chrome.exe,Open,neutral
+compare student apartments near campus,chrome.exe,Studios under $1100 - Zillow,useful
+compare student apartments near campus,chrome.exe,Bus routes to North Campus - Maps,useful
+compare student apartments near campus,EXCEL.exe,Lease options.xlsx - Excel,useful
+compare student apartments near campus,OUTLOOK.exe,Re: Utilities included? - Outlook,useful
+compare student apartments near campus,chrome.exe,Dorm room makeovers - YouTube,distracting
+compare student apartments near campus,chrome.exe,Campus confessions - Instagram,distracting
+compare student apartments near campus,blender.exe,mug_v2.blend - Blender,distracting
+compare student apartments near campus,chrome.exe,Raised bed budget - Sheets,distracting
+compare student apartments near campus,chrome.exe,New Tab - Chrome,neutral
+build a sourdough starter,chrome.exe,Feeding schedule - King Arthur Baking,useful
+build a sourdough starter,chrome.exe,Is my starter supposed to smell like vinegar? - Reddit,useful
+build a sourdough starter,notepad.exe,day 4 hydration notes - Notepad,useful
+build a sourdough starter,chrome.exe,Rye flour vs whole wheat for starters - The Perfect Loaf,useful
+build a sourdough starter,chrome.exe,Bread scoring art compilation - Shorts,distracting
+build a sourdough starter,chrome.exe,Best brunch spots downtown - Yelp,distracting
+build a sourdough starter,chrome.exe,Custom domains - Vercel Docs,distracting
+build a sourdough starter,Figma.exe,Auth flow wireframes - Figma,distracting
+build a sourdough starter,explorer.exe,Downloads - File Explorer,neutral
+debug unity player movement,chrome.exe,CharacterController.Move - Unity Scripting API,useful
+debug unity player movement,rider64.exe,PlayerMotor.cs - Rider,useful
+debug unity player movement,chrome.exe,Level_01 - Platformer - Unity,useful
+debug unity player movement,chrome.exe,Fix jitter in FixedUpdate - YouTube,useful
+debug unity player movement,chrome.exe,Top 20 Unity games on Steam,distracting
+debug unity player movement,chrome.exe,Speedrun world record highlights - Twitch,distracting
+debug unity player movement,chrome.exe,Re: travel dates - Messages,distracting
+debug unity player movement,chrome.exe,Time of use charges explained - Utility FAQ,distracting
+debug unity player movement,chrome.exe,Sign in - Microsoft,neutral
+write up chemistry titration lab,EXCEL.exe,NaOH standardization results - Excel,useful
+write up chemistry titration lab,chrome.exe,Endpoint vs equivalence point - LibreTexts,useful
+write up chemistry titration lab,WINWORD.exe,Lab 7 report.docx - Word,useful
+write up chemistry titration lab,chrome.exe,Calculating molarity from burette readings - Khan Academy,useful
+write up chemistry titration lab,chrome.exe,Explosive chemistry demonstrations - YouTube,distracting
+write up chemistry titration lab,chrome.exe,Chemistry teacher memes - Reddit,distracting
+write up chemistry titration lab,anki.exe,Kidney transport flashcards - Anki,distracting
+write up chemistry titration lab,chrome.exe,Carta invierno - Google Docs,distracting
+write up chemistry titration lab,chrome.exe,Open,neutral
+prepare half marathon training schedule,chrome.exe,12 week intermediate plan - Hal Higdon,useful
+prepare half marathon training schedule,chrome.exe,Training zones and weekly mileage - Garmin Connect,useful
+prepare half marathon training schedule,chrome.exe,Race prep calendar - Google Calendar,useful
+prepare half marathon training schedule,chrome.exe,Long run pace calculator - Runner's World,useful
+prepare half marathon training schedule,chrome.exe,Marathon finish line drama - YouTube,distracting
+prepare half marathon training schedule,chrome.exe,New carbon shoes unboxing - TikTok,distracting
+prepare half marathon training schedule,chrome.exe,Product Designer opening - Greenhouse,distracting
+prepare half marathon training schedule,chrome.exe,700x28 tube presta valve - REI,distracting
+prepare half marathon training schedule,chrome.exe,New Tab - Chrome,neutral
+fix microphone noise in OBS,obs64.exe,Noise suppression filter - OBS Studio,useful
+fix microphone noise in OBS,chrome.exe,Mic properties - Sound,useful
+fix microphone noise in OBS,chrome.exe,RNNoise vs Speex comparison - YouTube,useful
+fix microphone noise in OBS,audacity.exe,Recording test.wav - Audacity,useful
+fix microphone noise in OBS,chrome.exe,Top Twitch streamer clips this week,distracting
+fix microphone noise in OBS,chrome.exe,RGB streaming desk tour - YouTube,distracting
+fix microphone noise in OBS,chrome.exe,Trail food shopping list - Keep,distracting
+fix microphone noise in OBS,vlc.exe,ep14_raw.mp3 - VLC media player,distracting
+fix microphone noise in OBS,explorer.exe,Downloads - File Explorer,neutral
+sort out receipts for tax return,chrome.exe,2025 deductions - Google Sheets,useful
+sort out receipts for tax return,chrome.exe,Self employed expense categories - IRS,useful
+sort out receipts for tax return,chrome.exe,Re: Invoice 1038 paid - Gmail,useful
+sort out receipts for tax return,Acrobat.exe,Scan_0027.pdf - Acrobat Reader,useful
+sort out receipts for tax return,chrome.exe,Celebrity tax scandals - Wikipedia,distracting
+sort out receipts for tax return,chrome.exe,Accountant reacts to finance TikToks - YouTube,distracting
+sort out receipts for tax return,Code.exe,wp-config.php - Visual Studio Code,distracting
+sort out receipts for tax return,chrome.exe,Question 3 hints - Piazza,distracting
+sort out receipts for tax return,chrome.exe,Sign in - Microsoft,neutral
+model a coffee mug in Blender,blender.exe,mug_v2.blend - Blender,useful
+model a coffee mug in Blender,blender.exe,Bridge edge loops - Blender Manual,useful
+model a coffee mug in Blender,chrome.exe,How to make a curved handle - YouTube,useful
+model a coffee mug in Blender,chrome.exe,Ceramic glaze material - Poly Haven,useful
+model a coffee mug in Blender,chrome.exe,Coffee gear tier list - Reddit,distracting
+model a coffee mug in Blender,blender.exe,Blender animation showreel 2025 - Vimeo,distracting
+model a coffee mug in Blender,chrome.exe,Minor pentatonic exercises - Guitar Pro,distracting
+model a coffee mug in Blender,chrome.exe,Merge contacts - HubSpot,distracting
+model a coffee mug in Blender,chrome.exe,Open,neutral
+set up DNS for my portfolio,chrome.exe,DNS records - Cloudflare Dashboard,useful
+set up DNS for my portfolio,chrome.exe,Custom domains - Vercel Docs,useful
+set up DNS for my portfolio,powershell.exe,dig CNAME www - Windows PowerShell,useful
+set up DNS for my portfolio,chrome.exe,Domain verification failed - GitHub Pages,useful
+set up DNS for my portfolio,chrome.exe,Most expensive domains ever sold - YouTube,distracting
+set up DNS for my portfolio,chrome.exe,Designer portfolio awards - Awwwards,distracting
+set up DNS for my portfolio,chrome.exe,Neighborhood funding guidelines.pdf,distracting
+set up DNS for my portfolio,chrome.exe,How to cast on 120 stitches - YouTube,distracting
+set up DNS for my portfolio,chrome.exe,New Tab - Chrome,neutral
+help mom book a train to Chicago,chrome.exe,Amtrak tickets - Milwaukee to Chicago,useful
+help mom book a train to Chicago,chrome.exe,Union Station arrival information,useful
+help mom book a train to Chicago,chrome.exe,Re: travel dates - Messages,useful
+help mom book a train to Chicago,chrome.exe,Hiawatha timetable.pdf - Edge,useful
+help mom book a train to Chicago,chrome.exe,Chicago Bulls trade rumors - ESPN,distracting
+help mom book a train to Chicago,chrome.exe,Train hopping documentary - YouTube,distracting
+help mom book a train to Chicago,studio64.exe,LoginViewModel.kt - Android Studio,distracting
+help mom book a train to Chicago,chrome.exe,400 signature verification failed - Stack Overflow,distracting
+help mom book a train to Chicago,explorer.exe,Downloads - File Explorer,neutral
+study renal physiology for exam,chrome.exe,Glomerular filtration rate - Osmosis,useful
+study renal physiology for exam,ONENOTE.exe,Nephron diagrams - OneNote,useful
+study renal physiology for exam,chrome.exe,Chapter 18 practice questions - Canvas,useful
+study renal physiology for exam,anki.exe,Kidney transport flashcards - Anki,useful
+study renal physiology for exam,chrome.exe,Med school vlog day in the life - YouTube,distracting
+study renal physiology for exam,chrome.exe,Grey's Anatomy episode guide - Netflix,distracting
+study renal physiology for exam,chrome.exe,Electric bill November.pdf,distracting
+study renal physiology for exam,EXCEL.exe,cancellations_jun.csv - Excel,distracting
+study renal physiology for exam,chrome.exe,Sign in - Microsoft,neutral
+update my CV for a UX job,chrome.exe,Product Designer opening - Greenhouse,useful
+update my CV for a UX job,WINWORD.exe,Resume_final_v6.docx - Word,useful
+update my CV for a UX job,chrome.exe,UX case study bullet points - Google Search,useful
+update my CV for a UX job,chrome.exe,Experience - My profile - LinkedIn,useful
+update my CV for a UX job,chrome.exe,Design influencer drama - X,distracting
+update my CV for a UX job,chrome.exe,Salary transparency thread - Reddit,distracting
+update my CV for a UX job,Acrobat.exe,Dinner menu EN.pdf - Acrobat,distracting
+update my CV for a UX job,chrome.exe,Act 2 Scene 2 - Folger Shakespeare Library,distracting
+update my CV for a UX job,chrome.exe,Open,neutral
+plan meals for vegan camping trip,chrome.exe,No refrigeration recipes - Fresh Off The Grid,useful
+plan meals for vegan camping trip,chrome.exe,Trail food shopping list - Keep,useful
+plan meals for vegan camping trip,chrome.exe,Protein per serving canned lentils - USDA,useful
+plan meals for vegan camping trip,chrome.exe,Backpacking dinners vegan - YouTube,useful
+plan meals for vegan camping trip,chrome.exe,Van life cabin tour - YouTube,distracting
+plan meals for vegan camping trip,chrome.exe,Camping disaster stories - Reddit,distracting
+plan meals for vegan camping trip,chrome.exe,Patch a punctured inner tube - Park Tool,distracting
+plan meals for vegan camping trip,chrome.exe,How to disconnect braided supply lines - YouTube,distracting
+plan meals for vegan camping trip,chrome.exe,New Tab - Chrome,neutral
+migrate WordPress site to new host,WINWORD.exe,Duplicator migration guide - WordPress.org,useful
+migrate WordPress site to new host,filezilla.exe,public_html - FileZilla,useful
+migrate WordPress site to new host,Code.exe,wp-config.php - Visual Studio Code,useful
+migrate WordPress site to new host,chrome.exe,Import database - phpMyAdmin,useful
+migrate WordPress site to new host,chrome.exe,Top 50 paid WP themes - ThemeForest,distracting
+migrate WordPress site to new host,chrome.exe,Blogging income report - YouTube,distracting
+migrate WordPress site to new host,chrome.exe,Speaker labels and timestamps - Otter.ai,distracting
+migrate WordPress site to new host,Photoshop.exe,IMG_8432.CR3 @ 50% - Photoshop,distracting
+migrate WordPress site to new host,explorer.exe,Downloads - File Explorer,neutral
+practice bass scales,chrome.exe,G major two octaves - StudyBass,useful
+practice bass scales,chrome.exe,Bass fretboard notes - MusicTheory.net,useful
+practice bass scales,chrome.exe,Metronome 85 BPM - Google,useful
+practice bass scales,chrome.exe,Minor pentatonic exercises - Guitar Pro,useful
+practice bass scales,chrome.exe,Flea bass solo live at Slane Castle,distracting
+practice bass scales,chrome.exe,Vintage Precision Bass listings - Reverb,distracting
+practice bass scales,chrome.exe,Conditional probability calculator,distracting
+practice bass scales,chrome.exe,Hier soir - exercices B1.pdf,distracting
+practice bass scales,chrome.exe,Sign in - Microsoft,neutral
+write a grant for community garden,chrome.exe,Neighborhood funding guidelines.pdf,useful
+write a grant for community garden,chrome.exe,Raised bed budget - Sheets,useful
+write a grant for community garden,chrome.exe,Project narrative draft - Docs,useful
+write a grant for community garden,OUTLOOK.exe,Letter of support - Outlook,useful
+write a grant for community garden,chrome.exe,Gardens of Versailles virtual tour,distracting
+write a grant for community garden,chrome.exe,Lawn mowing satisfaction videos - TikTok,distracting
+write a grant for community garden,chrome.exe,dedupe.ipynb - JupyterLab,distracting
+write a grant for community garden,WindowsTerminal.exe,FAILED tests/test_cart.py::test_discount - Terminal,distracting
+write a grant for community garden,chrome.exe,Open,neutral
+make an Android login screen,chrome.exe,Jetpack Compose text fields - Android Developers,useful
+make an Android login screen,studio64.exe,LoginViewModel.kt - Android Studio,useful
+make an Android login screen,Figma.exe,Auth flow wireframes - Figma,useful
+make an Android login screen,chrome.exe,Keyboard overlaps password input - Stack Overflow,useful
+make an Android login screen,chrome.exe,Pixel 10 leaks - The Verge,distracting
+make an Android login screen,chrome.exe,Android vs iOS arguments - Reddit,distracting
+make an Android login screen,chrome.exe,Seed stitch baby afghan pattern - Ravelry,distracting
+make an Android login screen,chrome.exe,Volunteer signups for Saturday - Gmail,distracting
+make an Android login screen,chrome.exe,New Tab - Chrome,neutral
+review monthly electricity usage,chrome.exe,Interval data - My Energy Portal,useful
+review monthly electricity usage,EXCEL.exe,kWh by month.xlsx - Excel,useful
+review monthly electricity usage,chrome.exe,Electric bill November.pdf,useful
+review monthly electricity usage,chrome.exe,Time of use charges explained - Utility FAQ,useful
+review monthly electricity usage,chrome.exe,Tesla Powerwall teardown - YouTube,distracting
+review monthly electricity usage,chrome.exe,Electric car drag race - Shorts,distracting
+review monthly electricity usage,Code.exe,webhooks.ts - checkout - Visual Studio Code,distracting
+review monthly electricity usage,EXCEL.exe,Lease options.xlsx - Excel,distracting
+review monthly electricity usage,explorer.exe,Downloads - File Explorer,neutral
+translate a restaurant menu into Spanish,chrome.exe,Carta invierno - Google Docs,useful
+translate a restaurant menu into Spanish,WINWORD.exe,Sea bass in Spanish - WordReference,useful
+translate a restaurant menu into Spanish,chrome.exe,Allergen labels - DeepL Translate,useful
+translate a restaurant menu into Spanish,Acrobat.exe,Dinner menu EN.pdf - Acrobat,useful
+translate a restaurant menu into Spanish,chrome.exe,Spanish tapas crawl - YouTube,distracting
+translate a restaurant menu into Spanish,chrome.exe,Kitchen Nightmares clips - Facebook,distracting
+translate a restaurant menu into Spanish,slack.exe,#customer-success - Acme - Slack,distracting
+translate a restaurant menu into Spanish,chrome.exe,Rye flour vs whole wheat for starters - The Perfect Loaf,distracting
+translate a restaurant menu into Spanish,chrome.exe,Sign in - Microsoft,neutral
+repair a flat bicycle tire,chrome.exe,Patch a punctured inner tube - Park Tool,useful
+repair a flat bicycle tire,chrome.exe,700x28 tube presta valve - REI,useful
+repair a flat bicycle tire,chrome.exe,Removing rear wheel on road bike - YouTube,useful
+repair a flat bicycle tire,chrome.exe,Recommended pressure for 28mm tires - Google,useful
+repair a flat bicycle tire,chrome.exe,Tour de France highlights - Eurosport,distracting
+repair a flat bicycle tire,chrome.exe,Dream gravel bike build - Instagram,distracting
+repair a flat bicycle tire,chrome.exe,Lady Macbeth quotes about sleep - Google Search,distracting
+repair a flat bicycle tire,chrome.exe,CharacterController.Move - Unity Scripting API,distracting
+repair a flat bicycle tire,chrome.exe,Open,neutral
+prepare a podcast transcript,chrome.exe,Episode 14 - Descript,useful
+prepare a podcast transcript,chrome.exe,Speaker labels and timestamps - Otter.ai,useful
+prepare a podcast transcript,vlc.exe,ep14_raw.mp3 - VLC media player,useful
+prepare a podcast transcript,slack.exe,Guest name spellings - Slack,useful
+prepare a podcast transcript,chrome.exe,Most controversial podcast moments - YouTube,distracting
+prepare a podcast transcript,Spotify.exe,True crime podcast charts - Spotify,distracting
+prepare a podcast transcript,chrome.exe,Delta single handle installation manual.pdf,distracting
+prepare a podcast transcript,chrome.exe,Endpoint vs equivalence point - LibreTexts,distracting
+prepare a podcast transcript,chrome.exe,New Tab - Chrome,neutral
+work on probability homework,chrome.exe,Bayes theorem worked examples - Khan Academy,useful
+work on probability homework,chrome.exe,Problem set 5 - Overleaf,useful
+work on probability homework,chrome.exe,Conditional probability calculator,useful
+work on probability homework,chrome.exe,Question 3 hints - Piazza,useful
+work on probability homework,chrome.exe,Poker odds live stream - Twitch,distracting
+work on probability homework,chrome.exe,Lottery winners where are they now - YouTube,distracting
+work on probability homework,chrome.exe,Sync white balance across images - Adobe Support,distracting
+work on probability homework,chrome.exe,Race prep calendar - Google Calendar,distracting
+work on probability homework,explorer.exe,Downloads - File Explorer,neutral
+clean duplicate customer records,chrome.exe,Merge contacts - HubSpot,useful
+clean duplicate customer records,EXCEL.exe,customers_export.csv - Excel,useful
+clean duplicate customer records,chrome.exe,Fuzzy matching company names - Power Query,useful
+clean duplicate customer records,chrome.exe,dedupe.ipynb - JupyterLab,useful
+clean duplicate customer records,chrome.exe,CRM founder net worth - Forbes,distracting
+clean duplicate customer records,chrome.exe,Worst customer service stories - Reddit,distracting
+clean duplicate customer records,anki.exe,French verbs - Anki,distracting
+clean duplicate customer records,audacity.exe,Recording test.wav - Audacity,distracting
+clean duplicate customer records,chrome.exe,Sign in - Microsoft,neutral
+knit a baby blanket,chrome.exe,Seed stitch baby afghan pattern - Ravelry,useful
+knit a baby blanket,chrome.exe,How to cast on 120 stitches - YouTube,useful
+knit a baby blanket,chrome.exe,Yarn yardage estimator - Lion Brand,useful
+knit a baby blanket,chrome.exe,Row count - Sticky Notes,useful
+knit a baby blanket,chrome.exe,Celebrity baby announcements - People,distracting
+knit a baby blanket,chrome.exe,Knitting haul unboxing - YouTube,distracting
+knit a baby blanket,chrome.exe,pytest monkeypatch reference,distracting
+knit a baby blanket,chrome.exe,2025 deductions - Google Sheets,distracting
+knit a baby blanket,chrome.exe,Open,neutral
