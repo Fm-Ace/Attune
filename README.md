@@ -176,6 +176,7 @@ updated = reviews.save(42, "useful")  # Or "neutral", "distracting", "confirm"
 restored = reviews.undo(42)
 ```
 
+For pending blind samples, show the task and window with answer and skip controls.
 Render each dictionary by `id`. Replace the selected row with the result of save or undo. Show
 ValueError messages inline and allow retry on sqlite3.Error.
 
@@ -226,11 +227,26 @@ model selection, not an independent estimate of accuracy on personal data.
 Set `$env:ATTUNE_TEST_MODEL = "1"` before running the suite to include the offline
 model test using a temporary activity database.
 
-## Automatic retraining plan
+## Automatic retraining
 
-See [the implementation plan](RETRAINING.md) for review sampling, offline
-training, evaluation, resource limits and rollback. Retraining is not enabled.
-Exact-match personalization continues to work independently.
+If upgrading, install the updated ML requirements once per PC. In the project
+folder, run `.\.venv\Scripts\python.exe -m pip install -r requirements-ml.txt`.
+There is no new encoder to download.
+
+1. In **Run Attune with predictions**, type `training on` to start sampling.
+2. Type `training auto on` if you want approved models to switch automatically.
+3. Type `samples` to see pending windows. Answer with `42 u`, `42 n`, `42 d`
+   or `42 skip`, using the displayed ID. About one in ten new predictions stays
+   hidden until you answer or skip. Type `training` for progress.
+
+The tracker checks weekly while plugged in and idle. Expect at least 400
+eligible reviews across multiple weeks before a comparison. A passing model
+still needs seven days and 100 additional scored blind answers before activation.
+Until then, exact-match corrections work immediately. Both settings start off.
+
+Use `training rollback` to undo an activation or `training off` to return to
+the bundled classifier and stop collecting samples. See the [training guide](RETRAINING.md)
+for all commands, UI integration, data handling and release checks.
 
 ## Inspect your activity data
 

@@ -96,12 +96,23 @@ def load_classifier():
         vector = encode(text).numpy()
         return vector / np.linalg.norm(vector)
 
+    def vector(task, title):
+        return features(normalized(task), normalized(title))
+
     def predict(app, title, task):
         """Keep semantic similarity separate from the classifier margin."""
-        values = features(normalized(task), normalized(title))
+        values = vector(task, title)
         suggestion, margin = decision(app, title, values, weights)
         return suggestion, float(values[SIMILARITY]), margin
 
+    # The idle trainer and shadow evaluator reuse this encoder and its cache.
+    def audit():
+        from ml.experiment import read
+        return read("audit")
+
+    predict.audit = audit
+    predict.vector = vector
+    predict.weights = weights
     return predict
 
 

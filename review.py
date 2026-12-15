@@ -12,14 +12,18 @@ HELP = """Type a command and press Enter. Replace 42 with an activity ID.
   recent    List predictions       42       Show the task and window
   42 u      Useful                 42 n     Neutral
   42 d      Distracting            42 ok    Confirm the suggestion
+  training  Training status        training help    Show training commands
+  samples   Blind reviews          42 skip          Skip sample
   42 undo   Undo the last review   help     Show commands
 Reviews apply to future matches of the same app, title and task.
-Percentages estimate model accuracy on synthetic examples only."""
+Benchmark scores use synthetic examples. Local scores use reviewed windows."""
 
 
 def describe(row):
     """Show the effective label first and keep the original visible."""
-    status = confidence_text(row["model_confidence"])
+    if row["pending"]:
+        return f"#{row['id']} [{row['app']}] {row['title']} | {row['task_context']} | u/n/d/skip"
+    status = confidence_text(row["model_confidence"], "/local-" in row["model_revision"])
     if row["source"] != "model":
         status = f"model: {row['prediction']}, {status}"
         if row["matched_activity_id"]:
@@ -29,11 +33,69 @@ def describe(row):
     return f"#{row['id']} {row['label']} ({status}) [{row['app']}] {row['title']}"
 
 
+TRAINING_HELP = """training on       Start collecting random blind reviews
+samples           List pending windows. Type 42 u, 42 n, 42 d or 42 skip.
+training          Check progress and the current model
+training evaluate Queue a check for the next idle period on AC power
+training auto on  Allow activation after evaluation and a silent trial
+training auto off Keep new candidates out of live predictions
+training cancel   Cancel evaluation or a silent trial
+training rollback Return to the previous model and disable activation
+training off      Stop training and use the bundled model
+training forget   Remove learned models and retain reviews
+training clear    Show how to delete review history"""
+
+
+def training_command(service, action):
+    if action == "help":
+        return TRAINING_HELP
+    actions = {
+        "": service.status,
+        "status": service.status,
+        "on": lambda: service.configure(enabled=True),
+        "off": lambda: service.configure(enabled=False),
+        "auto on": lambda: service.configure(automatic=True),
+        "auto off": lambda: service.configure(automatic=False),
+        "evaluate": service.request_run,
+        "cancel": service.cancel,
+        "rollback": service.rollback,
+        "forget": service.forget_model,
+        "clear": service.clear_reviews,
+        "clear confirm": lambda: service.clear_reviews(confirm=True),
+    }
+    if action not in actions:
+        raise ValueError(TRAINING_HELP)
+    data = actions[action]()
+    counts = data["samples"]
+    active = data["active"] or "bundled"
+    enabled = "on" if data["enabled"] else "off"
+    automatic = "on" if data["automatic"] else "off"
+    comparison = data["comparison"]
+    summary = ""
+    if comparison:
+        summary = (
+            f"Last evaluation F1: candidate {comparison['candidate']['f1']:.1%}, "
+            f"active {comparison['active']['f1']:.1%}.\n"
+        )
+    return (
+        f"Training {enabled} | Auto activation {automatic} | Model {active}\n"
+        f"{data['reviewed']} reviewed (400 minimum) | Blind samples: "
+        f"{counts.get('answered', 0)} answered, {counts.get('pending', 0)} pending, "
+        f"{counts.get('skipped', 0)} skipped | Trial answers: {data['trial_answers']}\n"
+        f"{summary}{data['reason']} Type training help for commands."
+    )
+
+
 def command(reviews, line):
     """Translate keyboard shortcuts into review API calls."""
     parts = line.lower().split()
     if parts in (["help"], ["?"]):
         return HELP
+    if parts[:1] == ["training"]:
+        return training_command(reviews.training, " ".join(parts[1:]))
+    if parts == ["samples"]:
+        rows = reviews.training.pending()
+        return "\n".join(describe(dict(row, pending=True)) for row in rows) or "No pending samples."
     if parts == ["recent"]:
         return "\n".join(map(describe, reviews.recent())) or "No saved predictions yet."
     if not parts or len(parts) > 2:
@@ -46,6 +108,9 @@ def command(reviews, line):
         row = reviews.get(activity_id)
         return f"{describe(row)}\nTask: {row['task_context']}"
     action = parts[1]
+    if action == "skip":
+        reviews.training.skip(activity_id)
+        return describe(reviews.get(activity_id))
     if action == "undo":
         return describe(reviews.undo(activity_id))
     shortcuts = {label[0]: label for label in LABELS}
