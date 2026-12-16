@@ -4,6 +4,25 @@ Run from the repository in PowerShell after [ML setup](README.md#suggest-activit
 The commands below use the pinned local BGE encoder and synthetic CSVs. They never
 read activity logs, register a personal model or replace the shipped weights.
 
+## Session evaluation
+
+Run `python -m ml.challenger --sessions` to fit v4 in memory and compare
+it with v3. V4 learns from 322 rated windows in release and field_check.
+Those sets are now training data for v4. The tracker still uses v3.
+
+The session test covers 30 new tasks with seven windows each in shuffled
+order. It includes related diversions, windows from unrelated tasks and
+navigation. No personal history is involved. Before fixing the Home rule,
+v3 got 194/210 right with 5.34% calibration error. V4 got 192/210 with 8.13%.
+After the fix, both gained one correct answer. The new results are regression
+checks because we saw the error before changing the rule.
+
+A separate experiment used app type, similarity to the previous rated title
+and its margin within each task. On the original 179 rated windows it got
+162 right versus 164 for v3. Shuffled sessions cannot establish whether
+real chronological context helps. We kept the live prediction path unchanged
+apart from the navigation fix.
+
 ## Release evaluation
 
 V1 won on 168 selection windows (142 correct versus 140). V3 updates v1

@@ -85,6 +85,26 @@ class BenchmarkTests(unittest.TestCase):
                     held_out = {r[field].casefold() for r in read(name) if r["expected"] != "neutral"}
                     self.assertTrue(known.isdisjoint(held_out), known & held_out)
 
+    def test_home_is_a_navigation_label_only_on_its_own(self):
+        from ml.classifier import label
+
+        self.assertEqual(label("explorer", "Home - File Explorer", 0.1), "neutral")
+        self.assertEqual(label("chrome", "Home lab desk tour", 0.1), "distracting")
+        self.assertEqual(label("chrome", "Home fixtures - TeamSnap", 0.9), "useful")
+
+    def test_sessions_exclude_training_tasks_and_titles(self):
+        from ml.challenger import training_rows
+        from ml.experiment import read
+
+        original, extra = training_rows()
+        learned = original + extra
+        for name in ("selection", "windows_fit", "release", "field_check"):
+            learned.extend(read(name))
+        for field in ("task", "title"):
+            known = {row[field].casefold() for row in learned}
+            fresh = {row[field].casefold() for row in read("sessions") if row["expected"] != "neutral"}
+            self.assertFalse(known & fresh)
+
     def test_release_tasks_and_titles_are_unseen(self):
         from ml.challenger import training_rows
         from ml.experiment import read

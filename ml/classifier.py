@@ -18,7 +18,7 @@ SYSTEM_APPS = {
     "shellexperiencehost.exe",
 }
 NAVIGATION = re.compile(
-    r"^(new tab|untitled|loading|sign in|home|this pc|downloads|desktop|blank page|"
+    r"^(new tab|untitled|loading|sign in|home(?=$| - )|this pc|downloads|desktop|blank page|"
     r"recycle bin|quick access|about:blank|recent files|choose an account|just a moment)\b"
     r"|account verification|password manager|^documents - file explorer$"
     r"|^(file explorer|open|save as|print preview|clipboard history|windows security|"

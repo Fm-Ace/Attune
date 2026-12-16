@@ -82,13 +82,39 @@ def train_release(base):
     return weights, fit_confidence(*np.array(samples).T)
 
 
+def compare_sessions(base):
+    """Treat the old release and task-switch tests as training data for v4."""
+    release, switches, calibration, test = matrices(
+        ("release", "field_check", "windows_fit", "sessions")
+    )
+    rows, x = scored(release[0] + switches[0], np.vstack((release[1], switches[1])), base)
+    useful = np.array([row["expected"] == "useful" for row in rows])
+    candidate = adjust(base, x, useful, penalty=100)
+
+    # Use v3 predictions on the new training rows to avoid calibrating on
+    # v4's own training errors. Only the separate calibration set uses v4.
+    cal_rows, cx = scored(*calibration[:2], candidate)
+    margins = np.r_[cx @ candidate, x @ base] - USEFUL_CUTOFF
+    truth = np.r_[[row["expected"] == "useful" for row in cal_rows], useful]
+    curve = fit_confidence(margins, (margins >= 0) == truth)
+    print("v3", report(*test[:2], base, CONFIDENCE_WEIGHTS))
+    print("v4", report(*test[:2], candidate, curve))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--rebuild", action="store_true", help="Refit v2 and v3 and verify both saved arrays"
     )
+    parser.add_argument(
+        "--sessions", action="store_true", help="Train v4 and compare with v3 on synthetic sessions"
+    )
     args = parser.parse_args()
+    if args.sessions and args.rebuild:
+        parser.error("Run --sessions and --rebuild separately.")
     live = np.load(HEAD, allow_pickle=False)
+    if args.sessions:
+        return compare_sessions(live)
     base = np.load(ORIGINAL, allow_pickle=False)
     with np.load(CANDIDATE, allow_pickle=False) as data:
         weights, confidence = data["weights"], data["confidence"]
