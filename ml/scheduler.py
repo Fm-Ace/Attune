@@ -61,6 +61,7 @@ class Scheduler:
         if info.rss >= 950_000_000 or psutil.virtual_memory().available <= 500_000_000:
             self.check_after = time.monotonic() + 30
             return False
+        # Pause at 4% of total CPU capacity to leave room for live predictions.
         return cpu < 0.20
 
     def tick(self):
@@ -83,6 +84,7 @@ class Scheduler:
                 self.defer("Training check failed. See local log.", 3600)
 
     def step(self):
+        """Resume the current snapshot only while its settings and reviews are unchanged."""
         settings = state(self.db)
         if self.job is not None and settings != self.settings:
             self.stop_job()
@@ -126,6 +128,7 @@ class Scheduler:
                 return
             from threadpoolctl import threadpool_limits
 
+            # NumPy can otherwise use every core for a single matrix solve.
             self.limits = threadpool_limits(limits=1, user_api="blas")
             self.settings = settings
             self.started = time.monotonic()

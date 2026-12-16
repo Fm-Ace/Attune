@@ -68,3 +68,33 @@ class BenchmarkTests(unittest.TestCase):
 
         for name in ("Taskmgr.exe", "Taskmgr", "taskmgr.EXE"):
             self.assertEqual(label(name, "Processes", 0.2), "neutral")
+
+    def test_challenger_does_not_learn_from_its_checks(self):
+        from ml.challenger import CHECKS, training_rows
+        from ml.experiment import read
+
+        original, extra = training_rows()
+        self.assertEqual(len(extra), 480)
+        self.assertEqual(len({(r["task"], r["title"]) for r in extra}), len(extra))
+        learned = original + extra + read("windows_fit")
+        for name in CHECKS:
+            for field in ("task", "title"):
+                with self.subTest(dataset=name, field=field):
+                    # Navigation labels use fixed rules and may share generic titles.
+                    known = {r[field].casefold() for r in learned if r["expected"] != "neutral"}
+                    held_out = {r[field].casefold() for r in read(name) if r["expected"] != "neutral"}
+                    self.assertTrue(known.isdisjoint(held_out), known & held_out)
+
+    def test_candidate_is_separate_and_loads_without_pickle(self):
+        import numpy as np
+
+        from ml.challenger import CANDIDATE
+        from ml.classifier import HEAD
+
+        live = np.load(HEAD, allow_pickle=False)
+        with np.load(CANDIDATE, allow_pickle=False) as candidate:
+            self.assertEqual(candidate["weights"].shape, live.shape)
+            self.assertFalse(np.array_equal(candidate["weights"], live))
+            self.assertEqual(candidate["confidence"].shape, (3,))
+            for values in candidate.values():
+                self.assertTrue(np.isfinite(values).all())

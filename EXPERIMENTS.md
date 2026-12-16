@@ -4,6 +4,35 @@ Run from the repository in PowerShell after [ML setup](README.md#suggest-activit
 The commands below use the pinned local BGE encoder and synthetic CSVs. They never
 read activity logs, register a personal model or replace the shipped weights.
 
+## Compare v1 and v2
+
+Both versions use BGE-base-en-v1.5 to turn a task and a window title into numbers.
+A small classifier learns whether the window helps with that task. Rules handle neutral windows.
+
+- **v1** is the default. It learned from 510 labeled examples.
+- **v2** adds 480 examples where the task changes what counts as useful.
+  Repeated titles get half weight. Examples v1 got wrong get 50% more weight
+  than other examples in the same group. A separate set teaches v2 how confident to be.
+
+Run the first command to compare the saved models. The second retrains v2 and checks
+that its weights and confidence curve match the saved version.
+
+```powershell
+.\.venv\Scripts\python.exe -m ml.challenger
+.\.venv\Scripts\python.exe -m ml.challenger --rebuild
+```
+
+| Synthetic set | v1 correct | v2 correct | v1 calibration error | v2 calibration error |
+| --- | ---: | ---: | ---: | ---: |
+| Windows | 259/288 | 260/288 | 3.69% | 4.06% |
+| Audit | 93/100 | 92/100 | 6.20% | 9.94% |
+| Task switches | 94/120 | 101/120 | 8.38% | 6.75% |
+
+Both missed nine distractions overall. We checked these sets during development.
+Before switching defaults, test on fresh activity and check whether confidence
+matches accuracy within five percentage points. This comparison does not measure
+long-term personal learning.
+
 ## Quick comparison
 
 ```powershell

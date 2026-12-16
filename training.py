@@ -7,48 +7,9 @@ from contextlib import closing
 from pathlib import Path
 
 from ml.policy import MIN_CHANGES, MIN_REVIEWS, TRIAL_ROWS, model_revision
+from ml.schema import prepare
 
 WEEK = 7 * 86400
-
-
-def prepare_training(db):
-    """Add training state atomically alongside the existing prediction tables."""
-    db.execute("""CREATE TABLE IF NOT EXISTS training_state (
-        id INTEGER PRIMARY KEY CHECK(id=1), enabled INTEGER DEFAULT 0,
-        automatic INTEGER DEFAULT 0, active INTEGER, previous INTEGER, trial INTEGER,
-        generation INTEGER DEFAULT 0, last_generation INTEGER DEFAULT 0,
-        next_check REAL DEFAULT 0, requested INTEGER DEFAULT 0,
-        reason TEXT DEFAULT 'Training is off')""")
-    db.execute("INSERT OR IGNORE INTO training_state(id) VALUES (1)")
-    db.execute("CREATE INDEX IF NOT EXISTS reviews_by_time ON activity_reviews(reviewed_at)")
-    db.execute("""CREATE TABLE IF NOT EXISTS review_samples (
-        activity_id INTEGER PRIMARY KEY REFERENCES activity_predictions(activity_id) ON DELETE CASCADE,
-        selected_at REAL, probability REAL, status TEXT, answer INTEGER REFERENCES activity_reviews(id)
-        ON DELETE SET NULL)""")
-    db.execute("CREATE INDEX IF NOT EXISTS pending_samples ON review_samples(status, activity_id)")
-    db.execute("""CREATE TABLE IF NOT EXISTS training_runs (
-        id INTEGER PRIMARY KEY AUTOINCREMENT, created REAL, generation INTEGER,
-        revision TEXT, weights BLOB, calibration TEXT, digest TEXT, metrics TEXT)""")
-    db.execute("""CREATE TABLE IF NOT EXISTS run_examples (
-        activity_id INTEGER, run INTEGER, split TEXT, PRIMARY KEY(activity_id, run))""")
-    db.execute("""CREATE TABLE IF NOT EXISTS training_trials (
-        activity_id INTEGER PRIMARY KEY, run INTEGER, phase TEXT, candidate TEXT,
-        baseline TEXT, candidate_conf REAL, baseline_conf REAL,
-        candidate_ms REAL, baseline_ms REAL, consumed INTEGER DEFAULT 0)""")
-    # Review IDs can be reused after undo. Clear provenance before another answer can use it.
-    for operation, row in (("INSERT", "NEW"), ("DELETE", "OLD"), ("UPDATE", "OLD")):
-        db.execute(f"""CREATE TRIGGER IF NOT EXISTS review_change_{operation}
-            AFTER {operation} ON activity_reviews BEGIN
-            UPDATE training_state SET generation=generation+1;
-            UPDATE review_samples SET status='edited', answer=NULL
-                WHERE activity_id={row}.activity_id;
-            UPDATE training_state SET active=NULL, previous=NULL, trial=NULL, automatic=0,
-                requested=0, reason='Review changed. Reverted to bundled model.'
-                WHERE EXISTS (SELECT 1 FROM run_examples WHERE activity_id={row}.activity_id
-                AND run IN (active,previous,trial));
-            UPDATE training_runs SET weights=NULL, calibration=NULL, digest=NULL
-                WHERE id IN (SELECT run FROM run_examples WHERE activity_id={row}.activity_id);
-            END""")
 
 
 def pending_sample(db, app, title, task):
@@ -84,8 +45,6 @@ class TrainingService:
 
     def __init__(self, path):
         self.uri = Path(path).resolve().as_uri() + "?mode=rw"
-        from ml.predictions import prepare
-
         with closing(self._connect()) as db, db:
             prepare(db)
 
@@ -95,13 +54,15 @@ class TrainingService:
         return db
 
     def status(self):
+        """Read a single snapshot so review totals and model IDs agree during a switch."""
         with closing(self._connect()) as db, db:
             db.execute("BEGIN")
             result = state(db)
             # Compare the prediction recorded before the answer, never the corrected label.
             total, correct, days = db.execute(
                 """
-                SELECT count(*),coalesce(sum(p.label=r.label),0),count(DISTINCT date(a.start_time,'unixepoch'))
+                SELECT count(*), coalesce(sum(p.label=r.label), 0),
+                       count(DISTINCT date(a.start_time, 'unixepoch'))
                 FROM review_samples s JOIN activity_reviews r ON r.id=s.answer
                 JOIN activity_predictions p ON p.activity_id=s.activity_id
                 JOIN activity_log a ON a.id=s.activity_id
@@ -122,12 +83,11 @@ class TrainingService:
                 WHERE id=(SELECT max(id) FROM activity_reviews WHERE activity_id=r.activity_id)
                 GROUP BY label""")
             )
-            result["reviewed"] = db.execute(
-                "SELECT count(DISTINCT activity_id) FROM activity_reviews"
-            ).fetchone()[0]
+            result["reviewed"] = sum(result["class_counts"].values())
             result["trial_answers"] = db.execute(
                 """SELECT count(*) FROM training_trials t
-                JOIN review_samples s USING(activity_id) WHERE t.consumed=0 AND s.status='answered' AND t.candidate_conf IS NOT NULL
+                JOIN review_samples s USING(activity_id)
+                WHERE t.consumed=0 AND s.status='answered' AND t.candidate_conf IS NOT NULL
                 AND t.run=coalesce(?,?)""",
                 (result["trial"], result["active"]),
             ).fetchone()[0]

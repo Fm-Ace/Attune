@@ -6,7 +6,7 @@ import time
 
 import numpy as np
 
-from ml.classifier import REVISION, USEFUL_CUTOFF, decision
+from ml.classifier import USEFUL_CUTOFF, decision
 from ml.confidence import CONFIDENCE_WEIGHTS, model_confidence
 from ml.evaluation import (
     check_counts,
@@ -20,12 +20,13 @@ from ml.evaluation import (
     split,
 )
 from ml.fitting import adjust, calibrate_local
-from ml.policy import MIN_PER_CLASS, MIN_TASKS, TRIAL_ROWS
+from ml.policy import MIN_PER_CLASS, MIN_TASKS, TRIAL_ROWS, model_revision
 from training import WEEK, rollback, state
 
 
 def revision(base):
-    return f"{REVISION}/activity-v1/{USEFUL_CUTOFF}/" + hashlib.sha256(base.tobytes()).hexdigest()
+    """Reject a saved adjustment if its original weights or decision threshold changed."""
+    return f"{model_revision()}/{USEFUL_CUTOFF}/" + hashlib.sha256(base.tobytes()).hexdigest()
 
 
 def pack(base, weights, coefficients):
@@ -38,6 +39,7 @@ def pack(base, weights, coefficients):
 
 
 def unpack(base, record):
+    """Validate the model and its confidence curve before allowing live predictions."""
     require(record and record[1], "Missing local weights.")
     version, data, calibration, digest = record
     require(version == revision(base) and len(data) == base.size * 8, "Model version changed.")
@@ -238,11 +240,14 @@ def publish(db, settings, experiment_result):
 
 def check_trial(db, settings, base):
     """Review a fresh batch after seven days, or monitor an already active model."""
+    # Before activation compare against the current head. Afterward compare
+    # against the previous one so a regression can trigger rollback.
     trial = settings["trial"]
     run = trial or settings["active"]
-    created = db.execute("SELECT created FROM training_runs WHERE id=?", (run,)).fetchone()[0]
-    if trial and time.time() - created < WEEK:
-        return
+    if trial:
+        record = db.execute("SELECT created FROM training_runs WHERE id=?", (trial,)).fetchone()
+        if not record or time.time() - record[0] < WEEK:
+            return
     phase = "shadow" if trial else "monitor"
     entries = db.execute(
         """SELECT t.activity_id,t.candidate,t.baseline,t.candidate_conf,
@@ -255,6 +260,7 @@ def check_trial(db, settings, base):
     if len(entries) < TRIAL_ROWS:
         return
     by_id = {r.id: r for r in snapshot(db) if r.blind and not r.used}
+    # Repeated answers to the same question must count as one vote.
     chosen = {}
     for entry in entries:
         if entry[0] in by_id:

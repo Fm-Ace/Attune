@@ -8,6 +8,8 @@ The tracker works without a model. Reviews and optional retraining stay on this 
 - [Correct a prediction](#correct-a-prediction) or [enable optional training](#automatic-retraining).
 - [Reproduce and compare models](EXPERIMENTS.md) or [connect a UI](RETRAINING.md#ui-integration).
 
+The tracker uses v1 for local predictions. [Compare v1 and v2](EXPERIMENTS.md#compare-v1-and-v2) to see where extra training helped and where confidence got worse.
+
 ## Setup
 
 On Windows 10 version 1809 or later, or Windows 11, with 64-bit Python 3.12 installed, run these commands in PowerShell from the repository:

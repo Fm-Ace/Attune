@@ -12,7 +12,8 @@ from ml.classifier import SIMILARITY, load_classifier
 from ml.confidence import model_confidence
 from ml.policy import SAMPLE_RATE, model_revision
 from ml.scheduler import Scheduler
-from training import pending_sample, prepare_training, state
+from ml.schema import prepare
+from training import pending_sample, state
 
 logger = logging.getLogger(__name__)
 
@@ -23,43 +24,9 @@ def confidence_text(value, local=False):
     return "unrated" if value is None else f"~{value:.0%} {source} confidence"
 
 
-def prepare(db):
-    """Keep predictions separate so older activity logs still work."""
-    if not db.in_transaction:
-        db.execute("BEGIN IMMEDIATE")
-    db.execute("""
-        CREATE TABLE IF NOT EXISTS activity_predictions (
-            activity_id INTEGER PRIMARY KEY REFERENCES activity_log(id) ON DELETE CASCADE,
-            label TEXT NOT NULL,
-            similarity REAL NOT NULL,
-            model_revision TEXT NOT NULL
-        )
-    """)
-    db.execute("""
-        CREATE TABLE IF NOT EXISTS activity_reviews (
-            id INTEGER PRIMARY KEY,
-            activity_id INTEGER NOT NULL REFERENCES activity_predictions(activity_id),
-            label TEXT NOT NULL CHECK(label IN ('useful','neutral','distracting')),
-            reviewed_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-        )
-    """)
-    db.execute("CREATE INDEX IF NOT EXISTS reviews_by_activity ON activity_reviews(activity_id, id)")
-
-    db.execute("""
-        CREATE TABLE IF NOT EXISTS prediction_details (
-            activity_id INTEGER PRIMARY KEY REFERENCES activity_predictions(activity_id) ON DELETE CASCADE,
-            margin REAL,
-            model_confidence REAL,
-            personal_label TEXT,
-            matched_activity_id INTEGER
-        )
-    """)
-    prepare_training(db)
-
-
 def predict(db, row_id, classifier):
     """Return a suggestion only after its first successful insert."""
-    # The current task may have changed while the model was loading.
+    # Use the saved task. The user may have switched tasks while BGE was loading.
     row = db.execute(
         """
         SELECT app, title, task_context FROM activity_log
@@ -192,6 +159,7 @@ class Predictions:
                     try:
                         row_id = self.rows.get(timeout=0.1 if scheduler.job else 2)
                     except Empty:
+                        # Process at most one training step before checking for new windows.
                         try:
                             scheduler.tick()
                         except sqlite3.Error:

@@ -80,33 +80,38 @@ def training_command(service, action):
     }
     if action not in actions:
         raise ValueError(TRAINING_HELP)
-    data = actions[action]()
+    return format_status(actions[action]())
+
+
+def format_status(data):
+    """Show progress using the same snapshot a UI can get from TrainingService.status()."""
     counts = data["samples"]
     active = data["active"] or "bundled"
     enabled = "on" if data["enabled"] else "off"
     automatic = "on" if data["automatic"] else "off"
-    comparison = data["comparison"]
+    lines = [
+        f"Training {enabled} | Auto activation {automatic} | Model {active}",
+        f"{data['reviewed']} reviewed ({data['minimum_reviews']} minimum) | "
+        f"{counts.get('pending', 0)} waiting | {counts.get('skipped', 0)} skipped",
+    ]
     validation = data["validation"]
-    summary = ""
-    if comparison:
-        summary = (
-            f"Last evaluation F1: candidate {comparison['candidate']['f1']:.1%}, "
-            f"active {comparison['active']['f1']:.1%}.\n"
-        )
-    validation_text = "No blind answers for this model yet."
     if validation["answers"]:
-        validation_text = (
-            f"Current model: {validation['correct']}/{validation['answers']} blind answers correct "
+        lines.append(
+            f"Blind checks: {validation['correct']}/{validation['answers']} correct "
             f"across {validation['days']} activity days."
         )
-    return (
-        f"Training {enabled} | Auto activation {automatic} | Model {active}\n"
-        f"{data['reviewed']} reviewed ({data['minimum_reviews']} minimum) | Blind samples: "
-        f"{counts.get('answered', 0)} answered, {counts.get('pending', 0)} pending, "
-        f"{counts.get('skipped', 0)} skipped | Trial answers: {data['trial_answers']}/{data['minimum_trial_answers']}\n"
-        f"{validation_text}\n"
-        f"{summary}{data['reason']} Type help for commands."
-    )
+    else:
+        lines.append("No blind answers for this model yet.")
+    if data["trial"]:
+        lines.append(f"Trial answers: {data['trial_answers']}/{data['minimum_trial_answers']}")
+    comparison = data["comparison"]
+    if comparison:
+        lines.append(
+            f"Last comparison (F1): candidate {comparison['candidate']['f1']:.1%}, "
+            f"active {comparison['active']['f1']:.1%}."
+        )
+    lines.append(data["reason"])
+    return "\n".join(lines)
 
 
 def command(reviews, line):

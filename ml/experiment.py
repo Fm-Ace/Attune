@@ -20,6 +20,9 @@ from ml.classifier import (
 )
 from ml.fitting import ridge
 
+GROUPS = ("workflows", "holdout", "unseen", "verification")
+TRAINING_SETS = (*GROUPS, "calibration", "check", "contrast")
+
 
 def read(name):
     """Read a labeled CSV from the same directory as this script."""
@@ -76,8 +79,7 @@ def main():
         parser.error("Choose a positive finite penalty.")
     if args.output and (args.output.suffix != ".npy" or args.output.exists()):
         parser.error("Use a new .npy path. Existing files are never replaced.")
-    groups = ["workflows", "holdout", "unseen", "verification"]
-    datasets = {name: read(name) for name in groups + ["calibration", "check", "contrast"]}
+    datasets = {name: read(name) for name in TRAINING_SETS}
     if args.context:
         datasets["context"] = read("context")
     train = [r for rows in datasets.values() for r in rows if r["expected"] != "neutral"]
@@ -87,7 +89,7 @@ def main():
     vectors = embeddings(test + [r for rows in datasets.values() for r in rows])
     total = Counter()
     # Exclude repeated tasks and titles so training can't reuse a test example.
-    for name in groups:
+    for name in GROUPS:
         rows = datasets[name]
         tasks = {r["task"] for r in rows}
         titles = {r["title"] for r in rows}

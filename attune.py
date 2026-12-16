@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import logging
 import os
 import signal
@@ -175,6 +176,10 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] == ["--ml"]:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--ml", action="store_true", help="Enable local predictions and review commands."
+    )
+    if parser.parse_args().ml:
         os.environ["ATTUNE_ML"] = "1"
     sys.exit(main())
