@@ -6,25 +6,30 @@ attune.db. Switching PCs with Git transfers code, not personal training data.
 
 ## Terminal
 
-In the prediction terminal, type `training on`. To also allow a passing candidate
-to become active, type `training auto on`. Both settings persist across restarts.
+In the prediction terminal, type `train on`. To also allow a passing candidate
+to become active, type `auto on`. Both settings persist across restarts.
 The tracker must be running with predictions enabled to do background work.
 Outside the tracker, use the same commands after `python review.py`.
+The original `training ...` commands still work. `status` counts only blind answers
+for the current model, grouped by activity day in UTC. Skips, edits and manual
+corrections do not count as validation.
 
 | Command | Effect |
 | --- | --- |
-| `training` | See the current model, review counts, last comparison and reason for waiting |
+| `train on` | Start collecting blind reviews |
+| `auto on` | Allow automatic activation after validation |
+| `status` | See the current model, review counts, last comparison and reason for waiting |
 | `samples` | List the ten oldest unanswered blind reviews |
 | `42 u`, `42 n`, `42 d` | Answer useful, neutral or distracting for activity 42 |
 | `42 skip` | Reveal the suggestion without contributing a blind answer |
-| `training evaluate` | Request a check at the next idle period, with all eligibility checks intact |
-| `training cancel` | Cancel a queued check, current evaluation or silent trial |
-| `training auto off` | Keep the current model and block future activations |
-| `training rollback` | Switch to the previous model or bundled fallback and disable activation |
-| `training off` | End sampling, cancel pending work, release pending questions and use bundled weights |
+| `train` | Request a check at the next idle period, with all eligibility checks intact |
+| `cancel` | Cancel a queued check, current evaluation or silent trial |
+| `auto off` | Keep the current model and block future activations |
+| `rollback` | Switch to the previous model or bundled fallback and disable activation |
+| `train off` | End sampling, cancel pending work, release pending questions and use bundled weights |
 | `training forget` | Discard learned models and comparisons, retain reviews and the sampling setting |
 | `training clear confirm` | Permanently remove reviews, remembered choices and training data. Keep original predictions and activity logs |
-| `training help` | Show the shortcuts |
+| `help` | Show the shortcuts |
 
 ## UI integration
 

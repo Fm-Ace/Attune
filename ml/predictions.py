@@ -8,9 +8,9 @@ from contextlib import closing
 from queue import Empty, Queue  # Pass saved row IDs to the worker in recording order.
 from threading import Event, Thread  # Signal failure without blocking the tracker.
 
-from ml.classifier import HEAD, REVISION, SIMILARITY, load_classifier
+from ml.classifier import SIMILARITY, load_classifier
 from ml.confidence import model_confidence
-from ml.policy import SAMPLE_RATE
+from ml.policy import SAMPLE_RATE, model_revision
 from ml.scheduler import Scheduler
 from training import pending_sample, prepare_training, state
 
@@ -105,7 +105,7 @@ def predict(db, row_id, classifier):
             """,
                 (app, title, task),
             ).fetchone()
-        revision = f"{REVISION}/{HEAD.stem}"
+        run = None
         if values is not None:
             from ml.retraining import live
 
@@ -121,8 +121,7 @@ def predict(db, row_id, classifier):
                 (time.perf_counter() - started) * 1000,
             )
             score = float(values[SIMILARITY])
-            if run:
-                revision += f"/local-{run}"
+        revision = model_revision(run)
         db.execute(
             """
             INSERT INTO activity_predictions (activity_id, label, similarity, model_revision)

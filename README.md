@@ -76,8 +76,7 @@ Set a task, then start Attune in this PowerShell window:
 
 ```powershell
 .\.venv\Scripts\python.exe set_task.py "Learn Python web scraping"
-$env:ATTUNE_ML = "1"
-.\.venv\Scripts\python.exe attune.py
+.\.venv\Scripts\python.exe attune.py --ml
 ```
 
 In VS Code, **Terminal → Run Task → Run Attune with predictions** starts
@@ -91,7 +90,7 @@ Match the activity ID to its prediction, even after switching apps:
 #42 Prediction: useful (~95% benchmark confidence)
 ```
 
-Press Ctrl+C to stop. Remove the setting with `Remove-Item Env:ATTUNE_ML`.
+Press Ctrl+C to stop. Omit `--ml` to run the tracker alone.
 The background worker compares each new window title with the task saved for that
 row. It skips idle activity, empty titles and missing tasks. Once set up, predictions
 run offline. If the model fails to load, tracking continues and logs the error.
@@ -103,14 +102,17 @@ Use your own activity ID in place of 42. Tracking continues while you type.
 
 | Command | Action |
 | --- | --- |
-| `recent` | List the last ten predictions with IDs and current labels |
+| `list` | List the last ten predictions with IDs and current labels |
 | `42` | Check the window, saved task and original prediction |
 | `42 u`, `42 n`, `42 d` | Mark useful, neutral or distracting |
 | `42 ok` | Confirm the suggestion shown when #42 was predicted, including a personal suggestion |
 | `42 undo` | Undo the last review for this ID |
-| `help` | Show the shortcuts |
+| `42 skip` | Reveal a blind sample without labeling it |
+| `samples` | List unanswered windows |
+| `status` | Show review progress and blind accuracy for the current model |
+| `help` | Explain all commands |
 
-With the tracker stopped or in the background, run `python review.py recent`
+With the tracker stopped or in the background, run `python review.py list`
 or `python review.py 42 d` from the project folder. Reviews stay in the local
 database. The latest explicit review wins on future exact matches of app,
 title and task. Changing the task leaves other contexts alone. Undo the
@@ -240,11 +242,11 @@ If upgrading, install the updated ML requirements once per PC. In the project
 folder, run `.\.venv\Scripts\python.exe -m pip install -r requirements-ml.txt`.
 There is no new encoder to download.
 
-1. In **Run Attune with predictions**, type `training on` to start sampling.
-2. Type `training auto on` if you want approved models to switch automatically.
+1. In **Run Attune with predictions**, type `train on` to start sampling.
+2. Type `auto on` if you want approved models to switch automatically.
 3. Type `samples` to see pending windows. Answer with `42 u`, `42 n`, `42 d`
    or `42 skip`, using the displayed ID. Attune samples 10% of new app/title/task combinations.
-   Repeats share one question until you answer or skip it. Type `training` for progress.
+   Repeats share one question until you answer or skip it. Type `status` for progress.
 
 One explicit correction already personalizes an exact match. Learning across
 different windows requires at least **60 eligible reviews** over five or more
@@ -253,7 +255,7 @@ fresh scored answers**. Repeated titles, overlapping tasks, skipped questions
 and class imbalance can increase the number needed. The tracker checks weekly
 while plugged in and idle. Training and activation both start off.
 
-Use `training rollback` to undo an activation or `training off` to return to
+Use `rollback` to undo an activation or `train off` to return to
 the bundled classifier and stop collecting samples. See the [training guide](RETRAINING.md)
 for all commands, UI integration, data handling and release checks.
 

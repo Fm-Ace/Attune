@@ -77,9 +77,7 @@ class Reviews:
             raise ValueError("Use a positive activity ID.")
         row = db.execute(self._SELECT + " WHERE p.activity_id = ?", (activity_id,)).fetchone()
         if row is None:
-            raise ValueError(
-                f"No saved prediction for #{activity_id}. Type recent to see available IDs."
-            )
+            raise ValueError(f"No saved prediction for #{activity_id}. Type list to see available IDs.")
         return self._with_sample(db, row)
 
     def get(self, activity_id):

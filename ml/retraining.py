@@ -297,9 +297,7 @@ def check_trial(db, settings, base):
         )
         db.execute("UPDATE training_runs SET metrics=? WHERE id=?", (json.dumps(report), run))
         if trial and passed and not settings["automatic"]:
-            db.execute(
-                "UPDATE training_state SET reason='Trial passed. Use training auto on to activate.'"
-            )
+            db.execute("UPDATE training_state SET reason='Trial passed. Use auto on to activate.'")
             return
         db.executemany(
             "UPDATE training_trials SET consumed=1 WHERE activity_id=?", ((r.id,) for r in rows)

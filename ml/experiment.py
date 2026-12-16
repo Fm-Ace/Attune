@@ -62,6 +62,9 @@ def evaluate(rows, vectors, weights):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--context", action="store_true", help="Add 48 examples of similar-looking work and distractions"
+    )
     parser.add_argument("--penalty", type=float, default=3.0, help="Ridge regularization strength")
     parser.add_argument(
         "--output",
@@ -75,6 +78,8 @@ def main():
         parser.error("Use a new .npy path. Existing files are never replaced.")
     groups = ["workflows", "holdout", "unseen", "verification"]
     datasets = {name: read(name) for name in groups + ["calibration", "check", "contrast"]}
+    if args.context:
+        datasets["context"] = read("context")
     train = [r for rows in datasets.values() for r in rows if r["expected"] != "neutral"]
     test = read("audit")
     for key in ("task", "title"):
@@ -94,7 +99,7 @@ def main():
     weights = fit(train, vectors, args.penalty)
     print("Original", evaluate(test, vectors, None))
     print("Candidate", evaluate(test, vectors, weights))
-    if args.penalty == 3:
+    if args.penalty == 3 and not args.context:
         np.testing.assert_allclose(weights, np.load(HEAD, allow_pickle=False), atol=1e-4)
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)

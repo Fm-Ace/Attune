@@ -175,4 +175,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--ml"]:
+        os.environ["ATTUNE_ML"] = "1"
     sys.exit(main())

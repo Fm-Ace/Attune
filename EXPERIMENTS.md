@@ -9,11 +9,11 @@ read activity logs, register a personal model or replace the shipped weights.
 ```powershell
 $python = ".\.venv\Scripts\python.exe"
 $env:HF_HUB_OFFLINE = "1"
-& $python -m ml.benchmark
+& $python -m ml.benchmark --summary
 ```
 
 The first run encodes the windows and caches arrays under the ignored
-`ml/data/benchmark` directory. Use `--refresh` to regenerate them. The JSON report
+`ml/data/benchmark` directory. Use `--refresh` to regenerate them. Omit `--summary` for JSON. The report
 includes the encoder revision, head and input hashes, Python and NumPy versions,
 seed count, budget, and per-metric mean and population standard deviation.
 For a saved copy, run the following after the first run.
@@ -21,6 +21,18 @@ For a saved copy, run the following after the first run.
 ```powershell
 & $python -m ml.benchmark --budget 24 48 96 --calibration 12 --seeds 20 > ml/data/baseline.json
 ```
+
+## Try the extra training examples
+
+```powershell
+& $python -m ml.experiment --context --output ml/data/context.npy
+& $python -m ml.benchmark --head ml/data/context.npy --summary
+```
+
+The first command adds 48 labeled windows from context.csv and saves a separate
+candidate. The second tests it. It scored 228/256 versus 227/256 for the
+bundled model, with three fewer false alarms but two more missed distractions.
+The bundled model stays active.
 
 ## Train a candidate
 

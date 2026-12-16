@@ -117,6 +117,7 @@ def main():
     parser.add_argument("--seeds", type=int, default=20)
     parser.add_argument("--penalty", type=float, help="Override the adaptive ridge penalty")
     parser.add_argument("--refresh", action="store_true")
+    parser.add_argument("--summary", action="store_true", help="Print a short table instead of JSON")
     args = parser.parse_args()
     if min(args.seeds, args.calibration, *args.budget) < 1:
         parser.error("Budgets and seed count must be positive.")
@@ -147,7 +148,16 @@ def main():
         n: compare(train_rows, test_rows, head, n, args.calibration, args.seeds, args.penalty)
         for n in args.budget
     }
-    print(json.dumps(report, indent=2, allow_nan=False))
+    if not args.summary:
+        print(json.dumps(report, indent=2, allow_nan=False))
+        return
+    print(f"{report['test_count']} synthetic windows, {args.seeds} runs per training budget.")
+    print("Fit labels     Accuracy    Calibration error (lower is better)")
+    baseline = report["baseline"]
+    print(f"Unadjusted     {baseline['accuracy']:>7.2%}    {baseline['ece']:>7.2%}")
+    for n, recipes in report["comparisons"].items():
+        current = recipes["anchored"]
+        print(f"{n:<15}{current['accuracy']['mean']:>7.2%}    {current['ece']['mean']:>7.2%}")
 
 
 if __name__ == "__main__":

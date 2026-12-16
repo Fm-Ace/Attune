@@ -6,7 +6,7 @@ import time
 from contextlib import closing
 from pathlib import Path
 
-from ml.policy import MIN_CHANGES, MIN_REVIEWS, TRIAL_ROWS
+from ml.policy import MIN_CHANGES, MIN_REVIEWS, TRIAL_ROWS, model_revision
 
 WEEK = 7 * 86400
 
@@ -98,6 +98,18 @@ class TrainingService:
         with closing(self._connect()) as db, db:
             db.execute("BEGIN")
             result = state(db)
+            # Compare the prediction recorded before the answer, never the corrected label.
+            total, correct, days = db.execute(
+                """
+                SELECT count(*),coalesce(sum(p.label=r.label),0),count(DISTINCT date(a.start_time,'unixepoch'))
+                FROM review_samples s JOIN activity_reviews r ON r.id=s.answer
+                JOIN activity_predictions p ON p.activity_id=s.activity_id
+                JOIN activity_log a ON a.id=s.activity_id
+                WHERE s.status='answered' AND p.model_revision=?
+            """,
+                (model_revision(result["active"]),),
+            ).fetchone()
+            result["validation"] = {"answers": total, "correct": correct, "days": days}
             result["minimum_reviews"] = MIN_REVIEWS
             result["minimum_trial_answers"] = TRIAL_ROWS
             result["samples"] = dict(
@@ -161,7 +173,7 @@ class TrainingService:
                     reason='Collecting reviews. Type samples to answer.' WHERE enabled=0""")
             if automatic is not None:
                 if automatic and not state(db)["enabled"]:
-                    raise ValueError("Use training on first.")
+                    raise ValueError("Use train on first.")
                 db.execute("UPDATE training_state SET automatic=?", (int(automatic),))
         return self.status()
 
@@ -170,9 +182,9 @@ class TrainingService:
             db.execute("BEGIN IMMEDIATE")
             settings = state(db)
             if not settings["enabled"]:
-                raise ValueError("Use training on first.")
+                raise ValueError("Use train on first.")
             if settings["trial"]:
-                raise ValueError("A silent trial is in progress. Answer samples or use training cancel.")
+                raise ValueError("A silent trial is in progress. Answer samples or use cancel.")
             count = db.execute("SELECT count(DISTINCT activity_id) FROM activity_reviews").fetchone()[0]
             if count < MIN_REVIEWS:
                 raise ValueError(f"{count}/{MIN_REVIEWS} reviewed activities. Keep answering samples.")

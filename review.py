@@ -8,15 +8,14 @@ from threading import Thread
 from ml.predictions import confidence_text
 from reviews import LABELS, Reviews
 
-HELP = """Type a command and press Enter. Replace 42 with an activity ID.
-  recent    List predictions       42       Show the task and window
-  42 u      Useful                 42 n     Neutral
-  42 d      Distracting            42 ok    Confirm the suggestion
-  training  Training status        training help    Show training commands
-  samples   Blind reviews          42 skip          Skip sample
-  42 undo   Undo the last review   help     Show commands
-Reviews apply to future matches of the same app, title and task.
-Benchmark scores use synthetic examples. Local scores use reviewed windows."""
+HELP = """Type a command and press Enter. Replace 42 with the activity ID.
+  list        Show the latest predictions     42       Inspect the task and window
+  42 u        Useful                          42 n     Neutral
+  42 d        Distracting                     42 ok    Accept the suggestion
+  42 undo     Undo the last review            42 skip  Reveal a blind sample
+  samples     Show questions to answer        status   See learning progress
+  train on    Start collecting reviews        help     Explain every command
+Reviews apply to future matches of the same app, title and task."""
 
 
 def describe(row):
@@ -35,17 +34,31 @@ def describe(row):
     return f"#{row['id']} {row['label']} ({status}) [{row['app']}] {row['title']}"
 
 
-TRAINING_HELP = """training on       Start collecting random blind reviews
-samples           List pending windows. Type 42 u, 42 n, 42 d or 42 skip.
-training          Check progress and the current model
-training evaluate Queue a check for the next idle period on AC power
-training auto on  Allow activation after evaluation and a silent trial
-training auto off Keep new candidates out of live predictions
-training cancel   Cancel evaluation or a silent trial
-training rollback Return to the previous model and disable activation
-training off      Stop training and use the bundled model
-training forget   Remove learned models and retain reviews
-training clear    Show how to delete review history"""
+TRAINING_HELP = """Learning commands
+  train on    Collect occasional blind reviews and check for improvements weekly.
+  train off   Stop learning and switch back to the bundled model.
+  status      Show the current model, feedback counts and last comparison.
+  train       Request an evaluation when plugged in and idle for five minutes.
+  auto on     Allow a model to go live after all checks and a seven-day trial.
+  auto off    Keep the current model and block future switches.
+  cancel      Cancel a queued check, evaluation or trial.
+  rollback    Restore the previous model and disable automatic switching.
+  training forget   Remove learned models but keep your reviews.
+  training clear    Show how to delete reviews and learned models.
+Blind samples need u, n, d or skip. Benchmark scores use synthetic examples.
+Local scores use your reviewed windows. Neither score is a guarantee."""
+
+# Keep the original commands for existing scripts. Destructive actions stay explicit.
+SHORTCUTS = {
+    "status": "status",
+    "train": "evaluate",
+    "train on": "on",
+    "train off": "off",
+    "auto on": "auto on",
+    "auto off": "auto off",
+    "cancel": "cancel",
+    "rollback": "rollback",
+}
 
 
 def training_command(service, action):
@@ -73,18 +86,26 @@ def training_command(service, action):
     enabled = "on" if data["enabled"] else "off"
     automatic = "on" if data["automatic"] else "off"
     comparison = data["comparison"]
+    validation = data["validation"]
     summary = ""
     if comparison:
         summary = (
             f"Last evaluation F1: candidate {comparison['candidate']['f1']:.1%}, "
             f"active {comparison['active']['f1']:.1%}.\n"
         )
+    validation_text = "No blind answers for this model yet."
+    if validation["answers"]:
+        validation_text = (
+            f"Current model: {validation['correct']}/{validation['answers']} blind answers correct "
+            f"across {validation['days']} activity days."
+        )
     return (
         f"Training {enabled} | Auto activation {automatic} | Model {active}\n"
         f"{data['reviewed']} reviewed ({data['minimum_reviews']} minimum) | Blind samples: "
         f"{counts.get('answered', 0)} answered, {counts.get('pending', 0)} pending, "
         f"{counts.get('skipped', 0)} skipped | Trial answers: {data['trial_answers']}/{data['minimum_trial_answers']}\n"
-        f"{summary}{data['reason']} Type training help for commands."
+        f"{validation_text}\n"
+        f"{summary}{data['reason']} Type help for commands."
     )
 
 
@@ -92,13 +113,16 @@ def command(reviews, line):
     """Translate keyboard shortcuts into review API calls."""
     parts = line.lower().split()
     if parts in (["help"], ["?"]):
-        return HELP
+        return HELP + "\n\n" + TRAINING_HELP
+    text = " ".join(parts)
+    if text in SHORTCUTS:
+        return training_command(reviews.training, SHORTCUTS[text])
     if parts[:1] == ["training"]:
         return training_command(reviews.training, " ".join(parts[1:]))
     if parts == ["samples"]:
         rows = reviews.training.pending()
         return "\n".join(describe(dict(row, pending=True)) for row in rows) or "No pending samples."
-    if parts == ["recent"]:
+    if parts in (["list"], ["recent"]):
         return "\n".join(map(describe, reviews.recent())) or "No saved predictions yet."
     if not parts or len(parts) > 2:
         raise ValueError(HELP)

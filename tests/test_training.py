@@ -34,6 +34,24 @@ class Database(unittest.TestCase):
 
 
 class CommandTests(Database):
+    def test_short_commands_use_the_same_training_controls(self):
+        def run(line):
+            return command(self.store, line)
+
+        self.assertEqual(run("status"), run("training"))
+        self.assertEqual(run("list"), run("recent"))
+        self.assertIn("Training on", run("TRAIN   on"))
+        self.assertIn("Auto activation on", run("auto on"))
+        self.assertIn("Auto activation off", run("auto off"))
+        with self.assertRaisesRegex(ValueError, "60"):
+            run("train")
+        self.assertIn("Cancelled", run("cancel"))
+        self.assertIn("Rolled back", run("rollback"))
+        self.assertIn("Training off", run("train off"))
+        self.assertIn("train on", run("?"))
+        with self.assertRaises(ValueError):
+            run("clear")
+
     def test_opt_in_blind_review_skip_and_undo(self):
         def guess(*args):
             return "useful", 0.8, 0.4
@@ -53,7 +71,9 @@ class CommandTests(Database):
         command(self.store, "2 d")
         command(self.store, "3 skip")
         self.assertEqual(self.service.status()["samples"], {"answered": 1, "skipped": 1})
+        self.assertEqual(self.service.status()["validation"], {"answers": 1, "correct": 0, "days": 1})
         command(self.store, "2 undo")
+        self.assertEqual(self.service.status()["validation"]["answers"], 0)
         command(self.store, "2 u")
         self.assertNotIn("answered", self.service.status()["samples"])
         self.assertEqual(self.service.pending(), [])
