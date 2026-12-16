@@ -7,13 +7,13 @@ from types import SimpleNamespace
 import numpy as np
 from threadpoolctl import threadpool_limits
 
-from ml.benchmark import matrices
+from ml.benchmark import matrices, scored
 from ml.calibrate import examples
-from ml.classifier import HEAD, USEFUL_CUTOFF, decision, features
-from ml.confidence import CONFIDENCE_WEIGHTS, fit_confidence, model_confidence
+from ml.classifier import HEAD, ORIGINAL, USEFUL_CUTOFF, decision, features
+from ml.confidence import CONFIDENCE_WEIGHTS, ORIGINAL_CONFIDENCE, fit_confidence, model_confidence
 from ml.evaluation import metrics
 from ml.experiment import TRAINING_SETS, embeddings, read
-from ml.fitting import ridge
+from ml.fitting import adjust, ridge
 
 CANDIDATE = Path(__file__).with_name("activity-v2.npz")
 CHECKS = ("windows_test", "audit", "field_check")
@@ -45,7 +45,7 @@ def rebuild(base):
     weights = ridge(x * scale[:, None], y * scale, 10)
 
     margins, correct = examples(calibration, vectors, weights)
-    confidence = fit_confidence(margins, correct, prior=CONFIDENCE_WEIGHTS, penalty=20)
+    confidence = fit_confidence(margins, correct, prior=ORIGINAL_CONFIDENCE, penalty=20)
     return weights, confidence
 
 
@@ -68,22 +68,43 @@ def report(rows, x, weights, coefficients):
     )
 
 
+def train_release(base):
+    """Update v1 on the selection tasks and fit confidence on separate windows."""
+    (rows, x, _), (calibration, cx, _) = matrices(("selection", "windows_fit"))
+    rows, x = scored(rows, x, base)
+    useful = np.array([row["expected"] == "useful" for row in rows])
+    weights = adjust(base, x, useful, penalty=10)
+    samples = []
+    for row, vector in zip(calibration, cx, strict=True):
+        guess, margin = decision(row["app"], row["title"], vector, weights)
+        if margin is not None:
+            samples.append((margin, guess == row["expected"]))
+    return weights, fit_confidence(*np.array(samples).T)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--rebuild", action="store_true", help="Refit v2 and verify both saved arrays")
+    parser.add_argument(
+        "--rebuild", action="store_true", help="Refit v2 and v3 and verify both saved arrays"
+    )
     args = parser.parse_args()
-    base = np.load(HEAD, allow_pickle=False)
+    live = np.load(HEAD, allow_pickle=False)
+    base = np.load(ORIGINAL, allow_pickle=False)
     with np.load(CANDIDATE, allow_pickle=False) as data:
         weights, confidence = data["weights"], data["confidence"]
     if args.rebuild:
         fitted, coefficients = rebuild(base)
         np.testing.assert_allclose(fitted, weights, atol=1e-5)
         np.testing.assert_allclose(coefficients, confidence, atol=1e-5)
-        print("Rebuilt v2 matches the saved classifier.")
-    for name, (rows, x, _) in zip(CHECKS, matrices(CHECKS), strict=True):
+        fitted, coefficients = train_release(base)
+        np.testing.assert_allclose(fitted, live, atol=1e-5)
+        np.testing.assert_allclose(coefficients, CONFIDENCE_WEIGHTS, atol=1e-5)
+        print("Verified v2 and v3.")
+    for name, (rows, x, _) in zip((*CHECKS, "release"), matrices((*CHECKS, "release")), strict=True):
         print(name)
-        print("  v1", report(rows, x, base, CONFIDENCE_WEIGHTS))
+        print("  v1", report(rows, x, base, ORIGINAL_CONFIDENCE))
         print("  v2", report(rows, x, weights, confidence))
+        print("  v3", report(rows, x, live, CONFIDENCE_WEIGHTS))
 
 
 if __name__ == "__main__":

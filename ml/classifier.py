@@ -6,7 +6,8 @@ from pathlib import Path
 
 MODEL = "BAAI/bge-base-en-v1.5"
 REVISION = "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a"
-HEAD = Path(__file__).with_name("activity-v1.npy")
+ORIGINAL = Path(__file__).with_name("activity-v1.npy")
+HEAD = ORIGINAL.with_name("activity-v3.npy")
 # The last two training features are cosine similarity and a constant bias.
 SIMILARITY = -2
 USEFUL_CUTOFF = 0.1

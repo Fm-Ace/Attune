@@ -85,6 +85,17 @@ class BenchmarkTests(unittest.TestCase):
                     held_out = {r[field].casefold() for r in read(name) if r["expected"] != "neutral"}
                     self.assertTrue(known.isdisjoint(held_out), known & held_out)
 
+    def test_release_tasks_and_titles_are_unseen(self):
+        from ml.challenger import training_rows
+        from ml.experiment import read
+
+        original, extra = training_rows()
+        learned = original + extra + read("selection") + read("windows_fit")
+        for field in ("task", "title"):
+            known = {row[field].casefold() for row in learned}
+            fresh = {row[field].casefold() for row in read("release") if row["expected"] != "neutral"}
+            self.assertFalse(known & fresh)
+
     def test_candidate_is_separate_and_loads_without_pickle(self):
         import numpy as np
 

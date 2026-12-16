@@ -2,8 +2,9 @@
 
 from math import exp
 
-# Fit by python -m ml.calibrate for the frozen activity-v1 classifier.
-CONFIDENCE_WEIGHTS = (0.126585, 2.965023, 1.625219)
+# Preserve v1 calibration for comparisons.
+ORIGINAL_CONFIDENCE = (0.126585, 2.965023, 1.625219)
+CONFIDENCE_WEIGHTS = (0.931770547, 2.896865094, -0.088892570)
 
 
 def model_confidence(margin, coefficients=CONFIDENCE_WEIGHTS):

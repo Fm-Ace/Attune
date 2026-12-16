@@ -8,7 +8,7 @@ The tracker works without a model. Reviews and optional retraining stay on this 
 - [Correct a prediction](#correct-a-prediction) or [enable optional training](#automatic-retraining).
 - [Reproduce and compare models](EXPERIMENTS.md) or [connect a UI](RETRAINING.md#ui-integration).
 
-The tracker uses v1 for local predictions. [Compare v1 and v2](EXPERIMENTS.md#compare-v1-and-v2) to see where extra training helped and where confidence got worse.
+The tracker uses v3. [Compare the three models](EXPERIMENTS.md#release-evaluation).
 
 ## Setup
 
@@ -134,43 +134,13 @@ Personalization works immediately without changing the model weights.
 ### How reliable are the scores?
 
 The percentage estimates how often BGE gets a similar decision right. It uses
-the distance from the decision threshold and which label won. In the fitting
-sample, close calls (absolute margin below 0.2) were correct for 29/32 useful
-predictions but only 19/37 distracting ones. The old bands treated them alike.
-Scores now round to five points and stop at 95%. Existing scores stay as recorded.
+the distance from the decision threshold and which label won. Scores round
+to five points and stop at 95%. Saved scores stay as recorded.
 
-Run `python -m ml.calibrate` offline after setup to reproduce the fit and tests.
-The two windows CSVs contain **synthetic** desktop activity, with no user logs.
-Each has 32 tasks, four useful windows per task, two related diversions,
-two windows reused from other tasks as distractions and one navigation window.
-The sets share no tasks or titles. The repeated structure and balanced labels
-may differ from real usage. The neutral rules are deliberately easy here.
-
-On the 288-window test set, the unchanged classifier got 259 right including
-32 neutral rules. Confidence applies to the other 256. The old 65%, 93% and 98%
-groups scored 52/66, 71/84 and 104/106 respectively.
-
-| New mean estimate by ten-point interval | Observed accuracy | Correct |
-| ---: | ---: | ---: |
-| 55.0% | 50.0% | 5/10 |
-| 63.1% | 61.1% | 11/18 |
-| 73.2% | 73.5% | 25/34 |
-| 83.3% | 90.6% | 29/32 |
-| 93.1% | 96.9% | 157/162 |
-
-Both metrics below favor smaller values. Brier score averages squared errors
-against 1 for correct and 0 for wrong. Expected calibration error (ECE) is
-the count-weighted absolute gap between mean confidence and observed accuracy
-within fixed ten-point intervals. ECE depends on grouping and sample size.
-
-| Scored sample | Brier before and after | ECE before and after |
-| --- | ---: | ---: |
-| New test (256) | 0.1005 to 0.0829 | 6.09% to 3.69% |
-| Earlier audit (79) | 0.0694 to 0.0563 | 4.15% to 6.20% |
-
-The older audit shows more underconfidence at the high end. Treat scores as
-rough guidance. The smaller groups are noisy and personal accuracy is unknown.
-Refit the confidence coefficients if the classifier or cutoff changes.
+On 202 rated synthetic windows, v3 had 5.69% expected calibration error.
+This measures the average gap between confidence and accuracy across
+ten-point confidence bands, weighted by the number of predictions in each.
+Neutral windows have no score. Run `python -m ml.calibrate` to check the fit.
 
 ### Connect a Python UI
 
@@ -210,11 +180,10 @@ ORDER BY a.id DESC LIMIT 20;
 Similarity measures how closely the title matches the task. It isn't a probability.
 Navigation can be misclassified, so labels are suggestions only.
 
-Attune uses BGE-base with the bundled activity-v1 classifier. Run
-`python -m ml.experiment` after setup to reproduce the weights and compare
-against similarity alone. On 100 synthetic audit cases the classifier got 93
-right and caught 39 of 40 distractions. It flagged 6 of 40 useful windows.
-Real activity may differ.
+Attune uses BGE-base with the activity-v3 classifier. Run
+`python -m ml.challenger --rebuild` to verify its weights and calibration.
+On 236 synthetic windows it got 204 right, including 93 of 101 distractions.
+It flagged 24 of 101 useful windows. Real activity may differ.
 
 For the earlier similarity benchmarks, run `python -m ml.compare bge` in the activated environment. Replace `bge`
 with any key below to compare models. Each command downloads that model

@@ -8,8 +8,8 @@ from pathlib import Path
 import numpy as np
 
 from ml.classifier import (
-    HEAD,
     MODEL,
+    ORIGINAL,
     REVISION,
     SIMILARITY,
     classify,
@@ -102,7 +102,7 @@ def main():
     print("Original", evaluate(test, vectors, None))
     print("Candidate", evaluate(test, vectors, weights))
     if args.penalty == 3 and not args.context:
-        np.testing.assert_allclose(weights, np.load(HEAD, allow_pickle=False), atol=1e-4)
+        np.testing.assert_allclose(weights, np.load(ORIGINAL, allow_pickle=False), atol=1e-4)
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
         with args.output.open("xb") as stream:
