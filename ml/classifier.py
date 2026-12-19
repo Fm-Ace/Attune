@@ -8,7 +8,8 @@ MODEL = "BAAI/bge-base-en-v1.5"
 REVISION = "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a"
 ORIGINAL = Path(__file__).with_name("activity-v1.npy")
 V3 = ORIGINAL.with_name("activity-v3.npy")
-HEAD = ORIGINAL.with_name("activity-v5.npy")
+V5 = ORIGINAL.with_name("activity-v5.npy")
+HEAD = ORIGINAL.with_name("activity-v7.npy")
 # The last two training features are cosine similarity and a constant bias.
 SIMILARITY = -2
 USEFUL_CUTOFF = 0.1
@@ -40,7 +41,7 @@ def label(app, title, score, cutoff=0.55):
     return "useful" if score >= cutoff else "distracting"
 
 
-def load_encoder(folder, use_cls=False, *, tuned=False):
+def load_encoder(folder, use_cls=False, *, tuned=False, head=HEAD):
     """Load once, then reuse recent titles and tasks while Attune is running."""
     # Import ML libraries here so the tracker can run without them installed.
     import torch  # Runs the encoder on one CPU thread.
@@ -58,7 +59,7 @@ def load_encoder(folder, use_cls=False, *, tuned=False):
     if tuned:
         from safetensors.torch import load_file
 
-        model.encoder.layer[-1].load_state_dict(load_file(HEAD.with_suffix(".safetensors")))
+        model.encoder.layer[-1].load_state_dict(load_file(head.with_suffix(".safetensors")))
 
     @lru_cache(maxsize=256)
     @torch.inference_mode()
@@ -112,12 +113,12 @@ def classify(app, title, values, weights):
     return decision(app, title, values, weights)[0]
 
 
-def load_classifier(*, tuned=True):
+def load_classifier(*, tuned=True, head=HEAD):
     """Load BGE and the small set of weights trained for Attune once per worker."""
     import numpy as np
 
-    encode = load_encoder(Path(model_folder(MODEL, REVISION)), use_cls=True, tuned=tuned)
-    weights = np.load(HEAD if tuned else V3, allow_pickle=False)
+    encode = load_encoder(Path(model_folder(MODEL, REVISION)), use_cls=True, tuned=tuned, head=head)
+    weights = np.load(head if tuned else V3, allow_pickle=False)
 
     def normalized(text):
         """Give each vector unit length so its dot product measures similarity."""

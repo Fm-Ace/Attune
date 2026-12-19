@@ -10,8 +10,8 @@ from types import SimpleNamespace
 import numpy as np
 from threadpoolctl import threadpool_limits
 
-from ml.classifier import HEAD, MODEL, REVISION, USEFUL_CUTOFF, decision, load_classifier
-from ml.confidence import CONFIDENCE_WEIGHTS, V3_CONFIDENCE, fit_confidence, model_confidence
+from ml.classifier import HEAD, MODEL, REVISION, USEFUL_CUTOFF, V5, decision, load_classifier
+from ml.confidence import CONFIDENCE_WEIGHTS, V3_CONFIDENCE, V5_CONFIDENCE, fit_confidence, model_confidence
 from ml.evaluation import metrics
 from ml.experiment import read
 from ml.fitting import adjust, calibrate_local
@@ -24,14 +24,15 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def matrices(names, refresh=False, *, tuned=True):
+def matrices(names, refresh=False, *, tuned=True, head=None):
     """Cache only bundled CSV features. A model, feature or input change invalidates them."""
     encoder = None
     CACHE.mkdir(parents=True, exist_ok=True)
     code = Path(__file__).with_name("classifier.py").read_bytes()
     if tuned:
         # A retrained layer can change embeddings without changing its filename.
-        with HEAD.with_suffix(".safetensors").open("rb") as layer:
+        head = head or HEAD
+        with head.with_suffix(".safetensors").open("rb") as layer:
             code += hashlib.file_digest(layer, "sha256").digest()
     for name in names:
         rows = read(name)
@@ -39,7 +40,7 @@ def matrices(names, refresh=False, *, tuned=True):
         path = CACHE / f"{name}-{key}.npy"
         if refresh or not path.exists():
             if encoder is None:
-                encoder = load_classifier(tuned=tuned)
+                encoder = load_classifier(tuned=tuned, head=head)
             x = np.stack([encoder.vector(r["task"], r["title"]) for r in rows])
             np.save(path, x, allow_pickle=False)
         else:
@@ -127,9 +128,12 @@ def main():
         parser.error("Budgets and seed count must be positive.")
     head = np.load(args.head, allow_pickle=False)
     # Heads produced by ml.experiment use the unmodified encoder.
-    tuned = args.head.resolve() == HEAD.resolve()
-    curve = CONFIDENCE_WEIGHTS if tuned else V3_CONFIDENCE
-    train, test, audit = matrices(["windows_fit", "windows_test", "audit"], args.refresh, tuned=tuned)
+    path = args.head.resolve()
+    curves = {HEAD.resolve(): CONFIDENCE_WEIGHTS, V5.resolve(): V5_CONFIDENCE}
+    curve = curves.get(path, V3_CONFIDENCE)
+    train, test, audit = matrices(
+        ["windows_fit", "windows_test", "audit"], args.refresh, tuned=path in curves, head=path
+    )
     if head.shape != (train[1].shape[1],) or not np.isfinite(head).all():
         parser.error("Incompatible classifier head.")
     for key in ("task", "title"):

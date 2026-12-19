@@ -9,12 +9,26 @@ has_numerics = importlib.util.find_spec("numpy") and importlib.util.find_spec("t
 @unittest.skipUnless(has_numerics, "Install the numerical ML dependencies")
 class BenchmarkTests(unittest.TestCase):
     def test_candidate_splits_are_disjoint(self):
-        from ml.selection import DEV, FIT, TEST, check_splits, datasets, read
+        from ml.selection import DEV, TEST, V7_FIT, check_splits, datasets, read
 
-        groups = [datasets(FIT), read("windows_fit"), datasets(DEV), *(read(n) for n in TEST)]
+        groups = [datasets(V7_FIT), read("windows_fit"), datasets(DEV), *(read(n) for n in TEST), read("fresh")]
         check_splits(groups)
         with self.assertRaisesRegex(ValueError, "Overlapping task"):
             check_splits([groups[0], groups[0]])
+
+    def test_v7_examples_have_consistent_targets_and_task_switches(self):
+        from collections import defaultdict
+
+        from ml.experiment import read
+
+        for name, size in (("contrasts_v7", 288), ("fresh", 150)):
+            rows = read(name)
+            self.assertEqual(len({(r["task"], r["title"]) for r in rows}), size)
+            self.assertEqual(len(rows), size)
+            labels = defaultdict(set)
+            for row in rows:
+                labels[row["title"]].add(row["expected"])
+            self.assertTrue(any(group == {"useful", "distracting"} for group in labels.values()))
 
     def test_replacing_layer_invalidates_cached_features(self):
         import tempfile

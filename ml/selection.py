@@ -10,14 +10,15 @@ import numpy as np
 import psutil
 from threadpoolctl import threadpool_limits
 
-from ml.classifier import HEAD, USEFUL_CUTOFF, V3, decision, features, load_encoder, model_folder
+from ml.classifier import HEAD, USEFUL_CUTOFF, V3, V5, decision, features, load_encoder, model_folder
 from ml.compare import MODELS
-from ml.confidence import CONFIDENCE_WEIGHTS, V3_CONFIDENCE, fit_confidence, model_confidence
+from ml.confidence import CONFIDENCE_WEIGHTS, V3_CONFIDENCE, V5_CONFIDENCE, fit_confidence, model_confidence
 from ml.evaluation import lower_bound, metrics, normalize
 from ml.experiment import TRAINING_SETS, read
 from ml.fitting import ridge
 
 FIT = (*TRAINING_SETS, "selection", "switches", "context")
+V7_FIT = (*FIT, "contrasts_v7")
 DEV = ("windows_test", "field_check", "audit")
 TEST = ("release", "sessions", "desktop")
 
@@ -39,10 +40,10 @@ def check_splits(groups):
             seen.update(values)
 
 
-def encode_rows(name, rows, download, *, tuned=False):
+def encode_rows(name, rows, download, *, tuned=False, head=HEAD):
     model, revision = MODELS[name]
     folder = Path(model_folder(model, revision, download))
-    encode = load_encoder(folder, use_cls=name == "bge", tuned=tuned)
+    encode = load_encoder(folder, use_cls=name == "bge", tuned=tuned, head=head)
     vectors = {}
     timings = []
     for row in rows:
@@ -130,24 +131,33 @@ def candidates(rows, x):
         yield f"logistic {c}", w
 
 
-def final_report(rows, x, tuned_x):
-    """Pair the frozen candidate with v3 and resample whole tasks."""
-    original = np.load(V3, allow_pickle=False)
+def final_report(rows, x, tuned_x, *, legacy=False):
+    """Compare the saved versions and resample whole tasks."""
+    baseline, reference, versions = (V3, V3_CONFIDENCE, ("v3", "v5")) if legacy else (
+        V5, V5_CONFIDENCE, ("v5", "v7")
+    )
+    original = np.load(baseline, allow_pickle=False)
     actual = [SimpleNamespace(label=r["expected"], task=r["task"]) for r in rows]
-    old = predict(rows, x, original, V3_CONFIDENCE)
-    new = predict(rows, tuned_x, np.load(HEAD, allow_pickle=False), CONFIDENCE_WEIGHTS)
-    start = 0
-    for name in TEST + ("pooled",):
-        if name == "pooled":
-            start, end = 0, len(rows)
-        else:
-            end = start + len(read(name))
-        for version, predictions in (("v3", old), ("v5", new)):
-            result = metrics(actual[start:end], predictions[start:end])
+    old = predict(rows, x, original, reference)
+    candidate, curve = (V5, V5_CONFIDENCE) if legacy else (HEAD, CONFIDENCE_WEIGHTS)
+    new = predict(rows, tuned_x, np.load(candidate, allow_pickle=False), curve)
+    # Keep the fresh tasks separate so the historical denominator stays fixed.
+    groups = {}
+    end = 0
+    for name in TEST:
+        start = end
+        end += len(read(name))
+        groups[name] = slice(start, end)
+    groups["pooled"] = slice(end)
+    if not legacy:
+        groups["fresh"] = slice(end, None)
+    for name, group in groups.items():
+        for version, predictions in zip(versions, (old, new), strict=True):
+            result = metrics(actual[group], predictions[group])
             show(f"{name} {version}", result)
             print(result["matrix"])
-        start = end
-    print(f"Paired task bootstrap, lower 95% bound on F1 gain: {lower_bound(actual, new, old):.2%}")
+    bound = lower_bound(actual[:end], new[:end], old[:end])
+    print(f"Pooled task bootstrap, lower 95% bound on F1 gain: {bound:.2%}")
 
 
 def main():
@@ -155,16 +165,24 @@ def main():
     parser.add_argument("encoder", choices=("bge", "mini", "gte"))
     parser.add_argument("--download", action="store_true")
     parser.add_argument("--test", action="store_true", help="Compare the selected BGE fit to v3")
+    parser.add_argument("--v7", action="store_true", help="Compare v5 and v7 on existing and fresh tasks")
     args = parser.parse_args()
     train = [r for r in datasets(FIT) if r["expected"] != "neutral"]
     cal, dev = read("windows_fit"), datasets(DEV)
-    if args.test and args.encoder != "bge":
-        parser.error("--test requires bge")
+    if (args.test or args.v7) and args.encoder != "bge":
+        parser.error("Saved models require bge")
     check_splits([train, cal, dev, *(read(n) for n in TEST)])
+    if args.v7:
+        if args.test:
+            parser.error("Choose either --test or --v7.")
+        check_splits([datasets(V7_FIT), cal, dev, datasets(TEST), read("fresh")])
+        rows = datasets((*TEST, "fresh"))
+        original = encode_rows("bge", rows, args.download, tuned=True, head=V5)
+        return final_report(rows, original, encode_rows("bge", rows, False, tuned=True))
     if args.test:
         rows = datasets(TEST)
         original = encode_rows("bge", rows, args.download)
-        return final_report(rows, original, encode_rows("bge", rows, False, tuned=True))
+        return final_report(rows, original, encode_rows("bge", rows, False, tuned=True, head=V5), legacy=True)
     matrix = encode_rows(args.encoder, train + cal + dev, args.download)
     x, cx, dx = np.split(matrix, [len(train), len(train) + len(cal)])
     if args.encoder == "bge":
