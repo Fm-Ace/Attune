@@ -1,0 +1,61 @@
+task,app,title,expected
+prepare a neighbourhood cleanup,Chrome,Volunteer assignments - Sheets,useful
+prepare a neighbourhood cleanup,Chrome,Council election predictions,distracting
+review local election forecasts,Chrome,Council election predictions,useful
+review local election forecasts,Chrome,Volunteer assignments - Sheets,distracting
+repair the loose pedal on my bike,Chrome,Crank thread repair guide,useful
+repair the loose pedal on my bike,Chrome,Guitar pedal demo - YouTube,distracting
+build a guitar effects rig,Chrome,Guitar pedal demo - YouTube,useful
+build a guitar effects rig,Chrome,Crank thread repair guide,distracting
+organise kids swimming classes,Chrome,Junior pool lesson bookings,useful
+organise kids swimming classes,Chrome,Swimming world record compilation,distracting
+watch swimming records,Chrome,Swimming world record compilation,useful
+watch swimming records,Chrome,Junior pool lesson bookings,distracting
+calculate freight cost for new order,Chrome,Pallet quote - Logistics,useful
+calculate freight cost for new order,Chrome,Warehouse manager vacancies,distracting
+look for warehouse supervisor roles,Chrome,Warehouse manager vacancies,useful
+look for warehouse supervisor roles,Chrome,Pallet quote - Logistics,distracting
+update volunteer contact list,Chrome,Team phone numbers.xlsx,useful
+update volunteer contact list,Chrome,Contact lens subscription,distracting
+compare monthly lens prices,Chrome,Contact lens subscription,useful
+compare monthly lens prices,Chrome,Team phone numbers.xlsx,distracting
+make my presentation accessible,Chrome,Slide reading order - PowerPoint,useful
+make my presentation accessible,Chrome,Presentation icebreaker games,distracting
+find an icebreaker for my talk,Chrome,Presentation icebreaker games,useful
+find an icebreaker for my talk,Chrome,Slide reading order - PowerPoint,distracting
+check if our train is delayed,Chrome,Live departures - National Rail,useful
+check if our train is delayed,Chrome,Model railway layout tour,distracting
+design miniature rail scenery,Chrome,Model railway layout tour,useful
+design miniature rail scenery,Chrome,Live departures - National Rail,distracting
+find a cat sitter for august,Chrome,Pet care availability - Rover,useful
+find a cat sitter for august,Chrome,Cat adoption days,distracting
+adopt a kitten locally,Chrome,Cat adoption days,useful
+adopt a kitten locally,Chrome,Pet care availability - Rover,distracting
+diagnose api latency,Chrome,Slow endpoint traces - Grafana,useful
+diagnose api latency,Chrome,API pricing plans,distracting
+review our API monthly charges,Chrome,API pricing plans,useful
+review our API monthly charges,Chrome,Slow endpoint traces - Grafana,distracting
+restore antique dining table,Chrome,Wood stain removal techniques,useful
+restore antique dining table,Chrome,Dinner seating chart template,distracting
+plan seating for dinner party,Chrome,Dinner seating chart template,useful
+plan seating for dinner party,Chrome,Wood stain removal techniques,distracting
+renew my theatre subscription,Chrome,Season ticket renewal - Box Office,useful
+renew my theatre subscription,Chrome,Audition notices for actors,distracting
+find acting auditions,Chrome,Audition notices for actors,useful
+find acting auditions,Chrome,Season ticket renewal - Box Office,distracting
+test printer after driver update,Chrome,Print test page - Support,useful
+test printer after driver update,Chrome,3D printer reviews,distracting
+research 3d printers to buy,Chrome,3D printer reviews,useful
+research 3d printers to buy,Chrome,Print test page - Support,distracting
+collect images for astronomy collage,Chrome,Nebula gallery - NASA,useful
+collect images for astronomy collage,Chrome,Telescope mount troubleshooting,distracting
+fix my telescope tripod,Chrome,Telescope mount troubleshooting,useful
+fix my telescope tripod,Chrome,Nebula gallery - NASA,distracting
+find an evening pottery workshop,Chrome,Ceramics studio classes,useful
+find an evening pottery workshop,Chrome,Pottery auction prices,distracting
+estimate value of old ceramics,Chrome,Pottery auction prices,useful
+estimate value of old ceramics,Chrome,Ceramics studio classes,distracting
+design a badge for staff event,Chrome,Attendee badges - Canva,useful
+design a badge for staff event,Chrome,Security pass access logs,distracting
+investigate missed entry to office,Chrome,Security pass access logs,useful
+investigate missed entry to office,Chrome,Attendee badges - Canva,distracting

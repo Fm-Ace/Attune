@@ -7,8 +7,8 @@ import torch
 from safetensors.torch import load_file
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-from ml.classifier import HEAD, PAIR, V9, model_folder
-from ml.confidence import CONFIDENCE_WEIGHTS
+from ml.classifier import V10, PAIR, V9, model_folder
+from ml.confidence import V10_CONFIDENCE
 from ml.pair import BASE, BASE_REVISION
 from ml.selection import DEV, V10_FIT, calibration, check_splits, datasets, encode_rows, read
 
@@ -46,15 +46,15 @@ def train(download=False):
     for name, tensor in model.state_dict().items():
         torch.testing.assert_close(tensor.half(), saved[name])
     # Reuse the shipped precision and the same feature order as live inference.
-    x = encode_rows("bge", cal, False, tuned=True)
+    x = encode_rows("bge", cal, False, tuned=True, head=V10)
     base = np.load(V9, allow_pickle=False)
     # Add 0.06 times the raw pair logit, reducing the influence of cosine.
     weights = np.insert(base, -2, 0.3)
     weights[-2] -= 1
     weights[-1] += 0.55 + 0.08
-    np.testing.assert_allclose(weights, np.load(HEAD, allow_pickle=False), atol=1e-8)
+    np.testing.assert_allclose(weights, np.load(V10, allow_pickle=False), atol=1e-8)
     curve = calibration(cal, x, weights, penalty=0.5) * 1.05
-    np.testing.assert_allclose(curve, CONFIDENCE_WEIGHTS, atol=1e-5)
+    np.testing.assert_allclose(curve, V10_CONFIDENCE, atol=1e-5)
     print("Verified v10 pair model, classifier and confidence coefficients.")
 
 

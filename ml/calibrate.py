@@ -3,7 +3,7 @@
 import numpy as np
 
 from ml.classifier import HEAD, decision, load_classifier
-from ml.confidence import CONFIDENCE_WEIGHTS, fit_confidence, model_confidence
+from ml.confidence import CONFIDENCE_WEIGHTS, fit_v11_confidence, model_confidence
 from ml.experiment import read
 
 
@@ -48,7 +48,7 @@ if __name__ == "__main__":
         assert not {r[field] for r in train} & {r[field] for r in test}
     classifier = load_classifier()
     weights = np.load(HEAD, allow_pickle=False)
-    fitted = fit_confidence(*examples(train, classifier.vector, weights), penalty=0.5) * 1.05
+    fitted = fit_v11_confidence(*examples(train, classifier.vector, weights))
     print("Fitted coefficients", fitted)
     np.testing.assert_allclose(fitted, CONFIDENCE_WEIGHTS, atol=1e-5)
     for name, rows in [("New test", test), ("Earlier audit", audit)]:

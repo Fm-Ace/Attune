@@ -1,0 +1,237 @@
+task,app,title,expected,source
+verify ETA validity before travelling,Chrome,Check your electronic travel authorisation (ETA) - GOV.UK,useful,https://www.gov.uk/check-eta
+verify ETA validity before travelling,Chrome,eVisas: access and use your online immigration status - GOV.UK,distracting,https://www.gov.uk/evisa
+show my digital immigration document,Chrome,Check your electronic travel authorisation (ETA) - GOV.UK,distracting,https://www.gov.uk/check-eta
+show my digital immigration document,Chrome,eVisas: access and use your online immigration status - GOV.UK,useful,https://www.gov.uk/evisa
+update licence after moving house,Chrome,Change the address on your driving licence - GOV.UK,useful,https://www.gov.uk/change-address-driving-licence
+update licence after moving house,Chrome,Register your vehicle as off the road (SORN) - GOV.UK,distracting,https://www.gov.uk/make-a-sorn
+declare car off road,Chrome,Change the address on your driving licence - GOV.UK,distracting,https://www.gov.uk/change-address-driving-licence
+declare car off road,Chrome,Register your vehicle as off the road (SORN) - GOV.UK,useful,https://www.gov.uk/make-a-sorn
+when is next child benefit deposit,Chrome,Child Benefit payment dates - GOV.UK,useful,https://www.gov.uk/child-benefit-payment-dates
+when is next child benefit deposit,Chrome,Apply for free school meals - GOV.UK,distracting,https://www.gov.uk/apply-free-school-meals
+request school lunch assistance,Chrome,Child Benefit payment dates - GOV.UK,distracting,https://www.gov.uk/child-benefit-payment-dates
+request school lunch assistance,Chrome,Apply for free school meals - GOV.UK,useful,https://www.gov.uk/apply-free-school-meals
+find old pension scheme phone number,Chrome,Find pension contact details - GOV.UK,useful,https://www.gov.uk/find-pension-contact-details
+find old pension scheme phone number,Chrome,Check your State Pension age - GOV.UK,distracting,https://www.gov.uk/state-pension-age
+work out when I can retire,Chrome,Find pension contact details - GOV.UK,distracting,https://www.gov.uk/find-pension-contact-details
+work out when I can retire,Chrome,Check your State Pension age - GOV.UK,useful,https://www.gov.uk/state-pension-age
+see newly advertised trademarks,Chrome,Check the trade marks journal - GOV.UK,useful,https://www.gov.uk/check-trade-marks-journal
+see newly advertised trademarks,Chrome,Track a trade mark - GOV.UK,distracting,https://www.gov.uk/track-a-trade-mark
+monitor progress of my brand application,Chrome,Check the trade marks journal - GOV.UK,distracting,https://www.gov.uk/check-trade-marks-journal
+monitor progress of my brand application,Chrome,Track a trade mark - GOV.UK,useful,https://www.gov.uk/track-a-trade-mark
+read freshwater angling restrictions,Chrome,Freshwater rod fishing rules - GOV.UK,useful,https://www.gov.uk/freshwater-rod-fishing-rules
+read freshwater angling restrictions,Chrome,Report receipt of waste - GOV.UK,distracting,https://www.gov.uk/guidance/report-receipt-of-waste
+log incoming waste delivery,Chrome,Freshwater rod fishing rules - GOV.UK,distracting,https://www.gov.uk/freshwater-rod-fishing-rules
+log incoming waste delivery,Chrome,Report receipt of waste - GOV.UK,useful,https://www.gov.uk/guidance/report-receipt-of-waste
+see how long my visa will take,Chrome,Check your visa processing time - GOV.UK,useful,https://www.gov.uk/check-visa-processing-time
+see how long my visa will take,Chrome,Check someone's immigration status: use their share code - GOV.UK,distracting,https://www.gov.uk/check-immigration-status
+verify tenant immigration status,Chrome,Check your visa processing time - GOV.UK,distracting,https://www.gov.uk/check-visa-processing-time
+verify tenant immigration status,Chrome,Check someone's immigration status: use their share code - GOV.UK,useful,https://www.gov.uk/check-immigration-status
+request sick pay from boss,Chrome,Ask your employer for Statutory Sick Pay - GOV.UK,useful,https://www.gov.uk/guidance/ask-your-employer-for-statutory-sick-pay
+request sick pay from boss,Chrome,Use the Employer Checking Service - GOV.UK,distracting,https://www.gov.uk/employee-immigration-employment-status
+verify employee eligibility through checking service,Chrome,Ask your employer for Statutory Sick Pay - GOV.UK,distracting,https://www.gov.uk/guidance/ask-your-employer-for-statutory-sick-pay
+verify employee eligibility through checking service,Chrome,Use the Employer Checking Service - GOV.UK,useful,https://www.gov.uk/employee-immigration-employment-status
+see active flood alerts,Chrome,Check for flooding - GOV.UK,useful,https://www.gov.uk/check-flooding
+see active flood alerts,Chrome,Search for land and property information - GOV.UK,distracting,https://www.gov.uk/search-property-information-land-registry
+look up property ownership,Chrome,Check for flooding - GOV.UK,distracting,https://www.gov.uk/check-flooding
+look up property ownership,Chrome,Search for land and property information - GOV.UK,useful,https://www.gov.uk/search-property-information-land-registry
+transfer tax allowance to spouse,Chrome,Apply for Marriage Allowance online - GOV.UK,useful,https://www.gov.uk/apply-marriage-allowance
+transfer tax allowance to spouse,Chrome,Pay your Self Assessment tax bill - GOV.UK,distracting,https://www.gov.uk/pay-self-assessment-tax-bill
+settle self assessment balance,Chrome,Apply for Marriage Allowance online - GOV.UK,distracting,https://www.gov.uk/apply-marriage-allowance
+settle self assessment balance,Chrome,Pay your Self Assessment tax bill - GOV.UK,useful,https://www.gov.uk/pay-self-assessment-tax-bill
+file annual charity report,Chrome,Send a charity's annual return - GOV.UK,useful,https://www.gov.uk/send-charity-annual-return
+file annual charity report,Chrome,Get your postponed import VAT statement - GOV.UK,distracting,https://www.gov.uk/guidance/get-your-postponed-import-vat-statement
+retrieve deferred VAT statement,Chrome,Send a charity's annual return - GOV.UK,distracting,https://www.gov.uk/send-charity-annual-return
+retrieve deferred VAT statement,Chrome,Get your postponed import VAT statement - GOV.UK,useful,https://www.gov.uk/guidance/get-your-postponed-import-vat-statement
+understand apprenticeship funding requirements,Chrome,Funding rules for apprenticeships - GOV.UK,useful,https://www.gov.uk/government/collections/funding-rules-for-apprenticeships
+understand apprenticeship funding requirements,Chrome,Student finance for undergraduates - GOV.UK,distracting,https://www.gov.uk/student-finance
+read about funding my bachelors degree,Chrome,Funding rules for apprenticeships - GOV.UK,distracting,https://www.gov.uk/government/collections/funding-rules-for-apprenticeships
+read about funding my bachelors degree,Chrome,Student finance for undergraduates - GOV.UK,useful,https://www.gov.uk/student-finance
+recover unpaid money in court,Chrome,Make a court claim for money - GOV.UK,useful,https://www.gov.uk/make-court-claim-for-money
+recover unpaid money in court,Chrome,Get help paying court and tribunal fees - GOV.UK,distracting,https://www.gov.uk/get-help-with-court-fees
+ask for help covering tribunal fees,Chrome,Make a court claim for money - GOV.UK,distracting,https://www.gov.uk/make-court-claim-for-money
+ask for help covering tribunal fees,Chrome,Get help paying court and tribunal fees - GOV.UK,useful,https://www.gov.uk/get-help-with-court-fees
+record arrival of newborn,Chrome,Register a birth - GOV.UK,useful,https://www.gov.uk/register-birth
+record arrival of newborn,Chrome,Help with your energy bills - GOV.UK,distracting,https://www.gov.uk/get-help-energy-bills
+need financial support with heating,Chrome,Register a birth - GOV.UK,distracting,https://www.gov.uk/register-birth
+need financial support with heating,Chrome,Help with your energy bills - GOV.UK,useful,https://www.gov.uk/get-help-energy-bills
+respond to spouse divorce filing,Chrome,Reply to a divorce application - GOV.UK,useful,https://www.gov.uk/reply-divorce-application
+respond to spouse divorce filing,Chrome,Search probate records for documents and wills (England and Wales) - GOV.UK,distracting,https://www.gov.uk/search-will-probate
+find a copy of a will,Chrome,Reply to a divorce application - GOV.UK,distracting,https://www.gov.uk/reply-divorce-application
+find a copy of a will,Chrome,Search probate records for documents and wills (England and Wales) - GOV.UK,useful,https://www.gov.uk/search-will-probate
+record treatments given to horse,Chrome,Horse medicines and record keeping requirements - GOV.UK,useful,https://www.gov.uk/guidance/horse-medicines-and-record-keeping-requirements
+record treatments given to horse,Chrome,Export horses and ponies: special rules - GOV.UK,distracting,https://www.gov.uk/guidance/export-horses-and-ponies-special-rules
+move ponies out of the country,Chrome,Horse medicines and record keeping requirements - GOV.UK,distracting,https://www.gov.uk/guidance/horse-medicines-and-record-keeping-requirements
+move ponies out of the country,Chrome,Export horses and ponies: special rules - GOV.UK,useful,https://www.gov.uk/guidance/export-horses-and-ponies-special-rules
+protect harbour against unmanned aircraft,Chrome,Aerial drone security for UK ports - GOV.UK,useful,https://www.gov.uk/government/publications/aerial-drone-security-for-uk-ports
+protect harbour against unmanned aircraft,Chrome,Bed rails: management and safe use - GOV.UK,distracting,https://www.gov.uk/guidance/bed-rails-management-and-safe-use
+check bed rail safety guidance,Chrome,Aerial drone security for UK ports - GOV.UK,distracting,https://www.gov.uk/government/publications/aerial-drone-security-for-uk-ports
+check bed rail safety guidance,Chrome,Bed rails: management and safe use - GOV.UK,useful,https://www.gov.uk/guidance/bed-rails-management-and-safe-use
+food handling standards for restaurant,Chrome,Food hygiene for businesses - GOV.UK,useful,https://www.gov.uk/food-hygiene-businesses
+food handling standards for restaurant,Chrome,Licensing intellectual property - GOV.UK,distracting,https://www.gov.uk/guidance/licensing-intellectual-property
+licence my invention to a manufacturer,Chrome,Food hygiene for businesses - GOV.UK,distracting,https://www.gov.uk/food-hygiene-businesses
+licence my invention to a manufacturer,Chrome,Licensing intellectual property - GOV.UK,useful,https://www.gov.uk/guidance/licensing-intellectual-property
+look up wildlife population data,Chrome,Biodiversity and wildlife statistics - GOV.UK,useful,https://www.gov.uk/government/collections/biodiversity-and-wildlife-statistics
+look up wildlife population data,Chrome,Managing wildlife on your land - GOV.UK,distracting,https://www.gov.uk/managing-wildlife-on-your-land
+maintain wildlife habitat on my land,Chrome,Biodiversity and wildlife statistics - GOV.UK,distracting,https://www.gov.uk/government/collections/biodiversity-and-wildlife-statistics
+maintain wildlife habitat on my land,Chrome,Managing wildlife on your land - GOV.UK,useful,https://www.gov.uk/managing-wildlife-on-your-land
+register boat in Anglia,Chrome,Anglian waterways: boat registration and application forms - GOV.UK,useful,https://www.gov.uk/government/collections/anglian-waterways-boat-registration-and-application-forms
+register boat in Anglia,Chrome,River Thames: boat registration and application forms - GOV.UK,distracting,https://www.gov.uk/government/collections/river-thames-boat-registration-and-application-forms
+register vessel on Thames,Chrome,Anglian waterways: boat registration and application forms - GOV.UK,distracting,https://www.gov.uk/government/collections/anglian-waterways-boat-registration-and-application-forms
+register vessel on Thames,Chrome,River Thames: boat registration and application forms - GOV.UK,useful,https://www.gov.uk/government/collections/river-thames-boat-registration-and-application-forms
+call local elections office,Chrome,Contact your electoral registration office - GOV.UK,useful,https://www.gov.uk/contact-electoral-registration-office
+call local elections office,Chrome,Apply for photo ID to vote (called a ‘Voter Authority Certificate’) - GOV.UK,distracting,https://www.gov.uk/apply-for-photo-id-voter-authority-certificate
+get voter identification card,Chrome,Contact your electoral registration office - GOV.UK,distracting,https://www.gov.uk/contact-electoral-registration-office
+get voter identification card,Chrome,Apply for photo ID to vote (called a ‘Voter Authority Certificate’) - GOV.UK,useful,https://www.gov.uk/apply-for-photo-id-voter-authority-certificate
+estimate tax on this year's wages,Chrome,Estimate your Income Tax for the current year - GOV.UK,useful,https://www.gov.uk/estimate-income-tax
+estimate tax on this year's wages,Chrome,Apply for a National Insurance number - GOV.UK,distracting,https://www.gov.uk/apply-national-insurance-number
+request first national insurance number,Chrome,Estimate your Income Tax for the current year - GOV.UK,distracting,https://www.gov.uk/estimate-income-tax
+request first national insurance number,Chrome,Apply for a National Insurance number - GOV.UK,useful,https://www.gov.uk/apply-national-insurance-number
+appeal parking ticket,Chrome,Challenge a parking fine - GOV.UK,useful,https://www.gov.uk/appeal-parking-fine
+appeal parking ticket,Chrome,Get a parking permit - GOV.UK,distracting,https://www.gov.uk/parking-permit
+obtain resident parking pass,Chrome,Challenge a parking fine - GOV.UK,distracting,https://www.gov.uk/appeal-parking-fine
+obtain resident parking pass,Chrome,Get a parking permit - GOV.UK,useful,https://www.gov.uk/parking-permit
+access adoption records,Chrome,Adoption records - GOV.UK,useful,https://www.gov.uk/adoption-records
+access adoption records,Chrome,Registering an overseas adoption in the Adopted Children Register - GOV.UK,distracting,https://www.gov.uk/government/publications/registering-an-overseas-adoption-in-the-adopted-children-register
+register international adoption,Chrome,Adoption records - GOV.UK,distracting,https://www.gov.uk/adoption-records
+register international adoption,Chrome,Registering an overseas adoption in the Adopted Children Register - GOV.UK,useful,https://www.gov.uk/government/publications/registering-an-overseas-adoption-in-the-adopted-children-register
+start insolvency proceedings against a debtor,Chrome,Apply to bankrupt someone who owes you money - GOV.UK,useful,https://www.gov.uk/apply-to-bankrupt-someone
+start insolvency proceedings against a debtor,Chrome,Complain about someone who's bankrupt - GOV.UK,distracting,https://www.gov.uk/complain-about-someone-bankrupt
+report misconduct by bankrupt individual,Chrome,Apply to bankrupt someone who owes you money - GOV.UK,distracting,https://www.gov.uk/apply-to-bankrupt-someone
+report misconduct by bankrupt individual,Chrome,Complain about someone who's bankrupt - GOV.UK,useful,https://www.gov.uk/complain-about-someone-bankrupt
+check household sorting requirements,Chrome,Simpler recycling: household recycling in England - GOV.UK,useful,https://www.gov.uk/guidance/simpler-recycling-household-recycling-in-england
+check household sorting requirements,Chrome,Report a Simpler Recycling non-compliance - GOV.UK,distracting,https://www.gov.uk/guidance/report-a-simpler-recycling-non-compliance
+notify authorities of recycling breach,Chrome,Simpler recycling: household recycling in England - GOV.UK,distracting,https://www.gov.uk/guidance/simpler-recycling-household-recycling-in-england
+notify authorities of recycling breach,Chrome,Report a Simpler Recycling non-compliance - GOV.UK,useful,https://www.gov.uk/guidance/report-a-simpler-recycling-non-compliance
+volunteer to inspect bat colonies,Chrome,Become a volunteer bat roost visitor - GOV.UK,useful,https://www.gov.uk/guidance/become-a-volunteer-bat-roost-visitor
+volunteer to inspect bat colonies,Chrome,Bats: apply for a mitigation licence (A13) - GOV.UK,distracting,https://www.gov.uk/government/publications/bats-apply-for-a-mitigation-licence
+obtain permit to disturb bats,Chrome,Become a volunteer bat roost visitor - GOV.UK,distracting,https://www.gov.uk/guidance/become-a-volunteer-bat-roost-visitor
+obtain permit to disturb bats,Chrome,Bats: apply for a mitigation licence (A13) - GOV.UK,useful,https://www.gov.uk/government/publications/bats-apply-for-a-mitigation-licence
+save staged changes with a message,Chrome,Git - git-commit Documentation,useful,https://git-scm.com/docs/git-commit
+save staged changes with a message,Chrome,Git - git-add Documentation,distracting,https://git-scm.com/docs/git-add
+stage just one file,Chrome,Git - git-commit Documentation,distracting,https://git-scm.com/docs/git-commit
+stage just one file,Chrome,Git - git-add Documentation,useful,https://git-scm.com/docs/git-add
+publish local branch,Chrome,Git - git-push Documentation,useful,https://git-scm.com/docs/git-push
+publish local branch,Chrome,Git - git-fetch Documentation,distracting,https://git-scm.com/docs/git-fetch
+download updated refs without merging,Chrome,Git - git-push Documentation,distracting,https://git-scm.com/docs/git-push
+download updated refs without merging,Chrome,Git - git-fetch Documentation,useful,https://git-scm.com/docs/git-fetch
+start empty git repo,Chrome,Git - git-init Documentation,useful,https://git-scm.com/docs/git-init
+start empty git repo,Chrome,Git - git-clone Documentation,distracting,https://git-scm.com/docs/git-clone
+copy existing repository from server,Chrome,Git - git-init Documentation,distracting,https://git-scm.com/docs/git-init
+copy existing repository from server,Chrome,Git - git-clone Documentation,useful,https://git-scm.com/docs/git-clone
+replay changes onto new base,Chrome,Git - git-rebase Documentation,useful,https://git-scm.com/docs/git-rebase
+replay changes onto new base,Chrome,Git - git-merge Documentation,distracting,https://git-scm.com/docs/git-merge
+join feature branch into develop,Chrome,Git - git-rebase Documentation,distracting,https://git-scm.com/docs/git-rebase
+join feature branch into develop,Chrome,Git - git-merge Documentation,useful,https://git-scm.com/docs/git-merge
+park unfinished work temporarily,Chrome,Git - git-stash Documentation,useful,https://git-scm.com/docs/git-stash
+park unfinished work temporarily,Chrome,Git - git-restore Documentation,distracting,https://git-scm.com/docs/git-restore
+discard edits to one tracked file,Chrome,Git - git-stash Documentation,distracting,https://git-scm.com/docs/git-stash
+discard edits to one tracked file,Chrome,Git - git-restore Documentation,useful,https://git-scm.com/docs/git-restore
+browse project commit history,Chrome,Git - git-log Documentation,useful,https://git-scm.com/docs/git-log
+browse project commit history,Chrome,Git - git-blame Documentation,distracting,https://git-scm.com/docs/git-blame
+identify who last changed a line,Chrome,Git - git-log Documentation,distracting,https://git-scm.com/docs/git-log
+identify who last changed a line,Chrome,Git - git-blame Documentation,useful,https://git-scm.com/docs/git-blame
+bring a single commit across branches,Chrome,Git - git-cherry-pick Documentation,useful,https://git-scm.com/docs/git-cherry-pick
+bring a single commit across branches,Chrome,Git - git-revert Documentation,distracting,https://git-scm.com/docs/git-revert
+undo a commit with a new commit,Chrome,Git - git-cherry-pick Documentation,distracting,https://git-scm.com/docs/git-cherry-pick
+undo a commit with a new commit,Chrome,Git - git-revert Documentation,useful,https://git-scm.com/docs/git-revert
+mark release point in repository,Chrome,Git - git-tag Documentation,useful,https://git-scm.com/docs/git-tag
+mark release point in repository,Chrome,Git - git-branch Documentation,distracting,https://git-scm.com/docs/git-branch
+list local git branches,Chrome,Git - git-tag Documentation,distracting,https://git-scm.com/docs/git-tag
+list local git branches,Chrome,Git - git-branch Documentation,useful,https://git-scm.com/docs/git-branch
+locate first broken revision,Chrome,Git - git-bisect Documentation,useful,https://git-scm.com/docs/git-bisect
+locate first broken revision,Chrome,Git - git-reflog Documentation,distracting,https://git-scm.com/docs/git-reflog
+recover lost commit after reset,Chrome,Git - git-bisect Documentation,distracting,https://git-scm.com/docs/git-bisect
+recover lost commit after reset,Chrome,Git - git-reflog Documentation,useful,https://git-scm.com/docs/git-reflog
+see which files are staged,Chrome,Git - git-status Documentation,useful,https://git-scm.com/docs/git-status
+see which files are staged,Chrome,Git - git-diff Documentation,distracting,https://git-scm.com/docs/git-diff
+review unstaged code changes,Chrome,Git - git-status Documentation,distracting,https://git-scm.com/docs/git-status
+review unstaged code changes,Chrome,Git - git-diff Documentation,useful,https://git-scm.com/docs/git-diff
+export source as zip without history,Chrome,Git - git-archive Documentation,useful,https://git-scm.com/docs/git-archive
+export source as zip without history,Chrome,Git - git-bundle Documentation,distracting,https://git-scm.com/docs/git-bundle
+transfer git history offline,Chrome,Git - git-archive Documentation,distracting,https://git-scm.com/docs/git-archive
+transfer git history offline,Chrome,Git - git-bundle Documentation,useful,https://git-scm.com/docs/git-bundle
+check out two branches at once,Chrome,Git - git-worktree Documentation,useful,https://git-scm.com/docs/git-worktree
+check out two branches at once,Chrome,Git - git-submodule Documentation,distracting,https://git-scm.com/docs/git-submodule
+sync nested repository,Chrome,Git - git-worktree Documentation,distracting,https://git-scm.com/docs/git-worktree
+sync nested repository,Chrome,Git - git-submodule Documentation,useful,https://git-scm.com/docs/git-submodule
+update git author name,Chrome,Git - git-config Documentation,useful,https://git-scm.com/docs/git-config
+update git author name,Chrome,Git - git-remote Documentation,distracting,https://git-scm.com/docs/git-remote
+rename upstream repository,Chrome,Git - git-config Documentation,distracting,https://git-scm.com/docs/git-config
+rename upstream repository,Chrome,Git - git-remote Documentation,useful,https://git-scm.com/docs/git-remote
+export commits as email patches,Chrome,Git - git-format-patch Documentation,useful,https://git-scm.com/docs/git-format-patch
+export commits as email patches,Chrome,Git - git-apply Documentation,distracting,https://git-scm.com/docs/git-apply
+import changes from patch file,Chrome,Git - git-format-patch Documentation,distracting,https://git-scm.com/docs/git-format-patch
+import changes from patch file,Chrome,Git - git-apply Documentation,useful,https://git-scm.com/docs/git-apply
+remove untracked build output,Chrome,Git - git-clean Documentation,useful,https://git-scm.com/docs/git-clean
+remove untracked build output,Chrome,Git - git-rm Documentation,distracting,https://git-scm.com/docs/git-rm
+stop tracking generated file,Chrome,Git - git-clean Documentation,distracting,https://git-scm.com/docs/git-clean
+stop tracking generated file,Chrome,Git - git-rm Documentation,useful,https://git-scm.com/docs/git-rm
+group commits by author,Chrome,Git - git-shortlog Documentation,useful,https://git-scm.com/docs/git-shortlog
+group commits by author,Chrome,Git - git-grep Documentation,distracting,https://git-scm.com/docs/git-grep
+search tracked files for TODOs,Chrome,Git - git-shortlog Documentation,distracting,https://git-scm.com/docs/git-shortlog
+search tracked files for TODOs,Chrome,Git - git-grep Documentation,useful,https://git-scm.com/docs/git-grep
+find nearest release tag,Chrome,Git - git-describe Documentation,useful,https://git-scm.com/docs/git-describe
+find nearest release tag,Chrome,Git - git-show Documentation,distracting,https://git-scm.com/docs/git-show
+inspect a single git object,Chrome,Git - git-describe Documentation,distracting,https://git-scm.com/docs/git-describe
+inspect a single git object,Chrome,Git - git-show Documentation,useful,https://git-scm.com/docs/git-show
+rename tracked source file,Chrome,Git - git-mv Documentation,useful,https://git-scm.com/docs/git-mv
+rename tracked source file,Chrome,Git - git-switch Documentation,distracting,https://git-scm.com/docs/git-switch
+move to a different branch,Chrome,Git - git-mv Documentation,distracting,https://git-scm.com/docs/git-mv
+move to a different branch,Chrome,Git - git-switch Documentation,useful,https://git-scm.com/docs/git-switch
+serialize python objects for local cache,Chrome,pickle — Python object serialization - Python documentation,useful,https://docs.python.org/3/library/pickle.html
+serialize python objects for local cache,Chrome,marshal — Internal Python object serialization - Python documentation,distracting,https://docs.python.org/3/library/marshal.html
+read internal python object format,Chrome,pickle — Python object serialization - Python documentation,distracting,https://docs.python.org/3/library/pickle.html
+read internal python object format,Chrome,marshal — Internal Python object serialization - Python documentation,useful,https://docs.python.org/3/library/marshal.html
+tokenize quoted shell arguments,Chrome,shlex — Simple lexical analysis - Python documentation,useful,https://docs.python.org/3/library/shlex.html
+tokenize quoted shell arguments,Chrome,cmd — Support for line-oriented command interpreters - Python documentation,distracting,https://docs.python.org/3/library/cmd.html
+build interactive command interpreter,Chrome,shlex — Simple lexical analysis - Python documentation,distracting,https://docs.python.org/3/library/shlex.html
+build interactive command interpreter,Chrome,cmd — Support for line-oriented command interpreters - Python documentation,useful,https://docs.python.org/3/library/cmd.html
+translate interface strings,Chrome,gettext — Multilingual internationalization services - Python documentation,useful,https://docs.python.org/3/library/gettext.html
+translate interface strings,Chrome,locale — Internationalization services - Python documentation,distracting,https://docs.python.org/3/library/locale.html
+format numbers for local region,Chrome,gettext — Multilingual internationalization services - Python documentation,distracting,https://docs.python.org/3/library/gettext.html
+format numbers for local region,Chrome,locale — Internationalization services - Python documentation,useful,https://docs.python.org/3/library/locale.html
+pretty print nested dictionaries,Chrome,pprint — Data pretty printer - Python documentation,useful,https://docs.python.org/3/library/pprint.html
+pretty print nested dictionaries,Chrome,reprlib — Alternate repr() implementation - Python documentation,distracting,https://docs.python.org/3/library/reprlib.html
+shorten representation of huge lists,Chrome,pprint — Data pretty printer - Python documentation,distracting,https://docs.python.org/3/library/pprint.html
+shorten representation of huge lists,Chrome,reprlib — Alternate repr() implementation - Python documentation,useful,https://docs.python.org/3/library/reprlib.html
+deep copy nested python structures,Chrome,copy — Shallow and deep copy operations - Python documentation,useful,https://docs.python.org/3/library/copy.html
+deep copy nested python structures,Chrome,weakref — Weak references - Python documentation,distracting,https://docs.python.org/3/library/weakref.html
+store objects without keeping them alive,Chrome,copy — Shallow and deep copy operations - Python documentation,distracting,https://docs.python.org/3/library/copy.html
+store objects without keeping them alive,Chrome,weakref — Weak references - Python documentation,useful,https://docs.python.org/3/library/weakref.html
+count executed python lines,Chrome,trace — Trace or track Python statement execution - Python documentation,useful,https://docs.python.org/3/library/trace.html
+count executed python lines,Chrome,linecache — Random access to text lines - Python documentation,distracting,https://docs.python.org/3/library/linecache.html
+fetch a single source code line,Chrome,trace — Trace or track Python statement execution - Python documentation,distracting,https://docs.python.org/3/library/trace.html
+fetch a single source code line,Chrome,linecache — Random access to text lines - Python documentation,useful,https://docs.python.org/3/library/linecache.html
+authenticate a webhook using standard library,Chrome,hmac — Keyed-Hashing for Message Authentication - Python documentation,useful,https://docs.python.org/3/library/hmac.html
+authenticate a webhook using standard library,Chrome,secrets — Generate secure random numbers for managing secrets - Python documentation,distracting,https://docs.python.org/3/library/secrets.html
+generate random session identifiers,Chrome,hmac — Keyed-Hashing for Message Authentication - Python documentation,distracting,https://docs.python.org/3/library/hmac.html
+generate random session identifiers,Chrome,secrets — Generate secure random numbers for managing secrets - Python documentation,useful,https://docs.python.org/3/library/secrets.html
+style themed widgets,Chrome,tkinter.ttk — Tk themed widgets - Python documentation,useful,https://docs.python.org/3/library/tkinter.ttk.html
+style themed widgets,Chrome,tkinter.messagebox — Tkinter message prompts - Python documentation,distracting,https://docs.python.org/3/library/tkinter.messagebox.html
+show confirmation pop up,Chrome,tkinter.ttk — Tk themed widgets - Python documentation,distracting,https://docs.python.org/3/library/tkinter.ttk.html
+show confirmation pop up,Chrome,tkinter.messagebox — Tkinter message prompts - Python documentation,useful,https://docs.python.org/3/library/tkinter.messagebox.html
+isolate project packages,Chrome,venv — Creation of virtual environments - Python documentation,useful,https://docs.python.org/3/library/venv.html
+isolate project packages,Chrome,ensurepip — Bootstrapping the pip installer - Python documentation,distracting,https://docs.python.org/3/library/ensurepip.html
+install pip into fresh interpreter,Chrome,venv — Creation of virtual environments - Python documentation,distracting,https://docs.python.org/3/library/venv.html
+install pip into fresh interpreter,Chrome,ensurepip — Bootstrapping the pip installer - Python documentation,useful,https://docs.python.org/3/library/ensurepip.html
+execute a module by name,Chrome,runpy — Locating and executing Python modules - Python documentation,useful,https://docs.python.org/3/library/runpy.html
+execute a module by name,Chrome,pkgutil — Package extension utility - Python documentation,distracting,https://docs.python.org/3/library/pkgutil.html
+discover installed plugin modules,Chrome,runpy — Locating and executing Python modules - Python documentation,distracting,https://docs.python.org/3/library/runpy.html
+discover installed plugin modules,Chrome,pkgutil — Package extension utility - Python documentation,useful,https://docs.python.org/3/library/pkgutil.html
+convert bytes to hex,Chrome,binascii — Convert between binary and ASCII - Python documentation,useful,https://docs.python.org/3/library/binascii.html
+convert bytes to hex,Chrome,quopri — Encode and decode MIME quoted-printable data - Python documentation,distracting,https://docs.python.org/3/library/quopri.html
+decode quoted printable email,Chrome,binascii — Convert between binary and ASCII - Python documentation,distracting,https://docs.python.org/3/library/binascii.html
+decode quoted printable email,Chrome,quopri — Encode and decode MIME quoted-printable data - Python documentation,useful,https://docs.python.org/3/library/quopri.html
+configure https client certificate verification,Chrome,ssl — TLS/SSL wrapper for socket objects - Python documentation,useful,https://docs.python.org/3/library/ssl.html
+configure https client certificate verification,Chrome,http.cookies — HTTP state management - Python documentation,distracting,https://docs.python.org/3/library/http.cookies.html
+parse HTTP cookie values,Chrome,ssl — TLS/SSL wrapper for socket objects - Python documentation,distracting,https://docs.python.org/3/library/ssl.html
+parse HTTP cookie values,Chrome,http.cookies — HTTP state management - Python documentation,useful,https://docs.python.org/3/library/http.cookies.html
+rotate application logs by date,Chrome,logging.handlers — Logging handlers - Python documentation,useful,https://docs.python.org/3/library/logging.handlers.html
+rotate application logs by date,Chrome,logging.config — Logging configuration - Python documentation,distracting,https://docs.python.org/3/library/logging.config.html
+configure logging with dictConfig,Chrome,logging.handlers — Logging handlers - Python documentation,distracting,https://docs.python.org/3/library/logging.handlers.html
+configure logging with dictConfig,Chrome,logging.config — Logging configuration - Python documentation,useful,https://docs.python.org/3/library/logging.config.html
+topologically order project dependencies,Chrome,graphlib — Functionality to operate with graph-like structures - Python documentation,useful,https://docs.python.org/3/library/graphlib.html
+topologically order project dependencies,Chrome,operator — Standard operators as functions - Python documentation,distracting,https://docs.python.org/3/library/operator.html
+sort objects with attrgetter,Chrome,graphlib — Functionality to operate with graph-like structures - Python documentation,distracting,https://docs.python.org/3/library/graphlib.html
+sort objects with attrgetter,Chrome,operator — Standard operators as functions - Python documentation,useful,https://docs.python.org/3/library/operator.html

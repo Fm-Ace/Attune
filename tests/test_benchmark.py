@@ -9,9 +9,10 @@ has_numerics = importlib.util.find_spec("numpy") and importlib.util.find_spec("t
 @unittest.skipUnless(has_numerics, "Install the numerical ML dependencies")
 class BenchmarkTests(unittest.TestCase):
     def test_candidate_splits_are_disjoint(self):
-        from ml.selection import DEV, TEST, V10_FIT, check_splits, datasets, read
+        from ml.selection import DEV, TEST, V11_FIT, check_splits, datasets, read
 
-        groups = [datasets(V10_FIT), read("windows_fit"), datasets(DEV), *(read(n) for n in TEST), read("fresh"), read("switchback"), read("nearby"), read("field10"), read("recheck")]
+        checks = (*TEST, "fresh", "switchback", "nearby", "field10", "recheck", "check11")
+        groups = [datasets(V11_FIT), read("windows_fit"), datasets(DEV), *(read(n) for n in checks)]
         check_splits(groups)
         with self.assertRaisesRegex(ValueError, "Overlapping task"):
             check_splits([groups[0], groups[0]])
@@ -21,7 +22,11 @@ class BenchmarkTests(unittest.TestCase):
 
         from ml.experiment import read
 
-        sizes = {"contrasts_v7": 288, "fresh": 150, "variety": 1056, "switchback": 160, "intent": 900, "nearby": 66, "public": 304, "field10": 100, "recheck": 60}
+        sizes = {
+            "contrasts_v7": 288, "fresh": 150, "variety": 1056, "switchback": 160,
+            "intent": 900, "nearby": 66, "public": 304, "field10": 100, "recheck": 60,
+            "practical": 236, "check11": 60,
+        }
         for name, size in sizes.items():
             rows = read(name)
             self.assertEqual(len({(r["task"], r["title"]) for r in rows}), size)
@@ -50,22 +55,32 @@ class BenchmarkTests(unittest.TestCase):
                 switches = sum(labels == {"useful", "distracting"} for labels in titles.values())
                 self.assertGreaterEqual(switches, 16)
 
-    def test_v10_public_sources_and_paired_labels(self):
+    def test_public_sources_and_paired_labels(self):
         from collections import defaultdict
 
         from ml.experiment import read
 
-        for name, count in (("public", 152), ("field10", 26)):
+        for name, count in (("public", 152), ("field10", 26), ("practical", 118)):
             rows = read(name)
             sources = {r["source"] for r in rows if r["source"]}
             self.assertEqual(len(sources), count)
-            self.assertTrue(all(s.startswith(("https://www.gov.uk/", "https://docs.python.org/")) for s in sources))
+            self.assertTrue(all(s.startswith(("https://www.gov.uk/", "https://docs.python.org/", "https://git-scm.com/")) for s in sources))
             for key in ("task", "title"):
                 labels = defaultdict(list)
                 for row in rows:
                     labels[row[key]].append(row["expected"])
                 for pair in labels.values():
                     self.assertCountEqual(pair, ["useful", "distracting"])
+
+    def test_v11_reuses_v10_encoder_but_has_a_distinct_cache_key(self):
+        import numpy as np
+
+        from ml.classifier import HEAD, PAIR_HEAD, V10, encoder_files
+
+        self.assertEqual(encoder_files(HEAD), encoder_files(V10) + (PAIR_HEAD,))
+        weights = np.load(PAIR_HEAD, allow_pickle=False)
+        self.assertEqual(weights.shape, (385,))
+        self.assertTrue(np.isfinite(weights).all())
 
     def test_weighted_ridge_matches_repeated_examples(self):
         import numpy as np

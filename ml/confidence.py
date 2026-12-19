@@ -9,7 +9,8 @@ V5_CONFIDENCE = (0.462072131, 2.891221766, 0.051783757)
 V7_CONFIDENCE = (0.838751629, 2.548175088, 0.120153201)
 V8_CONFIDENCE = (0.40719924606558355, 3.216127577841824, 0.16683177460333334)
 V9_CONFIDENCE = (0.3338270287752133, 2.55181098298513, 0.577750121706226)
-CONFIDENCE_WEIGHTS = (0.3081730739816425, 3.9262573525209565, 0.24105810325864124)
+V10_CONFIDENCE = (0.3081730739816425, 3.9262573525209565, 0.24105810325864124)
+CONFIDENCE_WEIGHTS = (0.28229985736263596, 4.121677968217356, 0.16525498635965938)
 
 
 def model_confidence(margin, coefficients=CONFIDENCE_WEIGHTS):
@@ -20,6 +21,13 @@ def model_confidence(margin, coefficients=CONFIDENCE_WEIGHTS):
     logit = bias + distance * abs(margin) + (useful if margin >= 0 else 0)
     # Avoid implying precise odds or certainty from a small synthetic sample.
     return min(0.95, round(20 / (1 + exp(-logit))) / 20)
+
+
+def fit_v11_confidence(margin, correct):
+    """Calibrate the bundled model without changing the personal training prior."""
+    curve = fit_confidence(margin, correct, penalty=0.5)
+    curve[1] *= 1.1
+    return curve
 
 
 def fit_confidence(margin, correct, *, prior=None, penalty=1.0):
