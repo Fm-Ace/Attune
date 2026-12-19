@@ -114,28 +114,30 @@ unfamiliar abbreviations and other languages can still lead to wrong labels.
 
 ## Model results
 
-This branch runs **v8**. We trained it on 1,056 more task and title pairs,
-including casual task descriptions and distractions that share words with
-the task. We then tested each version on the same 876 synthetic windows.
+This branch runs **v9**, an experimental model that catches more
+distractions. We added 900 training pairs, including 50 public GOV.UK
+page titles. The tasks and labels are hand-written.
 
-| Model | Correct | Missed distractions | False alarms | Errors at 90% confidence or higher |
+| Model | Correct on 942 windows | Missed distractions | False alarms | Errors at 90% confidence or higher |
 | --- | ---: | ---: | ---: | ---: |
-| v5 | 90.18% | 30 | 56 | 16 |
-| v6 candidate | 90.30% | 30 | 55 | 15 |
-| v7 | 90.87% | 29 | 51 | 18 |
-| **v8** | **92.24%** | **23** | **45** | **14** |
+| v5 | 837 | 47 | 58 | 23 |
+| v6 candidate | 838 | 47 | 57 | 22 |
+| v7 | 845 | 44 | 53 | 26 |
+| v8 | 858 | 37 | 47 | 19 |
+| v9 | 856 | 25 | 61 | 11 |
 
-V8 caught 340 of 363 distractions. Most of the gain came from older tests.
-On 160 windows held back for this round, v8 got 145 right and v7 got 144.
-Your own results will depend on the tasks you set and the titles apps show.
+On the original 876 windows, v9 caught seven distractions v8 missed
+and flagged 12 more useful windows. On 66 new windows with closely
+related titles it got 53 right, up from 50. V8 still has the highest
+overall accuracy. These tests do not measure accuracy on your desktop.
 
-Run `& $py -m ml.compare_v8` to compare the bundled versions offline.
-[Training and evaluation](EXPERIMENTS.md) covers confidence scores, where
-v8 lost ground and how to rebuild v6 for the four-way comparison.
+Run `& $py -m ml.compare_v8 --v9` to compare the bundled versions offline.
+[Training and evaluation](EXPERIMENTS.md) covers calibration, the original
+benchmark and how to include v6.
 
-V8 uses the same base download. Your explicit reviews still apply and past
+V9 uses the same base download. Your explicit reviews still apply and past
 scores stay as recorded. Personal models trained on earlier versions are
-incompatible with v8. To try v8 without affecting a personal model, use
+incompatible with v9. To try v9 without affecting a personal model, use
 a separate checkout with its own database.
 
 ## Local files and export

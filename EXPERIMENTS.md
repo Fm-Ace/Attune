@@ -1,6 +1,87 @@
 # Model comparison
 
-## V8 on model-training
+## V9 on model-training
+
+After [ML setup](README.md#suggest-activity-labels-locally), run these
+commands from the project directory. Skip the second command if you
+already rebuilt v6 there. The rebuild accepts any unused output path
+for v6 as long as both commands use the same directory.
+
+```powershell
+& $py -m ml.finetune
+& $py -m ml.finetune --extend --output ml/data/v6
+& $py -m ml.compare_v8 --v9 --v6 ml/data/v6
+```
+
+### Data and training
+
+We inspected the 23 distractions that v8 missed on the original 876
+windows. Some shared a word with the task, like salsa music and mango
+salsa. Others involved the right topic but the wrong goal. These are now
+regression tests. We kept their titles and tasks out of training.
+
+[Intent](ml/intent.csv) adds 900 pairs to the previous 2,526. There are
+800 hand-written examples covering 100 goals with two phrasings each.
+The other 100 pair 50 public GOV.UK search titles with hand-written tasks.
+The source column links to each page. We added the site suffix to emulate
+a browser title. Contains public sector information licensed under the
+[Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+All labels are manual. No personal activity was used.
+
+We compared the frozen v8 encoder with one and two more epochs of training
+on the last BGE layer. We tried different ridge penalties, feature scales,
+offsets and regularization for confidence. Giving the new pairs equal
+weight in the decision layer produced too many errors on development.
+All pairs count equally during encoder training. During ridge fitting each
+new pair counts one fifth as much as an older one. We used the v8 ridge
+settings, then combined 75% of the old head with 25% of the refit and
+subtracted 0.02 from the intercept. This produces one set of weights
+for inference. We refit confidence on windows_fit with L2 penalty 2.
+
+We preferred fewer misses and checked false alarms, Brier and ECE on
+508 development windows. Epoch two had 13 misses and 19 false alarms,
+versus 16 and 15 for v8. Brier rose from 0.0547 to 0.0566 and ECE rose
+from 5.25% to 5.44%. We froze the candidate before running the comparison.
+
+### Results
+
+[Nearby](ml/nearby.csv) adds 33 unseen tasks with one useful window and
+one related diversion each. It deliberately excludes easy navigation cases.
+The combined results weight each window equally. Brier and ECE measure
+confidence error, so lower is better.
+
+| Windows | Model | Correct | Macro F1 | False alarms | Misses | Brier | ECE |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original 876 | v5 | 790/876 | 92.09% | 56 | 30 | 0.0937 | 1.88% |
+| Original 876 | v6 | 791/876 | 92.19% | 55 | 30 | 0.0918 | 2.52% |
+| Original 876 | v7 | 796/876 | 92.65% | 51 | 29 | 0.0861 | 3.88% |
+| Original 876 | v8 | 808/876 | 93.75% | 45 | 23 | 0.0749 | 2.73% |
+| Original 876 | v9 | 803/876 | 93.28% | 57 | 16 | 0.0761 | 3.86% |
+| Nearby | v5 | 47/66 | 69.64% | 2 | 17 | 0.2105 | 16.06% |
+| Nearby | v6 | 47/66 | 69.64% | 2 | 17 | 0.2125 | 16.67% |
+| Nearby | v7 | 49/66 | 73.20% | 2 | 15 | 0.2029 | 15.15% |
+| Nearby | v8 | 50/66 | 74.93% | 2 | 14 | 0.1782 | 12.80% |
+| Nearby | v9 | 53/66 | 80.19% | 4 | 9 | 0.1533 | 6.36% |
+| All | v5 | 837/942 | 91.16% | 58 | 47 | 0.1035 | 1.56% |
+| All | v6 | 838/942 | 91.24% | 57 | 47 | 0.1019 | 2.21% |
+| All | v7 | 845/942 | 91.83% | 53 | 44 | 0.0958 | 3.48% |
+| All | v8 | 858/942 | 92.93% | 47 | 37 | 0.0835 | 1.70% |
+| All | v9 | 856/942 | 92.75% | 61 | 25 | 0.0825 | 3.16% |
+
+V9 recovered seven of the 23 v8 misses without introducing a new miss
+on the original 876 windows. It falsely flagged 12 more useful windows.
+On Nearby it caught five more distractions for two extra false alarms.
+Across all 942 windows the number of errors at 90% confidence or above
+was 23, 22, 26, 19 and 11 for v5 through v9 respectively. V9 had the
+lowest pooled Brier score, but its pooled ECE was worse than v8 and both
+confidence metrics worsened on the original 876. V8 remains the better
+choice for overall accuracy. V9 favors distraction recall.
+
+Median CPU encoding time was 38.43 ms for v9 and 39.27 ms for v8 over
+745 distinct strings. The comparison process peaked at 774 MiB. Concurrent
+training makes small timing differences hard to interpret.
+
+## V8 comparison
 
 Run the [ML setup](README.md#suggest-activity-labels-locally) first. The
 first command rebuilds v8 from v7 and checks all saved parameters.
@@ -9,7 +90,7 @@ Choose an unused output path. The last command compares all four models.
 Omit `--v6 ml/data/v6` to compare just the three bundled versions.
 
 ```powershell
-& $py -m ml.finetune
+& $py -m ml.finetune --v8
 & $py -m ml.finetune --extend --output ml/data/v6
 & $py -m ml.compare_v8 --v6 ml/data/v6
 ```
@@ -274,8 +355,8 @@ For historical v1 to v3 checks use `& $py -m ml.challenger --rebuild`.
 The `--sessions` option evaluates the older v4 experiment. Those comparisons
 use the unmodified BGE encoder. `ml.experiment` still fits v1-style heads.
 Passing those heads to `ml.benchmark --head PATH` uses the original encoder
-and v3 calibration as a reference. The bundled v5, v7 and v8 heads each use their
-corresponding tuned encoder. Calibration and personal benchmarks default to v8.
+and v3 calibration as a reference. The bundled v5, v7, v8 and v9 heads each use their
+corresponding tuned encoder. Calibration and personal benchmarks default to v9.
 
 ## Historical personal adjustments on v5
 
