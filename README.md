@@ -114,10 +114,12 @@ unfamiliar abbreviations and other languages can still lead to wrong labels.
 
 ## Model results
 
-This branch runs **v10**. It caught as many distractions as v9 on the
-942-window benchmark and raised 15 fewer false alarms.
+This branch runs **v11**. We retrained the part of MiniLM that scores
+each task and title together. The update uses 236 new examples based on
+public Git, Python and GOV.UK pages. The two new weight files total
+about 22 KB. No additional model download is needed.
 
-| Model | Correct | Missed distractions | False alarms | Brier error | Calibration error |
+| Model | Correct out of 942 | Missed distractions | False alarms | Brier error | Calibration error |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | v5 | 837 | 47 | 58 | 0.1035 | 1.56% |
 | v6 candidate | 838 | 47 | 57 | 0.1019 | 2.21% |
@@ -125,19 +127,19 @@ This branch runs **v10**. It caught as many distractions as v9 on the
 | v8 | 858 | 37 | 47 | 0.0835 | 1.70% |
 | v9 | 856 | 25 | 61 | 0.0825 | 3.16% |
 | v10 | 871 | 25 | 46 | 0.0725 | 1.66% |
+| v11 | 872 | 25 | 45 | 0.0708 | 1.62% |
 
-We used this benchmark to tune v10. On 60 new windows held back until
-the settings were fixed, v10 got 47 right, v9 got 46 and v8 got 44.
-V10 made more mistakes at high confidence than v9 on the older benchmark.
-Check important predictions before relying on them.
+We used the 942 windows above to tune the model. V11 corrected one
+false alarm compared with v10. On 60 new windows, v9, v10 and v11
+each got 51 right. V10 had better confidence calibration on those
+new tasks.
 
-Run `& $py -m ml.compare_v8 --v10` to compare the bundled models offline.
-[Training and evaluation](EXPERIMENTS.md) includes all 1,102 examples,
-the confidence tradeoffs and steps to rebuild the v6 candidate.
+Run `& $py -m ml.compare_v8 --v11` to compare the bundled versions offline.
+[Training and evaluation](EXPERIMENTS.md) covers all 1,162 windows,
+the calibration results and how to include the unreleased v6 candidate.
 
-The new MiniLM weights come with the project. The BGE download stays
-the same. Past scores and explicit reviews are preserved. Personal models
-trained on earlier versions are incompatible with v10. To try v10 without
+Past scores and explicit reviews are preserved. Personal models trained
+on earlier versions are incompatible with v11. To try v11 without
 affecting a personal model, use a separate checkout with its own database.
 
 ## Local files and export

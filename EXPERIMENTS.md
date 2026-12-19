@@ -1,6 +1,98 @@
 # Model comparison
 
-## V10 on model-training
+## V11 on model-training
+
+V11 keeps both v10 encoders. It refits the final MiniLM scoring layer,
+nudges the combined decision toward useful by 0.015 and recalibrates
+confidence. The two new weight files total about 22 KB. Normal use
+requires no new packages or downloads after v10.
+
+### Reproduce the results
+
+After [ML setup](README.md#suggest-activity-labels-locally), run the
+following in PowerShell. Skip the v6 command if its output directory
+already contains the rebuilt candidate. SciPy is only needed for the
+v11 training step. The comparison reads bundled examples and local
+model files. It never opens the activity database.
+
+```powershell
+& $py -m pip install scipy==1.18.1
+& $py -m ml.refit_pair
+& $py -m ml.finetune --extend --output ml/data/v6
+& $py -m ml.compare_v8 --v11 --v6 ml/data/v6
+```
+
+### What changed
+
+[Practical](ml/practical.csv) adds 236 pairs based on 54 GOV.UK titles,
+36 Git commands and 28 Python library entries. We paired each title
+with a useful task and a different task for which it would be distracting.
+For example, a guide to contesting a parking fine is a poor match for
+someone who wants a resident permit. We constructed browser titles from
+public listings and wrote the tasks and labels by hand. Each row links
+to its source. None came from personal history.
+
+Sources include the [Git reference](https://git-scm.com/docs) and the
+[Python library index](https://docs.python.org/3/library/index.html)
+under the [Python documentation license](https://docs.python.org/3/license.html).
+Contains public sector information licensed under the
+[Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+
+We used 3,966 labeled training pairs. Each pair produces 384 features
+from the frozen MiniLM encoder. We fitted logistic regression with
+L-BFGS, testing penalties of 1, 10, 100, 500 and 2,000 on changes to
+the previous weights and bias. We selected 500. We also tried different
+weights for similarity and the pair score, decision offsets and
+calibration settings. The final model keeps v10's score weights.
+On windows_fit we used penalty 0.5 and multiplied the fitted margin
+coefficient by 1.1. The personal training stability checks still apply.
+
+### Results
+
+The previous 942 windows were used to choose settings. Small changes on
+this set can reflect tuning. The 60 [new checks](ml/check11.csv) were
+written after the model was frozen. They pair 30 tasks with both useful
+and distracting windows. They are synthetic and have no navigation cases.
+The full comparison adds these to all 1,102 earlier windows. Lower Brier
+and ECE values indicate smaller confidence errors.
+
+| Windows | Model | Correct | Macro F1 | False alarms | Misses | Brier | ECE |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Previous | v5 | 837/942 | 91.16% | 58 | 47 | 0.1035 | 1.56% |
+| Previous | v6 | 838/942 | 91.24% | 57 | 47 | 0.1019 | 2.21% |
+| Previous | v7 | 845/942 | 91.83% | 53 | 44 | 0.0958 | 3.48% |
+| Previous | v8 | 858/942 | 92.93% | 47 | 37 | 0.0835 | 1.70% |
+| Previous | v9 | 856/942 | 92.75% | 61 | 25 | 0.0825 | 3.16% |
+| Previous | v10 | 871/942 | 94.02% | 46 | 25 | 0.0725 | 1.66% |
+| Previous | v11 | 872/942 | 94.10% | 45 | 25 | 0.0708 | 1.62% |
+| Check11 | v5 | 45/60 | 73.33% | 0 | 15 | 0.1735 | 10.08% |
+| Check11 | v6 | 46/60 | 75.32% | 0 | 14 | 0.1730 | 12.75% |
+| Check11 | v7 | 45/60 | 73.33% | 0 | 15 | 0.1898 | 14.75% |
+| Check11 | v8 | 48/60 | 79.17% | 0 | 12 | 0.1523 | 13.17% |
+| Check11 | v9 | 51/60 | 84.65% | 0 | 9 | 0.1286 | 7.75% |
+| Check11 | v10 | 51/60 | 84.65% | 0 | 9 | 0.1104 | 5.92% |
+| Check11 | v11 | 51/60 | 84.65% | 0 | 9 | 0.1108 | 8.25% |
+| All | v5 | 987/1162 | 88.44% | 61 | 114 | 0.1303 | 3.77% |
+| All | v6 | 990/1162 | 88.64% | 60 | 112 | 0.1293 | 4.17% |
+| All | v7 | 995/1162 | 88.97% | 56 | 111 | 0.1282 | 5.64% |
+| All | v8 | 1009/1162 | 89.89% | 48 | 105 | 0.1157 | 2.72% |
+| All | v9 | 1022/1162 | 90.78% | 63 | 77 | 0.1055 | 3.04% |
+| All | v10 | 1042/1162 | 92.09% | 47 | 73 | 0.0943 | 1.15% |
+| All | v11 | 1044/1162 | 92.22% | 46 | 72 | 0.0925 | 1.40% |
+
+On the previous 942 windows, v11 corrected one false alarm and kept
+the same 25 misses as v10. Its ECE fell from 1.66% to 1.62%. At 90%
+confidence or higher it made 23 errors among 602 predictions, compared
+with 22 among 587 for v10.
+
+On the new 60 windows, v9, v10 and v11 each got 51 right. V10 had
+lower ECE than v11 here and on the combined set. Across all 1,162
+windows, v11 got two more labels right than v10 and made 44 errors
+at 90% confidence or higher, up from 43. The results show a small
+gain on familiar cases and no accuracy gain on the new tasks.
+They do not establish how well either version works on your desktop.
+
+## V10 comparison
 
 V10 keeps the v9 BGE encoder and adds a small model that reads the task
 and title together. This gives the classifier a second way to judge
@@ -19,8 +111,8 @@ v6 candidate. Skip it if that directory already contains the v6 files.
 
 To verify the new weights, run `& $py -m ml.train_pair --download`.
 This downloads the pinned MiniLM starting weights for training only.
-Once cached, omit `--download`. Run `& $py -m ml.calibrate` to check
-the saved confidence curve. The earlier `ml.finetune` command still
+Once cached, omit `--download`. The training command also checks
+v10 confidence. The standalone `ml.calibrate` command now checks v11. The earlier `ml.finetune` command still
 defaults to v9.
 
 ### Data and training
@@ -466,7 +558,7 @@ The `--sessions` option evaluates the older v4 experiment. Those comparisons
 use the unmodified BGE encoder. `ml.experiment` still fits v1-style heads.
 Passing those heads to `ml.benchmark --head PATH` uses the original encoder
 and v3 calibration as a reference. The bundled v5, v7, v8 and v9 heads each use their
-corresponding tuned encoder. Calibration and personal benchmarks default to v10.
+corresponding tuned encoder. Calibration and personal benchmarks default to v11.
 
 ## Historical personal adjustments on v5
 
