@@ -196,6 +196,17 @@ class TrainingTests(Database):
         self.assertIsNone(state(self.db)["active"])
         self.assertFalse(state(self.db)["automatic"])
 
+    def test_broken_trial_keeps_valid_active_model(self):
+        self.populate()
+        active = self.run_experiment()
+        with self.db:
+            self.db.execute("UPDATE training_state SET active=trial, trial=99999")
+        self.batch(800, count=1)
+        self.assertEqual(state(self.db)["active"], active)
+        self.assertIsNone(state(self.db)["trial"])
+        self.assertFalse(state(self.db)["automatic"])
+        self.assertIn(f"/local-{active}", self.store.get(801)["model_revision"])
+
     def test_corrupt_candidate_falls_back_and_history_survives(self):
         self.populate()
         self.run_experiment()

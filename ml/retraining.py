@@ -87,7 +87,13 @@ def live(db, settings, base, vector, app, title, row_id, sampled, shared_ms=0):
     try:
         current = load(db, base, active)
         result = score(current, app, title, vector)
-        if sampled and (trial or active):
+    except (ValueError, TypeError, OverflowError, FloatingPointError):
+        db.execute("UPDATE training_state SET previous=NULL")
+        rollback(db, "Invalid local model. Restored bundled weights.")
+        return *score(load(db, base, None), app, title, vector), None
+
+    if sampled and (trial or active):
+        try:
             candidate = load(db, base, trial) if trial else current
             reference = current if trial else load(db, base, settings["previous"])
             # Compare the two heads with the common encoder cost added by the caller.
@@ -96,26 +102,33 @@ def live(db, settings, base, vector, app, title, row_id, sampled, shared_ms=0):
             middle = time.perf_counter()
             new = score(candidate, app, title, vector)
             end = time.perf_counter()
-            db.execute(
-                """INSERT OR IGNORE INTO training_trials
-                VALUES (?,?,?,?,?,?,?,?,?,0)""",
-                (
-                    row_id,
-                    trial or active,
-                    "shadow" if trial else "monitor",
-                    new[0],
-                    old[0],
-                    new[1],
-                    old[1],
-                    shared_ms + (end - middle) * 1000,
-                    shared_ms + (middle - start) * 1000,
-                ),
-            )
-        return *result, active
-    except (ValueError, TypeError, OverflowError, FloatingPointError):
-        db.execute("UPDATE training_state SET previous=NULL")
-        rollback(db, "Invalid local model. Restored bundled weights.")
-        return *score(load(db, base, None), app, title, vector), None
+        except (ValueError, TypeError, OverflowError, FloatingPointError):
+            # A broken comparison must not replace a valid live prediction.
+            if trial:
+                db.execute("""UPDATE training_state SET trial=NULL, automatic=0,
+                    reason='Trial model unavailable. Kept the current model.'""")
+            else:
+                # Do not pool measurements taken against different baselines.
+                db.execute("UPDATE training_trials SET consumed=1 WHERE run=? AND phase='monitor'", (active,))
+                db.execute("""UPDATE training_state SET previous=NULL, automatic=0,
+                    reason='Previous model unavailable. Monitoring against bundled weights.'""")
+            return *result, active
+        db.execute(
+            """INSERT OR IGNORE INTO training_trials
+            VALUES (?,?,?,?,?,?,?,?,?,0)""",
+            (
+                row_id,
+                trial or active,
+                "shadow" if trial else "monitor",
+                new[0],
+                old[0],
+                new[1],
+                old[1],
+                shared_ms + (end - middle) * 1000,
+                shared_ms + (middle - start) * 1000,
+            ),
+        )
+    return *result, active
 
 
 def experiment(db, classifier, settings):
