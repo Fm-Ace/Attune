@@ -243,5 +243,5 @@ def get_current_activity(media: MediaPlaybackMonitor | None = None) -> Activity 
         title = get_browser_title(process_name, window_title)
         return Activity(BROWSERS[process_name.casefold()][0], title, idle=idle)
 
-    app = process_name.removesuffix(".exe")
+    app = process_name[:-4] if process_name.casefold().endswith(".exe") else process_name
     return Activity(app, window_title, idle=idle)

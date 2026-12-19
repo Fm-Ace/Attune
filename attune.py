@@ -80,7 +80,7 @@ def show_activity(activity, row_id, predictions):
     if activity.idle:
         return
     if not activity.task_context:
-        print(f"#{row_id} No prediction (no task set).")
+        print(f"#{row_id} Set a task to get predictions.")
     elif not activity.title.strip():
         print(f"#{row_id} No prediction (empty window title).")
     else:
@@ -142,7 +142,7 @@ def main() -> int:
             predictions.start()
         print("Attune is running.")
         print(f"A change is saved after {SETTLE_SECONDS} seconds.")
-        print("Playing media stays active while Windows reports it as playing.")
+        print("With media detection enabled, playback in the foreground counts as active time.")
         print(f"Database: {DB_PATH}")
         print("Run Attune again or press Ctrl+C to stop.\n")
         logger.info("Attune is running. Database: %s", DB_PATH)

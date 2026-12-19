@@ -140,6 +140,14 @@ class TrackerTests(unittest.TestCase):
                 if upgrade:
                     self.assertEqual(legacy.read_bytes(), before)
 
+    def test_windows_extension_case_does_not_change_app_identity(self):
+        for name in ("EXCEL.EXE", "EXCEL.exe", "EXCEL"):
+            with (
+                patch.object(self.tracker, "get_active_window", return_value=(name, "report.xlsx")),
+                patch.object(self.tracker, "get_idle_seconds", return_value=0),
+            ):
+                self.assertEqual(self.tracker.get_current_activity().app, "EXCEL")
+
     def test_browser_titles_have_no_second_value(self):
         clean = self.tracker.get_browser_title
         self.assertEqual(clean("CHROME.EXE", "Synthetic page - Google Chrome"), "Synthetic page")

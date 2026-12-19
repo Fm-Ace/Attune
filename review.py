@@ -8,13 +8,13 @@ from threading import Thread
 from ml.predictions import confidence_text
 from reviews import LABELS, Reviews
 
-HELP = """Type a command and press Enter. Replace 42 with the activity ID.
+HELP = """Enter a command using the activity number shown on screen.
   list        Show the latest predictions     42       Inspect the task and window
   42 u        Useful                          42 n     Neutral
   42 d        Distracting                     42 ok    Accept the suggestion
   42 undo     Undo the last review            42 skip  Reveal a blind sample
-  samples     Show questions to answer        status   See learning progress
-  train on    Start collecting reviews        help     Explain every command
+  samples     Show pending reviews        status   See learning progress
+  train on    Start blind sampling        help     Explain every command
 Reviews apply to future matches of the same app, title and task."""
 
 
@@ -101,7 +101,7 @@ def format_status(data):
             f"across {validation['days']} activity days."
         )
     else:
-        lines.append("No blind answers for this model yet.")
+        lines.append("No blind reviews yet for this model.")
     if data["trial"]:
         lines.append(f"Trial answers: {data['trial_answers']}/{data['minimum_trial_answers']}")
     comparison = data["comparison"]

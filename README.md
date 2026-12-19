@@ -1,8 +1,8 @@
 # Attune
 
-Attune keeps a local timeline of the windows you use on Windows. Set a task and
-it can suggest which activities helped, which were distractions, and which were
-just navigation.
+Attune records which app and window you use on your Windows PC. Set a task
+and it can suggest which activities helped, which distracted you and which
+were just navigation.
 
 | Window | Current task | Example label |
 | --- | --- | --- |
@@ -62,7 +62,7 @@ Match it to the activity by number.
 #42 Prediction: useful (~95% benchmark confidence)
 ```
 
-Type `42 d` and press Enter to mark that activity distracting. Use the ID
+If the tutorial was a distraction, type `42 d` and press Enter. Use the ID
 shown on your screen. The next time that exact app, title and task appear
 together, your choice takes priority. Past predictions keep their original
 model and score.
