@@ -16,6 +16,30 @@ class BenchmarkTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Overlapping task"):
             check_splits([groups[0], groups[0]])
 
+    def test_replacing_layer_invalidates_cached_features(self):
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import Mock, patch
+
+        import numpy as np
+
+        from ml import benchmark
+
+        with tempfile.TemporaryDirectory() as folder:
+            head = Path(folder) / "model.npy"
+            encoder = Mock()
+            encoder.vector.return_value = np.ones(3)
+            with (
+                patch.object(benchmark, "CACHE", Path(folder)),
+                patch.object(benchmark, "HEAD", head),
+                patch.object(benchmark, "load_classifier", return_value=encoder),
+                patch.object(benchmark, "read", return_value=[{"task": "task", "title": "title"}]),
+            ):
+                for contents in (b"one", b"one", b"two"):
+                    head.with_suffix(".safetensors").write_bytes(contents)
+                    list(benchmark.matrices(["sample"]))
+                self.assertEqual(encoder.vector.call_count, 2)
+
     def test_repeated_seeds_and_disjoint_groups(self):
         import numpy as np
 

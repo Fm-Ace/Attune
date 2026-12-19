@@ -29,9 +29,13 @@ def matrices(names, refresh=False, *, tuned=True):
     encoder = None
     CACHE.mkdir(parents=True, exist_ok=True)
     code = Path(__file__).with_name("classifier.py").read_bytes()
+    if tuned:
+        # A retrained layer can change embeddings without changing its filename.
+        with HEAD.with_suffix(".safetensors").open("rb") as layer:
+            code += hashlib.file_digest(layer, "sha256").digest()
     for name in names:
         rows = read(name)
-        key = digest(code + (HEAD.stem.encode() if tuned else b"original") + json.dumps(rows, sort_keys=True).encode())
+        key = digest(code + json.dumps(rows, sort_keys=True).encode())
         path = CACHE / f"{name}-{key}.npy"
         if refresh or not path.exists():
             if encoder is None:
