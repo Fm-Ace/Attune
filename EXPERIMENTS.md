@@ -1,6 +1,116 @@
 # Model comparison
 
-## V9 on model-training
+## V10 on model-training
+
+V10 keeps the v9 BGE encoder and adds a small model that reads the task
+and title together. This gives the classifier a second way to judge
+whether the window helps with the current goal.
+
+### Reproduce the comparison
+
+Run the [ML setup](README.md#suggest-activity-labels-locally) first.
+The comparison runs offline. The first command rebuilds the unreleased
+v6 candidate. Skip it if that directory already contains the v6 files.
+
+```powershell
+& $py -m ml.finetune --extend --output ml/data/v6
+& $py -m ml.compare_v8 --v10 --v6 ml/data/v6
+```
+
+To verify the new weights, run `& $py -m ml.train_pair --download`.
+This downloads the pinned MiniLM starting weights for training only.
+Once cached, omit `--download`. Run `& $py -m ml.calibrate` to check
+the saved confidence curve. The earlier `ml.finetune` command still
+defaults to v9.
+
+### Data and training
+
+[Public](ml/public.csv) adds 304 examples built from 90 Python library
+titles and 62 GOV.UK titles. Each appears with a relevant task and an
+unrelated or easily confused one. We appended a site suffix and kept
+the original URL in each row. Tasks and labels are hand-written. No
+personal activity was used.
+
+Python titles come from the [standard library index](https://docs.python.org/3/library/index.html)
+under the [Python documentation license](https://docs.python.org/3/license.html).
+Contains public sector information licensed under the
+[Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+
+We trained [MiniLM](ml/pair-v10/README.md) on 3,730 pairs. We used
+binary cross entropy, AdamW at 0.00002, batches of 32, gradient norm
+clipping at 1 and seed 42. We compared four epochs, both v8 and v9
+as starting classifiers, different score weights, offsets and confidence
+settings. Epoch three with v9 gave the selected combination.
+
+The new margin adds 0.06 times the pair model logit to the v9 margin,
+subtracts cosine similarity centered at 0.55 and adds 0.08. We folded
+these changes into one decision vector. The confidence fit uses
+windows_fit with penalty 0.5 and multiplies the fitted logits by 1.05.
+A weaker penalty produced a negative intercept that failed Attune's
+personal training checks. Those checks remain in place.
+
+### How to read the results
+
+We used the 942-window regression set to select the final scoring and
+calibration settings after an initial candidate made 53 false alarms.
+The 100 [field examples](ml/field10.csv) include 26 new GOV.UK titles
+and 24 synthetic titles, each paired with two tasks. We saw results on
+these cases during development. Only the 60 [final checks](ml/recheck.csv)
+were written after freezing the model. They are synthetic, with 30
+tasks and no neutral windows. We checked for repeated task names and
+scored titles across splits. Related topics can still recur.
+
+Lower Brier and ECE mean smaller probability errors and closer agreement
+between confidence bins and observed accuracy, respectively. Pooled ECE
+can hide large errors within a particular group.
+
+| Windows | Model | Correct | Macro F1 | False alarms | Misses | Brier | ECE |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Previous | v5 | 837/942 | 91.16% | 58 | 47 | 0.1035 | 1.56% |
+| Previous | v6 | 838/942 | 91.24% | 57 | 47 | 0.1019 | 2.21% |
+| Previous | v7 | 845/942 | 91.83% | 53 | 44 | 0.0958 | 3.48% |
+| Previous | v8 | 858/942 | 92.93% | 47 | 37 | 0.0835 | 1.70% |
+| Previous | v9 | 856/942 | 92.75% | 61 | 25 | 0.0825 | 3.16% |
+| Previous | v10 | 871/942 | 94.02% | 46 | 25 | 0.0725 | 1.66% |
+| Field10 | v5 | 64/100 | 59.29% | 1 | 35 | 0.2679 | 22.35% |
+| Field10 | v6 | 65/100 | 60.72% | 1 | 34 | 0.2693 | 22.35% |
+| Field10 | v7 | 63/100 | 59.07% | 3 | 34 | 0.2921 | 25.90% |
+| Field10 | v8 | 59/100 | 51.65% | 1 | 40 | 0.3044 | 28.70% |
+| Field10 | v9 | 69/100 | 66.56% | 2 | 29 | 0.2366 | 19.15% |
+| Field10 | v10 | 73/100 | 71.20% | 1 | 26 | 0.2223 | 16.70% |
+| Recheck | v5 | 41/60 | 66.22% | 2 | 17 | 0.2113 | 18.50% |
+| Recheck | v6 | 41/60 | 66.22% | 2 | 17 | 0.2141 | 18.83% |
+| Recheck | v7 | 42/60 | 67.03% | 0 | 18 | 0.2211 | 19.17% |
+| Recheck | v8 | 44/60 | 71.29% | 0 | 16 | 0.1896 | 13.50% |
+| Recheck | v9 | 46/60 | 75.32% | 0 | 14 | 0.1680 | 14.58% |
+| Recheck | v10 | 47/60 | 77.27% | 0 | 13 | 0.1530 | 9.92% |
+| All | v5 | 942/1102 | 88.78% | 61 | 99 | 0.1275 | 3.37% |
+| All | v6 | 944/1102 | 88.92% | 60 | 98 | 0.1265 | 3.85% |
+| All | v7 | 950/1102 | 89.34% | 56 | 96 | 0.1243 | 5.19% |
+| All | v8 | 961/1102 | 90.10% | 48 | 93 | 0.1134 | 2.58% |
+| All | v9 | 971/1102 | 90.83% | 63 | 68 | 0.1041 | 3.21% |
+| All | v10 | 991/1102 | 92.22% | 47 | 64 | 0.0933 | 0.96% |
+
+On the 942 previous windows v10 missed 25 distractions, matching v9.
+It recovered four misses and introduced four others. It beat v8 by
+13 correct labels, one false alarm and 0.04 percentage points of ECE.
+The latter two margins are too small to establish a reliable advantage.
+V10 made 22 errors among 587 predictions at 90% confidence or higher.
+V9 made 11 among 482. Across all 1,102 windows the corresponding error
+counts were 41 and 25. V10's lower overall Brier score does not make
+every high score more trustworthy.
+
+The final check improved by one label over v9. All 13 remaining mistakes
+were missed distractions. These figures describe a small constructed
+test, not the expected accuracy on a user's PC.
+
+The additional model uses 45.4 MB on disk. In a CPU run with training
+in progress, median v10 time was 53.24 ms per window including cache hits.
+The 95th percentile was 113.03 ms. The benchmark process used 862 MiB
+of resident memory at the end of encoding. Earlier timings per unique
+string are not directly comparable.
+
+## V9 comparison
 
 After [ML setup](README.md#suggest-activity-labels-locally), run these
 commands from the project directory. Skip the second command if you
@@ -356,7 +466,7 @@ The `--sessions` option evaluates the older v4 experiment. Those comparisons
 use the unmodified BGE encoder. `ml.experiment` still fits v1-style heads.
 Passing those heads to `ml.benchmark --head PATH` uses the original encoder
 and v3 calibration as a reference. The bundled v5, v7, v8 and v9 heads each use their
-corresponding tuned encoder. Calibration and personal benchmarks default to v9.
+corresponding tuned encoder. Calibration and personal benchmarks default to v10.
 
 ## Historical personal adjustments on v5
 

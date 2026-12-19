@@ -103,9 +103,9 @@ as idle unless a supported foreground app reports playback.
 
 The prediction worker reads the saved task and title. It skips idle rows,
 missing tasks and blank titles. Navigation screens get a neutral label.
-For other windows the encoder turns each text into a vector. A small trained
-classifier compares those vectors. The tracker keeps running if the model
-cannot load.
+For other windows BGE encodes the task and title separately. MiniLM reads
+them together. Attune combines both scores to decide whether the window
+helps with the task. The tracker keeps running if the model cannot load.
 
 Benchmark confidence estimates how often similar decisions were correct on
 synthetic examples. It rounds to five percentage points and tops out at 95%.
@@ -114,31 +114,31 @@ unfamiliar abbreviations and other languages can still lead to wrong labels.
 
 ## Model results
 
-This branch runs **v9**, an experimental model that catches more
-distractions. We added 900 training pairs, including 50 public GOV.UK
-page titles. The tasks and labels are hand-written.
+This branch runs **v10**. It caught as many distractions as v9 on the
+942-window benchmark and raised 15 fewer false alarms.
 
-| Model | Correct on 942 windows | Missed distractions | False alarms | Errors at 90% confidence or higher |
-| --- | ---: | ---: | ---: | ---: |
-| v5 | 837 | 47 | 58 | 23 |
-| v6 candidate | 838 | 47 | 57 | 22 |
-| v7 | 845 | 44 | 53 | 26 |
-| v8 | 858 | 37 | 47 | 19 |
-| v9 | 856 | 25 | 61 | 11 |
+| Model | Correct | Missed distractions | False alarms | Brier error | Calibration error |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| v5 | 837 | 47 | 58 | 0.1035 | 1.56% |
+| v6 candidate | 838 | 47 | 57 | 0.1019 | 2.21% |
+| v7 | 845 | 44 | 53 | 0.0958 | 3.48% |
+| v8 | 858 | 37 | 47 | 0.0835 | 1.70% |
+| v9 | 856 | 25 | 61 | 0.0825 | 3.16% |
+| v10 | 871 | 25 | 46 | 0.0725 | 1.66% |
 
-On the original 876 windows, v9 caught seven distractions v8 missed
-and flagged 12 more useful windows. On 66 new windows with closely
-related titles it got 53 right, up from 50. V8 still has the highest
-overall accuracy. These tests do not measure accuracy on your desktop.
+We used this benchmark to tune v10. On 60 new windows held back until
+the settings were fixed, v10 got 47 right, v9 got 46 and v8 got 44.
+V10 made more mistakes at high confidence than v9 on the older benchmark.
+Check important predictions before relying on them.
 
-Run `& $py -m ml.compare_v8 --v9` to compare the bundled versions offline.
-[Training and evaluation](EXPERIMENTS.md) covers calibration, the original
-benchmark and how to include v6.
+Run `& $py -m ml.compare_v8 --v10` to compare the bundled models offline.
+[Training and evaluation](EXPERIMENTS.md) includes all 1,102 examples,
+the confidence tradeoffs and steps to rebuild the v6 candidate.
 
-V9 uses the same base download. Your explicit reviews still apply and past
-scores stay as recorded. Personal models trained on earlier versions are
-incompatible with v9. To try v9 without affecting a personal model, use
-a separate checkout with its own database.
+The new MiniLM weights come with the project. The BGE download stays
+the same. Past scores and explicit reviews are preserved. Personal models
+trained on earlier versions are incompatible with v10. To try v10 without
+affecting a personal model, use a separate checkout with its own database.
 
 ## Local files and export
 
