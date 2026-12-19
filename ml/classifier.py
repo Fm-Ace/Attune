@@ -10,7 +10,8 @@ ORIGINAL = Path(__file__).with_name("activity-v1.npy")
 V3 = ORIGINAL.with_name("activity-v3.npy")
 V5 = ORIGINAL.with_name("activity-v5.npy")
 V7 = ORIGINAL.with_name("activity-v7.npy")
-HEAD = ORIGINAL.with_name("activity-v8.npy")
+V8 = ORIGINAL.with_name("activity-v8.npy")
+HEAD = ORIGINAL.with_name("activity-v9.npy")
 # The last two training features are cosine similarity and a constant bias.
 SIMILARITY = -2
 USEFUL_CUTOFF = 0.1

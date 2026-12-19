@@ -20,6 +20,7 @@ from ml.fitting import ridge
 FIT = (*TRAINING_SETS, "selection", "switches", "context")
 V7_FIT = (*FIT, "contrasts_v7")
 V8_FIT = (*V7_FIT, "variety")
+V9_FIT = (*V8_FIT, "intent")
 DEV = ("windows_test", "field_check", "audit")
 TEST = ("release", "sessions", "desktop")
 
@@ -64,13 +65,13 @@ def encode_rows(name, rows, download, *, tuned=False, head=HEAD):
     return np.stack([features(vectors[r["task"]], vectors[r["title"]]) for r in rows])
 
 
-def calibration(rows, x, weights):
+def calibration(rows, x, weights, *, penalty=1.0):
     samples = []
     for row, vector in zip(rows, x, strict=True):
         label, margin = decision(row["app"], row["title"], vector, weights)
         if margin is not None:
             samples.append((margin, label == row["expected"]))
-    return fit_confidence(*np.array(samples).T)
+    return fit_confidence(*np.array(samples).T, penalty=penalty)
 
 
 def predict(rows, x, weights, curve):
@@ -94,12 +95,16 @@ def show(name, result):
     )
 
 
-def fit_scaled(x, y, penalty=10, title=2, difference=1, product=2):
+def fit_scaled(x, y, penalty=10, title=2, difference=1, product=2, sample_weight=None):
     """Reweight feature groups for ridge, then fold the scaling into ordinary live weights."""
     width = (x.shape[1] - 2) // 3
     scale = np.repeat([title, difference, product, 10.0, 1.0], [width, width, width, 1, 1])
     centered = x * scale
     centered[:, -2] -= 5.5
+    if sample_weight is not None:
+        root = np.sqrt(sample_weight)
+        centered *= root[:, None]
+        y = y * root
     weights = ridge(centered, y, penalty) * scale
     # Symmetric targets use zero as the decision boundary. Preserve the live API.
     weights[-1] += USEFUL_CUTOFF - 0.55 * weights[-2]

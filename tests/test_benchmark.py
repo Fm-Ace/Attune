@@ -9,9 +9,9 @@ has_numerics = importlib.util.find_spec("numpy") and importlib.util.find_spec("t
 @unittest.skipUnless(has_numerics, "Install the numerical ML dependencies")
 class BenchmarkTests(unittest.TestCase):
     def test_candidate_splits_are_disjoint(self):
-        from ml.selection import DEV, TEST, V8_FIT, check_splits, datasets, read
+        from ml.selection import DEV, TEST, V9_FIT, check_splits, datasets, read
 
-        groups = [datasets(V8_FIT), read("windows_fit"), datasets(DEV), *(read(n) for n in TEST), read("fresh"), read("switchback")]
+        groups = [datasets(V9_FIT), read("windows_fit"), datasets(DEV), *(read(n) for n in TEST), read("fresh"), read("switchback"), read("nearby")]
         check_splits(groups)
         with self.assertRaisesRegex(ValueError, "Overlapping task"):
             check_splits([groups[0], groups[0]])
@@ -21,7 +21,7 @@ class BenchmarkTests(unittest.TestCase):
 
         from ml.experiment import read
 
-        sizes = {"contrasts_v7": 288, "fresh": 150, "variety": 1056, "switchback": 160}
+        sizes = {"contrasts_v7": 288, "fresh": 150, "variety": 1056, "switchback": 160, "intent": 900, "nearby": 66}
         for name, size in sizes.items():
             rows = read(name)
             self.assertEqual(len({(r["task"], r["title"]) for r in rows}), size)
@@ -49,6 +49,17 @@ class BenchmarkTests(unittest.TestCase):
             if name == "switchback":
                 switches = sum(labels == {"useful", "distracting"} for labels in titles.values())
                 self.assertGreaterEqual(switches, 16)
+
+    def test_weighted_ridge_matches_repeated_examples(self):
+        import numpy as np
+
+        from ml.selection import fit_scaled
+
+        x = np.array([[1., 0., 1., .7, 1.], [0., 1., 1., .3, 1.]])
+        y = np.array([1., -1.])
+        weighted = fit_scaled(x, y, sample_weight=[1, 2])
+        repeated = fit_scaled(x[[0, 1, 1]], y[[0, 1, 1]])
+        np.testing.assert_allclose(weighted, repeated, atol=1e-10)
 
     def test_replacing_layer_invalidates_cached_features(self):
         import tempfile

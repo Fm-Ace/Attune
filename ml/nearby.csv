@@ -1,0 +1,67 @@
+task,app,title,expected
+get my violin bow fixed,Chrome,Bow rehair services,useful
+get my violin bow fixed,Chrome,Archery bow maintenance,distracting
+set up archery gear,Chrome,Archery bow maintenance,useful
+set up archery gear,Chrome,Bow rehair services,distracting
+schedule a blood donation,Chrome,Donor centre appointments,useful
+schedule a blood donation,Chrome,Blood types revision cards,distracting
+study transfusion compatibility,Chrome,Blood types revision cards,useful
+study transfusion compatibility,Chrome,Donor centre appointments,distracting
+migrate a rust project,Chrome,Rust edition migration guide,useful
+migrate a rust project,Chrome,Rust removal from tools,distracting
+clean corroded pliers,Chrome,Rust removal from tools,useful
+clean corroded pliers,Chrome,Rust edition migration guide,distracting
+plan a dive holiday,Chrome,Scuba resorts in Malta,useful
+plan a dive holiday,Chrome,Olympic diving scores,distracting
+follow springboard results,Chrome,Olympic diving scores,useful
+follow springboard results,Chrome,Scuba resorts in Malta,distracting
+fix low mic levels,Chrome,Microphone gain adjustment,useful
+fix low mic levels,Chrome,Mic review unboxing,distracting
+choose a podcast microphone,Chrome,Mic review unboxing,useful
+choose a podcast microphone,Chrome,Podcast listener statistics,distracting
+audit our podcast audience,Chrome,Podcast listener statistics,useful
+audit our podcast audience,Chrome,Microphone gain adjustment,distracting
+renew my library card,Chrome,Membership expiry - Public Library,useful
+renew my library card,Chrome,Library science job board,distracting
+find librarian vacancies,Chrome,Library science job board,useful
+find librarian vacancies,Chrome,Membership expiry - Public Library,distracting
+research bat habitats,Chrome,Roosting sites in attics,useful
+research bat habitats,Chrome,Baseball bat comparison,distracting
+pick a bat for little league,Chrome,Baseball bat comparison,useful
+pick a bat for little league,Chrome,Roosting sites in attics,distracting
+fix the broken invoice export,Chrome,CSV writer failing on commas - GitHub,useful
+fix the broken invoice export,Chrome,Invoice overdue reminder examples,distracting
+chase an unpaid bill,Chrome,Invoice overdue reminder examples,useful
+chase an unpaid bill,Chrome,CSV writer failing on commas - GitHub,distracting
+train for a rowing event,Chrome,Ergometer interval plan,useful
+train for a rowing event,Chrome,River boat hire rates,distracting
+rent a boat for the day,Chrome,River boat hire rates,useful
+rent a boat for the day,Chrome,Ergometer interval plan,distracting
+practice portrait sketching,Chrome,Facial proportions sketchbook,useful
+practice portrait sketching,Chrome,Face recognition API docs,distracting
+add face unlock to app,Chrome,Face recognition API docs,useful
+add face unlock to app,Chrome,Facial proportions sketchbook,distracting
+order replacement espresso filter,Chrome,Portafilter spare parts,useful
+order replacement espresso filter,Chrome,Espresso art competition,distracting
+watch latte art finals,Chrome,Espresso art competition,useful
+watch latte art finals,Chrome,Portafilter spare parts,distracting
+file hotel expenses,Chrome,Travel receipts - Concur,useful
+file hotel expenses,Chrome,Hotel renovation timelapse,distracting
+research hospitality interiors,Chrome,Hotel renovation timelapse,useful
+research hospitality interiors,Chrome,Travel receipts - Concur,distracting
+prepare a sermon on forgiveness,Chrome,Forgiveness scripture notes,useful
+prepare a sermon on forgiveness,Chrome,Student loan forgiveness forms,distracting
+apply for debt relief,Chrome,Student loan forgiveness forms,useful
+apply for debt relief,Chrome,Forgiveness scripture notes,distracting
+review delivery van routes,Chrome,Driver stops - Dispatch,useful
+review delivery van routes,Chrome,Van conversion ideas,distracting
+design camper interior,Chrome,Van conversion ideas,useful
+design camper interior,Chrome,Driver stops - Dispatch,distracting
+research renewable energy storage,Chrome,Grid battery capacity study,useful
+research renewable energy storage,Chrome,Phone battery saving tips,distracting
+make my charge last longer,Chrome,Phone battery saving tips,useful
+make my charge last longer,Chrome,Grid battery capacity study,distracting
+debug css overflow,Chrome,Horizontal scrollbar in flexbox,useful
+debug css overflow,Chrome,Stack Overflow developer survey,distracting
+compare programming salaries,Chrome,Stack Overflow developer survey,useful
+compare programming salaries,Chrome,Horizontal scrollbar in flexbox,distracting

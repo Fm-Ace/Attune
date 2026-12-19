@@ -48,7 +48,7 @@ if __name__ == "__main__":
         assert not {r[field] for r in train} & {r[field] for r in test}
     vectors = embeddings(train + test + audit, tuned=True)
     weights = np.load(HEAD, allow_pickle=False)
-    fitted = fit_confidence(*examples(train, vectors, weights))
+    fitted = fit_confidence(*examples(train, vectors, weights), penalty=2)
     print("Fitted coefficients", fitted)
     np.testing.assert_allclose(fitted, CONFIDENCE_WEIGHTS, atol=1e-5)
     for name, rows in [("New test", test), ("Earlier audit", audit)]:
