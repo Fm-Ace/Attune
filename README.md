@@ -114,32 +114,42 @@ unfamiliar abbreviations and other languages can still lead to wrong labels.
 
 ## Model results
 
-This branch runs **v11**. We retrained the part of MiniLM that scores
-each task and title together. The update uses 236 new examples based on
-public Git, Python and GOV.UK pages. The two new weight files total
-about 22 KB. No additional model download is needed.
+This branch runs **v12**. We trained MiniLM's last transformer layer
+and scoring layers on 8,966 labeled pairs, including 5,000 new synthetic
+examples. The update adds 7.7 MB to the project. It uses the same offline
+setup as v11.
 
-| Model | Correct out of 942 | Missed distractions | False alarms | Brier error | Calibration error |
+### New evaluation
+
+We set aside 300 windows across 60 tasks and chose the model settings
+before scoring them. Each task has two useful windows, two distractions
+and one neutral window. The examples are hand-written, so the results
+may differ from what you see on your desktop.
+
+| Model | Correct | Misses | False alarms | Brier | Calibration error |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| v5 | 837 | 47 | 58 | 0.1035 | 1.56% |
-| v6 candidate | 838 | 47 | 57 | 0.1019 | 2.21% |
-| v7 | 845 | 44 | 53 | 0.0958 | 3.48% |
-| v8 | 858 | 37 | 47 | 0.0835 | 1.70% |
-| v9 | 856 | 25 | 61 | 0.0825 | 3.16% |
-| v10 | 871 | 25 | 46 | 0.0725 | 1.66% |
-| v11 | 872 | 25 | 45 | 0.0708 | 1.62% |
+| v5 | 263/300 | 32 | 5 | 0.1247 | 2.29% |
+| v6 | 261/300 | 34 | 5 | 0.1268 | 2.33% |
+| v7 | 261/300 | 36 | 3 | 0.1278 | 4.58% |
+| v8 | 264/300 | 31 | 5 | 0.1129 | 1.94% |
+| v9 | 269/300 | 24 | 7 | 0.1036 | 2.52% |
+| v10 | 269/300 | 25 | 6 | 0.0952 | 4.04% |
+| v11 | 269/300 | 26 | 5 | 0.0946 | 4.17% |
+| v12 | 271/300 | 24 | 5 | 0.0928 | 4.52% |
 
-We used the 942 windows above to tune the model. V11 corrected one
-false alarm compared with v10. On 60 new windows, v9, v10 and v11
-each got 51 right. V10 had better confidence calibration on those
-new tasks.
+V12 got 271 windows right, two more than v11. It caught the distraction
+when a boxing glove review appeared during work on button padding.
+It also made a new mistake by flagging a cash split spreadsheet during
+a task about dividing tips. Confidence calibration was mixed. V12 had
+lower Brier error but a larger gap between confidence bins and observed
+accuracy than v11.
 
-Run `& $py -m ml.compare_v8 --v11` to compare the bundled versions offline.
-[Training and evaluation](EXPERIMENTS.md) covers all 1,162 windows,
-the calibration results and how to include the unreleased v6 candidate.
+Run `& $py -m ml.compare_v8 --v12` to compare the bundled versions offline.
+[Training and evaluation](EXPERIMENTS.md) includes the previous benchmark,
+the full 1,462 windows and steps to rebuild v6 and v12.
 
 Past scores and explicit reviews are preserved. Personal models trained
-on earlier versions are incompatible with v11. To try v11 without
+on earlier versions are incompatible with v12. To try v12 without
 affecting a personal model, use a separate checkout with its own database.
 
 ## Local files and export

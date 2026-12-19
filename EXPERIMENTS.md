@@ -1,6 +1,138 @@
 # Model comparison
 
-## V11 on model-training
+## V12 on model-training
+
+### Reproduce the results
+
+After [ML setup](README.md#suggest-activity-labels-locally), use PowerShell
+from the repository root. The first command trains v12 and verifies its
+saved weights and confidence curve. The second rebuilds the v6 candidate.
+Skip that step if the output directory already contains v6. The third
+command runs all eight classifiers. Omit `--v6 ml/data/v6` to skip v6.
+
+```powershell
+& $py -m ml.train_block
+& $py -m ml.finetune --extend --output ml/data/v6
+& $py -m ml.compare_v8 --v12 --v6 ml/data/v6
+```
+
+All three commands use local files. No personal activity is read.
+
+### Training data
+
+[Diverse](ml/diverse.csv) adds 5,000 synthetic pairs to the previous
+3,966. We built 50 scenario families with five subjects and five goals
+per family. For example, a user might be investigating a service outage,
+muting notifications or looking for a job at the same company. The 1,250
+tasks each have two useful titles and two distractions. Each of the 2,500
+distinct titles appears on both sides of the decision. Chrome is a
+placeholder. The learned model sees the task and title only.
+
+| Category | Pairs |
+| --- | ---: |
+| Programming and software development | 600 |
+| School and university | 600 |
+| Professional and office work | 600 |
+| Entertainment and social media | 500 |
+| Research and documentation | 500 |
+| Everyday personal activities | 500 |
+| Related distractions | 800 |
+| Ambiguous titles and shorthand | 500 |
+| Task switching | 400 |
+
+The templates make it possible to test closely matched examples at scale.
+They also repeat wording. The 5,000 pairs are not independent observations
+of people using their computers.
+
+### Model selection
+
+We started from the bundled v10 MiniLM checkpoint. We kept BGE and
+MiniLM's first five transformer layers frozen. We trained the last
+transformer layer, pooling layer and classifier on 8,966 labeled pairs
+with AdamW, learning rate 0.00001, batch size 48 and seed 42. We compared
+the starting point and three more epochs, with and without a separate
+logistic refit. The selected model uses epoch two without that extra fit.
+The additional parameters are in `ml/block-v12.safetensors` (7.7 MB).
+The [MiniLM attribution and license](ml/pair-v10/README.md) apply to this
+fine-tuned block too.
+
+We varied the weights for the pair score and cosine similarity, the
+decision offset and confidence fit. The selected score starts from v9,
+adds 0.07 times the raw MiniLM score, subtracts twice the cosine similarity
+centered at 0.55 and adds 0.14. Confidence uses the 288 windows in
+windows_fit, excluding neutral predictions, with L2 penalty 0.8.
+
+We used development and historical regression scores to choose settings.
+The original 942 examples therefore measure performance on familiar
+cases. The separate [blind test](ml/blind12.csv) contains 60 hand-written
+tasks with two useful windows, a related distraction, an unrelated
+distraction and a neutral window each. We checked normalized tasks and
+scored titles for overlap, then froze v12 before scoring this set.
+All labels are synthetic. Future versions should treat these as regression
+cases once results have been seen.
+
+### Results
+
+Lower Brier scores mean smaller squared errors in the probability of a
+correct prediction. ECE compares average confidence and accuracy within
+ten-point bins. Both exclude neutral predictions. Accuracy and macro F1
+include neutral windows.
+
+| Windows | Model | Correct | Macro F1 | False alarms | Misses | Brier | ECE |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Blind12 | v5 | 263/300 | 89.59% | 5 | 32 | 0.1247 | 2.29% |
+| Blind12 | v6 | 261/300 | 89.01% | 5 | 34 | 0.1268 | 2.33% |
+| Blind12 | v7 | 261/300 | 88.96% | 3 | 36 | 0.1278 | 4.58% |
+| Blind12 | v8 | 264/300 | 89.88% | 5 | 31 | 0.1129 | 1.94% |
+| Blind12 | v9 | 269/300 | 91.35% | 7 | 24 | 0.1036 | 2.52% |
+| Blind12 | v10 | 269/300 | 91.33% | 6 | 25 | 0.0952 | 4.04% |
+| Blind12 | v11 | 269/300 | 91.32% | 5 | 26 | 0.0946 | 4.17% |
+| Blind12 | v12 | 271/300 | 91.89% | 5 | 24 | 0.0928 | 4.52% |
+| Previous | v5 | 837/942 | 91.16% | 58 | 47 | 0.1035 | 1.56% |
+| Previous | v6 | 838/942 | 91.24% | 57 | 47 | 0.1019 | 2.21% |
+| Previous | v7 | 845/942 | 91.83% | 53 | 44 | 0.0958 | 3.48% |
+| Previous | v8 | 858/942 | 92.93% | 47 | 37 | 0.0835 | 1.70% |
+| Previous | v9 | 856/942 | 92.75% | 61 | 25 | 0.0825 | 3.16% |
+| Previous | v10 | 871/942 | 94.02% | 46 | 25 | 0.0725 | 1.66% |
+| Previous | v11 | 872/942 | 94.10% | 45 | 25 | 0.0708 | 1.62% |
+| Previous | v12 | 873/942 | 94.19% | 45 | 24 | 0.0704 | 2.64% |
+| All | v5 | 1250/1462 | 88.67% | 66 | 146 | 0.1292 | 3.10% |
+| All | v6 | 1251/1462 | 88.72% | 65 | 146 | 0.1288 | 3.79% |
+| All | v7 | 1256/1462 | 88.98% | 59 | 147 | 0.1281 | 5.44% |
+| All | v8 | 1273/1462 | 89.89% | 53 | 136 | 0.1152 | 2.56% |
+| All | v9 | 1291/1462 | 90.89% | 70 | 101 | 0.1052 | 2.84% |
+| All | v10 | 1311/1462 | 91.95% | 53 | 98 | 0.0945 | 1.67% |
+| All | v11 | 1313/1462 | 92.05% | 51 | 98 | 0.0929 | 1.73% |
+| All | v12 | 1315/1462 | 92.16% | 52 | 95 | 0.0918 | 2.86% |
+
+The independent set contains 120 useful windows, 120 distractions and
+60 neutral screens. V12 got 271/300 (90.33%), short of the 294 correct
+needed for 98%. Excluding neutral screens it got 211/240 (87.92%).
+V11 got 269/300. Four labels changed. V12 corrected three mistakes and
+introduced one. It recognized that a boxing glove review did not help
+adjust button padding but missed that a cash split spreadsheet was useful
+for reconciling tips.
+
+The 95% bootstrap interval for the change in macro F1 was approximately
+-0.53 to +1.70 percentage points, resampling 60 whole tasks 2,000 times.
+The interval includes zero. A larger independent sample would help
+distinguish a consistent gain from a few changed cases.
+
+Calibration was mixed. On the independent set Brier error fell from
+0.0946 to 0.0928 but ECE rose from 4.17% to 4.52%. Of the 159 scored
+windows rated at least 90% confident, five were wrong, down from seven
+of 171 for v11. On the familiar 942 windows the count of errors at
+90% confidence or higher fell from 23 to 15. Those windows helped
+select the model, so treat that drop as a regression check only.
+
+Across all 1,462 windows v12 made 39 errors at 90% confidence or higher,
+compared with 51 for v11. It caught three additional distractions and
+raised one additional false alarm. Pooled ECE rose from 1.73% to 2.86%.
+The benchmark process used 873 MiB of resident memory after encoding.
+Median CPU time including cache hits was 41.40 ms per window and the
+95th percentile was 85.18 ms.
+
+## V11 comparison
 
 V11 keeps both v10 encoders. It refits the final MiniLM scoring layer,
 nudges the combined decision toward useful by 0.015 and recalibrates
@@ -112,7 +244,7 @@ v6 candidate. Skip it if that directory already contains the v6 files.
 To verify the new weights, run `& $py -m ml.train_pair --download`.
 This downloads the pinned MiniLM starting weights for training only.
 Once cached, omit `--download`. The training command also checks
-v10 confidence. The standalone `ml.calibrate` command now checks v11. The earlier `ml.finetune` command still
+v10 confidence. The standalone `ml.calibrate` command now checks v12. The earlier `ml.finetune` command still
 defaults to v9.
 
 ### Data and training
@@ -558,7 +690,7 @@ The `--sessions` option evaluates the older v4 experiment. Those comparisons
 use the unmodified BGE encoder. `ml.experiment` still fits v1-style heads.
 Passing those heads to `ml.benchmark --head PATH` uses the original encoder
 and v3 calibration as a reference. The bundled v5, v7, v8 and v9 heads each use their
-corresponding tuned encoder. Calibration and personal benchmarks default to v11.
+corresponding tuned encoder. Calibration and personal benchmarks default to v12.
 
 ## Historical personal adjustments on v5
 
