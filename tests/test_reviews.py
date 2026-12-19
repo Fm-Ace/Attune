@@ -68,7 +68,7 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(row["matched_activity_id"], 1)
         self.assertEqual(row["prediction"], "useful")
         self.assertIsNone(row["confidence"])
-        self.assertAlmostEqual(row["model_confidence"], 0.90)
+        self.assertAlmostEqual(row["model_confidence"], 0.95)
         self.assertIn("from #1", command(self.reviews, str(row["id"])))
         self.assertEqual(self.reviews.save(row["id"], "confirm")["review"], "distracting")
         self.reviews.save(row["id"], "neutral")
@@ -95,7 +95,7 @@ class ReviewTests(unittest.TestCase):
         self.assertIn("~65%", command(self.reviews, "1"))
 
     def test_confidence_and_old_database(self):
-        for margin, expected in [(None, None), (0, 0.70), (-0.2, 0.70), (0.5, 0.90)]:
+        for margin, expected in [(None, None), (0, 0.65), (-0.2, 0.75), (0.5, 0.95)]:
             self.assertEqual(model_confidence(margin), expected)
         self.assertEqual(self.reviews.get(1)["confidence"], 0.80)
         self.assertIsNone(self.reviews.save(1, "neutral")["confidence"])

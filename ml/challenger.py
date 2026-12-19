@@ -44,7 +44,7 @@ def rebuild(base):
     scale = np.sqrt(importance)
     weights = ridge(x * scale[:, None], y * scale, 10)
 
-    margins, correct = examples(calibration, vectors, weights)
+    margins, correct = examples(calibration, lambda task, title: features(vectors[task], vectors[title]), weights)
     confidence = fit_confidence(margins, correct, prior=ORIGINAL_CONFIDENCE, penalty=20)
     return weights, confidence
 

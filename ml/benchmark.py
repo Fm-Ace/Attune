@@ -10,9 +10,9 @@ from types import SimpleNamespace
 import numpy as np
 from threadpoolctl import threadpool_limits
 
-from ml.classifier import HEAD, MODEL, REVISION, USEFUL_CUTOFF, V5, V7, V8, decision, load_classifier
+from ml.classifier import HEAD, MODEL, REVISION, USEFUL_CUTOFF, V5, V7, V8, V9, decision, encoder_files, load_classifier
 from ml.confidence import (
-    CONFIDENCE_WEIGHTS, V3_CONFIDENCE, V5_CONFIDENCE, V7_CONFIDENCE, V8_CONFIDENCE,
+    CONFIDENCE_WEIGHTS, V3_CONFIDENCE, V5_CONFIDENCE, V7_CONFIDENCE, V8_CONFIDENCE, V9_CONFIDENCE,
     fit_confidence, model_confidence,
 )
 from ml.evaluation import metrics
@@ -35,8 +35,10 @@ def matrices(names, refresh=False, *, tuned=True, head=None):
     if tuned:
         # A retrained layer can change embeddings without changing its filename.
         head = head or HEAD
-        with head.with_suffix(".safetensors").open("rb") as layer:
-            code += hashlib.file_digest(layer, "sha256").digest()
+        code += Path(__file__).with_name("pair.py").read_bytes()
+        for path in encoder_files(head):
+            with path.open("rb") as layer:
+                code += hashlib.file_digest(layer, "sha256").digest()
     for name in names:
         rows = read(name)
         key = digest(code + json.dumps(rows, sort_keys=True).encode())
@@ -137,6 +139,7 @@ def main():
         V5.resolve(): V5_CONFIDENCE,
         V7.resolve(): V7_CONFIDENCE,
         V8.resolve(): V8_CONFIDENCE,
+        V9.resolve(): V9_CONFIDENCE,
     }
     curve = curves.get(path, V3_CONFIDENCE)
     train, test, audit = matrices(

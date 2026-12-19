@@ -11,7 +11,9 @@ V3 = ORIGINAL.with_name("activity-v3.npy")
 V5 = ORIGINAL.with_name("activity-v5.npy")
 V7 = ORIGINAL.with_name("activity-v7.npy")
 V8 = ORIGINAL.with_name("activity-v8.npy")
-HEAD = ORIGINAL.with_name("activity-v9.npy")
+V9 = ORIGINAL.with_name("activity-v9.npy")
+HEAD = ORIGINAL.with_name("activity-v10.npy")
+PAIR = ORIGINAL.with_name("pair-v10")
 # The last two training features are cosine similarity and a constant bias.
 SIMILARITY = -2
 USEFUL_CUTOFF = 0.1
@@ -43,6 +45,13 @@ def label(app, title, score, cutoff=0.55):
     return "useful" if score >= cutoff else "distracting"
 
 
+def encoder_files(head):
+    """List every learned encoder file needed to reproduce the head's features."""
+    if head.resolve() == HEAD.resolve():
+        return V9.with_suffix(".safetensors"), PAIR / "model.safetensors", PAIR / "config.json"
+    return (head.with_suffix(".safetensors"),)
+
+
 def load_encoder(folder, use_cls=False, *, tuned=False, head=HEAD):
     """Load once, then reuse recent titles and tasks while Attune is running."""
     # Import ML libraries here so the tracker can run without them installed.
@@ -61,7 +70,7 @@ def load_encoder(folder, use_cls=False, *, tuned=False, head=HEAD):
     if tuned:
         from safetensors.torch import load_file
 
-        model.encoder.layer[-1].load_state_dict(load_file(head.with_suffix(".safetensors")))
+        model.encoder.layer[-1].load_state_dict(load_file(encoder_files(head)[0]))
 
     @lru_cache(maxsize=256)
     @torch.inference_mode()
@@ -127,8 +136,18 @@ def load_classifier(*, tuned=True, head=HEAD):
         vector = encode(text).numpy()
         return vector / np.linalg.norm(vector)
 
+    pair = None
+    if tuned and head.resolve() == HEAD.resolve():
+        from ml.pair import load_pair
+
+        pair = load_pair()
+
     def vector(task, title):
-        return features(normalized(task), normalized(title))
+        values = features(normalized(task), normalized(title))
+        if pair is None:
+            return values
+        # Leave cosine and bias in the last two positions for personal training.
+        return np.insert(values, SIMILARITY, pair(task, title))
 
     def predict(app, title, task):
         """Keep semantic similarity separate from the classifier margin."""

@@ -1,0 +1,101 @@
+task,app,title,expected,source
+check immigration options after marriage breakup,Chrome,Visas when you separate or divorce - GOV.UK,useful,https://www.gov.uk/visas-when-you-separate-or-divorce
+check immigration options after marriage breakup,Chrome,Child adoption - GOV.UK,distracting,https://www.gov.uk/child-adoption
+find out how to adopt a child,Chrome,Child adoption - GOV.UK,useful,https://www.gov.uk/child-adoption
+find out how to adopt a child,Chrome,Visas when you separate or divorce - GOV.UK,distracting,https://www.gov.uk/visas-when-you-separate-or-divorce
+reserve a slot for driving theory exam,Chrome,Book your theory test - GOV.UK,useful,https://www.gov.uk/book-theory-test
+reserve a slot for driving theory exam,Chrome,Find an electric vehicle (EV) chargepoint installer - GOV.UK,distracting,https://www.gov.uk/electric-vehicle-chargepoint-installers
+find an installer for home EV charging,Chrome,Find an electric vehicle (EV) chargepoint installer - GOV.UK,useful,https://www.gov.uk/electric-vehicle-chargepoint-installers
+find an installer for home EV charging,Chrome,Book your theory test - GOV.UK,distracting,https://www.gov.uk/book-theory-test
+review my duties as a landlord under periodic tenancy,Chrome,Assured periodic tenancies: a guide for landlords - GOV.UK,useful,https://www.gov.uk/assured-tenancy-agreements-a-guide-for-landlords
+review my duties as a landlord under periodic tenancy,Chrome,Apply for Council Tax Reduction - GOV.UK,distracting,https://www.gov.uk/apply-council-tax-reduction
+apply for lower local property tax,Chrome,Apply for Council Tax Reduction - GOV.UK,useful,https://www.gov.uk/apply-council-tax-reduction
+apply for lower local property tax,Chrome,Assured periodic tenancies: a guide for landlords - GOV.UK,distracting,https://www.gov.uk/assured-tenancy-agreements-a-guide-for-landlords
+prevent fires at home,Chrome,Fire safety in the home - GOV.UK,useful,https://www.gov.uk/government/collections/fire-safety-guidance
+prevent fires at home,Chrome,Furniture and furnishings fire safety regulations - GOV.UK,distracting,https://www.gov.uk/government/publications/furniture-and-furnishings-fire-safety-regulations
+check fire requirements for upholstered goods,Chrome,Furniture and furnishings fire safety regulations - GOV.UK,useful,https://www.gov.uk/government/publications/furniture-and-furnishings-fire-safety-regulations
+check fire requirements for upholstered goods,Chrome,Fire safety in the home - GOV.UK,distracting,https://www.gov.uk/government/collections/fire-safety-guidance
+passenger rail data for dissertation,Chrome,Rail statistics - GOV.UK,useful,https://www.gov.uk/government/collections/rail-statistics
+passenger rail data for dissertation,Chrome,Walking and cycling statistics - GOV.UK,distracting,https://www.gov.uk/government/collections/walking-and-cycling-statistics
+look up bike commuting figures,Chrome,Walking and cycling statistics - GOV.UK,useful,https://www.gov.uk/government/collections/walking-and-cycling-statistics
+look up bike commuting figures,Chrome,Rail statistics - GOV.UK,distracting,https://www.gov.uk/government/collections/rail-statistics
+let someone vote on my behalf,Chrome,Apply for a proxy vote - GOV.UK,useful,https://www.gov.uk/apply-proxy-vote
+let someone vote on my behalf,Chrome,Apply for legal aid - GOV.UK,distracting,https://www.gov.uk/guidance/apply-for-legal-aid
+request help paying solicitor fees,Chrome,Apply for legal aid - GOV.UK,useful,https://www.gov.uk/guidance/apply-for-legal-aid
+request help paying solicitor fees,Chrome,Apply for a proxy vote - GOV.UK,distracting,https://www.gov.uk/apply-proxy-vote
+order a new recycling container,Chrome,Get a recycling bin - GOV.UK,useful,https://www.gov.uk/recycling-bin
+order a new recycling container,Chrome,Report a pest problem - GOV.UK,distracting,https://www.gov.uk/report-pest-problem
+notify council of rodent infestation,Chrome,Report a pest problem - GOV.UK,useful,https://www.gov.uk/report-pest-problem
+notify council of rodent infestation,Chrome,Get a recycling bin - GOV.UK,distracting,https://www.gov.uk/recycling-bin
+check how protected bats affect development proposal,Chrome,Bats: advice for making planning decisions - GOV.UK,useful,https://www.gov.uk/guidance/bats-advice-for-making-planning-decisions
+check how protected bats affect development proposal,Chrome,Report farm animal welfare concerns - GOV.UK,distracting,https://www.gov.uk/guidance/report-farm-animal-welfare-concerns
+report neglect of farm animals,Chrome,Report farm animal welfare concerns - GOV.UK,useful,https://www.gov.uk/guidance/report-farm-animal-welfare-concerns
+report neglect of farm animals,Chrome,Bats: advice for making planning decisions - GOV.UK,distracting,https://www.gov.uk/guidance/bats-advice-for-making-planning-decisions
+update my circumstances as an unpaid carer,Chrome,Carer's Allowance: report changes - GOV.UK,useful,https://www.gov.uk/carers-allowance-report-change
+update my circumstances as an unpaid carer,Chrome,Maternity Allowance - GOV.UK,distracting,https://www.gov.uk/maternity-allowance
+see if I qualify for maternity allowance,Chrome,Maternity Allowance - GOV.UK,useful,https://www.gov.uk/maternity-allowance
+see if I qualify for maternity allowance,Chrome,Carer's Allowance: report changes - GOV.UK,distracting,https://www.gov.uk/carers-allowance-report-change
+check trawler construction requirements,Chrome,Construction standards for fishing vessels - GOV.UK,useful,https://www.gov.uk/guidance/construction-standards-for-fishing-vessels
+check trawler construction requirements,Chrome,Marine Accident Investigation Branch - GOV.UK,distracting,https://www.gov.uk/government/organisations/marine-accident-investigation-branch
+research maritime accident investigations,Chrome,Marine Accident Investigation Branch - GOV.UK,useful,https://www.gov.uk/government/organisations/marine-accident-investigation-branch
+research maritime accident investigations,Chrome,Construction standards for fishing vessels - GOV.UK,distracting,https://www.gov.uk/guidance/construction-standards-for-fishing-vessels
+change employee terms of service,Chrome,Changing an employment contract - GOV.UK,useful,https://www.gov.uk/your-employment-contract-how-it-can-be-changed
+change employee terms of service,Chrome,National Minimum Wage and Living Wage calculator for workers - GOV.UK,distracting,https://www.gov.uk/am-i-getting-minimum-wage
+check hourly pay meets legal minimum,Chrome,National Minimum Wage and Living Wage calculator for workers - GOV.UK,useful,https://www.gov.uk/am-i-getting-minimum-wage
+check hourly pay meets legal minimum,Chrome,Changing an employment contract - GOV.UK,distracting,https://www.gov.uk/your-employment-contract-how-it-can-be-changed
+open my individual tax dashboard,Chrome,Personal tax account: sign in or set up - GOV.UK,useful,https://www.gov.uk/personal-tax-account
+open my individual tax dashboard,Chrome,Sign in to your VAT online account - GOV.UK,distracting,https://www.gov.uk/sign-in-vat-account
+access online VAT returns,Chrome,Sign in to your VAT online account - GOV.UK,useful,https://www.gov.uk/sign-in-vat-account
+access online VAT returns,Chrome,Personal tax account: sign in or set up - GOV.UK,distracting,https://www.gov.uk/personal-tax-account
+check flight restrictions around correctional sites,Chrome,Drone Restricted Airspace around Prisons & Young Offender Institutions in England and Wales - GOV.UK,useful,https://www.gov.uk/guidance/drone-restricted-airspace-around-prisons-young-offender-institutions-in-england-and-wales
+check flight restrictions around correctional sites,Chrome,Prisons in England and Wales - GOV.UK,distracting,https://www.gov.uk/government/collections/prisons-in-england-and-wales
+look up prison locations,Chrome,Prisons in England and Wales - GOV.UK,useful,https://www.gov.uk/government/collections/prisons-in-england-and-wales
+look up prison locations,Chrome,Drone Restricted Airspace around Prisons & Young Offender Institutions in England and Wales - GOV.UK,distracting,https://www.gov.uk/guidance/drone-restricted-airspace-around-prisons-young-offender-institutions-in-england-and-wales
+get my drums in tune,Chrome,Snare tension troubleshooting - YouTube,useful,
+get my drums in tune,Chrome,Overhead microphone placements - Sound On Sound,distracting,
+record drum kit,Chrome,Overhead microphone placements - Sound On Sound,useful,
+record drum kit,Chrome,Snare tension troubleshooting - YouTube,distracting,
+design brand colours,Chrome,Palette exploration - Figma,useful,
+design brand colours,Chrome,WCAG contrast checker - WebAIM,distracting,
+fix colour contrast on checkout,Chrome,WCAG contrast checker - WebAIM,useful,
+fix colour contrast on checkout,Chrome,Palette exploration - Figma,distracting,
+rework onboarding text,Chrome,First run copy review - Notion,useful,
+rework onboarding text,Chrome,Signup dropoff by step - Mixpanel,distracting,
+check onboarding funnel metrics,Chrome,Signup dropoff by step - Mixpanel,useful,
+check onboarding funnel metrics,Chrome,First run copy review - Notion,distracting,
+reschedule my eye appointment,Chrome,Manage booking - Opticians,useful,
+reschedule my eye appointment,Chrome,Monthly contacts deals - Shop,distracting,
+buy contact lenses,Chrome,Monthly contacts deals - Shop,useful,
+buy contact lenses,Chrome,Manage booking - Opticians,distracting,
+help mom set up video calls,Chrome,Test camera in Zoom - Support,useful,
+help mom set up video calls,Chrome,Cut meeting recording - Clipchamp,distracting,
+edit a recorded webinar,Chrome,Cut meeting recording - Clipchamp,useful,
+edit a recorded webinar,Chrome,Test camera in Zoom - Support,distracting,
+set up nightly database snapshots,Chrome,Automated RDS backups - AWS,useful,
+set up nightly database snapshots,Chrome,RDS pricing calculator,distracting,
+calculate database infrastructure costs,Chrome,RDS pricing calculator,useful,
+calculate database infrastructure costs,Chrome,Automated RDS backups - AWS,distracting,
+arrange transport for volunteers,Chrome,Carpool signup sheet - Google Sheets,useful,
+arrange transport for volunteers,Chrome,Appreciation message draft - Gmail,distracting,
+send volunteers thank you notes,Chrome,Appreciation message draft - Gmail,useful,
+send volunteers thank you notes,Chrome,Carpool signup sheet - Google Sheets,distracting,
+compare mobile data bundles,Chrome,SIM only monthly deals,useful,
+compare mobile data bundles,Chrome,Enable data roaming on Android,distracting,
+get roaming working overseas,Chrome,Enable data roaming on Android,useful,
+get roaming working overseas,Chrome,SIM only monthly deals,distracting,
+mend my torn backpack,Chrome,Nylon patch application tutorial,useful,
+mend my torn backpack,Chrome,Trail backpack reviews - REI,distracting,
+choose a new carry pack,Chrome,Trail backpack reviews - REI,useful,
+choose a new carry pack,Chrome,Nylon patch application tutorial,distracting,
+fix broken animation on scroll,Chrome,Intersection observer not firing - Stack Overflow,useful,
+fix broken animation on scroll,Chrome,Walk cycle fundamentals - Vimeo,distracting,
+learn character animation,Chrome,Walk cycle fundamentals - Vimeo,useful,
+learn character animation,Chrome,Intersection observer not firing - Stack Overflow,distracting,
+book a language exam,Chrome,IELTS test dates and locations,useful,
+book a language exam,Chrome,IELTS audio practice test,distracting,
+work on listening comprehension,Chrome,IELTS audio practice test,useful,
+work on listening comprehension,Chrome,IELTS test dates and locations,distracting,
+debug failed refund in stripe,Chrome,Refund failed event details - Dashboard,useful,
+debug failed refund in stripe,Chrome,Return policy draft - Docs,distracting,
+write customer support refund rules,Chrome,Return policy draft - Docs,useful,
+write customer support refund rules,Chrome,Refund failed event details - Dashboard,distracting,

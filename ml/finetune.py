@@ -1,4 +1,4 @@
-"""Reproduce the BGE activity classifier on CPU. No database access or network calls."""
+"""Reproduce the v5 to v9 BGE activity classifier on CPU. No database access or network calls."""
 
 import argparse
 from copy import deepcopy
@@ -11,8 +11,8 @@ from threadpoolctl import threadpool_limits
 from torch.nn.functional import binary_cross_entropy_with_logits, normalize
 from transformers import AutoModel, AutoTokenizer
 
-from ml.classifier import HEAD, MODEL, REVISION, V5, V7, V8, features, model_folder
-from ml.confidence import CONFIDENCE_WEIGHTS, V5_CONFIDENCE, V7_CONFIDENCE, V8_CONFIDENCE
+from ml.classifier import V9, MODEL, REVISION, V5, V7, V8, features, model_folder
+from ml.confidence import V9_CONFIDENCE, V5_CONFIDENCE, V7_CONFIDENCE, V8_CONFIDENCE
 from ml.experiment import read
 from ml.selection import (
     DEV, FIT, TEST, V7_FIT, V8_FIT, V9_FIT,
@@ -125,7 +125,7 @@ def main():
     versions.add_argument("--v8", dest="version", action="store_const", const=8, help="Rebuild v8")
     parser.set_defaults(version=9)
     args = parser.parse_args()
-    head = {5: V5, 6: Path("activity-v6.npy"), 7: V7, 8: V8, 9: HEAD}[args.version]
+    head = {5: V5, 6: Path("activity-v6.npy"), 7: V7, 8: V8, 9: V9}[args.version]
     layer, weights, curve = train(args.version)
     print("Confidence coefficients", curve.tolist())
     if args.output:
@@ -139,7 +139,7 @@ def main():
     expected = load_file(head.with_suffix(".safetensors"))
     torch.testing.assert_close(layer, expected, atol=1e-5, rtol=1e-5)
     np.testing.assert_allclose(weights, np.load(head, allow_pickle=False), atol=1e-5)
-    reference = {5: V5_CONFIDENCE, 7: V7_CONFIDENCE, 8: V8_CONFIDENCE, 9: CONFIDENCE_WEIGHTS}
+    reference = {5: V5_CONFIDENCE, 7: V7_CONFIDENCE, 8: V8_CONFIDENCE, 9: V9_CONFIDENCE}
     np.testing.assert_allclose(curve, reference[args.version], atol=1e-5)
     print(f"Verified {head.stem} layer, classifier and confidence coefficients.")
 

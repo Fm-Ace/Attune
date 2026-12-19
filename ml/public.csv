@@ -1,0 +1,305 @@
+task,app,title,expected,source
+parse bank transactions from a csv export,Chrome,csv — CSV file reading and writing - Python documentation,useful,https://docs.python.org/3/library/csv.html
+parse bank transactions from a csv export,Chrome,json — JSON encoder and decoder - Python documentation,distracting,https://docs.python.org/3/library/json.html
+decode API response as JSON,Chrome,json — JSON encoder and decoder - Python documentation,useful,https://docs.python.org/3/library/json.html
+decode API response as JSON,Chrome,csv — CSV file reading and writing - Python documentation,distracting,https://docs.python.org/3/library/csv.html
+read app settings from toml,Chrome,tomllib — Parse TOML files - Python documentation,useful,https://docs.python.org/3/library/tomllib.html
+read app settings from toml,Chrome,configparser — Configuration file parser - Python documentation,distracting,https://docs.python.org/3/library/configparser.html
+load ini configuration sections,Chrome,configparser — Configuration file parser - Python documentation,useful,https://docs.python.org/3/library/configparser.html
+load ini configuration sections,Chrome,tomllib — Parse TOML files - Python documentation,distracting,https://docs.python.org/3/library/tomllib.html
+query a local sqlite file,Chrome,sqlite3 — DB-API 2.0 interface for SQLite databases - Python documentation,useful,https://docs.python.org/3/library/sqlite3.html
+query a local sqlite file,Chrome,shelve — Python object persistence - Python documentation,distracting,https://docs.python.org/3/library/shelve.html
+persist a dictionary on disk using shelf,Chrome,shelve — Python object persistence - Python documentation,useful,https://docs.python.org/3/library/shelve.html
+persist a dictionary on disk using shelf,Chrome,sqlite3 — DB-API 2.0 interface for SQLite databases - Python documentation,distracting,https://docs.python.org/3/library/sqlite3.html
+open compressed gz logs,Chrome,gzip — Support for gzip files - Python documentation,useful,https://docs.python.org/3/library/gzip.html
+open compressed gz logs,Chrome,zipfile — Work with ZIP archives - Python documentation,distracting,https://docs.python.org/3/library/zipfile.html
+extract individual zip archive members,Chrome,zipfile — Work with ZIP archives - Python documentation,useful,https://docs.python.org/3/library/zipfile.html
+extract individual zip archive members,Chrome,gzip — Support for gzip files - Python documentation,distracting,https://docs.python.org/3/library/gzip.html
+unpack a tarball in python,Chrome,tarfile — Read and write tar archive files - Python documentation,useful,https://docs.python.org/3/library/tarfile.html
+unpack a tarball in python,Chrome,shutil — High-level file operations - Python documentation,distracting,https://docs.python.org/3/library/shutil.html
+copy a directory tree,Chrome,shutil — High-level file operations - Python documentation,useful,https://docs.python.org/3/library/shutil.html
+copy a directory tree,Chrome,tarfile — Read and write tar archive files - Python documentation,distracting,https://docs.python.org/3/library/tarfile.html
+create unique temporary folder for tests,Chrome,tempfile — Generate temporary files and directories - Python documentation,useful,https://docs.python.org/3/library/tempfile.html
+create unique temporary folder for tests,Chrome,pathlib — Object-oriented filesystem paths - Python documentation,distracting,https://docs.python.org/3/library/pathlib.html
+replace os.path with Path objects,Chrome,pathlib — Object-oriented filesystem paths - Python documentation,useful,https://docs.python.org/3/library/pathlib.html
+replace os.path with Path objects,Chrome,tempfile — Generate temporary files and directories - Python documentation,distracting,https://docs.python.org/3/library/tempfile.html
+find filenames matching wildcard pattern,Chrome,glob — Unix style pathname pattern expansion - Python documentation,useful,https://docs.python.org/3/library/glob.html
+find filenames matching wildcard pattern,Chrome,fnmatch — Unix filename pattern matching - Python documentation,distracting,https://docs.python.org/3/library/fnmatch.html
+match one filename against shell pattern,Chrome,fnmatch — Unix filename pattern matching - Python documentation,useful,https://docs.python.org/3/library/fnmatch.html
+match one filename against shell pattern,Chrome,glob — Unix style pathname pattern expansion - Python documentation,distracting,https://docs.python.org/3/library/glob.html
+compare two directory trees,Chrome,filecmp — File and Directory Comparisons - Python documentation,useful,https://docs.python.org/3/library/filecmp.html
+compare two directory trees,Chrome,difflib — Helpers for computing deltas - Python documentation,distracting,https://docs.python.org/3/library/difflib.html
+generate a unified text diff,Chrome,difflib — Helpers for computing deltas - Python documentation,useful,https://docs.python.org/3/library/difflib.html
+generate a unified text diff,Chrome,filecmp — File and Directory Comparisons - Python documentation,distracting,https://docs.python.org/3/library/filecmp.html
+benchmark a python expression,Chrome,timeit — Measure execution time of small code snippets - Python documentation,useful,https://docs.python.org/3/library/timeit.html
+benchmark a python expression,Chrome,profile — Pure Python profiler - Python documentation,distracting,https://docs.python.org/3/library/profile.html
+identify slow functions with cProfile,Chrome,profile — Pure Python profiler - Python documentation,useful,https://docs.python.org/3/library/profile.html
+identify slow functions with cProfile,Chrome,timeit — Measure execution time of small code snippets - Python documentation,distracting,https://docs.python.org/3/library/timeit.html
+trace python memory allocations,Chrome,tracemalloc — Trace memory allocations - Python documentation,useful,https://docs.python.org/3/library/tracemalloc.html
+trace python memory allocations,Chrome,gc — Garbage Collector interface - Python documentation,distracting,https://docs.python.org/3/library/gc.html
+investigate garbage collector cycles,Chrome,gc — Garbage Collector interface - Python documentation,useful,https://docs.python.org/3/library/gc.html
+investigate garbage collector cycles,Chrome,tracemalloc — Trace memory allocations - Python documentation,distracting,https://docs.python.org/3/library/tracemalloc.html
+add optional arguments to a CLI,Chrome,"argparse — Parser for command-line options, arguments and subcommands - Python documentation",useful,https://docs.python.org/3/library/argparse.html
+add optional arguments to a CLI,Chrome,getpass — Portable password input - Python documentation,distracting,https://docs.python.org/3/library/getpass.html
+prompt for input without echoing,Chrome,getpass — Portable password input - Python documentation,useful,https://docs.python.org/3/library/getpass.html
+prompt for input without echoing,Chrome,"argparse — Parser for command-line options, arguments and subcommands - Python documentation",distracting,https://docs.python.org/3/library/argparse.html
+log errors with timestamps,Chrome,logging — Logging facility for Python - Python documentation,useful,https://docs.python.org/3/library/logging.html
+log errors with timestamps,Chrome,warnings — Warning control - Python documentation,distracting,https://docs.python.org/3/library/warnings.html
+suppress deprecation warnings,Chrome,warnings — Warning control - Python documentation,useful,https://docs.python.org/3/library/warnings.html
+suppress deprecation warnings,Chrome,logging — Logging facility for Python - Python documentation,distracting,https://docs.python.org/3/library/logging.html
+print a formatted stack trace,Chrome,traceback — Print or retrieve a stack traceback - Python documentation,useful,https://docs.python.org/3/library/traceback.html
+print a formatted stack trace,Chrome,pdb — The Python Debugger - Python documentation,distracting,https://docs.python.org/3/library/pdb.html
+step through code in debugger,Chrome,pdb — The Python Debugger - Python documentation,useful,https://docs.python.org/3/library/pdb.html
+step through code in debugger,Chrome,traceback — Print or retrieve a stack traceback - Python documentation,distracting,https://docs.python.org/3/library/traceback.html
+add assertions to unit test,Chrome,unittest — Unit testing framework - Python documentation,useful,https://docs.python.org/3/library/unittest.html
+add assertions to unit test,Chrome,doctest — Test interactive Python examples - Python documentation,distracting,https://docs.python.org/3/library/doctest.html
+test examples in docstrings,Chrome,doctest — Test interactive Python examples - Python documentation,useful,https://docs.python.org/3/library/doctest.html
+test examples in docstrings,Chrome,unittest — Unit testing framework - Python documentation,distracting,https://docs.python.org/3/library/unittest.html
+calculate days between dates,Chrome,datetime — Basic date and time types - Python documentation,useful,https://docs.python.org/3/library/datetime.html
+calculate days between dates,Chrome,zoneinfo — IANA time zone support - Python documentation,distracting,https://docs.python.org/3/library/zoneinfo.html
+convert dates using IANA time zones,Chrome,zoneinfo — IANA time zone support - Python documentation,useful,https://docs.python.org/3/library/zoneinfo.html
+convert dates using IANA time zones,Chrome,datetime — Basic date and time types - Python documentation,distracting,https://docs.python.org/3/library/datetime.html
+generate monthly text calendar,Chrome,calendar — General calendar-related functions - Python documentation,useful,https://docs.python.org/3/library/calendar.html
+generate monthly text calendar,Chrome,time — Time access and conversions - Python documentation,distracting,https://docs.python.org/3/library/time.html
+pause python script for a second,Chrome,time — Time access and conversions - Python documentation,useful,https://docs.python.org/3/library/time.html
+pause python script for a second,Chrome,calendar — General calendar-related functions - Python documentation,distracting,https://docs.python.org/3/library/calendar.html
+fix rounding for decimal currency,Chrome,decimal — Decimal fixed-point and floating-point arithmetic - Python documentation,useful,https://docs.python.org/3/library/decimal.html
+fix rounding for decimal currency,Chrome,fractions — Rational numbers - Python documentation,distracting,https://docs.python.org/3/library/fractions.html
+handle exact rational arithmetic,Chrome,fractions — Rational numbers - Python documentation,useful,https://docs.python.org/3/library/fractions.html
+handle exact rational arithmetic,Chrome,decimal — Decimal fixed-point and floating-point arithmetic - Python documentation,distracting,https://docs.python.org/3/library/decimal.html
+compute median of numeric list,Chrome,statistics — Mathematical statistics functions - Python documentation,useful,https://docs.python.org/3/library/statistics.html
+compute median of numeric list,Chrome,random — Generate pseudo-random numbers - Python documentation,distracting,https://docs.python.org/3/library/random.html
+shuffle quiz questions,Chrome,random — Generate pseudo-random numbers - Python documentation,useful,https://docs.python.org/3/library/random.html
+shuffle quiz questions,Chrome,statistics — Mathematical statistics functions - Python documentation,distracting,https://docs.python.org/3/library/statistics.html
+calculate triangle angles in radians,Chrome,math — Mathematical functions - Python documentation,useful,https://docs.python.org/3/library/math.html
+calculate triangle angles in radians,Chrome,cmath — Mathematical functions for complex numbers - Python documentation,distracting,https://docs.python.org/3/library/cmath.html
+get phase of complex number,Chrome,cmath — Mathematical functions for complex numbers - Python documentation,useful,https://docs.python.org/3/library/cmath.html
+get phase of complex number,Chrome,math — Mathematical functions - Python documentation,distracting,https://docs.python.org/3/library/math.html
+generate combinations without replacement,Chrome,itertools — Functions creating iterators for efficient looping - Python documentation,useful,https://docs.python.org/3/library/itertools.html
+generate combinations without replacement,Chrome,functools — Higher-order functions and operations on callable objects - Python documentation,distracting,https://docs.python.org/3/library/functools.html
+memoize expensive calls with lru cache,Chrome,functools — Higher-order functions and operations on callable objects - Python documentation,useful,https://docs.python.org/3/library/functools.html
+memoize expensive calls with lru cache,Chrome,itertools — Functions creating iterators for efficient looping - Python documentation,distracting,https://docs.python.org/3/library/itertools.html
+count duplicates using Counter,Chrome,collections — Container datatypes - Python documentation,useful,https://docs.python.org/3/library/collections.html
+count duplicates using Counter,Chrome,heapq — Heap queue algorithm - Python documentation,distracting,https://docs.python.org/3/library/heapq.html
+implement min heap in python,Chrome,heapq — Heap queue algorithm - Python documentation,useful,https://docs.python.org/3/library/heapq.html
+implement min heap in python,Chrome,collections — Container datatypes - Python documentation,distracting,https://docs.python.org/3/library/collections.html
+insert into sorted list efficiently,Chrome,bisect — Array bisection algorithm - Python documentation,useful,https://docs.python.org/3/library/bisect.html
+insert into sorted list efficiently,Chrome,array — Efficient arrays of numeric values - Python documentation,distracting,https://docs.python.org/3/library/array.html
+store typed integer array,Chrome,array — Efficient arrays of numeric values - Python documentation,useful,https://docs.python.org/3/library/array.html
+store typed integer array,Chrome,bisect — Array bisection algorithm - Python documentation,distracting,https://docs.python.org/3/library/bisect.html
+pass jobs between worker threads,Chrome,queue — A synchronized queue class - Python documentation,useful,https://docs.python.org/3/library/queue.html
+pass jobs between worker threads,Chrome,threading — Thread-based parallelism - Python documentation,distracting,https://docs.python.org/3/library/threading.html
+synchronize threads using a lock,Chrome,threading — Thread-based parallelism - Python documentation,useful,https://docs.python.org/3/library/threading.html
+synchronize threads using a lock,Chrome,queue — A synchronized queue class - Python documentation,distracting,https://docs.python.org/3/library/queue.html
+launch parallel worker processes,Chrome,multiprocessing — Process-based parallelism - Python documentation,useful,https://docs.python.org/3/library/multiprocessing.html
+launch parallel worker processes,Chrome,subprocess — Subprocess management - Python documentation,distracting,https://docs.python.org/3/library/subprocess.html
+capture output of command line program,Chrome,subprocess — Subprocess management - Python documentation,useful,https://docs.python.org/3/library/subprocess.html
+capture output of command line program,Chrome,multiprocessing — Process-based parallelism - Python documentation,distracting,https://docs.python.org/3/library/multiprocessing.html
+run coroutines concurrently,Chrome,asyncio — Asynchronous I/O - Python documentation,useful,https://docs.python.org/3/library/asyncio.html
+run coroutines concurrently,Chrome,selectors — High-level I/O multiplexing - Python documentation,distracting,https://docs.python.org/3/library/selectors.html
+multiplex socket events,Chrome,selectors — High-level I/O multiplexing - Python documentation,useful,https://docs.python.org/3/library/selectors.html
+multiplex socket events,Chrome,asyncio — Asynchronous I/O - Python documentation,distracting,https://docs.python.org/3/library/asyncio.html
+create a tcp client,Chrome,socket — Low-level networking interface - Python documentation,useful,https://docs.python.org/3/library/socket.html
+create a tcp client,Chrome,ipaddress — IPv4/IPv6 manipulation library - Python documentation,distracting,https://docs.python.org/3/library/ipaddress.html
+check whether IP belongs to subnet,Chrome,ipaddress — IPv4/IPv6 manipulation library - Python documentation,useful,https://docs.python.org/3/library/ipaddress.html
+check whether IP belongs to subnet,Chrome,socket — Low-level networking interface - Python documentation,distracting,https://docs.python.org/3/library/socket.html
+split a web address into components,Chrome,urllib.parse — Parse URLs into components - Python documentation,useful,https://docs.python.org/3/library/urllib.parse.html
+split a web address into components,Chrome,urllib.request — Extensible library for opening URLs - Python documentation,distracting,https://docs.python.org/3/library/urllib.request.html
+download a public webpage in python,Chrome,urllib.request — Extensible library for opening URLs - Python documentation,useful,https://docs.python.org/3/library/urllib.request.html
+download a public webpage in python,Chrome,urllib.parse — Parse URLs into components - Python documentation,distracting,https://docs.python.org/3/library/urllib.parse.html
+serve local html files for preview,Chrome,http.server — HTTP servers - Python documentation,useful,https://docs.python.org/3/library/http.server.html
+serve local html files for preview,Chrome,http.client — HTTP protocol client - Python documentation,distracting,https://docs.python.org/3/library/http.client.html
+send a HEAD request in python,Chrome,http.client — HTTP protocol client - Python documentation,useful,https://docs.python.org/3/library/http.client.html
+send a HEAD request in python,Chrome,http.server — HTTP servers - Python documentation,distracting,https://docs.python.org/3/library/http.server.html
+parse a MIME message,Chrome,email — An email and MIME handling package - Python documentation,useful,https://docs.python.org/3/library/email.html
+parse a MIME message,Chrome,smtplib — SMTP protocol client - Python documentation,distracting,https://docs.python.org/3/library/smtplib.html
+send newsletter via SMTP,Chrome,smtplib — SMTP protocol client - Python documentation,useful,https://docs.python.org/3/library/smtplib.html
+send newsletter via SMTP,Chrome,email — An email and MIME handling package - Python documentation,distracting,https://docs.python.org/3/library/email.html
+read inbox over IMAP,Chrome,imaplib — IMAP4 protocol client - Python documentation,useful,https://docs.python.org/3/library/imaplib.html
+read inbox over IMAP,Chrome,mailbox — Manipulate mailboxes in various formats - Python documentation,distracting,https://docs.python.org/3/library/mailbox.html
+import mbox archives,Chrome,mailbox — Manipulate mailboxes in various formats - Python documentation,useful,https://docs.python.org/3/library/mailbox.html
+import mbox archives,Chrome,imaplib — IMAP4 protocol client - Python documentation,distracting,https://docs.python.org/3/library/imaplib.html
+wrap paragraphs to eighty columns,Chrome,textwrap — Text wrapping and filling - Python documentation,useful,https://docs.python.org/3/library/textwrap.html
+wrap paragraphs to eighty columns,Chrome,re — Regular expression operations - Python documentation,distracting,https://docs.python.org/3/library/re.html
+extract dates using regex,Chrome,re — Regular expression operations - Python documentation,useful,https://docs.python.org/3/library/re.html
+extract dates using regex,Chrome,textwrap — Text wrapping and filling - Python documentation,distracting,https://docs.python.org/3/library/textwrap.html
+substitute named template placeholders,Chrome,string — Common string operations - Python documentation,useful,https://docs.python.org/3/library/string.html
+substitute named template placeholders,Chrome,unicodedata — Unicode Database - Python documentation,distracting,https://docs.python.org/3/library/unicodedata.html
+normalize accented characters,Chrome,unicodedata — Unicode Database - Python documentation,useful,https://docs.python.org/3/library/unicodedata.html
+normalize accented characters,Chrome,string — Common string operations - Python documentation,distracting,https://docs.python.org/3/library/string.html
+escape html entities,Chrome,html — HyperText Markup Language support - Python documentation,useful,https://docs.python.org/3/library/html.html
+escape html entities,Chrome,html.parser — Simple HTML and XHTML parser - Python documentation,distracting,https://docs.python.org/3/library/html.parser.html
+parse tags from html,Chrome,html.parser — Simple HTML and XHTML parser - Python documentation,useful,https://docs.python.org/3/library/html.parser.html
+parse tags from html,Chrome,html — HyperText Markup Language support - Python documentation,distracting,https://docs.python.org/3/library/html.html
+iterate over xml document nodes,Chrome,xml.etree.ElementTree — The ElementTree XML API - Python documentation,useful,https://docs.python.org/3/library/xml.etree.elementtree.html
+iterate over xml document nodes,Chrome,xml.dom.minidom — Minimal DOM implementation - Python documentation,distracting,https://docs.python.org/3/library/xml.dom.minidom.html
+pretty print xml with minidom,Chrome,xml.dom.minidom — Minimal DOM implementation - Python documentation,useful,https://docs.python.org/3/library/xml.dom.minidom.html
+pretty print xml with minidom,Chrome,xml.etree.ElementTree — The ElementTree XML API - Python documentation,distracting,https://docs.python.org/3/library/xml.etree.elementtree.html
+encode thumbnail as base64 text,Chrome,"base64 — Base16, Base32, Base64, Base85 Data Encodings - Python documentation",useful,https://docs.python.org/3/library/base64.html
+encode thumbnail as base64 text,Chrome,struct — Interpret bytes as packed binary data - Python documentation,distracting,https://docs.python.org/3/library/struct.html
+unpack binary header fields,Chrome,struct — Interpret bytes as packed binary data - Python documentation,useful,https://docs.python.org/3/library/struct.html
+unpack binary header fields,Chrome,"base64 — Base16, Base32, Base64, Base85 Data Encodings - Python documentation",distracting,https://docs.python.org/3/library/base64.html
+write text to an in memory buffer,Chrome,io — Core tools for working with streams - Python documentation,useful,https://docs.python.org/3/library/io.html
+write text to an in memory buffer,Chrome,codecs — Codec registry and base classes - Python documentation,distracting,https://docs.python.org/3/library/codecs.html
+look up text encoding aliases,Chrome,codecs — Codec registry and base classes - Python documentation,useful,https://docs.python.org/3/library/codecs.html
+look up text encoding aliases,Chrome,io — Core tools for working with streams - Python documentation,distracting,https://docs.python.org/3/library/io.html
+get function signature at runtime,Chrome,inspect — Inspect live objects - Python documentation,useful,https://docs.python.org/3/library/inspect.html
+get function signature at runtime,Chrome,ast — Abstract syntax trees - Python documentation,distracting,https://docs.python.org/3/library/ast.html
+inspect parsed syntax tree,Chrome,ast — Abstract syntax trees - Python documentation,useful,https://docs.python.org/3/library/ast.html
+inspect parsed syntax tree,Chrome,inspect — Inspect live objects - Python documentation,distracting,https://docs.python.org/3/library/inspect.html
+view bytecode for a function,Chrome,dis — Disassembler for Python bytecode - Python documentation,useful,https://docs.python.org/3/library/dis.html
+view bytecode for a function,Chrome,importlib — The implementation of import - Python documentation,distracting,https://docs.python.org/3/library/importlib.html
+dynamically load python module,Chrome,importlib — The implementation of import - Python documentation,useful,https://docs.python.org/3/library/importlib.html
+dynamically load python module,Chrome,dis — Disassembler for Python bytecode - Python documentation,distracting,https://docs.python.org/3/library/dis.html
+detect operating system version,Chrome,platform —  Access to underlying platform’s identifying data - Python documentation,useful,https://docs.python.org/3/library/platform.html
+detect operating system version,Chrome,sys — System-specific parameters and functions - Python documentation,distracting,https://docs.python.org/3/library/sys.html
+get current python executable,Chrome,sys — System-specific parameters and functions - Python documentation,useful,https://docs.python.org/3/library/sys.html
+get current python executable,Chrome,platform —  Access to underlying platform’s identifying data - Python documentation,distracting,https://docs.python.org/3/library/platform.html
+read environment variables,Chrome,os — Miscellaneous operating system interfaces - Python documentation,useful,https://docs.python.org/3/library/os.html
+read environment variables,Chrome,signal — Set handlers for asynchronous events - Python documentation,distracting,https://docs.python.org/3/library/signal.html
+handle interrupt signals gracefully,Chrome,signal — Set handlers for asynchronous events - Python documentation,useful,https://docs.python.org/3/library/signal.html
+handle interrupt signals gracefully,Chrome,os — Miscellaneous operating system interfaces - Python documentation,distracting,https://docs.python.org/3/library/os.html
+open link in default browser,Chrome,webbrowser — Convenient web-browser controller - Python documentation,useful,https://docs.python.org/3/library/webbrowser.html
+open link in default browser,Chrome,tkinter — Python interface to Tcl/Tk - Python documentation,distracting,https://docs.python.org/3/library/tkinter.html
+build a desktop dialog with Tk,Chrome,tkinter — Python interface to Tcl/Tk - Python documentation,useful,https://docs.python.org/3/library/tkinter.html
+build a desktop dialog with Tk,Chrome,webbrowser — Convenient web-browser controller - Python documentation,distracting,https://docs.python.org/3/library/webbrowser.html
+draw a spiral using turtle graphics,Chrome,turtle — Turtle graphics - Python documentation,useful,https://docs.python.org/3/library/turtle.html
+draw a spiral using turtle graphics,Chrome,colorsys — Conversions between color systems - Python documentation,distracting,https://docs.python.org/3/library/colorsys.html
+convert rgb values to hsv,Chrome,colorsys — Conversions between color systems - Python documentation,useful,https://docs.python.org/3/library/colorsys.html
+convert rgb values to hsv,Chrome,turtle — Turtle graphics - Python documentation,distracting,https://docs.python.org/3/library/turtle.html
+read pcm audio frames,Chrome,wave — Read and write WAV files - Python documentation,useful,https://docs.python.org/3/library/wave.html
+read pcm audio frames,Chrome,uuid — UUID objects according to RFC 9562 - Python documentation,distracting,https://docs.python.org/3/library/uuid.html
+generate unique identifiers for uploads,Chrome,uuid — UUID objects according to RFC 9562 - Python documentation,useful,https://docs.python.org/3/library/uuid.html
+generate unique identifiers for uploads,Chrome,wave — Read and write WAV files - Python documentation,distracting,https://docs.python.org/3/library/wave.html
+define named status values,Chrome,enum — Support for enumerations - Python documentation,useful,https://docs.python.org/3/library/enum.html
+define named status values,Chrome,dataclasses — Data Classes - Python documentation,distracting,https://docs.python.org/3/library/dataclasses.html
+remove boilerplate from data objects,Chrome,dataclasses — Data Classes - Python documentation,useful,https://docs.python.org/3/library/dataclasses.html
+remove boilerplate from data objects,Chrome,enum — Support for enumerations - Python documentation,distracting,https://docs.python.org/3/library/enum.html
+annotate optional function parameters,Chrome,typing — Support for type hints - Python documentation,useful,https://docs.python.org/3/library/typing.html
+annotate optional function parameters,Chrome,contextlib — Utilities for with-statement contexts - Python documentation,distracting,https://docs.python.org/3/library/contextlib.html
+create a context manager from generator,Chrome,contextlib — Utilities for with-statement contexts - Python documentation,useful,https://docs.python.org/3/library/contextlib.html
+create a context manager from generator,Chrome,typing — Support for type hints - Python documentation,distracting,https://docs.python.org/3/library/typing.html
+find available treatments for my hive,Chrome,Bee medicines availability in the UK - GOV.UK,useful,https://www.gov.uk/guidance/bee-medicines-availability-in-the-uk
+find available treatments for my hive,Chrome,Getting and using a horse passport - GOV.UK,distracting,https://www.gov.uk/horse-passport
+arrange paperwork for a new pony,Chrome,Getting and using a horse passport - GOV.UK,useful,https://www.gov.uk/horse-passport
+arrange paperwork for a new pony,Chrome,Bee medicines availability in the UK - GOV.UK,distracting,https://www.gov.uk/guidance/bee-medicines-availability-in-the-uk
+start divorce proceedings,Chrome,Get a divorce - GOV.UK,useful,https://www.gov.uk/divorce
+start divorce proceedings,Chrome,Money and property when you divorce or separate - GOV.UK,distracting,https://www.gov.uk/money-property-when-relationship-ends
+sort out assets after separation,Chrome,Money and property when you divorce or separate - GOV.UK,useful,https://www.gov.uk/money-property-when-relationship-ends
+sort out assets after separation,Chrome,Get a divorce - GOV.UK,distracting,https://www.gov.uk/divorce
+schedule practical driving exam,Chrome,Book your driving test - GOV.UK,useful,https://www.gov.uk/book-driving-test
+schedule practical driving exam,Chrome,Check the MOT history of a vehicle - GOV.UK,distracting,https://www.gov.uk/check-mot-history
+review past inspection results before buying car,Chrome,Check the MOT history of a vehicle - GOV.UK,useful,https://www.gov.uk/check-mot-history
+review past inspection results before buying car,Chrome,Book your driving test - GOV.UK,distracting,https://www.gov.uk/book-driving-test
+download forms for an assured tenancy,Chrome,Assured tenancy forms - GOV.UK,useful,https://www.gov.uk/guidance/assured-tenancy-forms
+download forms for an assured tenancy,Chrome,Assured periodic tenancies: a guide for tenants - GOV.UK,distracting,https://www.gov.uk/assured-periodic-tenancies-tenants
+learn my rights as a periodic tenant,Chrome,Assured periodic tenancies: a guide for tenants - GOV.UK,useful,https://www.gov.uk/assured-periodic-tenancies-tenants
+learn my rights as a periodic tenant,Chrome,Assured tenancy forms - GOV.UK,distracting,https://www.gov.uk/guidance/assured-tenancy-forms
+identify customs category for drone parts,Chrome,Classifying drones and aircraft parts for import and export - GOV.UK,useful,https://www.gov.uk/guidance/classifying-aircraft-parts-and-accessories
+identify customs category for drone parts,Chrome,Check if you need an SIA licence to use a drone - GOV.UK,distracting,https://www.gov.uk/guidance/check-if-you-need-an-sia-licence-to-use-a-drone
+check security licensing for operating drone,Chrome,Check if you need an SIA licence to use a drone - GOV.UK,useful,https://www.gov.uk/guidance/check-if-you-need-an-sia-licence-to-use-a-drone
+check security licensing for operating drone,Chrome,Classifying drones and aircraft parts for import and export - GOV.UK,distracting,https://www.gov.uk/guidance/classifying-aircraft-parts-and-accessories
+assess office fire risks,Chrome,Fire safety in the workplace - GOV.UK,useful,https://www.gov.uk/workplace-fire-safety-your-responsibilities
+assess office fire risks,Chrome,Radiation Safety Training for the Workplace - GOV.UK,distracting,https://www.gov.uk/guidance/radiation-safety-training-for-the-workplace
+organise radiation training for staff,Chrome,Radiation Safety Training for the Workplace - GOV.UK,useful,https://www.gov.uk/guidance/radiation-safety-training-for-the-workplace
+organise radiation training for staff,Chrome,Fire safety in the workplace - GOV.UK,distracting,https://www.gov.uk/workplace-fire-safety-your-responsibilities
+look up restaurant cleanliness rating,Chrome,Food hygiene ratings - GOV.UK,useful,https://www.gov.uk/guidance/food-hygiene-ratings
+look up restaurant cleanliness rating,Chrome,Animal welfare in transport - GOV.UK,distracting,https://www.gov.uk/guidance/animal-welfare-in-transport
+check welfare standards for moving livestock,Chrome,Animal welfare in transport - GOV.UK,useful,https://www.gov.uk/guidance/animal-welfare-in-transport
+check welfare standards for moving livestock,Chrome,Food hygiene ratings - GOV.UK,distracting,https://www.gov.uk/guidance/food-hygiene-ratings
+conserve animals in our woods,Chrome,Manage and protect woodland wildlife - GOV.UK,useful,https://www.gov.uk/guidance/manage-and-protect-woodland-wildlife
+conserve animals in our woods,Chrome,Hunting and shooting wildlife - GOV.UK,distracting,https://www.gov.uk/hunting
+check hunting rules in England,Chrome,Hunting and shooting wildlife - GOV.UK,useful,https://www.gov.uk/hunting
+check hunting rules in England,Chrome,Manage and protect woodland wildlife - GOV.UK,distracting,https://www.gov.uk/guidance/manage-and-protect-woodland-wildlife
+put my boat on the register,Chrome,Register a boat - GOV.UK,useful,https://www.gov.uk/register-a-boat
+put my boat on the register,Chrome,Registering a fishing vessel - GOV.UK,distracting,https://www.gov.uk/guidance/registering-a-fishing-vessel
+register commercial trawler,Chrome,Registering a fishing vessel - GOV.UK,useful,https://www.gov.uk/guidance/registering-a-fishing-vessel
+register commercial trawler,Chrome,Register a boat - GOV.UK,distracting,https://www.gov.uk/register-a-boat
+look up train crash investigations,Chrome,Rail Accident Investigation Branch - GOV.UK,useful,https://www.gov.uk/government/organisations/rail-accident-investigation-branch
+look up train crash investigations,Chrome,Overnight closures and slip road closures for M6 Junction 10a to 13 Smart Motorway Scheme - GOV.UK,distracting,https://www.gov.uk/government/news/overnight-closures-and-slip-road-closures-for-m6-junction-10a-to-13-smart-motorway-scheme
+check highway closures tonight,Chrome,Overnight closures and slip road closures for M6 Junction 10a to 13 Smart Motorway Scheme - GOV.UK,useful,https://www.gov.uk/government/news/overnight-closures-and-slip-road-closures-for-m6-junction-10a-to-13-smart-motorway-scheme
+check highway closures tonight,Chrome,Rail Accident Investigation Branch - GOV.UK,distracting,https://www.gov.uk/government/organisations/rail-accident-investigation-branch
+find out how to foster children,Chrome,Becoming a foster carer in England - GOV.UK,useful,https://www.gov.uk/becoming-foster-carer
+find out how to foster children,Chrome,Extra money from your university or college to study - GOV.UK,distracting,https://www.gov.uk/extra-money-university-college-study
+get additional financial help from college,Chrome,Extra money from your university or college to study - GOV.UK,useful,https://www.gov.uk/extra-money-university-college-study
+get additional financial help from college,Chrome,Becoming a foster carer in England - GOV.UK,distracting,https://www.gov.uk/becoming-foster-carer
+add myself to electoral roll,Chrome,Register to vote - GOV.UK,useful,https://www.gov.uk/register-to-vote
+add myself to electoral roll,Chrome,Apply for a postal vote - GOV.UK,distracting,https://www.gov.uk/apply-postal-vote
+request ballot by mail,Chrome,Apply for a postal vote - GOV.UK,useful,https://www.gov.uk/apply-postal-vote
+request ballot by mail,Chrome,Register to vote - GOV.UK,distracting,https://www.gov.uk/register-to-vote
+find property tax band,Chrome,Check your Council Tax band - GOV.UK,useful,https://www.gov.uk/council-tax-bands
+find property tax band,Chrome,Pay your Council Tax - GOV.UK,distracting,https://www.gov.uk/pay-council-tax
+settle local council bill,Chrome,Pay your Council Tax - GOV.UK,useful,https://www.gov.uk/pay-council-tax
+settle local council bill,Chrome,Check your Council Tax band - GOV.UK,distracting,https://www.gov.uk/council-tax-bands
+retrieve lost NI number,Chrome,Find your National Insurance number - GOV.UK,useful,https://www.gov.uk/find-national-insurance-number
+retrieve lost NI number,Chrome,Check your National Insurance record - GOV.UK,distracting,https://www.gov.uk/check-national-insurance-record
+check gaps in NI contributions,Chrome,Check your National Insurance record - GOV.UK,useful,https://www.gov.uk/check-national-insurance-record
+check gaps in NI contributions,Chrome,Find your National Insurance number - GOV.UK,distracting,https://www.gov.uk/find-national-insurance-number
+pay parking penalty,Chrome,Pay a parking fine - GOV.UK,useful,https://www.gov.uk/pay-parking-fine
+pay parking penalty,Chrome,Pay the Dartford Crossing charge (Dart Charge) - GOV.UK,distracting,https://www.gov.uk/pay-dartford-crossing-charge
+settle Dartford toll,Chrome,Pay the Dartford Crossing charge (Dart Charge) - GOV.UK,useful,https://www.gov.uk/pay-dartford-crossing-charge
+settle Dartford toll,Chrome,Pay a parking fine - GOV.UK,distracting,https://www.gov.uk/pay-parking-fine
+get building work approved,Chrome,Building regulations approval - GOV.UK,useful,https://www.gov.uk/building-regulations-approval
+get building work approved,Chrome,Contact the Building Safety Regulator - GOV.UK,distracting,https://www.gov.uk/guidance/contact-the-building-safety-regulator
+report concern to building regulator,Chrome,Contact the Building Safety Regulator - GOV.UK,useful,https://www.gov.uk/guidance/contact-the-building-safety-regulator
+report concern to building regulator,Chrome,Building regulations approval - GOV.UK,distracting,https://www.gov.uk/building-regulations-approval
+steps after a relative died,Chrome,What to do when someone dies: step by step - GOV.UK,useful,https://www.gov.uk/when-someone-dies
+steps after a relative died,Chrome,Bereavement Support Payment - GOV.UK,distracting,https://www.gov.uk/bereavement-support-payment
+request benefits for surviving spouse,Chrome,Bereavement Support Payment - GOV.UK,useful,https://www.gov.uk/bereavement-support-payment
+request benefits for surviving spouse,Chrome,What to do when someone dies: step by step - GOV.UK,distracting,https://www.gov.uk/when-someone-dies
+check if someone is insolvent,Chrome,Search the bankruptcy and insolvency register - GOV.UK,useful,https://www.gov.uk/search-bankruptcy-insolvency-register
+check if someone is insolvent,Chrome,Apply for bankruptcy - GOV.UK,distracting,https://www.gov.uk/apply-for-bankruptcy
+file for bankruptcy online,Chrome,Apply for bankruptcy - GOV.UK,useful,https://www.gov.uk/apply-for-bankruptcy
+file for bankruptcy online,Chrome,Search the bankruptcy and insolvency register - GOV.UK,distracting,https://www.gov.uk/search-bankruptcy-insolvency-register
+set up recycling bins in office,Chrome,Simpler recycling: workplace recycling in England - GOV.UK,useful,https://www.gov.uk/guidance/simpler-recycling-workplace-recycling-in-england
+set up recycling bins in office,Chrome,Recycling collections - GOV.UK,distracting,https://www.gov.uk/recycling-collections
+check recycling pickup dates,Chrome,Recycling collections - GOV.UK,useful,https://www.gov.uk/recycling-collections
+check recycling pickup dates,Chrome,Simpler recycling: workplace recycling in England - GOV.UK,distracting,https://www.gov.uk/guidance/simpler-recycling-workplace-recycling-in-england
+obtain licence for bat work,Chrome,Bat licences - GOV.UK,useful,https://www.gov.uk/government/collections/bat-licences
+obtain licence for bat work,Chrome,Tree preservation order appeal form - GOV.UK,distracting,https://www.gov.uk/government/publications/tree-preservation-order-appeal-form
+challenge tree protection order,Chrome,Tree preservation order appeal form - GOV.UK,useful,https://www.gov.uk/government/publications/tree-preservation-order-appeal-form
+challenge tree protection order,Chrome,Bat licences - GOV.UK,distracting,https://www.gov.uk/government/collections/bat-licences
+apply for benefits for looking after dad,Chrome,Carer's Allowance - GOV.UK,useful,https://www.gov.uk/carers-allowance
+apply for benefits for looking after dad,Chrome,Personal Independence Payment (PIP) - GOV.UK,distracting,https://www.gov.uk/pip
+request personal independence allowance,Chrome,Personal Independence Payment (PIP) - GOV.UK,useful,https://www.gov.uk/pip
+request personal independence allowance,Chrome,Carer's Allowance - GOV.UK,distracting,https://www.gov.uk/carers-allowance
+check employment contract terms,Chrome,Employment contracts - GOV.UK,useful,https://www.gov.uk/employment-contracts-and-conditions
+check employment contract terms,Chrome,Jobcentre Plus help for recruiters - GOV.UK,distracting,https://www.gov.uk/jobcentre-plus-help-for-recruiters
+get hiring assistance from Jobcentre,Chrome,Jobcentre Plus help for recruiters - GOV.UK,useful,https://www.gov.uk/jobcentre-plus-help-for-recruiters
+get hiring assistance from Jobcentre,Chrome,Employment contracts - GOV.UK,distracting,https://www.gov.uk/employment-contracts-and-conditions
+calculate paid leave after giving birth,Chrome,Maternity pay and leave - GOV.UK,useful,https://www.gov.uk/maternity-pay-leave
+calculate paid leave after giving birth,Chrome,Sure Start Maternity Grant - GOV.UK,distracting,https://www.gov.uk/sure-start-maternity-grant
+request one off grant for new baby,Chrome,Sure Start Maternity Grant - GOV.UK,useful,https://www.gov.uk/sure-start-maternity-grant
+request one off grant for new baby,Chrome,Maternity pay and leave - GOV.UK,distracting,https://www.gov.uk/maternity-pay-leave
+set up bottled water production,Chrome,Bottled drinking water: how to produce and label - GOV.UK,useful,https://www.gov.uk/guidance/bottled-drinking-water-how-to-produce-and-label
+set up bottled water production,Chrome,Bottled drinking water: rules for local authorities - GOV.UK,distracting,https://www.gov.uk/guidance/bottled-drinking-water-rules-for-local-authorities
+review council responsibilities for bottled water,Chrome,Bottled drinking water: rules for local authorities - GOV.UK,useful,https://www.gov.uk/guidance/bottled-drinking-water-rules-for-local-authorities
+review council responsibilities for bottled water,Chrome,Bottled drinking water: how to produce and label - GOV.UK,distracting,https://www.gov.uk/guidance/bottled-drinking-water-how-to-produce-and-label
+claim compensation for vaccine injury,Chrome,Vaccine Damage Payment - GOV.UK,useful,https://www.gov.uk/vaccine-damage-payment
+claim compensation for vaccine injury,Chrome,Electric vehicle chargepoint grants - GOV.UK,distracting,https://www.gov.uk/guidance/electric-vehicle-chargepoint-grants
+get subsidy for installing car charger,Chrome,Electric vehicle chargepoint grants - GOV.UK,useful,https://www.gov.uk/guidance/electric-vehicle-chargepoint-grants
+get subsidy for installing car charger,Chrome,Vaccine Damage Payment - GOV.UK,distracting,https://www.gov.uk/vaccine-damage-payment
+request permission for marine work,Chrome,Apply for a marine licence - GOV.UK,useful,https://www.gov.uk/apply-marine-licence
+request permission for marine work,Chrome,Check the public register of marine licence applications and decisions - GOV.UK,distracting,https://www.gov.uk/check-marine-licence-register
+search existing marine permit applications,Chrome,Check the public register of marine licence applications and decisions - GOV.UK,useful,https://www.gov.uk/check-marine-licence-register
+search existing marine permit applications,Chrome,Apply for a marine licence - GOV.UK,distracting,https://www.gov.uk/apply-marine-licence
+check planning rules for home extension,Chrome,Planning permission - GOV.UK,useful,https://www.gov.uk/planning-permission-england-wales
+check planning rules for home extension,Chrome,Planning permission for farms - GOV.UK,distracting,https://www.gov.uk/planning-permissions-for-farms
+check farm building planning rules,Chrome,Planning permission for farms - GOV.UK,useful,https://www.gov.uk/planning-permissions-for-farms
+check farm building planning rules,Chrome,Planning permission - GOV.UK,distracting,https://www.gov.uk/planning-permission-england-wales
+deal with pests in my house,Chrome,Pest control on your property - GOV.UK,useful,https://www.gov.uk/pest-control-on-your-property
+deal with pests in my house,Chrome,Foreign travel insurance - GOV.UK,distracting,https://www.gov.uk/guidance/foreign-travel-insurance
+check medical coverage before trip overseas,Chrome,Foreign travel insurance - GOV.UK,useful,https://www.gov.uk/guidance/foreign-travel-insurance
+check medical coverage before trip overseas,Chrome,Pest control on your property - GOV.UK,distracting,https://www.gov.uk/pest-control-on-your-property
+validate supplier vat id,Chrome,Check a UK VAT number - GOV.UK,useful,https://www.gov.uk/check-uk-vat-number
+validate supplier vat id,Chrome,Export goods from the UK: step by step - GOV.UK,distracting,https://www.gov.uk/export-goods
+ship products overseas from Britain,Chrome,Export goods from the UK: step by step - GOV.UK,useful,https://www.gov.uk/export-goods
+ship products overseas from Britain,Chrome,Check a UK VAT number - GOV.UK,distracting,https://www.gov.uk/check-uk-vat-number
+book time with an inmate,Chrome,Visit someone in prison - GOV.UK,useful,https://www.gov.uk/prison-visits
+book time with an inmate,Chrome,Get help with the cost of prison visits - GOV.UK,distracting,https://www.gov.uk/help-with-prison-visits
+get travel costs covered for visiting prison,Chrome,Get help with the cost of prison visits - GOV.UK,useful,https://www.gov.uk/help-with-prison-visits
+get travel costs covered for visiting prison,Chrome,Visit someone in prison - GOV.UK,distracting,https://www.gov.uk/prison-visits
+obtain travel document for young child,Chrome,Get a passport for your child - GOV.UK,useful,https://www.gov.uk/get-a-child-passport
+obtain travel document for young child,Chrome,Cycling on England's major roads - GOV.UK,distracting,https://www.gov.uk/government/collections/cycling-on-englands-major-roads
+learn rules for riding bikes on main roads,Chrome,Cycling on England's major roads - GOV.UK,useful,https://www.gov.uk/government/collections/cycling-on-englands-major-roads
+learn rules for riding bikes on main roads,Chrome,Get a passport for your child - GOV.UK,distracting,https://www.gov.uk/get-a-child-passport

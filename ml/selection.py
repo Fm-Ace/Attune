@@ -21,6 +21,7 @@ FIT = (*TRAINING_SETS, "selection", "switches", "context")
 V7_FIT = (*FIT, "contrasts_v7")
 V8_FIT = (*V7_FIT, "variety")
 V9_FIT = (*V8_FIT, "intent")
+V10_FIT = (*V9_FIT, "public")
 DEV = ("windows_test", "field_check", "audit")
 TEST = ("release", "sessions", "desktop")
 
@@ -43,6 +44,20 @@ def check_splits(groups):
 
 
 def encode_rows(name, rows, download, *, tuned=False, head=HEAD):
+    if tuned and head.resolve() == HEAD.resolve():
+        from ml.classifier import load_classifier
+
+        classifier = load_classifier(head=head)
+        timings = []
+        values = []
+        for row in rows:
+            start = time.perf_counter()
+            values.append(classifier.vector(row["task"], row["title"]))
+            timings.append((time.perf_counter() - start) * 1000)
+        print(f"Per window including cache hits: median {np.median(timings):.2f} ms, "
+              f"p95 {np.percentile(timings, 95):.2f} ms, RSS {psutil.Process().memory_info().rss / 2**20:.0f} MiB")
+        return np.stack(values)
+
     model, revision = MODELS[name]
     folder = Path(model_folder(model, revision, download))
     encode = load_encoder(folder, use_cls=name == "bge", tuned=tuned, head=head)

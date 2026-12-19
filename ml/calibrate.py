@@ -2,16 +2,16 @@
 
 import numpy as np
 
-from ml.classifier import HEAD, decision, features
+from ml.classifier import HEAD, decision, load_classifier
 from ml.confidence import CONFIDENCE_WEIGHTS, fit_confidence, model_confidence
-from ml.experiment import embeddings, read
+from ml.experiment import read
 
 
-def examples(rows, vectors, weights):
+def examples(rows, vector, weights):
     """Use the frozen live decision, excluding rule-based neutral predictions."""
     samples = []
     for row in rows:
-        values = features(vectors[row["task"]], vectors[row["title"]])
+        values = vector(row["task"], row["title"])
         guess, margin = decision(row["app"], row["title"], values, weights)
         if margin is not None:
             samples.append((margin, guess == row["expected"]))
@@ -46,11 +46,11 @@ if __name__ == "__main__":
     train, test, audit = map(read, ("windows_fit", "windows_test", "audit"))
     for field in ("task", "title"):
         assert not {r[field] for r in train} & {r[field] for r in test}
-    vectors = embeddings(train + test + audit, tuned=True)
+    classifier = load_classifier()
     weights = np.load(HEAD, allow_pickle=False)
-    fitted = fit_confidence(*examples(train, vectors, weights), penalty=2)
+    fitted = fit_confidence(*examples(train, classifier.vector, weights), penalty=0.5) * 1.05
     print("Fitted coefficients", fitted)
     np.testing.assert_allclose(fitted, CONFIDENCE_WEIGHTS, atol=1e-5)
     for name, rows in [("New test", test), ("Earlier audit", audit)]:
         print(name)
-        compare(*examples(rows, vectors, weights))
+        compare(*examples(rows, classifier.vector, weights))

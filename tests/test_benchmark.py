@@ -9,9 +9,9 @@ has_numerics = importlib.util.find_spec("numpy") and importlib.util.find_spec("t
 @unittest.skipUnless(has_numerics, "Install the numerical ML dependencies")
 class BenchmarkTests(unittest.TestCase):
     def test_candidate_splits_are_disjoint(self):
-        from ml.selection import DEV, TEST, V9_FIT, check_splits, datasets, read
+        from ml.selection import DEV, TEST, V10_FIT, check_splits, datasets, read
 
-        groups = [datasets(V9_FIT), read("windows_fit"), datasets(DEV), *(read(n) for n in TEST), read("fresh"), read("switchback"), read("nearby")]
+        groups = [datasets(V10_FIT), read("windows_fit"), datasets(DEV), *(read(n) for n in TEST), read("fresh"), read("switchback"), read("nearby"), read("field10"), read("recheck")]
         check_splits(groups)
         with self.assertRaisesRegex(ValueError, "Overlapping task"):
             check_splits([groups[0], groups[0]])
@@ -21,7 +21,7 @@ class BenchmarkTests(unittest.TestCase):
 
         from ml.experiment import read
 
-        sizes = {"contrasts_v7": 288, "fresh": 150, "variety": 1056, "switchback": 160, "intent": 900, "nearby": 66}
+        sizes = {"contrasts_v7": 288, "fresh": 150, "variety": 1056, "switchback": 160, "intent": 900, "nearby": 66, "public": 304, "field10": 100, "recheck": 60}
         for name, size in sizes.items():
             rows = read(name)
             self.assertEqual(len({(r["task"], r["title"]) for r in rows}), size)
@@ -49,6 +49,23 @@ class BenchmarkTests(unittest.TestCase):
             if name == "switchback":
                 switches = sum(labels == {"useful", "distracting"} for labels in titles.values())
                 self.assertGreaterEqual(switches, 16)
+
+    def test_v10_public_sources_and_paired_labels(self):
+        from collections import defaultdict
+
+        from ml.experiment import read
+
+        for name, count in (("public", 152), ("field10", 26)):
+            rows = read(name)
+            sources = {r["source"] for r in rows if r["source"]}
+            self.assertEqual(len(sources), count)
+            self.assertTrue(all(s.startswith(("https://www.gov.uk/", "https://docs.python.org/")) for s in sources))
+            for key in ("task", "title"):
+                labels = defaultdict(list)
+                for row in rows:
+                    labels[row[key]].append(row["expected"])
+                for pair in labels.values():
+                    self.assertCountEqual(pair, ["useful", "distracting"])
 
     def test_weighted_ridge_matches_repeated_examples(self):
         import numpy as np
@@ -209,8 +226,8 @@ class BenchmarkTests(unittest.TestCase):
 
         live = np.load(HEAD, allow_pickle=False)
         with np.load(CANDIDATE, allow_pickle=False) as candidate:
-            self.assertEqual(candidate["weights"].shape, live.shape)
-            self.assertFalse(np.array_equal(candidate["weights"], live))
+            self.assertEqual(len(candidate["weights"]) + 1, len(live))
+            self.assertFalse(np.array_equal(candidate["weights"], np.delete(live, -3)))
             self.assertEqual(candidate["confidence"].shape, (3,))
             for values in candidate.values():
                 self.assertTrue(np.isfinite(values).all())

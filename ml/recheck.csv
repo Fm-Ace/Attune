@@ -1,0 +1,61 @@
+task,app,title,expected
+book a rehearsal studio,Chrome,Studio B availability - BandSpace,useful
+book a rehearsal studio,Chrome,Mixing vocals in a home studio,distracting
+learn to mix vocals,Chrome,Mixing vocals in a home studio,useful
+learn to mix vocals,Chrome,Studio B availability - BandSpace,distracting
+prepare quarterly sales deck,Chrome,Regional sales trends - Tableau,useful
+prepare quarterly sales deck,Chrome,Sales representative jobs - Indeed,distracting
+find a job selling software,Chrome,Sales representative jobs - Indeed,useful
+find a job selling software,Chrome,Regional sales trends - Tableau,distracting
+reset my router password,Chrome,Admin panel credentials - TP Link,useful
+reset my router password,Chrome,Test your internet speed,distracting
+check download speeds,Chrome,Test your internet speed,useful
+check download speeds,Chrome,Admin panel credentials - TP Link,distracting
+report a lost debit card,Chrome,Freeze a missing card - Help centre,useful
+report a lost debit card,Chrome,Card cashback offers for December,distracting
+compare bank rewards,Chrome,Card cashback offers for December,useful
+compare bank rewards,Chrome,Freeze a missing card - Help centre,distracting
+learn safe knife skills,Chrome,Claw grip for chopping - YouTube,useful
+learn safe knife skills,Chrome,Chef knife sharpening service,distracting
+get my kitchen knives sharpened,Chrome,Chef knife sharpening service,useful
+get my kitchen knives sharpened,Chrome,Claw grip for chopping - YouTube,distracting
+estimate savings from rooftop photovoltaics,Chrome,Rooftop savings estimator,useful
+estimate savings from rooftop photovoltaics,Chrome,Solar eclipse live feed,distracting
+watch today's eclipse,Chrome,Solar eclipse live feed,useful
+watch today's eclipse,Chrome,Rooftop savings estimator,distracting
+fix mobile app crash on login,Chrome,AuthActivity null pointer - Crashlytics,useful
+fix mobile app crash on login,Chrome,Mobile app login UI inspiration,distracting
+redesign sign in flow,Chrome,Mobile app login UI inspiration,useful
+redesign sign in flow,Chrome,AuthActivity null pointer - Crashlytics,distracting
+upload paper summary for symposium,Chrome,Presenter submission form - OpenConf,useful
+upload paper summary for symposium,Chrome,Conference accommodation discount,distracting
+find a hotel near the venue,Chrome,Conference accommodation discount,useful
+find a hotel near the venue,Chrome,Presenter submission form - OpenConf,distracting
+check bus times for hospital visit,Chrome,Route 44 departures - Transit,useful
+check bus times for hospital visit,Chrome,Hospital visitor parking prices,distracting
+work out cost of parking at hospital,Chrome,Hospital visitor parking prices,useful
+work out cost of parking at hospital,Chrome,Route 44 departures - Transit,distracting
+write a thank you to my mentor,Chrome,Gratitude letter - draft,useful
+write a thank you to my mentor,Chrome,Mentor training certification,distracting
+qualify as a mentor,Chrome,Mentor training certification,useful
+qualify as a mentor,Chrome,Gratitude letter - draft,distracting
+check my marathon finish time,Chrome,Results by bib number,useful
+check my marathon finish time,Chrome,Marathon recovery stretches,distracting
+ease sore legs after race,Chrome,Marathon recovery stretches,useful
+ease sore legs after race,Chrome,Results by bib number,distracting
+order labels for shipping boxes,Chrome,Thermal label roll 4x6,useful
+order labels for shipping boxes,Chrome,Nutrition label compliance checklist,distracting
+verify packaging nutrition facts,Chrome,Nutrition label compliance checklist,useful
+verify packaging nutrition facts,Chrome,Thermal label roll 4x6,distracting
+set up new monitor,Chrome,Dual display setup - Windows Help,useful
+set up new monitor,Chrome,Monitor lizard feeding routine,distracting
+care for reptile at zoo,Chrome,Monitor lizard feeding routine,useful
+care for reptile at zoo,Chrome,Dual display setup - Windows Help,distracting
+fix failing email delivery,Chrome,Bounce logs - Postmark,useful
+fix failing email delivery,Chrome,Newsletter banner templates,distracting
+design newsletter header,Chrome,Newsletter banner templates,useful
+design newsletter header,Chrome,Bounce logs - Postmark,distracting
+plan a board game night,Chrome,Friday games RSVP - Discord,useful
+plan a board game night,Chrome,Board meeting attendance register,distracting
+record company director attendance,Chrome,Board meeting attendance register,useful
+record company director attendance,Chrome,Friday games RSVP - Discord,distracting
