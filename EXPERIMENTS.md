@@ -1,8 +1,60 @@
 # Model comparison
 
+## V7 on model-training
+
+Run these commands after the [ML setup](README.md#suggest-activity-labels-locally).
+The first compares the saved v5 and v7 models. The second rebuilds v7
+from the bundled v5 layer and checks the saved parameters. Training uses
+the CPU and does not read personal history.
+
+```powershell
+& $py -m ml.selection bge --v7
+& $py -m ml.finetune
+```
+
+We added 288 synthetic examples for 72 tasks in contrasts_v7.csv. Each
+task has two useful titles, a related diversion and a title from another
+task. A title can change labels, for example when switching from tuning
+a drone to preparing a safety presentation. Chrome is a placeholder for
+these titles. Only task and title enter the learned model.
+
+We continued from v5 with 1,470 labeled pairs, seven further epochs,
+AdamW at 0.00001, batches of 32 and seed 42. We compared ridge penalties
+1, 3, 6 and 10, feature group scales and decision offsets. On the 508
+development examples, we weighted a missed distraction 1.25 times as
+heavily as a false alarm and broke ties by Brier score. Epoch six and
+seven both scored 475/508, with 16 false alarms and 17 misses. Epoch
+six had lower Brier error (0.0590 versus 0.0593). V7 uses epoch six,
+ridge penalty 6, half weight on absolute differences before fitting
+and no additional decision offset. The confidence curve uses windows_fit.
+
+The 150 examples in fresh.csv cover 30 tasks outside the earlier splits.
+We froze the candidate before evaluating them. They are synthetic and
+share the author's labeling conventions. Treat them as regression tests
+for future versions. V6 refers to the two-epoch candidate reproduced by
+`& $py -m ml.finetune --extend`. It was never released.
+
+| Set and model | Correct | Macro F1 | False alarms | Misses | Brier | Calibration error |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original v5 | 524/566 | 94.13% | 31 | 11 | 0.0744 | 4.34% |
+| Original v6 | 525/566 | 94.27% | 29 | 12 | 0.0718 | 3.91% |
+| Original v7 | 525/566 | 94.28% | 28 | 13 | 0.0677 | 4.19% |
+| Fresh v5 | 124/150 | 85.41% | 19 | 7 | 0.1531 | 8.25% |
+| Fresh v6 | 125/150 | 85.95% | 19 | 6 | 0.1496 | 9.87% |
+| Fresh v7 | 127/150 | 87.07% | 18 | 5 | 0.1466 | 7.54% |
+
+V7 gained five correct labels on sessions but lost three on release and
+one on desktop relative to v5. Desktop calibration error rose from 6.41%
+to 11.77%. The lower endpoint of the paired task bootstrap interval for
+the original macro F1 gain was negative (−0.72 points). The results do
+not establish a consistent improvement. On the same 567 distinct strings,
+median CPU encoding time was 37.59 ms for v5 and 41.44 ms for v7 in one
+Windows run. Process peak reached 756 MiB. Each model uses the same
+438 MB base and a single 28.4 MB replacement layer at runtime.
+
 ## Release evaluation
 
-Attune ships v5. The starting point was v3 on GitHub's
+The main branch shipped v5. The starting point was v3 on GitHub's
 [codex/bge-base-activity-classifier branch](https://github.com/Fm-Ace/Attune/tree/94e6b63304f457332274e62500eddfba01d7fb2f).
 The main branch at fd54780 had tracking and CSV tools only.
 
@@ -110,7 +162,7 @@ project root in PowerShell with the same $py variable as in the README.
 
 ```powershell
 & $py -m ml.selection bge --test
-& $py -m ml.finetune
+& $py -m ml.finetune --v5
 & $py -m ml.calibrate
 & $py -m ml.benchmark --summary
 ```
@@ -136,10 +188,10 @@ For historical v1 to v3 checks use `& $py -m ml.challenger --rebuild`.
 The `--sessions` option evaluates the older v4 experiment. Those comparisons
 use the unmodified BGE encoder. `ml.experiment` still fits v1-style heads.
 Passing those heads to `ml.benchmark --head PATH` uses the original encoder
-and v3 calibration as a reference. Only the bundled v5 head uses the tuned
-encoder in that benchmark.
+and v3 calibration as a reference. The bundled v5 and v7 heads each use their corresponding
+tuned encoder. Calibration and personal benchmarks default to v7 on this branch.
 
-## Personal adjustments
+## Historical personal adjustments on v5
 
 On windows_test, the bundled v5 classifier got 92.58% of 256 scored
 windows right. In 20 seeded simulations per budget, the average after

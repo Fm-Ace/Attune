@@ -114,24 +114,27 @@ unfamiliar abbreviations and other languages can still lead to wrong labels.
 
 ## Model results
 
-Attune uses BGE-base with a fine-tuned final layer and a small classifier.
-On 566 synthetic windows across 88 tasks, v5 made 42 mistakes, down from
-59 for v3. These tests do not measure accuracy on your desktop.
+This branch runs **v7**. It uses the same English BGE encoder as v5 with a
+new final layer, decision weights and confidence curve. The extra training
+helped on some tasks and hurt on others.
 
-| Measure | v3 | v5 |
-| --- | ---: | ---: |
-| Correct labels | 89.6% | 92.6% |
-| Useful windows flagged as distracting | 45 / 239 | 31 / 239 |
-| Distractions missed | 14 / 239 | 11 / 239 |
-| Calibration error | 6.13% | 4.34% |
+| Synthetic windows | v5 correct | v6 candidate | v7 correct |
+| --- | ---: | ---: | ---: |
+| Original 88 tasks | 524/566 | 525/566 | 525/566 |
+| 30 new tasks | 124/150 | 125/150 | 127/150 |
 
-On the sessions set, v5 missed five distractions where v3 missed two.
-See [training recipes and measurements](EXPERIMENTS.md) for the full comparison.
+On the new tasks, v7 missed five distractions compared with seven for v5.
+On the original tasks, v7 missed thirteen compared with eleven for v5.
+These results do not measure accuracy on your desktop.
 
-If you already have the pinned BGE encoder, the new weights come with the
-project. Old predictions keep their scores. Personal models trained on v3
-cannot be used with v5. Attune falls back to the bundled model when it
-encounters incompatible weights. Your explicit reviews still apply.
+Run `& $py -m ml.selection bge --v7` to compare the saved models offline.
+See [training and evaluation](EXPERIMENTS.md) for confidence scores, tradeoffs
+and instructions to reproduce the weights.
+
+V7 uses the same base download. Your explicit reviews still apply and past
+scores stay as recorded. A personal model trained on v5 is incompatible
+with v7. To try v7 without affecting a personal model, run it from a
+separate checkout with its own database.
 
 ## Local files and export
 
