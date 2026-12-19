@@ -13,28 +13,31 @@ from transformers import AutoModel, AutoTokenizer
 from ml.classifier import HEAD, MODEL, REVISION, features, model_folder
 from ml.confidence import CONFIDENCE_WEIGHTS
 from ml.experiment import read
-from ml.selection import DEV, FIT, calibration, check_splits, datasets, evaluate, fit_scaled, show
+from ml.selection import DEV, FIT, TEST, calibration, check_splits, datasets, evaluate, fit_scaled, show
 
 
-def train():
+def train(*, extend=False):
     torch.manual_seed(42)
     torch.set_num_threads(4)
     folder = model_folder(MODEL, REVISION)
     tokenizer = AutoTokenizer.from_pretrained(folder, local_files_only=True)
     model = AutoModel.from_pretrained(folder, local_files_only=True, use_safetensors=True).eval()
     last = model.encoder.layer[-1]
+    if extend:
+        last.load_state_dict(load_file(HEAD.with_suffix(".safetensors")))
     del model.encoder.layer[-1]
 
     fit = [r for r in datasets(FIT) if r["expected"] != "neutral"]
     cal, dev = read("windows_fit"), datasets(DEV)
-    check_splits([fit, cal, dev])
-    rows = fit + cal + dev
+    test = datasets(TEST) if extend else []
+    check_splits([fit, cal, dev, test])
+    rows = fit + cal + dev + test
     texts = list(dict.fromkeys(r[key] for r in rows for key in ("task", "title")))
     index = {text: i for i, text in enumerate(texts)}
     pairs = torch.tensor([[index[r["task"]], index[r["title"]]] for r in rows])
     targets = torch.tensor([float(r["expected"] == "useful") for r in fit])
 
-    # Cache frozen layers once. Only fit pairs enter the optimizer.
+    # The first 11 layers never change. Cache their outputs for each unique string.
     tokens = tokenizer(texts, return_tensors="pt", padding=True, truncation=True, max_length=128)
     with torch.no_grad():
         hidden = torch.cat([
@@ -48,7 +51,9 @@ def train():
         output = last(hidden[ids], attention_mask=mask[ids])[0]
         return normalize(output[:, 0])
 
-    optimizer = torch.optim.AdamW(last.parameters(), lr=3e-5)
+    optimizer = torch.optim.AdamW(last.parameters(), lr=1e-5 if extend else 3e-5)
+    best = float("inf")
+    candidate = None
     for epoch in range(4):
         if epoch:
             last.train()
@@ -64,17 +69,36 @@ def train():
         with torch.no_grad():
             vectors = torch.cat([encode(ids) for ids in torch.arange(len(texts)).split(64)])
         matrix = np.stack([features(a, b) for a, b in vectors[pairs].numpy()])
-        x, cx, dx = np.split(matrix, [len(fit), len(fit) + len(cal)])
+        x, cx, dx, tx = np.split(matrix, [len(fit), len(fit) + len(cal), len(rows) - len(test)])
         weights = fit_scaled(x, targets.numpy().astype(float) * 2 - 1, penalty=3)
         curve = calibration(cal, cx, weights)
-        show(f"epoch {epoch}", evaluate(dev, dx, weights, curve))
+        result = evaluate(dev, dx, weights, curve)
+        show(f"epoch {epoch}", result)
+        if extend and epoch and result["brier"] < best:
+            best = result["brier"]
+            candidate = epoch, tx.copy(), weights, curve
+    if extend:
+        if candidate is None:
+            raise ValueError("No finite development Brier score.")
+        epoch, tx, weights, curve = candidate
+        show(f"test epoch {epoch}", evaluate(test, tx, weights, curve))
+        for name in TEST:
+            group = read(name)
+            show(name, evaluate(group, tx[:len(group)], weights, curve))
+            tx = tx[len(group):]
+        return
     return last.state_dict(), weights, curve
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, help="Write a new directory instead of verifying v5")
+    parser.add_argument("--extend", action="store_true", help="Try three more epochs from v5 in memory")
     args = parser.parse_args()
+    if args.extend:
+        if args.output:
+            parser.error("--extend is an evaluation only")
+        return train(extend=True)
     layer, weights, curve = train()
     print("Confidence coefficients", curve.tolist())
     if args.output:

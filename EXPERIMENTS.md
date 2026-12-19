@@ -68,6 +68,26 @@ The frozen scaled BGE candidate reached 511/566 on the pooled comparison.
 V5 had the best development accuracy and Brier score, though its development
 calibration error was higher. No private database or window history was used.
 
+## Further tuning after v5
+
+Run `& $py -m ml.finetune --extend` after setup. This starts from the saved
+v5 layer with a fresh AdamW optimizer at 0.00001 and keeps the experiment in
+memory. Three additional epochs scored 470, 470 and 469 out of 508 on the
+development set. Epoch two had the lowest development Brier score.
+
+| Existing test sets | v5 | Two extra epochs |
+| --- | ---: | ---: |
+| Correct | 524/566 | 525/566 |
+| Useful windows flagged | 31 | 29 |
+| Missed distractions | 11 | 12 |
+| Macro F1 | 94.13% | 94.27% |
+| Brier score | 0.0744 | 0.0718 |
+| Calibration error | 4.34% | 3.91% |
+
+We kept v5. The candidate missed an extra distraction on release, and
+sessions calibration error rose from 4.56% to 4.94%. These repeated checks
+on synthetic data do not establish a gain on new users.
+
 ## Cost on this Windows PC
 
 | English encoder and model card | License | Base weights | Median / p95 per string | Peak working set |
