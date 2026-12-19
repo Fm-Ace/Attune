@@ -10,8 +10,8 @@ from types import SimpleNamespace
 import numpy as np
 from threadpoolctl import threadpool_limits
 
-from ml.classifier import HEAD, MODEL, REVISION, USEFUL_CUTOFF, V5, decision, load_classifier
-from ml.confidence import CONFIDENCE_WEIGHTS, V3_CONFIDENCE, V5_CONFIDENCE, fit_confidence, model_confidence
+from ml.classifier import HEAD, MODEL, REVISION, USEFUL_CUTOFF, V5, V7, decision, load_classifier
+from ml.confidence import CONFIDENCE_WEIGHTS, V3_CONFIDENCE, V5_CONFIDENCE, V7_CONFIDENCE, fit_confidence, model_confidence
 from ml.evaluation import metrics
 from ml.experiment import read
 from ml.fitting import adjust, calibrate_local
@@ -129,7 +129,7 @@ def main():
     head = np.load(args.head, allow_pickle=False)
     # Heads produced by ml.experiment use the unmodified encoder.
     path = args.head.resolve()
-    curves = {HEAD.resolve(): CONFIDENCE_WEIGHTS, V5.resolve(): V5_CONFIDENCE}
+    curves = {HEAD.resolve(): CONFIDENCE_WEIGHTS, V5.resolve(): V5_CONFIDENCE, V7.resolve(): V7_CONFIDENCE}
     curve = curves.get(path, V3_CONFIDENCE)
     train, test, audit = matrices(
         ["windows_fit", "windows_test", "audit"], args.refresh, tuned=path in curves, head=path

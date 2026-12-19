@@ -95,9 +95,9 @@ class ReviewTests(unittest.TestCase):
         self.assertIn("~65%", command(self.reviews, "1"))
 
     def test_confidence_and_old_database(self):
-        for margin, expected in [(None, None), (0, 0.70), (-0.2, 0.80), (0.5, 0.90)]:
+        for margin, expected in [(None, None), (0, 0.65), (-0.2, 0.75), (0.5, 0.90)]:
             self.assertEqual(model_confidence(margin), expected)
-        self.assertEqual(self.reviews.get(1)["confidence"], 0.80)
+        self.assertEqual(self.reviews.get(1)["confidence"], 0.75)
         self.assertIsNone(self.reviews.save(1, "neutral")["confidence"])
         with sqlite3.connect(self.path) as db:
             db.execute("DROP TABLE prediction_details")

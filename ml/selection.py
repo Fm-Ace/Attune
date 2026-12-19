@@ -10,15 +10,16 @@ import numpy as np
 import psutil
 from threadpoolctl import threadpool_limits
 
-from ml.classifier import HEAD, USEFUL_CUTOFF, V3, V5, decision, features, load_encoder, model_folder
+from ml.classifier import HEAD, USEFUL_CUTOFF, V3, V5, V7, decision, features, load_encoder, model_folder
 from ml.compare import MODELS
-from ml.confidence import CONFIDENCE_WEIGHTS, V3_CONFIDENCE, V5_CONFIDENCE, fit_confidence, model_confidence
+from ml.confidence import V3_CONFIDENCE, V5_CONFIDENCE, V7_CONFIDENCE, fit_confidence, model_confidence
 from ml.evaluation import lower_bound, metrics, normalize
 from ml.experiment import TRAINING_SETS, read
 from ml.fitting import ridge
 
 FIT = (*TRAINING_SETS, "selection", "switches", "context")
 V7_FIT = (*FIT, "contrasts_v7")
+V8_FIT = (*V7_FIT, "variety")
 DEV = ("windows_test", "field_check", "audit")
 TEST = ("release", "sessions", "desktop")
 
@@ -139,7 +140,7 @@ def final_report(rows, x, tuned_x, *, legacy=False):
     original = np.load(baseline, allow_pickle=False)
     actual = [SimpleNamespace(label=r["expected"], task=r["task"]) for r in rows]
     old = predict(rows, x, original, reference)
-    candidate, curve = (V5, V5_CONFIDENCE) if legacy else (HEAD, CONFIDENCE_WEIGHTS)
+    candidate, curve = (V5, V5_CONFIDENCE) if legacy else (V7, V7_CONFIDENCE)
     new = predict(rows, tuned_x, np.load(candidate, allow_pickle=False), curve)
     # Keep the fresh tasks separate so the historical denominator stays fixed.
     groups = {}
@@ -178,7 +179,7 @@ def main():
         check_splits([datasets(V7_FIT), cal, dev, datasets(TEST), read("fresh")])
         rows = datasets((*TEST, "fresh"))
         original = encode_rows("bge", rows, args.download, tuned=True, head=V5)
-        return final_report(rows, original, encode_rows("bge", rows, False, tuned=True))
+        return final_report(rows, original, encode_rows("bge", rows, False, tuned=True, head=V7))
     if args.test:
         rows = datasets(TEST)
         original = encode_rows("bge", rows, args.download)

@@ -1,6 +1,7 @@
 """Reproduce the BGE activity classifier on CPU. No database access or network calls."""
 
 import argparse
+from copy import deepcopy
 from pathlib import Path
 
 import numpy as np
@@ -10,25 +11,28 @@ from threadpoolctl import threadpool_limits
 from torch.nn.functional import binary_cross_entropy_with_logits, normalize
 from transformers import AutoModel, AutoTokenizer
 
-from ml.classifier import HEAD, MODEL, REVISION, V5, features, model_folder
-from ml.confidence import CONFIDENCE_WEIGHTS, V5_CONFIDENCE
+from ml.classifier import HEAD, MODEL, REVISION, V5, V7, features, model_folder
+from ml.confidence import CONFIDENCE_WEIGHTS, V5_CONFIDENCE, V7_CONFIDENCE
 from ml.experiment import read
-from ml.selection import DEV, FIT, TEST, V7_FIT, calibration, check_splits, datasets, evaluate, fit_scaled, show
+from ml.selection import DEV, FIT, TEST, V7_FIT, V8_FIT, calibration, check_splits, datasets, evaluate, fit_scaled, show
 
 
-def train(*, extend=False, v5=False):
-    v7 = not (v5 or extend)
+def train(version):
+    extend = version == 6
+    fit_sets = {5: FIT, 6: FIT, 7: V7_FIT, 8: V8_FIT}[version]
+    epochs = {5: 3, 6: 3, 7: 6, 8: 4}[version]
     torch.manual_seed(42)
     torch.set_num_threads(4)
     folder = model_folder(MODEL, REVISION)
     tokenizer = AutoTokenizer.from_pretrained(folder, local_files_only=True)
     model = AutoModel.from_pretrained(folder, local_files_only=True, use_safetensors=True).eval()
     last = model.encoder.layer[-1]
-    if not v5:
-        last.load_state_dict(load_file(V5.with_suffix(".safetensors")))
+    if version != 5:
+        start = V7 if version == 8 else V5
+        last.load_state_dict(load_file(start.with_suffix(".safetensors")))
     del model.encoder.layer[-1]
 
-    fit = [r for r in datasets(V7_FIT if v7 else FIT) if r["expected"] != "neutral"]
+    fit = [r for r in datasets(fit_sets) if r["expected"] != "neutral"]
     cal, dev = read("windows_fit"), datasets(DEV)
     test = datasets(TEST) if extend else []
     check_splits([fit, cal, dev, test])
@@ -52,10 +56,10 @@ def train(*, extend=False, v5=False):
         output = last(hidden[ids], attention_mask=mask[ids])[0]
         return normalize(output[:, 0])
 
-    optimizer = torch.optim.AdamW(last.parameters(), lr=3e-5 if v5 else 1e-5)
+    optimizer = torch.optim.AdamW(last.parameters(), lr=3e-5 if version == 5 else 1e-5)
     best = float("inf")
     candidate = None
-    for epoch in range(7 if v7 else 4):
+    for epoch in range(epochs + 1):
         if epoch:
             last.train()
             for ids in torch.randperm(len(fit)).split(32):
@@ -73,39 +77,41 @@ def train(*, extend=False, v5=False):
         x, cx, dx, tx = np.split(matrix, [len(fit), len(fit) + len(cal), len(rows) - len(test)])
         weights = fit_scaled(
             x, targets.numpy().astype(float) * 2 - 1,
-            penalty=6 if v7 else 3, difference=0.5 if v7 else 1,
+            penalty={5: 3, 6: 3, 7: 6, 8: 9}[version], difference=0.5 if version >= 7 else 1,
         )
+        if version == 8:
+            # Require slightly stronger evidence before calling a window useful.
+            weights[-1] -= 0.04
         curve = calibration(cal, cx, weights)
         result = evaluate(dev, dx, weights, curve)
         show(f"epoch {epoch}", result)
         if extend and epoch and result["brier"] < best:
             best = result["brier"]
-            candidate = epoch, tx.copy(), weights, curve
+            candidate = epoch, tx.copy(), weights, curve, deepcopy(last.state_dict())
     if extend:
         if candidate is None:
             raise ValueError("No finite development Brier score.")
-        epoch, tx, weights, curve = candidate
+        epoch, tx, weights, curve, layer = candidate
         show(f"test epoch {epoch}", evaluate(test, tx, weights, curve))
         for name in TEST:
             group = read(name)
             show(name, evaluate(group, tx[:len(group)], weights, curve))
             tx = tx[len(group):]
-        return
+        return layer, weights, curve
     return last.state_dict(), weights, curve
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, help="Write a new directory instead of verifying the bundled weights")
-    parser.add_argument("--extend", action="store_true", help="Try three more epochs from v5 in memory")
-    parser.add_argument("--v5", action="store_true", help="Reproduce v5 from the base encoder")
+    versions = parser.add_mutually_exclusive_group()
+    versions.add_argument("--extend", dest="version", action="store_const", const=6, help="Select the v6 candidate")
+    versions.add_argument("--v5", dest="version", action="store_const", const=5, help="Rebuild v5")
+    versions.add_argument("--v7", dest="version", action="store_const", const=7, help="Rebuild v7")
+    parser.set_defaults(version=8)
     args = parser.parse_args()
-    if args.extend:
-        if args.output or args.v5:
-            parser.error("--extend is an evaluation only")
-        return train(extend=True)
-    head = V5 if args.v5 else HEAD
-    layer, weights, curve = train(v5=args.v5)
+    head = {5: V5, 6: Path("activity-v6.npy"), 7: V7, 8: HEAD}[args.version]
+    layer, weights, curve = train(args.version)
     print("Confidence coefficients", curve.tolist())
     if args.output:
         args.output.mkdir(parents=True, exist_ok=False)
@@ -113,10 +119,13 @@ def main():
         np.save(args.output / head.name, weights, allow_pickle=False)
         np.save(args.output / "confidence.npy", curve, allow_pickle=False)
         return
+    if args.version == 6:  # No bundled v6 checkpoint.
+        return
     expected = load_file(head.with_suffix(".safetensors"))
     torch.testing.assert_close(layer, expected, atol=1e-5, rtol=1e-5)
     np.testing.assert_allclose(weights, np.load(head, allow_pickle=False), atol=1e-5)
-    np.testing.assert_allclose(curve, V5_CONFIDENCE if args.v5 else CONFIDENCE_WEIGHTS, atol=1e-5)
+    reference = {5: V5_CONFIDENCE, 7: V7_CONFIDENCE, 8: CONFIDENCE_WEIGHTS}
+    np.testing.assert_allclose(curve, reference[args.version], atol=1e-5)
     print(f"Verified {head.stem} layer, classifier and confidence coefficients.")
 
 

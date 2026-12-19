@@ -9,7 +9,8 @@ REVISION = "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a"
 ORIGINAL = Path(__file__).with_name("activity-v1.npy")
 V3 = ORIGINAL.with_name("activity-v3.npy")
 V5 = ORIGINAL.with_name("activity-v5.npy")
-HEAD = ORIGINAL.with_name("activity-v7.npy")
+V7 = ORIGINAL.with_name("activity-v7.npy")
+HEAD = ORIGINAL.with_name("activity-v8.npy")
 # The last two training features are cosine similarity and a constant bias.
 SIMILARITY = -2
 USEFUL_CUTOFF = 0.1
