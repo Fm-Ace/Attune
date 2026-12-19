@@ -8,6 +8,14 @@ has_numerics = importlib.util.find_spec("numpy") and importlib.util.find_spec("t
 
 @unittest.skipUnless(has_numerics, "Install the numerical ML dependencies")
 class BenchmarkTests(unittest.TestCase):
+    def test_candidate_splits_are_disjoint(self):
+        from ml.selection import DEV, FIT, TEST, check_splits, datasets, read
+
+        groups = [datasets(FIT), read("windows_fit"), datasets(DEV), *(read(n) for n in TEST)]
+        check_splits(groups)
+        with self.assertRaisesRegex(ValueError, "Overlapping task"):
+            check_splits([groups[0], groups[0]])
+
     def test_repeated_seeds_and_disjoint_groups(self):
         import numpy as np
 
@@ -91,6 +99,14 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual(label("explorer", "Home - File Explorer", 0.1), "neutral")
         self.assertEqual(label("chrome", "Home lab desk tour", 0.1), "distracting")
         self.assertEqual(label("chrome", "Home fixtures - TeamSnap", 0.9), "useful")
+
+    def test_navigation_words_in_content_do_not_hide_a_prediction(self):
+        from ml.classifier import label
+
+        for title in ("Desktop publishing", "Loading data in pandas", "Build a password manager"):
+            self.assertEqual(label("Chrome", title, 0.8), "useful")
+        for title in ("Loading...", "New Tab – Chrome", "Untitled window", "Sign in - GitHub"):
+            self.assertEqual(label("Chrome", title, 0.8), "neutral")
 
     def test_sessions_exclude_training_tasks_and_titles(self):
         from ml.challenger import training_rows

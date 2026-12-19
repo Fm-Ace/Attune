@@ -34,7 +34,7 @@ HEARTBEAT_SECONDS = 10
 # The same database error is only written to the log this often (seconds).
 ERROR_REPEAT_SECONDS = 30
 
-NUMBERS = re.compile(r"\d+")
+NOTIFICATION_COUNT = re.compile(r"^\(\d+\)\s+")
 
 
 @dataclass(frozen=True)
@@ -50,10 +50,10 @@ class Activity:
     def signature(self) -> tuple:
         """What makes two activities 'the same'.
 
-        Numbers and save markers in titles are ignored, so "(3) Inbox" and
-        "(4) Inbox", or "main.py" and "*main.py", don't create new rows.
+        Ignore unread counts and save markers. Numbers in ticket IDs,
+        filenames and lesson names identify different activities.
         """
-        title = NUMBERS.sub("#", self.title).strip("*● ")
+        title = NOTIFICATION_COUNT.sub("", self.title.strip("*● "))
         return (self.app, title, self.task_context, self.idle)
 
     def __str__(self) -> str:
@@ -129,6 +129,7 @@ class ActivityLog:
             try:
                 task = get_current_task(self.db)
             except sqlite3.Error as error:
+                self.pending = None
                 self._report(error)
                 return None
             activity = replace(activity, task_context=task)
@@ -152,7 +153,10 @@ class ActivityLog:
 
     def close(self) -> None:
         """Close the open row and the database."""
-        self._close_row(at=self._gap_end if self._gap_end is not None else time.time())
+        now = time.time()
+        self._close_after_gap(now)
+        if self._gap_end is None:
+            self._close_row(at=now)
         self.db.close()
 
     def _prepare_database(self) -> None:
@@ -165,7 +169,7 @@ class ActivityLog:
             self.db.execute(
                 """
                 UPDATE activity_log
-                SET end_time = COALESCE(last_seen, start_time)
+                SET end_time = MAX(start_time, COALESCE(last_seen, start_time))
                 WHERE end_time IS NULL
                 """
             )

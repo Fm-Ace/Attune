@@ -11,7 +11,7 @@ import numpy as np
 from threadpoolctl import threadpool_limits
 
 from ml.classifier import HEAD, MODEL, REVISION, USEFUL_CUTOFF, decision, load_classifier
-from ml.confidence import CONFIDENCE_WEIGHTS, fit_confidence, model_confidence
+from ml.confidence import CONFIDENCE_WEIGHTS, V3_CONFIDENCE, fit_confidence, model_confidence
 from ml.evaluation import metrics
 from ml.experiment import read
 from ml.fitting import adjust, calibrate_local
@@ -24,18 +24,18 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def matrices(names, refresh=False):
+def matrices(names, refresh=False, *, tuned=True):
     """Cache only bundled CSV features. A model, feature or input change invalidates them."""
     encoder = None
     CACHE.mkdir(parents=True, exist_ok=True)
     code = Path(__file__).with_name("classifier.py").read_bytes()
     for name in names:
         rows = read(name)
-        key = digest(code + json.dumps(rows, sort_keys=True).encode())
+        key = digest(code + (HEAD.stem.encode() if tuned else b"original") + json.dumps(rows, sort_keys=True).encode())
         path = CACHE / f"{name}-{key}.npy"
         if refresh or not path.exists():
             if encoder is None:
-                encoder = load_classifier()
+                encoder = load_classifier(tuned=tuned)
             x = np.stack([encoder.vector(r["task"], r["title"]) for r in rows])
             np.save(path, x, allow_pickle=False)
         else:
@@ -122,7 +122,10 @@ def main():
     if min(args.seeds, args.calibration, *args.budget) < 1:
         parser.error("Budgets and seed count must be positive.")
     head = np.load(args.head, allow_pickle=False)
-    train, test, audit = matrices(["windows_fit", "windows_test", "audit"], args.refresh)
+    # Heads produced by ml.experiment use the unmodified encoder.
+    tuned = args.head.resolve() == HEAD.resolve()
+    curve = CONFIDENCE_WEIGHTS if tuned else V3_CONFIDENCE
+    train, test, audit = matrices(["windows_fit", "windows_test", "audit"], args.refresh, tuned=tuned)
     if head.shape != (train[1].shape[1],) or not np.isfinite(head).all():
         parser.error("Incompatible classifier head.")
     for key in ("task", "title"):
@@ -141,8 +144,8 @@ def main():
         calibration=args.calibration,
         penalty=args.penalty,
         test_count=len(test_rows[0]),
-        baseline=evaluate(*test_rows, head, CONFIDENCE_WEIGHTS),
-        audit=evaluate(*scored(*audit[:2], head), head, CONFIDENCE_WEIGHTS),
+        baseline=evaluate(*test_rows, head, curve),
+        audit=evaluate(*scored(*audit[:2], head), head, curve),
     )
     report["comparisons"] = {
         n: compare(train_rows, test_rows, head, n, args.calibration, args.seeds, args.penalty)

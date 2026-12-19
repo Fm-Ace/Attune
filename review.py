@@ -135,8 +135,12 @@ def command(reviews, line):
     if not number.isdecimal() or len(number) > 19:
         raise ValueError(HELP)
     activity_id = int(number)
+    if not 0 < activity_id < 2**63:
+        raise ValueError("Use a positive activity ID.")
     if len(parts) == 1:
         row = reviews.get(activity_id)
+        if row["pending"] and row["sample_id"] == activity_id:
+            return describe(row)
         return f"{describe(row)}\nTask: {row['task_context']}"
     action = parts[1]
     if action == "skip":

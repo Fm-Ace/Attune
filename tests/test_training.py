@@ -65,6 +65,7 @@ class CommandTests(Database):
                 self.add(i)
                 self.assertIn("Blind sample", predict(self.db, i + 1, guess))
         self.assertNotIn("useful", command(self.store, "samples"))
+        self.assertEqual(command(self.store, "2").count("task 0"), 1)
         self.assertIsNone(self.store.recent(1)[0]["prediction"])
         with self.assertRaises(ValueError):
             command(self.store, "2 ok")
@@ -82,6 +83,11 @@ class CommandTests(Database):
         command(self.store, "training off")
         with self.assertRaises(ValueError):
             command(self.store, "training auto on")
+
+    def test_invalid_skip_id_leaves_terminal_usable(self):
+        with self.assertRaises(ValueError):
+            command(self.store, "9999999999999999999 skip")
+        self.assertEqual(command(self.store, "samples"), "No pending samples.")
 
     def test_one_random_question_per_exact_context(self):
         self.service.configure(enabled=True)

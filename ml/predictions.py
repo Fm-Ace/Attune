@@ -30,7 +30,7 @@ def predict(db, row_id, classifier):
     row = db.execute(
         """
         SELECT app, title, task_context FROM activity_log
-        WHERE id = ? AND idle = 0 AND trim(task_context) <> '' AND trim(title) <> ''
+        WHERE id = ? AND idle = 0
     """,
         (row_id,),
     ).fetchone()
@@ -38,6 +38,8 @@ def predict(db, row_id, classifier):
         return
 
     app, title, task = row
+    if not (task and task.strip() and title and title.strip()):
+        return
     # Encode outside the write lock. Read model pointers only after the vector is ready.
     started = time.perf_counter()
     values = classifier.vector(task, title) if hasattr(classifier, "vector") else None
@@ -114,7 +116,7 @@ def predict(db, row_id, classifier):
                 "INSERT INTO review_samples VALUES (?,?,?,'pending',NULL)",
                 (row_id, time.time(), SAMPLE_RATE),
             )
-            return f"Blind sample. Type {row_id} u, {row_id} n, {row_id} d or {row_id} skip."
+            return f"Blind sample. Enter {row_id} followed by u, n, d or skip."
 
     model = f"{suggestion} ({confidence_text(confidence, '/local-' in revision)})"
     if match:

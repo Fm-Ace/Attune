@@ -68,7 +68,7 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(row["matched_activity_id"], 1)
         self.assertEqual(row["prediction"], "useful")
         self.assertIsNone(row["confidence"])
-        self.assertAlmostEqual(row["model_confidence"], 0.95)
+        self.assertAlmostEqual(row["model_confidence"], 0.90)
         self.assertIn("from #1", command(self.reviews, str(row["id"])))
         self.assertEqual(self.reviews.save(row["id"], "confirm")["review"], "distracting")
         self.reviews.save(row["id"], "neutral")
@@ -82,7 +82,7 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(self.reviews.get(row["id"])["label"], "distracting")
 
     def test_confidence_depends_on_direction_and_preserves_saved_scores(self):
-        self.assertGreater(model_confidence(-0.02), model_confidence(0.02))
+        self.assertGreater(model_confidence(0.01), model_confidence(-0.01))
         for sign in (-1, 1):
             scores = [model_confidence(sign * i / 100) for i in range(1, 200)]
             self.assertEqual(scores, sorted(scores))
@@ -95,9 +95,9 @@ class ReviewTests(unittest.TestCase):
         self.assertIn("~65%", command(self.reviews, "1"))
 
     def test_confidence_and_old_database(self):
-        for margin, expected in [(None, None), (0, 0.70), (-0.2, 0.80), (0.5, 0.90)]:
+        for margin, expected in [(None, None), (0, 0.65), (-0.2, 0.75), (0.5, 0.90)]:
             self.assertEqual(model_confidence(margin), expected)
-        self.assertEqual(self.reviews.get(1)["confidence"], 0.8)
+        self.assertEqual(self.reviews.get(1)["confidence"], 0.75)
         self.assertIsNone(self.reviews.save(1, "neutral")["confidence"])
         with sqlite3.connect(self.path) as db:
             db.execute("DROP TABLE prediction_details")

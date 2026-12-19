@@ -46,7 +46,7 @@ if __name__ == "__main__":
     train, test, audit = map(read, ("windows_fit", "windows_test", "audit"))
     for field in ("task", "title"):
         assert not {r[field] for r in train} & {r[field] for r in test}
-    vectors = embeddings(train + test + audit)
+    vectors = embeddings(train + test + audit, tuned=True)
     weights = np.load(HEAD, allow_pickle=False)
     fitted = fit_confidence(*examples(train, vectors, weights))
     print("Fitted coefficients", fitted)

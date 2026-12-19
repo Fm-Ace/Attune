@@ -9,8 +9,8 @@ from threadpoolctl import threadpool_limits
 
 from ml.benchmark import matrices, scored
 from ml.calibrate import examples
-from ml.classifier import HEAD, ORIGINAL, USEFUL_CUTOFF, decision, features
-from ml.confidence import CONFIDENCE_WEIGHTS, ORIGINAL_CONFIDENCE, fit_confidence, model_confidence
+from ml.classifier import V3, ORIGINAL, USEFUL_CUTOFF, decision, features
+from ml.confidence import V3_CONFIDENCE, ORIGINAL_CONFIDENCE, fit_confidence, model_confidence
 from ml.evaluation import metrics
 from ml.experiment import TRAINING_SETS, embeddings, read
 from ml.fitting import adjust, ridge
@@ -70,7 +70,7 @@ def report(rows, x, weights, coefficients):
 
 def train_release(base):
     """Update v1 on the selection tasks and fit confidence on separate windows."""
-    (rows, x, _), (calibration, cx, _) = matrices(("selection", "windows_fit"))
+    (rows, x, _), (calibration, cx, _) = matrices(("selection", "windows_fit"), tuned=False)
     rows, x = scored(rows, x, base)
     useful = np.array([row["expected"] == "useful" for row in rows])
     weights = adjust(base, x, useful, penalty=10)
@@ -85,7 +85,7 @@ def train_release(base):
 def compare_sessions(base):
     """Treat the old release and task-switch tests as training data for v4."""
     release, switches, calibration, test = matrices(
-        ("release", "field_check", "windows_fit", "sessions")
+        ("release", "field_check", "windows_fit", "sessions"), tuned=False
     )
     rows, x = scored(release[0] + switches[0], np.vstack((release[1], switches[1])), base)
     useful = np.array([row["expected"] == "useful" for row in rows])
@@ -97,7 +97,7 @@ def compare_sessions(base):
     margins = np.r_[cx @ candidate, x @ base] - USEFUL_CUTOFF
     truth = np.r_[[row["expected"] == "useful" for row in cal_rows], useful]
     curve = fit_confidence(margins, (margins >= 0) == truth)
-    print("v3", report(*test[:2], base, CONFIDENCE_WEIGHTS))
+    print("v3", report(*test[:2], base, V3_CONFIDENCE))
     print("v4", report(*test[:2], candidate, curve))
 
 
@@ -112,7 +112,7 @@ def main():
     args = parser.parse_args()
     if args.sessions and args.rebuild:
         parser.error("Run --sessions and --rebuild separately.")
-    live = np.load(HEAD, allow_pickle=False)
+    live = np.load(V3, allow_pickle=False)
     if args.sessions:
         return compare_sessions(live)
     base = np.load(ORIGINAL, allow_pickle=False)
@@ -124,13 +124,13 @@ def main():
         np.testing.assert_allclose(coefficients, confidence, atol=1e-5)
         fitted, coefficients = train_release(base)
         np.testing.assert_allclose(fitted, live, atol=1e-5)
-        np.testing.assert_allclose(coefficients, CONFIDENCE_WEIGHTS, atol=1e-5)
+        np.testing.assert_allclose(coefficients, V3_CONFIDENCE, atol=1e-5)
         print("Verified v2 and v3.")
-    for name, (rows, x, _) in zip((*CHECKS, "release"), matrices((*CHECKS, "release")), strict=True):
+    for name, (rows, x, _) in zip((*CHECKS, "release"), matrices((*CHECKS, "release"), tuned=False), strict=True):
         print(name)
         print("  v1", report(rows, x, base, ORIGINAL_CONFIDENCE))
         print("  v2", report(rows, x, weights, confidence))
-        print("  v3", report(rows, x, live, CONFIDENCE_WEIGHTS))
+        print("  v3", report(rows, x, live, V3_CONFIDENCE))
 
 
 if __name__ == "__main__":

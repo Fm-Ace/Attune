@@ -29,9 +29,10 @@ class PredictionTests(unittest.TestCase):
         second = self.record("Write a wedding speech", 105)
         idle = self.record("Write a wedding speech", 110, True)
         missing = self.record(None, 115)
+        whitespace = self.record("\t\n", 120)
         worker = Predictions(self.path)
         worker.start()
-        for row_id in (first, second, idle, missing, first):
+        for row_id in (first, second, idle, missing, whitespace, first):
             worker.submit(row_id)
         worker.close()
         rows = self.log.db.execute(

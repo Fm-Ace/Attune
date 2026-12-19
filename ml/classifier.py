@@ -7,7 +7,8 @@ from pathlib import Path
 MODEL = "BAAI/bge-base-en-v1.5"
 REVISION = "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a"
 ORIGINAL = Path(__file__).with_name("activity-v1.npy")
-HEAD = ORIGINAL.with_name("activity-v3.npy")
+V3 = ORIGINAL.with_name("activity-v3.npy")
+HEAD = ORIGINAL.with_name("activity-v5.npy")
 # The last two training features are cosine similarity and a constant bias.
 SIMILARITY = -2
 USEFUL_CUTOFF = 0.1
@@ -17,19 +18,21 @@ SYSTEM_APPS = {
     "securityhealthsystray.exe",
     "shellexperiencehost.exe",
 }
+# Match screen names, without swallowing page titles such as "Desktop publishing".
 NAVIGATION = re.compile(
-    r"^(new tab|untitled|loading|sign in|home(?=$| - )|this pc|downloads|desktop|blank page|"
-    r"recycle bin|quick access|about:blank|recent files|choose an account|just a moment)\b"
-    r"|account verification|password manager|^documents - file explorer$"
-    r"|^(file explorer|open|save as|print preview|clipboard history|windows security|"
-    r"notification center|microsoft sign-in|enter your password|search)$",
+    r"(?:new tab|untitled(?: window)?|loading|sign in|home|this pc|downloads|desktop|"
+    r"blank page|recycle bin|quick access|about:blank|recent files|choose an account|"
+    r"just a moment|(?:microsoft )?account verification|password manager)"
+    r"(?:\.{3}|…)?(?:\s+[-–\u2014]\s+.+)?"
+    r"|documents - file explorer|file explorer|open|save as|print preview|clipboard history|"
+    r"windows security|notification center|microsoft sign-in|enter your password|search",
     re.IGNORECASE,
 )
 
 
 def label(app, title, score, cutoff=0.55):
     """Baseline for benchmarks. The trained classifier shares its neutral rules."""
-    if NAVIGATION.search(title.strip()):
+    if NAVIGATION.fullmatch(title.strip()):
         return "neutral"
     # The tracker strips .exe while older exports and benchmarks retain it.
     if app.casefold().removesuffix(".exe") + ".exe" in SYSTEM_APPS and score < cutoff + 0.04:
@@ -37,7 +40,7 @@ def label(app, title, score, cutoff=0.55):
     return "useful" if score >= cutoff else "distracting"
 
 
-def load_encoder(folder, use_cls=False):
+def load_encoder(folder, use_cls=False, *, tuned=False):
     """Load once, then reuse recent titles and tasks while Attune is running."""
     # Import ML libraries here so the tracker can run without them installed.
     import torch  # Runs the encoder on one CPU thread.
@@ -51,6 +54,11 @@ def load_encoder(folder, use_cls=False):
         use_safetensors=True,
         add_pooling_layer=not (folder / "2_Dense").exists(),
     ).eval()
+
+    if tuned:
+        from safetensors.torch import load_file
+
+        model.encoder.layer[-1].load_state_dict(load_file(HEAD.with_suffix(".safetensors")))
 
     @lru_cache(maxsize=256)
     @torch.inference_mode()
@@ -104,12 +112,12 @@ def classify(app, title, values, weights):
     return decision(app, title, values, weights)[0]
 
 
-def load_classifier():
+def load_classifier(*, tuned=True):
     """Load BGE and the small set of weights trained for Attune once per worker."""
     import numpy as np
 
-    encode = load_encoder(Path(model_folder(MODEL, REVISION)), use_cls=True)
-    weights = np.load(HEAD, allow_pickle=False)
+    encode = load_encoder(Path(model_folder(MODEL, REVISION)), use_cls=True, tuned=tuned)
+    weights = np.load(HEAD if tuned else V3, allow_pickle=False)
 
     def normalized(text):
         """Give each vector unit length so its dot product measures similarity."""

@@ -3,11 +3,41 @@ import tempfile
 import unittest
 from contextlib import closing
 from pathlib import Path
+from unittest.mock import patch
 
 from activity_log import Activity, ActivityLog
 
 
 class ActivityLogTests(unittest.TestCase):
+    def test_signature_keeps_document_numbers_and_ignores_unread_counts(self):
+        def signature(title):
+            return Activity("Editor", title).signature
+
+        self.assertEqual(signature("(14) Inbox"), signature("Inbox"))
+        self.assertEqual(signature("*notes2.txt"), signature("notes2.txt ●"))
+        self.assertNotEqual(signature("notes2.txt"), signature("notes3.txt"))
+        self.assertNotEqual(signature("Issue #10"), signature("Issue #11"))
+
+    def test_shutdown_after_sleep_does_not_count_the_gap(self):
+        log = ActivityLog(self.path)
+        log.record(self.editor, 100)
+        log.record(self.editor, 103)
+        with patch("activity_log.time.time", return_value=600):
+            log.close()
+        self.assertEqual(self.rows(), [(100, 103, 100)])
+
+    def test_failed_task_read_breaks_the_settle_period(self):
+        log = ActivityLog(self.path)
+        self.addCleanup(log.close)
+        log.record(self.editor, 100)
+        with (
+            patch("activity_log.get_current_task", side_effect=sqlite3.OperationalError("busy")),
+            self.assertLogs("activity_log", level="ERROR"),
+        ):
+            log.record(self.browser, 102)
+        self.assertIsNone(log.record(self.editor, 103))
+        self.assertEqual(log.record(self.editor, 106), self.editor)
+        self.assertEqual(self.rows(), [(103, None, 103)])
     def setUp(self):
         directory = self.enterContext(tempfile.TemporaryDirectory())
         self.path = Path(directory) / "activity.db"

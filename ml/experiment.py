@@ -30,9 +30,9 @@ def read(name):
         return list(csv.DictReader(file))
 
 
-def embeddings(rows):
+def embeddings(rows, *, tuned=False):
     """Encode each distinct title and task once across all evaluation rounds."""
-    encode = load_encoder(Path(model_folder(MODEL, REVISION)), use_cls=True)
+    encode = load_encoder(Path(model_folder(MODEL, REVISION)), use_cls=True, tuned=tuned)
     vectors = {}
     for row in rows:
         for key in ("task", "title"):

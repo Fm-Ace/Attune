@@ -1,178 +1,130 @@
-# Reproduce an Attune model comparison
-
-Run from the repository in PowerShell after [ML setup](README.md#suggest-activity-labels-locally).
-The commands below use the pinned local BGE encoder and synthetic CSVs. They never
-read activity logs, register a personal model or replace the shipped weights.
-
-## Session evaluation
-
-Run `python -m ml.challenger --sessions` to fit v4 in memory and compare
-it with v3. V4 learns from 322 rated windows in release and field_check.
-Those sets are now training data for v4. The tracker still uses v3.
-
-The session test covers 30 new tasks with seven windows each in shuffled
-order. It includes related diversions, windows from unrelated tasks and
-navigation. No personal history is involved. Before fixing the Home rule,
-v3 got 194/210 right with 5.34% calibration error. V4 got 192/210 with 8.13%.
-After the fix, both gained one correct answer. The new results are regression
-checks because we saw the error before changing the rule.
-
-A separate experiment used app type, similarity to the previous rated title
-and its margin within each task. On the original 179 rated windows it got
-162 right versus 164 for v3. Shuffled sessions cannot establish whether
-real chronological context helps. We kept the live prediction path unchanged
-apart from the navigation fix.
+# Model comparison
 
 ## Release evaluation
 
-V1 won on 168 selection windows (142 correct versus 140). V3 updates v1
-with the 144 rated selection examples using ridge regression anchored to v1.
-We tried penalties of 3, 10, 30 and 100 and kept 10 with the original threshold
-based on development results. Confidence was refit on windows_fit.
+Attune ships v5. The starting point was v3 on GitHub's
+[codex/bge-base-activity-classifier branch](https://github.com/Fm-Ace/Attune/tree/94e6b63304f457332274e62500eddfba01d7fb2f).
+The main branch at fd54780 had tracking and CSV tools only.
 
-After freezing v3 we excluded 16 of 252 test rows because two tasks and two
-titles appeared in older data. The remaining 34 tasks are synthetic. Each
-includes a navigation window, and some titles recur under different tasks.
-
-| Model | Correct | Missed distractions | Calibration error | Average CPU | Peak MB |
+| Synthetic windows | Tasks | v3 correct | v5 correct | False alarms v3 / v5 | Missed distractions v3 / v5 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| V1 | 192/236 | 3 | 8.99% | 4.07% | 685 |
-| V2 | 197/236 | 4 | 8.32% | 3.06% | 685 |
-| V3 (branch default) | 204/236 | 8 | 5.69% | 4.55% | 684 |
+| Release | 34 | 204/236 | 215/236 | 24 / 17 | 8 / 4 |
+| Sessions | 30 | 195/210 | 196/210 | 13 / 9 | 2 / 5 |
+| Desktop | 24 | 108/120 | 113/120 | 8 / 5 | 4 / 2 |
+| Total | 88 | 507/566 | 524/566 | 45 / 31 | 14 / 11 |
 
-CPU is process time divided by elapsed time and eight logical processors.
-Each fresh process scored the first 35 selection windows at half-second intervals
-after loading. Peak working set includes startup. These short runs share the
-same encoder and timing differences may reflect system load.
+Both classified all 88 navigation examples correctly. Pooled macro F1 rose
+from 91.74% to 94.13%. Brier score fell from 0.0931 to 0.0744 and calibration
+error fell from 6.13% to 4.34% on the 478 scored windows. The latter is the
+weighted gap between confidence and accuracy in ten-point bands. Desktop
+calibration error alone was 6.41%. The biggest remaining error was labeling
+useful work as distracting.
 
-V3 falls short of 90% accuracy and below-5% calibration error. On the older
-Windows set it missed 13 distractions versus four for v1. Keep this branch
-under evaluation. Run the commands below to compare all three versions.
+The lower endpoint of a paired 95% bootstrap interval for the macro F1 gain
+was +0.99 percentage points (2,000 whole-task resamples, seed 42). Treat this
+as descriptive. The examples are synthetic, the release and session sets
+were used in earlier project evaluations, and we checked an intermediate
+model on all three sets before running the final fine-tuning experiment.
+None of these test rows were used for fitting or calibration. Performance on
+personal activity is unknown. Blind local reviews are the best check for that.
 
-## Compare v1 and v2
+## Training and selection
 
-Both versions use BGE-base-en-v1.5 to turn a task and a window title into numbers.
-A small classifier learns whether the window helps with that task. Rules handle neutral windows.
+- Fit on 1,182 useful or distracting examples from the seven original CSVs
+  in ml.experiment.TRAINING_SETS plus selection, switches and context.
+  Switches includes titles that change label when the task changes.
+- Fit the confidence curve separately on windows_fit (288 rows, excluding
+  unscored decisions). Choose configurations on windows_test, field_check
+  and audit (508 rows). Check for overlap by normalized task and content
+  title. Generic navigation can repeat. Desktop adds 120 examples with
+  files, message subjects, game titles, abbreviations and repeated titles.
+- Compare ridge penalties, feature scales, thresholds, weighting of repeated
+  titles, paired differences and logistic regression. Scaling the title and
+  task-title product by two and centering cosine similarity at 0.55 before
+  multiplying it by ten gave a strong frozen model. Folding these changes
+  into the coefficients keeps live features compatible with personal training.
+- Freeze the first 11 BGE transformer layers. Train the final block with
+  AdamW, learning rate 0.00003, batch size 32 and seed 42. The binary loss
+  rewards greater task-title similarity for useful pairs. With ridge penalty
+  3 the development counts for epochs 0 through 4 were 459, 462, 467, 471
+  and 468. Keep epoch 3. The saved final block adds 28.4 MB to the 438 MB
+  base encoder. The decision layer takes another 19 KB.
 
-- **v1** is the original baseline. It learned from 510 labeled examples.
-- **v2** adds 480 examples where the task changes what counts as useful.
-  Repeated titles get half weight. Examples v1 got wrong get 50% more weight
-  than other examples in the same group. A separate set teaches v2 how confident to be.
+| Development run | Correct / 508 | Brier | Calibration error |
+| --- | ---: | ---: | ---: |
+| Original BGE v3 | 459 | 0.0826 | 3.91% |
+| BGE plain ridge, penalty 3 | 453 | 0.0801 | 6.23% |
+| BGE paired differences, penalty 3 | 454 | 0.0813 | 5.43% |
+| BGE logistic regression, C = 1 | 457 | 0.0860 | 7.10% |
+| BGE scaled ridge, penalty 10 | 466 | 0.0726 | 3.40% |
+| MiniLM scaled ridge | 429 | 0.1200 | 5.69% |
+| GTE-small centered ridge | 442 | 0.1061 | 3.77% |
+| Fine-tuned BGE v5 | 471 | 0.0660 | 5.88% |
 
-Run the first command to compare the saved models. The second retrains v2 and v3 and checks
-that its weights and confidence curve match the saved version.
+Two exploratory checks also fell short. Word and character TF-IDF with
+logistic regression reached 363/508. Three epochs of MiniLM final-block
+training (AdamW at 0.00005, mean pooling, ridge penalty 3) reached 429/508.
+The frozen scaled BGE candidate reached 511/566 on the pooled comparison.
+V5 had the best development accuracy and Brier score, though its development
+calibration error was higher. No private database or window history was used.
+
+## Cost on this Windows PC
+
+| English encoder and model card | License | Base weights | Median / p95 per string | Peak working set |
+| --- | --- | ---: | ---: | ---: |
+| [BGE-base](https://huggingface.co/BAAI/bge-base-en-v1.5) | MIT | 438 MB | 45.42 / 56.42 ms | 753 MiB |
+| [MiniLM](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) | Apache 2.0 | 90.9 MB | 7.23 / 10.62 ms | 442 MiB |
+| [GTE-small](https://huggingface.co/thenlper/gte-small) | MIT | 66.7 MB | 16.33 / 21.21 ms | 566 MiB |
+
+Each development process encoded 1,804 distinct strings with one Torch CPU
+thread. BGE uses its first token. The other encoders average tokens. In the
+paired test with 454 distinct strings, v3 and v5 took 37.73 and 38.13 ms
+at the median. Process peak reached 752 MiB across both passes. These timings
+exclude startup and SQLite writes. Other workloads can affect them. Attune
+caches recent texts, so a new title usually needs just one encoder call.
+
+## Reproduce
+
+After [ML setup](README.md#suggest-activity-labels-locally), run from the
+project root in PowerShell with the same $py variable as in the README.
 
 ```powershell
-.\.venv\Scripts\python.exe -m ml.challenger
-.\.venv\Scripts\python.exe -m ml.challenger --rebuild
+& $py -m ml.selection bge --test
+& $py -m ml.finetune
+& $py -m ml.calibrate
+& $py -m ml.benchmark --summary
 ```
 
-| Synthetic set | v1 correct | v2 correct | v1 calibration error | v2 calibration error |
-| --- | ---: | ---: | ---: | ---: |
-| Windows | 259/288 | 260/288 | 3.69% | 4.06% |
-| Audit | 93/100 | 92/100 | 6.20% | 9.94% |
-| Task switches | 94/120 | 101/120 | 8.38% | 6.75% |
+The first command scores both saved models using their respective encoders.
+The second retrains and checks the layer, ridge weights and calibration.
+Use `--output ml/data/candidate` to save a new directory instead. Training
+uses more memory than inference. Small numerical differences across CPUs
+and library versions can affect weight checks. The last command simulates
+personal updates with different review budgets.
 
-Both missed nine distractions overall. We checked these sets during development.
-Before switching defaults, test on fresh activity and check whether confidence
-matches accuracy within five percentage points. This comparison does not measure
-long-term personal learning.
-
-## Quick comparison
+For the development sweep only, install scikit-learn. The alternative
+encoders need one download each. Omit `--download` for offline runs.
 
 ```powershell
-$python = ".\.venv\Scripts\python.exe"
-$env:HF_HUB_OFFLINE = "1"
-& $python -m ml.benchmark --summary
+& $py -m pip install scikit-learn==1.9.1
+& $py -m ml.selection bge
+& $py -m ml.selection mini --download
+& $py -m ml.selection gte --download
 ```
 
-The first run encodes the windows and caches arrays under the ignored
-`ml/data/benchmark` directory. Use `--refresh` to regenerate them. Omit `--summary` for JSON. The report
-includes the encoder revision, head and input hashes, Python and NumPy versions,
-seed count, budget, and per-metric mean and population standard deviation.
-For a saved copy, run the following after the first run.
+For historical v1 to v3 checks use `& $py -m ml.challenger --rebuild`.
+The `--sessions` option evaluates the older v4 experiment. Those comparisons
+use the unmodified BGE encoder. `ml.experiment` still fits v1-style heads.
+Passing those heads to `ml.benchmark --head PATH` uses the original encoder
+and v3 calibration as a reference. Only the bundled v5 head uses the tuned
+encoder in that benchmark.
 
-```powershell
-& $python -m ml.benchmark --budget 24 48 96 --calibration 12 --seeds 20 > ml/data/baseline.json
-```
+## Personal adjustments
 
-## Try the extra training examples
-
-```powershell
-& $python -m ml.experiment --context --output ml/data/context.npy
-& $python -m ml.benchmark --head ml/data/context.npy --summary
-```
-
-The first command adds 48 labeled windows from context.csv and saves a separate
-candidate. The second tests it. It scored 228/256 versus 227/256 for the
-bundled model, with three fewer false alarms but two more missed distractions.
-The bundled model stays active.
-
-## Train a candidate
-
-```powershell
-& $python -m ml.experiment
-& $python -m ml.experiment --penalty 5 --output ml/data/ridge5.npy
-& $python -m ml.benchmark --head ml/data/ridge5.npy > ml/data/ridge5.json
-```
-
-The first command verifies that the default ridge penalty of 3 reproduces the
-bundled head within numerical tolerance. The second fits a new head using the
-same features and training CSVs. Choose a fresh output filename on each run.
-The benchmark's `--penalty` overrides the *personal adjustment* penalty only.
-Use `--head` only for weights with the same encoder, feature order and threshold.
-Its baseline uses the shipped confidence coefficients for reference. Refit
-and validate those coefficients before deploying a different head.
-
-For other encoder families, see [the model registry](ml/compare.py). Add a
-short name and pinned model revision, then run `python -m ml.compare NAME`.
-Remove the offline flag to allow a download or pass `--folder PATH`.
-That comparison uses a similarity threshold on workflows and holdout.
-Its numbers are separate from the trained-head benchmark. Run
-`python -m ml.calibrate` to verify the bundled confidence curve.
-
-## What the benchmark measures
-
-- The shipped head was trained on workflows, holdout, unseen, verification,
-  calibration, check and contrast. The shipped confidence curve uses windows_fit.
-- Each seed samples entire calibration tasks from windows_fit. Their tasks and
-  selected titles are excluded from the personal fitting pool. Both recipes
-  receive the same fitting and calibration examples. Neither uses windows_test.
-- The comparison evaluates 256 binary predictions from windows_test. It excludes
-  neutral rules. There is no task or title overlap between the two windows CSVs.
-  Each seed reuses the same test set. More seeds measure sampling sensitivity,
-  not more independent users. The suite is a development benchmark.
-- Legacy applies the earlier penalty of 10 and estimates confidence from scratch.
-  Anchored uses stronger regularization for small updates and a penalty of 20
-  toward the bundled confidence coefficients below 100 calibration rows.
-  This comparison simulates small budgets even when the old scheduler would
-  have refused to train. It scores every candidate before deployment checks.
-- Accuracy is the fraction correct. Brier score measures squared probability
-  error. ECE is the weighted absolute confidence gap across fixed ten-point bins.
-  Compare accuracy, distraction recall and false alarms alongside ECE. Lower
-  ECE alone can hide a classifier that makes more mistakes.
-
-## Reference results
-
-Twenty seeds per budget with 12 additional calibration labels, using BGE-base
-and activity-v1. Each row reports the mean across seeds.
-
-| Fit labels | Legacy accuracy | Anchored accuracy | Legacy ECE | Anchored ECE |
-| ---: | ---: | ---: | ---: | ---: |
-| 24 | 86.70% | 88.57% | 10.26% | 4.47% |
-| 48 | 88.34% | 88.83% | 10.24% | 3.98% |
-| 96 | 88.87% | 89.02% | 10.22% | 4.16% |
-
-The bundled head got 88.67% accuracy and 3.69% ECE. At 24 fit labels the
-anchored model flagged 17.85% of useful windows versus 19.53% for bundled,
-and caught 95.00% of distractions versus 96.88%. An average close to baseline
-cannot guarantee equivalent accuracy for one person. Deployment still requires
-an independent evaluation and a silent trial.
-
-The earlier 79-scored-window audit had 6.20% ECE for the bundled classifier.
-The previous 800-row synthetic stress run reused examples with modified
-titles and tasks. Its 160 evaluation rows yielded 149 correct and 6.53% ECE.
-Increasing the ridge penalty to 30 and anchoring calibration reduced ECE to
-4.75% but dropped accuracy to 145 correct. That tradeoff was rejected.
-The large-history path keeps the earlier formulas. Neither the small audit
-nor the repeated stress sample provides a personal accuracy guarantee.
+On windows_test, the bundled v5 classifier got 92.58% of 256 scored
+windows right. In 20 seeded simulations per budget, the average after
+24, 48 and 96 fit labels was 91.66%, 91.04% and 90.72%, respectively.
+The simulations sample windows_fit, which also supplied the original
+confidence fit. They do not represent an independent user's history.
+Keep automatic activation off unless the local checks support a switch.
+Exact-match reviews work without retraining.
