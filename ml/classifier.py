@@ -13,7 +13,9 @@ V7 = ORIGINAL.with_name("activity-v7.npy")
 V8 = ORIGINAL.with_name("activity-v8.npy")
 V9 = ORIGINAL.with_name("activity-v9.npy")
 V10 = ORIGINAL.with_name("activity-v10.npy")
-HEAD = ORIGINAL.with_name("activity-v11.npy")
+V11 = ORIGINAL.with_name("activity-v11.npy")
+HEAD = ORIGINAL.with_name("activity-v12.npy")
+BLOCK = ORIGINAL.with_name("block-v12.safetensors")
 PAIR_HEAD = ORIGINAL.with_name("pair-v11.npy")
 PAIR = ORIGINAL.with_name("pair-v10")
 # The last two training features are cosine similarity and a constant bias.
@@ -47,11 +49,17 @@ def label(app, title, score, cutoff=0.55):
     return "useful" if score >= cutoff else "distracting"
 
 
+def uses_pair(head):
+    return head.resolve() in (V10.resolve(), V11.resolve(), HEAD.resolve())
+
+
 def encoder_files(head):
     """List every learned encoder file needed to reproduce the head's features."""
-    if head.resolve() in (V10.resolve(), HEAD.resolve()):
+    if uses_pair(head):
         files = (V9.with_suffix(".safetensors"), PAIR / "model.safetensors", PAIR / "config.json")
-        return files + (PAIR_HEAD,) if head.resolve() == HEAD.resolve() else files
+        if head.resolve() == HEAD.resolve():
+            return files + (BLOCK,)
+        return files + (PAIR_HEAD,) if head.resolve() == V11.resolve() else files
     return (head.with_suffix(".safetensors"),)
 
 
@@ -140,10 +148,10 @@ def load_classifier(*, tuned=True, head=HEAD):
         return vector / np.linalg.norm(vector)
 
     pair = None
-    if tuned and head.resolve() in (V10.resolve(), HEAD.resolve()):
+    if tuned and uses_pair(head):
         from ml.pair import load_pair
 
-        pair = load_pair(updated=head.resolve() == HEAD.resolve())
+        pair = load_pair(head)
 
     def vector(task, title):
         values = features(normalized(task), normalized(title))

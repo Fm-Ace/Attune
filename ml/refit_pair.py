@@ -7,9 +7,9 @@ from scipy.special import expit
 from threadpoolctl import threadpool_limits
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-from ml.classifier import HEAD, MODEL, PAIR, PAIR_HEAD, REVISION, V10, load_classifier, model_folder
+from ml.classifier import V11, MODEL, PAIR, PAIR_HEAD, REVISION, V10, load_classifier, model_folder
 from ml.calibrate import examples
-from ml.confidence import CONFIDENCE_WEIGHTS, fit_v11_confidence
+from ml.confidence import V11_CONFIDENCE, fit_v11_confidence
 from ml.selection import DEV, V11_FIT, check_splits, datasets, read
 
 
@@ -55,10 +55,10 @@ def train():
     # A small shift toward useful offsets false alarms after refitting MiniLM.
     weights = np.load(V10, allow_pickle=False)
     weights[-1] += 0.015
-    np.testing.assert_allclose(weights, np.load(HEAD, allow_pickle=False), atol=1e-8)
-    classifier = load_classifier()
+    np.testing.assert_allclose(weights, np.load(V11, allow_pickle=False), atol=1e-8)
+    classifier = load_classifier(head=V11)
     curve = fit_v11_confidence(*examples(cal, classifier.vector, weights))
-    np.testing.assert_allclose(curve, CONFIDENCE_WEIGHTS, atol=1e-5)
+    np.testing.assert_allclose(curve, V11_CONFIDENCE, atol=1e-5)
     print(f"Verified v11 on {len(rows)} training pairs and {len(cal)} calibration windows.")
 
 

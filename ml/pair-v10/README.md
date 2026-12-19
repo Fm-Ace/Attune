@@ -6,5 +6,8 @@ on task and title pairs and saved the parameters in half precision.
 The local configuration omits the upstream training path. Inference
 uses float32 on CPU and the tokenizer already installed with BGE.
 
+V12 further fine-tunes the final transformer layer, pooler and classifier.
+These updated parameters are stored separately in `ml/block-v12.safetensors`.
+
 See [the training report](../../EXPERIMENTS.md) for the evaluation and
 reproduction commands.

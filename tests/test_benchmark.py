@@ -9,10 +9,10 @@ has_numerics = importlib.util.find_spec("numpy") and importlib.util.find_spec("t
 @unittest.skipUnless(has_numerics, "Install the numerical ML dependencies")
 class BenchmarkTests(unittest.TestCase):
     def test_candidate_splits_are_disjoint(self):
-        from ml.selection import DEV, TEST, V11_FIT, check_splits, datasets, read
+        from ml.selection import DEV, TEST, V12_FIT, check_splits, datasets, read
 
-        checks = (*TEST, "fresh", "switchback", "nearby", "field10", "recheck", "check11")
-        groups = [datasets(V11_FIT), read("windows_fit"), datasets(DEV), *(read(n) for n in checks)]
+        checks = (*TEST, "fresh", "switchback", "nearby", "field10", "recheck", "check11", "blind12")
+        groups = [datasets(V12_FIT), read("windows_fit"), datasets(DEV), *(read(n) for n in checks)]
         check_splits(groups)
         with self.assertRaisesRegex(ValueError, "Overlapping task"):
             check_splits([groups[0], groups[0]])
@@ -26,6 +26,7 @@ class BenchmarkTests(unittest.TestCase):
             "contrasts_v7": 288, "fresh": 150, "variety": 1056, "switchback": 160,
             "intent": 900, "nearby": 66, "public": 304, "field10": 100, "recheck": 60,
             "practical": 236, "check11": 60,
+            "diverse": 5000, "blind12": 300,
         }
         for name, size in sizes.items():
             rows = read(name)
@@ -55,6 +56,31 @@ class BenchmarkTests(unittest.TestCase):
                 switches = sum(labels == {"useful", "distracting"} for labels in titles.values())
                 self.assertGreaterEqual(switches, 16)
 
+    def test_v12_training_mix_and_independent_tasks(self):
+        from collections import Counter, defaultdict
+
+        from ml.experiment import read
+
+        rows = read("diverse")
+        self.assertEqual(Counter(r["category"] for r in rows), {
+            "programming": 600, "school": 600, "office": 600, "entertainment": 500,
+            "research": 500, "personal": 500, "distractions": 800, "ambiguous": 500,
+            "switching": 400,
+        })
+        titles = defaultdict(list)
+        for row in rows:
+            titles[row["title"]].append(row["expected"])
+        self.assertEqual(len(titles), 2500)
+        for pair in titles.values():
+            self.assertCountEqual(pair, ["useful", "distracting"])
+        for name, count in (("diverse", 1250), ("blind12", 60)):
+            tasks = defaultdict(Counter)
+            for row in read(name):
+                tasks[row["task"]][row["expected"]] += 1
+            self.assertEqual(len(tasks), count)
+            for labels in tasks.values():
+                self.assertEqual(labels, Counter(useful=2, distracting=2, neutral=int(name == "blind12")))
+
     def test_public_sources_and_paired_labels(self):
         from collections import defaultdict
 
@@ -75,9 +101,10 @@ class BenchmarkTests(unittest.TestCase):
     def test_v11_reuses_v10_encoder_but_has_a_distinct_cache_key(self):
         import numpy as np
 
-        from ml.classifier import HEAD, PAIR_HEAD, V10, encoder_files
+        from ml.classifier import BLOCK, HEAD, PAIR_HEAD, V10, V11, encoder_files
 
-        self.assertEqual(encoder_files(HEAD), encoder_files(V10) + (PAIR_HEAD,))
+        self.assertEqual(encoder_files(V11), encoder_files(V10) + (PAIR_HEAD,))
+        self.assertEqual(encoder_files(HEAD), encoder_files(V10) + (BLOCK,))
         weights = np.load(PAIR_HEAD, allow_pickle=False)
         self.assertEqual(weights.shape, (385,))
         self.assertTrue(np.isfinite(weights).all())

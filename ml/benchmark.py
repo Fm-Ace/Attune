@@ -10,10 +10,13 @@ from types import SimpleNamespace
 import numpy as np
 from threadpoolctl import threadpool_limits
 
-from ml.classifier import HEAD, MODEL, REVISION, USEFUL_CUTOFF, V5, V7, V8, V9, V10, decision, encoder_files, load_classifier
+from ml.classifier import (
+    HEAD, MODEL, REVISION, USEFUL_CUTOFF, V5, V7, V8, V9, V10, V11,
+    decision, encoder_files, load_classifier,
+)
 from ml.confidence import (
-    CONFIDENCE_WEIGHTS, V3_CONFIDENCE, V5_CONFIDENCE, V7_CONFIDENCE, V8_CONFIDENCE, V9_CONFIDENCE, V10_CONFIDENCE,
-    fit_confidence, model_confidence,
+    CONFIDENCE_WEIGHTS, V3_CONFIDENCE, V5_CONFIDENCE, V7_CONFIDENCE, V8_CONFIDENCE,
+    V9_CONFIDENCE, V10_CONFIDENCE, V11_CONFIDENCE, fit_confidence, model_confidence,
 )
 from ml.evaluation import metrics
 from ml.experiment import read
@@ -141,6 +144,7 @@ def main():
         V8.resolve(): V8_CONFIDENCE,
         V9.resolve(): V9_CONFIDENCE,
         V10.resolve(): V10_CONFIDENCE,
+        V11.resolve(): V11_CONFIDENCE,
     }
     curve = curves.get(path, V3_CONFIDENCE)
     train, test, audit = matrices(

@@ -10,7 +10,7 @@ import numpy as np
 import psutil
 from threadpoolctl import threadpool_limits
 
-from ml.classifier import HEAD, V10, USEFUL_CUTOFF, V3, V5, V7, decision, features, load_encoder, model_folder
+from ml.classifier import HEAD, uses_pair, USEFUL_CUTOFF, V3, V5, V7, decision, features, load_encoder, model_folder
 from ml.compare import MODELS
 from ml.confidence import V3_CONFIDENCE, V5_CONFIDENCE, V7_CONFIDENCE, fit_confidence, model_confidence
 from ml.evaluation import lower_bound, metrics, normalize
@@ -23,6 +23,7 @@ V8_FIT = (*V7_FIT, "variety")
 V9_FIT = (*V8_FIT, "intent")
 V10_FIT = (*V9_FIT, "public")
 V11_FIT = (*V10_FIT, "practical")
+V12_FIT = (*V11_FIT, "diverse")
 DEV = ("windows_test", "field_check", "audit")
 TEST = ("release", "sessions", "desktop")
 
@@ -45,7 +46,7 @@ def check_splits(groups):
 
 
 def encode_rows(name, rows, download, *, tuned=False, head=HEAD):
-    if tuned and head.resolve() in (V10.resolve(), HEAD.resolve()):
+    if tuned and uses_pair(head):
         from ml.classifier import load_classifier
 
         classifier = load_classifier(head=head)
