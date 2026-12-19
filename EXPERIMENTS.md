@@ -1,6 +1,92 @@
 # Model comparison
 
-## V7 on model-training
+## V8 on model-training
+
+Run the [ML setup](README.md#suggest-activity-labels-locally) first. The
+first command rebuilds v8 from v7 and checks all saved parameters.
+The second recreates the unreleased v6 candidate in a new directory.
+Choose an unused output path. The last command compares all four models.
+Omit `--v6 ml/data/v6` to compare just the three bundled versions.
+
+```powershell
+& $py -m ml.finetune
+& $py -m ml.finetune --extend --output ml/data/v6
+& $py -m ml.compare_v8 --v6 ml/data/v6
+```
+
+### Training
+
+[Variety](ml/variety.csv) adds 132 synthetic scenarios, each with two ways
+of phrasing the task. For each phrasing we paired two useful titles with
+a related diversion and a title from another task. The result is 1,056
+new pairs and 2,526 training pairs in total. Chrome stands in for an app.
+The encoder sees only the task and title.
+
+We started from v7 and trained the last BGE layer for five more epochs
+with AdamW, learning rate 0.00001, batches of 32 and seed 42. We compared
+checkpoints on 508 development windows, varying the ridge penalty, feature
+scales, decision offset and confidence regularization. We gave more weight
+to missed distractions than false alarms and checked both confidence
+metrics. All candidates used windows_fit to fit their confidence curves.
+
+Epoch four scored 477/508 with 15 false alarms and 16 missed distractions,
+including one distraction classified as neutral. V7 scored 475/508 with
+16 false alarms and 17 misses. Development Brier error fell from 0.0590
+to 0.0547. The selected head halves the absolute difference features
+before fitting, uses ridge penalty 9 and subtracts 0.04 from the intercept.
+Confidence was refitted after that adjustment. Scores still round to the
+nearest five points and stop at 95%.
+
+### Evaluation
+
+The original and fresh sets are regression checks. We held back
+[switchback](ml/switchback.csv) until the choice was final. It adds 32
+tasks and 160 windows. A hockey tutorial, for example, helps with skating
+practice but distracts from checking rink hours. We checked for repeated
+tasks and scored titles across splits after normalizing case and whitespace.
+Similar topics can still recur. All sets are synthetic.
+
+A false alarm is useful work labeled distracting. A miss is any distraction
+the model failed to flag. Brier measures squared error in the probability
+that a prediction is right. ECE measures how closely confidence matches
+accuracy in ten-point bins. Lower is better for both. Neutral predictions
+have no confidence score. Pooled ECE can hide differences between sets.
+
+| Set | Model | Correct | Macro F1 | False alarms | Misses | Brier | ECE |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| All | v5 | 790/876 | 92.09% | 56 | 30 | 0.0937 | 1.88% |
+| All | v6 | 791/876 | 92.19% | 55 | 30 | 0.0918 | 2.52% |
+| All | v7 | 796/876 | 92.65% | 51 | 29 | 0.0861 | 3.88% |
+| All | v8 | 808/876 | 93.75% | 45 | 23 | 0.0749 | 2.73% |
+| Original | v5 | 524/566 | 94.13% | 31 | 11 | 0.0744 | 4.34% |
+| Original | v6 | 525/566 | 94.27% | 29 | 12 | 0.0718 | 3.91% |
+| Original | v7 | 525/566 | 94.28% | 28 | 13 | 0.0677 | 4.19% |
+| Original | v8 | 536/566 | 95.81% | 22 | 8 | 0.0562 | 5.50% |
+| Fresh | v5 | 124/150 | 85.41% | 19 | 7 | 0.1531 | 8.25% |
+| Fresh | v6 | 125/150 | 85.95% | 19 | 6 | 0.1496 | 9.87% |
+| Fresh | v7 | 127/150 | 87.07% | 18 | 5 | 0.1466 | 7.54% |
+| Fresh | v8 | 127/150 | 87.07% | 18 | 5 | 0.1334 | 7.04% |
+| Switchback | v5 | 142/160 | 90.60% | 6 | 12 | 0.1105 | 2.58% |
+| Switchback | v6 | 141/160 | 90.09% | 7 | 12 | 0.1124 | 2.93% |
+| Switchback | v7 | 144/160 | 91.65% | 5 | 11 | 0.0980 | 5.59% |
+| Switchback | v8 | 145/160 | 92.18% | 5 | 10 | 0.0899 | 4.10% |
+
+V8 caught 340 of 363 distractions. It made 14 errors at 90% confidence
+or higher, compared with 16 for v5, 15 for v6 and 18 for v7. Its pooled
+Brier score was the lowest. Pooled ECE was higher than v5 and v6, and
+original-set ECE rose from 4.19% on v7 to 5.50% on v8. Eleven of the
+twelve extra correct labels over v7 came from the original set. The
+single extra correct label on switchback gives little evidence about
+how much this will help a particular user.
+
+In this CPU run the median time to encode one of 679 distinct strings
+was 47.65 ms for v8 and 47.93 ms for v7. V8's 95th percentile was
+59.30 ms. The comparison process peaked at 771 MiB across all versions.
+Training ran concurrently, so small timing differences carry little
+weight. The base download is unchanged at 438 MB and the v8 layer
+adds 28.4 MB on disk.
+
+## V7 comparison
 
 Run these commands after the [ML setup](README.md#suggest-activity-labels-locally).
 The first compares the saved v5 and v7 models. The second rebuilds v7
@@ -9,7 +95,7 @@ the CPU and does not read personal history.
 
 ```powershell
 & $py -m ml.selection bge --v7
-& $py -m ml.finetune
+& $py -m ml.finetune --v7
 ```
 
 We added 288 synthetic examples for 72 tasks in contrasts_v7.csv. Each
@@ -188,8 +274,8 @@ For historical v1 to v3 checks use `& $py -m ml.challenger --rebuild`.
 The `--sessions` option evaluates the older v4 experiment. Those comparisons
 use the unmodified BGE encoder. `ml.experiment` still fits v1-style heads.
 Passing those heads to `ml.benchmark --head PATH` uses the original encoder
-and v3 calibration as a reference. The bundled v5 and v7 heads each use their corresponding
-tuned encoder. Calibration and personal benchmarks default to v7 on this branch.
+and v3 calibration as a reference. The bundled v5, v7 and v8 heads each use their
+corresponding tuned encoder. Calibration and personal benchmarks default to v8.
 
 ## Historical personal adjustments on v5
 

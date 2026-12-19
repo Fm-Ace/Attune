@@ -114,27 +114,29 @@ unfamiliar abbreviations and other languages can still lead to wrong labels.
 
 ## Model results
 
-This branch runs **v7**. It uses the same English BGE encoder as v5 with a
-new final layer, decision weights and confidence curve. The extra training
-helped on some tasks and hurt on others.
+This branch runs **v8**. We trained it on 1,056 more task and title pairs,
+including casual task descriptions and distractions that share words with
+the task. We then tested each version on the same 876 synthetic windows.
 
-| Synthetic windows | v5 correct | v6 candidate | v7 correct |
-| --- | ---: | ---: | ---: |
-| Original 88 tasks | 524/566 | 525/566 | 525/566 |
-| 30 new tasks | 124/150 | 125/150 | 127/150 |
+| Model | Correct | Missed distractions | False alarms | Errors at 90% confidence or higher |
+| --- | ---: | ---: | ---: | ---: |
+| v5 | 90.18% | 30 | 56 | 16 |
+| v6 candidate | 90.30% | 30 | 55 | 15 |
+| v7 | 90.87% | 29 | 51 | 18 |
+| **v8** | **92.24%** | **23** | **45** | **14** |
 
-On the new tasks, v7 missed five distractions compared with seven for v5.
-On the original tasks, v7 missed thirteen compared with eleven for v5.
-These results do not measure accuracy on your desktop.
+V8 caught 340 of 363 distractions. Most of the gain came from older tests.
+On 160 windows held back for this round, v8 got 145 right and v7 got 144.
+Your own results will depend on the tasks you set and the titles apps show.
 
-Run `& $py -m ml.selection bge --v7` to compare the saved models offline.
-See [training and evaluation](EXPERIMENTS.md) for confidence scores, tradeoffs
-and instructions to reproduce the weights.
+Run `& $py -m ml.compare_v8` to compare the bundled versions offline.
+[Training and evaluation](EXPERIMENTS.md) covers confidence scores, where
+v8 lost ground and how to rebuild v6 for the four-way comparison.
 
-V7 uses the same base download. Your explicit reviews still apply and past
-scores stay as recorded. A personal model trained on v5 is incompatible
-with v7. To try v7 without affecting a personal model, run it from a
-separate checkout with its own database.
+V8 uses the same base download. Your explicit reviews still apply and past
+scores stay as recorded. Personal models trained on earlier versions are
+incompatible with v8. To try v8 without affecting a personal model, use
+a separate checkout with its own database.
 
 ## Local files and export
 
