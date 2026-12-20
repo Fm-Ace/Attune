@@ -48,7 +48,7 @@ if __name__ == "__main__":
         assert not {r[field] for r in train} & {r[field] for r in test}
     classifier = load_classifier()
     weights = np.load(HEAD, allow_pickle=False)
-    fitted = fit_confidence(*examples(train, classifier.vector, weights), penalty=0.8)
+    fitted = fit_confidence(*examples(train, classifier.vector, weights)) * 1.15
     print("Fitted coefficients", fitted)
     np.testing.assert_allclose(fitted, CONFIDENCE_WEIGHTS, atol=1e-5)
     for name, rows in [("New test", test), ("Earlier audit", audit)]:

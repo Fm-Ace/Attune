@@ -6,8 +6,8 @@ from safetensors.torch import load_file
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 from ml.calibrate import examples
-from ml.classifier import BLOCK, HEAD, MODEL, PAIR, REVISION, V9, load_classifier, model_folder
-from ml.confidence import CONFIDENCE_WEIGHTS, fit_confidence
+from ml.classifier import BLOCK, V12, MODEL, PAIR, REVISION, V9, load_classifier, model_folder
+from ml.confidence import V12_CONFIDENCE, fit_confidence
 from ml.selection import DEV, V12_FIT, check_splits, datasets, read
 
 
@@ -57,10 +57,10 @@ def verify():
     weights = np.insert(np.load(V9, allow_pickle=False), -2, 0.35)
     weights[-2] -= 2
     weights[-1] += 2 * 0.55 + 0.14
-    np.testing.assert_allclose(weights, np.load(HEAD, allow_pickle=False), atol=1e-8)
-    classifier = load_classifier()
+    np.testing.assert_allclose(weights, np.load(V12, allow_pickle=False), atol=1e-8)
+    classifier = load_classifier(head=V12)
     curve = fit_confidence(*examples(read("windows_fit"), classifier.vector, weights), penalty=0.8)
-    np.testing.assert_allclose(curve, CONFIDENCE_WEIGHTS, atol=1e-5)
+    np.testing.assert_allclose(curve, V12_CONFIDENCE, atol=1e-5)
     print("Verified v12 block, decision weights and confidence curve.")
 
 

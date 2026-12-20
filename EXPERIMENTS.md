@@ -1,6 +1,70 @@
 # Model comparison
 
-## V12 on model-training
+## V13 on model-training
+
+### Fresh evaluation
+
+We fixed the model and confidence settings before scoring [blind13](ml/blind13.csv).
+Its 40 tasks and 160 titles are separate from training and earlier benchmarks.
+Each task has two useful windows and two distractions. There are no neutral
+windows. These are authored scenarios, so comparisons with older sets that
+include neutral windows can be misleading.
+
+| Model | Correct | Macro F1 | False alarms | Missed | Brier | ECE | Errors at 90%+ |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| v5 | 127/160 | 78.94% | 5 | 28 | 0.1530 | 5.84% | 8 |
+| v6 | 127/160 | 78.94% | 5 | 28 | 0.1572 | 6.69% | 8 |
+| v7 | 128/160 | 79.46% | 3 | 29 | 0.1558 | 8.19% | 10 |
+| v8 | 133/160 | 82.93% | 5 | 22 | 0.1296 | 3.00% | 8 |
+| v9 | 136/160 | 84.94% | 7 | 17 | 0.1190 | 1.56% | 7 |
+| v10 | 139/160 | 86.79% | 4 | 17 | 0.1078 | 4.37% | 7 |
+| v11 | 139/160 | 86.79% | 4 | 17 | 0.1074 | 3.59% | 7 |
+| v12 | 139/160 | 86.79% | 4 | 17 | 0.1058 | 1.53% | 7 |
+| v13 | 139/160 | 86.79% | 4 | 17 | 0.1045 | 1.56% | 7 |
+
+V13 changed no v12 labels. The average squared probability error (Brier)
+fell slightly while the gap between binned confidence and accuracy (ECE)
+grew slightly. Lower is better for both. With only 40 tasks this gives
+little evidence of a general improvement.
+
+### Training and earlier results
+
+Some generated pairs label plausible research as distracting, such as
+reading about rate limits while improving API performance. We kept the
+original data for reproducibility and tried weights of 0.1, 0.25 and 0.5
+for the 5,000 generated pairs. The selected fit uses 0.1 and gives full
+weight to 3,966 earlier pairs and 160 [new pairs](ml/context13.csv).
+The new tasks include indirect evidence of useful work and distractions
+that share vocabulary with the task.
+
+We froze the v12 encoder and regularized the new logistic classifier
+toward the v12 weights. We tried penalties of 10, 100, 500 and 2,000
+and selected 500. We adjusted the decision margin by
+`0.1 * (cosine - 0.55) - 0.02`, fit confidence on 288 calibration
+windows and scaled the fitted logits by 1.15.
+
+The older benchmarks informed tuning. On the 942-window set, correct
+calls rose from 873 to 874 and ECE fell from 2.64% to 2.27%, but errors
+at 90% confidence or higher rose from 15 to 22. On blind12, correct
+calls rose from 271 to 272 and ECE rose from 4.52% to 4.90%.
+Across all 1,462 older windows, correct calls rose from 1,315 to 1,318,
+false alarms fell from 52 to 49 and misses stayed at 95. Brier fell
+from 0.0918 to 0.0911 and ECE fell from 2.86% to 2.62%.
+
+### Reproduce v13
+
+After [ML setup](README.md#suggest-activity-labels-locally), run these
+commands from the project root. Skip the v6 rebuild if already present.
+Replace `--only-new` with `--v13` to include older benchmarks.
+
+```powershell
+& $py -m pip install scipy==1.18.1
+& $py -m ml.refit_pair --v13
+& $py -m ml.finetune --extend --output ml/data/v6
+& $py -m ml.compare_v8 --only-new --v6 ml/data/v6
+```
+
+## V12 comparison
 
 ### Reproduce the results
 

@@ -114,42 +114,21 @@ unfamiliar abbreviations and other languages can still lead to wrong labels.
 
 ## Model results
 
-This branch runs **v12**. We trained MiniLM's last transformer layer
-and scoring layers on 8,966 labeled pairs, including 5,000 new synthetic
-examples. The update adds 7.7 MB to the project. It uses the same offline
-setup as v11.
+This branch runs **v13**. It uses v12's language model with a refitted
+classifier and confidence curve. We reduced the weight of repetitive
+examples and added 40 tasks with four window titles each.
 
-### New evaluation
+On 160 unseen titles, v12 and v13 made the same calls. Both caught 63
+of 80 distractions and flagged four useful windows. V13 gave slightly
+better probability estimates by Brier score. Its calibration error rose
+from 1.53% to 1.56%. The examples are hand-written, so accuracy on your
+desktop may differ.
 
-We set aside 300 windows across 60 tasks and chose the model settings
-before scoring them. Each task has two useful windows, two distractions
-and one neutral window. The examples are hand-written, so the results
-may differ from what you see on your desktop.
-
-| Model | Correct | Misses | False alarms | Brier | Calibration error |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| v5 | 263/300 | 32 | 5 | 0.1247 | 2.29% |
-| v6 | 261/300 | 34 | 5 | 0.1268 | 2.33% |
-| v7 | 261/300 | 36 | 3 | 0.1278 | 4.58% |
-| v8 | 264/300 | 31 | 5 | 0.1129 | 1.94% |
-| v9 | 269/300 | 24 | 7 | 0.1036 | 2.52% |
-| v10 | 269/300 | 25 | 6 | 0.0952 | 4.04% |
-| v11 | 269/300 | 26 | 5 | 0.0946 | 4.17% |
-| v12 | 271/300 | 24 | 5 | 0.0928 | 4.52% |
-
-V12 got 271 windows right, two more than v11. It caught the distraction
-when a boxing glove review appeared during work on button padding.
-It also made a new mistake by flagging a cash split spreadsheet during
-a task about dividing tips. Confidence calibration was mixed. V12 had
-lower Brier error but a larger gap between confidence bins and observed
-accuracy than v11.
-
-Run `& $py -m ml.compare_v8 --v12` to compare the bundled versions offline.
-[Training and evaluation](EXPERIMENTS.md) includes the previous benchmark,
-the full 1,462 windows and steps to rebuild v6 and v12.
+Run `& $py -m ml.compare_v8 --only-new` for the bundled models.
+[See the full comparison](EXPERIMENTS.md) for v5 through v13 and rebuild steps.
 
 Past scores and explicit reviews are preserved. Personal models trained
-on earlier versions are incompatible with v12. To try v12 without
+on earlier versions are incompatible with v13. To try v13 without
 affecting a personal model, use a separate checkout with its own database.
 
 ## Local files and export

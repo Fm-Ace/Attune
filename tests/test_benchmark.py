@@ -9,10 +9,10 @@ has_numerics = importlib.util.find_spec("numpy") and importlib.util.find_spec("t
 @unittest.skipUnless(has_numerics, "Install the numerical ML dependencies")
 class BenchmarkTests(unittest.TestCase):
     def test_candidate_splits_are_disjoint(self):
-        from ml.selection import DEV, TEST, V12_FIT, check_splits, datasets, read
+        from ml.selection import DEV, TEST, V13_FIT, check_splits, datasets, read
 
-        checks = (*TEST, "fresh", "switchback", "nearby", "field10", "recheck", "check11", "blind12")
-        groups = [datasets(V12_FIT), read("windows_fit"), datasets(DEV), *(read(n) for n in checks)]
+        checks = (*TEST, "fresh", "switchback", "nearby", "field10", "recheck", "check11", "blind12", "blind13")
+        groups = [datasets(V13_FIT), read("windows_fit"), datasets(DEV), *(read(n) for n in checks)]
         check_splits(groups)
         with self.assertRaisesRegex(ValueError, "Overlapping task"):
             check_splits([groups[0], groups[0]])
@@ -26,7 +26,7 @@ class BenchmarkTests(unittest.TestCase):
             "contrasts_v7": 288, "fresh": 150, "variety": 1056, "switchback": 160,
             "intent": 900, "nearby": 66, "public": 304, "field10": 100, "recheck": 60,
             "practical": 236, "check11": 60,
-            "diverse": 5000, "blind12": 300,
+            "diverse": 5000, "blind12": 300, "context13": 160, "blind13": 160,
         }
         for name, size in sizes.items():
             rows = read(name)
@@ -73,7 +73,7 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual(len(titles), 2500)
         for pair in titles.values():
             self.assertCountEqual(pair, ["useful", "distracting"])
-        for name, count in (("diverse", 1250), ("blind12", 60)):
+        for name, count in (("diverse", 1250), ("blind12", 60), ("context13", 40), ("blind13", 40)):
             tasks = defaultdict(Counter)
             for row in read(name):
                 tasks[row["task"]][row["expected"]] += 1
@@ -101,10 +101,11 @@ class BenchmarkTests(unittest.TestCase):
     def test_v11_reuses_v10_encoder_but_has_a_distinct_cache_key(self):
         import numpy as np
 
-        from ml.classifier import BLOCK, HEAD, PAIR_HEAD, V10, V11, encoder_files
+        from ml.classifier import BLOCK, HEAD, PAIR_HEAD, PAIR_V13, V10, V11, V12, encoder_files
 
         self.assertEqual(encoder_files(V11), encoder_files(V10) + (PAIR_HEAD,))
-        self.assertEqual(encoder_files(HEAD), encoder_files(V10) + (BLOCK,))
+        self.assertEqual(encoder_files(V12), encoder_files(V10) + (BLOCK,))
+        self.assertEqual(encoder_files(HEAD), encoder_files(V12) + (PAIR_V13,))
         weights = np.load(PAIR_HEAD, allow_pickle=False)
         self.assertEqual(weights.shape, (385,))
         self.assertTrue(np.isfinite(weights).all())

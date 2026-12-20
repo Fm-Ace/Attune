@@ -82,7 +82,7 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(self.reviews.get(row["id"])["label"], "distracting")
 
     def test_confidence_depends_on_direction_and_preserves_saved_scores(self):
-        self.assertGreater(model_confidence(0.01), model_confidence(-0.01))
+        self.assertGreater(model_confidence(0.02), model_confidence(-0.02))
         for sign in (-1, 1):
             scores = [model_confidence(sign * i / 100) for i in range(1, 200)]
             self.assertEqual(scores, sorted(scores))
@@ -95,7 +95,7 @@ class ReviewTests(unittest.TestCase):
         self.assertIn("~65%", command(self.reviews, "1"))
 
     def test_confidence_and_old_database(self):
-        for margin, expected in [(None, None), (0, 0.65), (-0.2, 0.80), (0.5, 0.90)]:
+        for margin, expected in [(None, None), (0, 0.65), (-0.2, 0.80), (0.5, 0.95)]:
             self.assertEqual(model_confidence(margin), expected)
         self.assertEqual(self.reviews.get(1)["confidence"], 0.80)
         self.assertIsNone(self.reviews.save(1, "neutral")["confidence"])

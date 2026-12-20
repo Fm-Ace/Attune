@@ -1,0 +1,161 @@
+task,app,title,expected
+figure out why mobile orders show twice,Chrome,Idempotency key missing on retries - Sentry,useful
+figure out why mobile orders show twice,Chrome,checkout/replay.spec.ts - Code,useful
+figure out why mobile orders show twice,Chrome,Two for one deals on mobile plans,distracting
+figure out why mobile orders show twice,Chrome,Staff relocation email - draft,distracting
+submit receipts for the Berlin layover,Chrome,BER airport express ticket.pdf,useful
+submit receipts for the Berlin layover,Chrome,Trip reimbursement - Concur,useful
+submit receipts for the Berlin layover,Chrome,Best places to spend a layover in Germany,distracting
+submit receipts for the Berlin layover,Chrome,Arm MIDI recording - Live manual,distracting
+get camera working in a Teams interview,Chrome,Allow desktop apps to access webcam - Settings,useful
+get camera working in a Teams interview,Chrome,Test call preview - Microsoft Teams,useful
+get camera working in a Teams interview,Chrome,Top 20 interview answers,distracting
+get camera working in a Teams interview,Chrome,Hall effect wiring pinout - PDF,distracting
+prepare interview questions for a lab tech,Chrome,Candidate assessment rubric - Word,useful
+prepare interview questions for a lab tech,Chrome,Lab assistant responsibilities - HR,useful
+prepare interview questions for a lab tech,Chrome,How to blur your interview background,distracting
+prepare interview questions for a lab tech,Chrome,Passé composé exercices - TV5MONDE,distracting
+fix noisy fan after bios update,Chrome,EC reset procedure - Lenovo support,useful
+fix noisy fan after bios update,Chrome,Thermal profile defaults - ThinkPad forum,useful
+fix noisy fan after bios update,Chrome,RGB laptop cooling stands - Amazon,distracting
+fix noisy fan after bios update,Chrome,Request folder permissions - SharePoint,distracting
+learn to read a knitting pattern,Chrome,What does k2tog mean - Ravelry,useful
+learn to read a knitting pattern,Chrome,Knitting chart symbols - Craft Yarn Council,useful
+learn to read a knitting pattern,Chrome,Sweater sale ends midnight,distracting
+learn to read a knitting pattern,Chrome,Permission to use voice and likeness - template,distracting
+verify return arrived before refund,Chrome,Proof of delivery - DPD,useful
+verify return arrived before refund,Chrome,RMA 448 inbound scan - Returns,useful
+verify return arrived before refund,Chrome,Refund processing times by bank,distracting
+verify return arrived before refund,Chrome,Deferred messages - Postfix admin,distracting
+write an intro to the cell membrane,Chrome,Lipid bilayer illustration - OpenStax,useful
+write an intro to the cell membrane,Chrome,Selective permeability notes - OneNote,useful
+write an intro to the cell membrane,Chrome,Best microscope for home use,distracting
+write an intro to the cell membrane,Chrome,A5 booklet bulk pricing - Print shop,distracting
+add captions for the training video,Chrome,induction-en.vtt - VS Code,useful
+add captions for the training video,Chrome,Syncing subtitle tracks - Resolve manual,useful
+add captions for the training video,Chrome,Workplace accidents compilation,distracting
+add captions for the training video,Chrome,Delay repay calculation - Rail support,distracting
+research harbour bridge toll changes,Chrome,Historical crossing fees - Transport authority,useful
+research harbour bridge toll changes,Chrome,New peak tariff public notice,useful
+research harbour bridge toll changes,Chrome,Bridge construction timelapse,distracting
+research harbour bridge toll changes,Chrome,Pounds to grams expected values - pytest,distracting
+renew domain before friday,Chrome,Auto renew failed - Namecheap,useful
+renew domain before friday,Chrome,Expiration date lookup - ICANN,useful
+renew domain before friday,Chrome,Most expensive domain names ever sold,distracting
+renew domain before friday,Chrome,Wardrobe expenses - Excel,distracting
+find allergen info for catered lunch,Chrome,Lunch menu dietary matrix - PDF,useful
+find allergen info for catered lunch,Chrome,Re ingredients for sandwich platter - Mail,useful
+find allergen info for catered lunch,Chrome,How to start a catering business,distracting
+find allergen info for catered lunch,Chrome,Astro turf slots - Sports Centre,distracting
+clear out storage on office laptop,Chrome,Large folders by size - WizTree,useful
+clear out storage on office laptop,Chrome,Clean temporary Windows files - Support,useful
+clear out storage on office laptop,Chrome,External SSD speed tests,distracting
+clear out storage on office laptop,Chrome,Freezer storage guide - Oatly,distracting
+draft announcement about office move,Chrome,Staff relocation email - draft,useful
+draft announcement about office move,Chrome,New mailing address - Operations wiki,useful
+draft announcement about office move,Chrome,Office desk makeover inspiration,distracting
+draft announcement about office move,Chrome,Venice merchants - Zotero library,distracting
+record a bassline in Ableton,Chrome,Arm MIDI recording - Live manual,useful
+record a bassline in Ableton,Chrome,verse low end take 4 - Session,useful
+record a bassline in Ableton,Chrome,Best bass fishing lakes,distracting
+record a bassline in Ableton,Chrome,Checking neck relief - Luthier FAQ,distracting
+diagnose odd readings on speed sensor,Chrome,Hall effect wiring pinout - PDF,useful
+diagnose odd readings on speed sensor,Chrome,Wheel RPM trace - Serial Plotter,useful
+diagnose odd readings on speed sensor,Chrome,Fastest bikes in the world,distracting
+diagnose odd readings on speed sensor,Chrome,Canvas rendering before print - Stack Overflow,distracting
+revise French past tense,Chrome,Passé composé exercices - TV5MONDE,useful
+revise French past tense,Chrome,Avoir vs être quiz - Anki,useful
+revise French past tense,Chrome,France travel vlog,distracting
+revise French past tense,Chrome,Wall colour code - Photos,distracting
+get access to shared team drive,Chrome,Request folder permissions - SharePoint,useful
+get access to shared team drive,Chrome,IT ticket 428 access denied,useful
+get access to shared team drive,Chrome,Google Drive vs Dropbox pricing,distracting
+get access to shared team drive,Chrome,Door gasket seal check - Bosch,distracting
+draft a podcast guest release,Chrome,Permission to use voice and likeness - template,useful
+draft a podcast guest release,Chrome,Interview consent draft - Google Docs,useful
+draft a podcast guest release,Chrome,Top podcast microphones this year,distracting
+draft a podcast guest release,Chrome,Edit holiday hours - Business Profile,distracting
+check delivery queue after email outage,Chrome,Deferred messages - Postfix admin,useful
+check delivery queue after email outage,Chrome,SMTP retry graph - Datadog,useful
+check delivery queue after email outage,Chrome,How to write a cold email,distracting
+check delivery queue after email outage,Chrome,Bus from station to town hall - Citymapper,distracting
+compare print costs for zine,Chrome,A5 booklet bulk pricing - Print shop,useful
+compare print costs for zine,Chrome,Local printer quote 250 copies - Gmail,useful
+compare print costs for zine,Chrome,Zine cover design tutorial,distracting
+compare print costs for zine,Chrome,Lost student card request - Registry,distracting
+verify refund amount on train ticket,Chrome,Delay repay calculation - Rail support,useful
+verify refund amount on train ticket,Chrome,Original fare receipt - Wallet,useful
+verify refund amount on train ticket,Chrome,Train driver cab view,distracting
+verify refund amount on train ticket,Chrome,Gap in invoice IDs - Accounting log,distracting
+patch a broken unit conversion,Chrome,Pounds to grams expected values - pytest,useful
+patch a broken unit conversion,Chrome,mass.ts - converters - WebStorm,useful
+patch a broken unit conversion,Chrome,Weight loss transformation story,distracting
+patch a broken unit conversion,Chrome,Feline poisonous plants list - ASPCA,distracting
+make a budget for school play costumes,Chrome,Wardrobe expenses - Excel,useful
+make a budget for school play costumes,Chrome,Fabric price per metre - Haberdashery,useful
+make a budget for school play costumes,Chrome,Actors forgetting lines on stage,distracting
+make a budget for school play costumes,Chrome,Cycle time by team - Jira,distracting
+book a pitch for five a side,Chrome,Astro turf slots - Sports Centre,useful
+book a pitch for five a side,Chrome,Reserve indoor football court,useful
+book a pitch for five a side,Chrome,Startup pitch competition replay,distracting
+book a pitch for five a side,Chrome,Van pickup window - Charity dispatcher,distracting
+check if oat milk can be frozen,Chrome,Freezer storage guide - Oatly,useful
+check if oat milk can be frozen,Chrome,Thawing plant milk - Food FAQ,useful
+check if oat milk can be frozen,Chrome,Oat latte art shorts,distracting
+check if oat milk can be frozen,Chrome,Camera upload options - OneDrive,distracting
+finish bibliography for medieval trade paper,Chrome,Venice merchants - Zotero library,useful
+finish bibliography for medieval trade paper,Chrome,Chicago footnote formatting - Purdue OWL,useful
+finish bibliography for medieval trade paper,Chrome,Venice walking tour 4K,distracting
+finish bibliography for medieval trade paper,Chrome,nl-NL onboarding strings - Lokalise,distracting
+repair an acoustic guitar buzz,Chrome,Checking neck relief - Luthier FAQ,useful
+repair an acoustic guitar buzz,Chrome,Fret rocker test demo - YouTube,useful
+repair an acoustic guitar buzz,Chrome,Acoustic covers for studying,distracting
+repair an acoustic guitar buzz,Chrome,Idempotency key missing on retries - Sentry,distracting
+find why charts vanish on PDF export,Chrome,Canvas rendering before print - Stack Overflow,useful
+find why charts vanish on PDF export,Chrome,report-print.css - Code,useful
+find why charts vanish on PDF export,Chrome,Financial chart patterns for beginners,distracting
+find why charts vanish on PDF export,Chrome,BER airport express ticket.pdf,distracting
+order matching paint for the nursery,Chrome,Wall colour code - Photos,useful
+order matching paint for the nursery,Chrome,Mixing desk click and collect - Paint shop,useful
+order matching paint for the nursery,Chrome,Nursery school ratings,distracting
+order matching paint for the nursery,Chrome,Allow desktop apps to access webcam - Settings,distracting
+stop icy build up in fridge,Chrome,Door gasket seal check - Bosch,useful
+stop icy build up in fridge,Chrome,Blocked drain hole troubleshooting,useful
+stop icy build up in fridge,Chrome,Kitchen appliances top ten,distracting
+stop icy build up in fridge,Chrome,Candidate assessment rubric - Word,distracting
+update opening hours on the shop page,Chrome,Edit holiday hours - Business Profile,useful
+update opening hours on the shop page,Chrome,December rota confirmed - Teams,useful
+update opening hours on the shop page,Chrome,Retail hiring near me,distracting
+update opening hours on the shop page,Chrome,EC reset procedure - Lenovo support,distracting
+prepare public transport directions for wedding guests,Chrome,Bus from station to town hall - Citymapper,useful
+prepare public transport directions for wedding guests,Chrome,Getting here section - Wedding website,useful
+prepare public transport directions for wedding guests,Chrome,Wedding entrance music ranking,distracting
+prepare public transport directions for wedding guests,Chrome,What does k2tog mean - Ravelry,distracting
+get a replacement ID for exams,Chrome,Lost student card request - Registry,useful
+get a replacement ID for exams,Chrome,Temporary photo pass policy - Exams office,useful
+get a replacement ID for exams,Chrome,Exam revision music live,distracting
+get a replacement ID for exams,Chrome,Proof of delivery - DPD,distracting
+verify our invoice number sequence,Chrome,Gap in invoice IDs - Accounting log,useful
+verify our invoice number sequence,Chrome,Issued invoices export - Xero,useful
+verify our invoice number sequence,Chrome,How to design a modern invoice,distracting
+verify our invoice number sequence,Chrome,Lipid bilayer illustration - OpenStax,distracting
+check which garden plants are toxic for cats,Chrome,Feline poisonous plants list - ASPCA,useful
+check which garden plants are toxic for cats,Chrome,Identify lily varieties - PlantNet,useful
+check which garden plants are toxic for cats,Chrome,Cute kittens exploring gardens,distracting
+check which garden plants are toxic for cats,Chrome,induction-en.vtt - VS Code,distracting
+prepare sprint retro on late handovers,Chrome,Cycle time by team - Jira,useful
+prepare sprint retro on late handovers,Chrome,What slowed us down - Miro,useful
+prepare sprint retro on late handovers,Chrome,Sprint workout for runners,distracting
+prepare sprint retro on late handovers,Chrome,Historical crossing fees - Transport authority,distracting
+arrange delivery of donated sofas,Chrome,Van pickup window - Charity dispatcher,useful
+arrange delivery of donated sofas,Chrome,Warehouse unloading instructions - Mail,useful
+arrange delivery of donated sofas,Chrome,Designer sofa clearance,distracting
+arrange delivery of donated sofas,Chrome,Auto renew failed - Namecheap,distracting
+set up automatic photo backup on Android,Chrome,Camera upload options - OneDrive,useful
+set up automatic photo backup on Android,Chrome,Background sync disabled - Android Help,useful
+set up automatic photo backup on Android,Chrome,Phone photography hacks,distracting
+set up automatic photo backup on Android,Chrome,Lunch menu dietary matrix - PDF,distracting
+translate onboarding into Dutch,Chrome,nl-NL onboarding strings - Lokalise,useful
+translate onboarding into Dutch,Chrome,Dutch UX terminology - Style guide,useful
+translate onboarding into Dutch,Chrome,Moving to the Netherlands vlog,distracting
+translate onboarding into Dutch,Chrome,Large folders by size - WizTree,distracting
