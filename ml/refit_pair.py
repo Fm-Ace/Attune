@@ -9,9 +9,9 @@ from scipy.special import expit
 from threadpoolctl import threadpool_limits
 from transformers import AutoTokenizer
 
-from ml.classifier import HEAD, MODEL, PAIR_HEAD, PAIR_V13, REVISION, V10, V11, V12, load_classifier, model_folder
+from ml.classifier import V13, MODEL, PAIR_HEAD, PAIR_V13, REVISION, V10, V11, V12, load_classifier, model_folder
 from ml.calibrate import examples
-from ml.confidence import CONFIDENCE_WEIGHTS, V11_CONFIDENCE, fit_confidence, fit_v11_confidence
+from ml.confidence import V13_CONFIDENCE, V11_CONFIDENCE, fit_confidence, fit_v11_confidence
 from ml.pair import load_pair_model
 from ml.selection import DEV, V11_FIT, V13_FIT, check_splits, datasets, read
 
@@ -58,7 +58,7 @@ def train(v13=False):
     pair = refit(x, targets, initial, sample_weight=np.asarray(importance))
     np.testing.assert_allclose(pair, np.load(PAIR_V13 if v13 else PAIR_HEAD, allow_pickle=False), atol=1e-5)
 
-    head = HEAD if v13 else V11
+    head = V13 if v13 else V11
     weights = np.load(V12 if v13 else V10, allow_pickle=False)
     if v13:
         # Adjust centered cosine by +0.1 and lower the intercept by 0.02.
@@ -70,7 +70,7 @@ def train(v13=False):
     classifier = load_classifier(head=head)
     samples = examples(cal, classifier.vector, weights)
     curve = fit_confidence(*samples) * 1.15 if v13 else fit_v11_confidence(*samples)
-    np.testing.assert_allclose(curve, CONFIDENCE_WEIGHTS if v13 else V11_CONFIDENCE, atol=1e-5)
+    np.testing.assert_allclose(curve, V13_CONFIDENCE if v13 else V11_CONFIDENCE, atol=1e-5)
     print(f"Verified {head.stem} on {len(rows)} training pairs and {len(cal)} calibration windows.")
 
 

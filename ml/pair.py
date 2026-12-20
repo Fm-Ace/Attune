@@ -2,7 +2,7 @@
 
 from functools import lru_cache
 
-from ml.classifier import BLOCK, HEAD, MODEL, PAIR, PAIR_HEAD, REVISION, V11, V12, PAIR_V13, model_folder
+from ml.classifier import BLOCK, HEAD, MODEL, PAIR, PAIR_HEAD, REVISION, V11, V12, V13, PAIR_V13, model_folder
 
 BASE = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 BASE_REVISION = "233902d25c440f23af6f7d6e94d2946bac0bee0a"
@@ -16,12 +16,12 @@ def load_pair_model(head):
         PAIR, local_files_only=True, use_safetensors=True
     ).eval()
 
-    if head.resolve() in (V12.resolve(), HEAD.resolve()):
+    if head.resolve() in (V12.resolve(), V13.resolve(), HEAD.resolve()):
         from safetensors.torch import load_file
 
         final = torch.nn.ModuleList([model.bert.encoder.layer[-1], model.bert.pooler, model.classifier])
         final.load_state_dict(load_file(BLOCK))
-    if head.resolve() in (V11.resolve(), HEAD.resolve()):
+    if head.resolve() in (V11.resolve(), V13.resolve(), HEAD.resolve()):
         import numpy as np
 
         weights = torch.from_numpy(np.load(PAIR_HEAD if head.resolve() == V11.resolve() else PAIR_V13, allow_pickle=False)).float()

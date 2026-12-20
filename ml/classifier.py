@@ -15,7 +15,8 @@ V9 = ORIGINAL.with_name("activity-v9.npy")
 V10 = ORIGINAL.with_name("activity-v10.npy")
 V11 = ORIGINAL.with_name("activity-v11.npy")
 V12 = ORIGINAL.with_name("activity-v12.npy")
-HEAD = ORIGINAL.with_name("activity-v13.npy")
+V13 = ORIGINAL.with_name("activity-v13.npy")
+HEAD = ORIGINAL.with_name("activity-v13-final.npy")
 PAIR_V13 = ORIGINAL.with_name("pair-v13.npy")
 BLOCK = ORIGINAL.with_name("block-v12.safetensors")
 PAIR_HEAD = ORIGINAL.with_name("pair-v11.npy")
@@ -52,14 +53,14 @@ def label(app, title, score, cutoff=0.55):
 
 
 def uses_pair(head):
-    return head.resolve() in (V10.resolve(), V11.resolve(), V12.resolve(), HEAD.resolve())
+    return head.resolve() in (V10.resolve(), V11.resolve(), V12.resolve(), V13.resolve(), HEAD.resolve())
 
 
 def encoder_files(head):
     """List every learned encoder file needed to reproduce the head's features."""
     if uses_pair(head):
         files = (V9.with_suffix(".safetensors"), PAIR / "model.safetensors", PAIR / "config.json")
-        if head.resolve() == HEAD.resolve():
+        if head.resolve() in (V13.resolve(), HEAD.resolve()):
             return files + (BLOCK, PAIR_V13)
         if head.resolve() == V12.resolve():
             return files + (BLOCK,)

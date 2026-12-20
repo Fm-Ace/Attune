@@ -114,21 +114,22 @@ unfamiliar abbreviations and other languages can still lead to wrong labels.
 
 ## Model results
 
-This branch runs **v13**. It uses v12's language model with a refitted
-classifier and confidence curve. We reduced the weight of repetitive
-examples and added 40 tasks with four window titles each.
+This branch runs **v13 final**. BGE compares the meaning of the task and
+title. MiniLM reads them together. A trained scoring layer combines their
+signals, and a separate calibration step estimates how often a prediction
+like this was right.
 
-On 160 unseen titles, v12 and v13 made the same calls. Both caught 63
-of 80 distractions and flagged four useful windows. V13 gave slightly
-better probability estimates by Brier score. Its calibration error rose
-from 1.53% to 1.56%. The examples are hand-written, so accuracy on your
-desktop may differ.
+On 120 new hand-written windows with closely related distractions, the
+model caught 39 of 60 distractions, up from 34. It flagged 16 useful
+windows, up from 14. Overall accuracy rose from 66.7% to 69.2%.
+Ten predictions were wrong despite displaying at least 90% confidence.
+Use these suggestions as a starting point for review.
 
 Run `& $py -m ml.compare_v8 --only-new` for the bundled models.
 [See the full comparison](EXPERIMENTS.md) for v5 through v13 and rebuild steps.
 
 Past scores and explicit reviews are preserved. Personal models trained
-on earlier versions are incompatible with v13. To try v13 without
+on earlier versions are incompatible with v13 final. To try this version without
 affecting a personal model, use a separate checkout with its own database.
 
 ## Local files and export

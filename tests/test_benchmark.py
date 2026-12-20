@@ -11,8 +11,15 @@ class BenchmarkTests(unittest.TestCase):
     def test_candidate_splits_are_disjoint(self):
         from ml.selection import DEV, TEST, V13_FIT, check_splits, datasets, read
 
-        checks = (*TEST, "fresh", "switchback", "nearby", "field10", "recheck", "check11", "blind12", "blind13")
-        groups = [datasets(V13_FIT), read("windows_fit"), datasets(DEV), *(read(n) for n in checks)]
+        from ml.final13 import contrasts
+
+        pairs = list(contrasts())
+        self.assertEqual(len(pairs), 4000)
+        self.assertEqual(len({(r["task"], r["title"]) for r in pairs}), 4000)
+        for label in ("useful", "distracting"):
+            self.assertEqual(sum(r["expected"] == label for r in pairs), 2000)
+        checks = (*TEST, "fresh", "switchback", "nearby", "field10", "recheck", "check11", "blind12", "blind13", "blind13b")
+        groups = [datasets(V13_FIT) + pairs, read("windows_fit"), datasets(DEV), *(read(n) for n in checks)]
         check_splits(groups)
         with self.assertRaisesRegex(ValueError, "Overlapping task"):
             check_splits([groups[0], groups[0]])
@@ -36,6 +43,20 @@ class BenchmarkTests(unittest.TestCase):
             for row in rows:
                 labels[row["title"]].add(row["expected"])
             self.assertTrue(any(group == {"useful", "distracting"} for group in labels.values()))
+
+    def test_final_holdout_is_balanced_per_task(self):
+        from collections import Counter, defaultdict
+
+        from ml.experiment import read
+
+        rows = read("blind13b")
+        self.assertEqual(len({r["title"] for r in rows}), 120)
+        tasks = defaultdict(Counter)
+        for row in rows:
+            tasks[row["task"]][row["expected"]] += 1
+        self.assertEqual(len(tasks), 30)
+        for counts in tasks.values():
+            self.assertEqual(counts, Counter(useful=2, distracting=2))
 
     def test_v8_tasks_have_balanced_labels_and_switches(self):
         from collections import Counter, defaultdict

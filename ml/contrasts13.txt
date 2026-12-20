@@ -1,0 +1,50 @@
+renew my fishing permit|extend angling privileges|Rod licence renewal|Pay annual angler fee|register my fishing boat|document a new trawler|Vessel registration portal|Apply for a hull number
+cancel a gym membership|quit the fitness club|Terminate my subscription|Club exit request|reserve a gym court|book a squash slot|Court availability|Squash booking calendar
+replace a lost passport|order another travel document|Passport replacement application|Lost passport declaration|renew my parking pass|extend street parking rights|Resident parking permit renewal|Pay curbside permit fees
+repair a leaking faucet|stop the tap dripping|Replace tap cartridge|Faucet washer sizes|repaint the kitchen|choose kitchen wall colours|Washable paint samples|Kitchen colour visualizer
+configure printer wifi|connect the printer to my router|Wireless printer setup|WPS connection guide|replace printer ink|buy toner for the printer|Compatible cartridges|Toner price list
+study whale migration|map seasonal whale routes|Humpback tracking data|Whale migration corridors|identify whale songs|classify cetacean calls|Whale audio library|Humpback call spectrograms
+prepare piano recital|rehearse a piano piece|Piano recital sheet music|Sonata performance notes|move a piano|arrange transport for the upright|Piano mover quotes|Instrument transport insurance
+file baggage claim|recover my missing suitcase|Lost luggage form|Trace checked bag|select a flight seat|pick aisle seating|Aircraft seat map|Change assigned seat
+remove photo noise|clean up grainy images|Denoise RAW files|Grain reduction settings|order photo prints|buy framed photographs|Print checkout|Frame size options
+translate a contract|produce a bilingual agreement|Legal translation glossary|Parallel contract text|sign a contract|execute the agreement online|Electronic signature request|Signatory verification
+fix audio latency|reduce microphone delay|Audio buffer tuning|Round trip latency tests|design podcast cover|draw podcast artwork|Cover art dimensions|Podcast logo sketches
+get vaccine records|download immunization history|Vaccination certificate|Immunization registry|order contact lenses|refill my contacts|Lens prescription renewal|Daily contacts checkout
+price solar panels|estimate solar installation costs|Rooftop solar bids|PV installation calculator|clean solar panels|wash rooftop modules|Solar cleaning brushes|Safe panel washing
+appeal property valuation|dispute my assessment|Property assessment objection|Tax appraisal appeal|sell the property|list my house for sale|Real estate listing draft|Seller agent agreement
+configure git author|change commit identity|git config user email|Commit author settings|undo a git merge|roll back merged changes|git revert merge commit|Restore branch before merge
+debug css layout|fix overflowing columns|CSS grid overflow|Flexbox width inspector|translate website copy|localize landing page|Translation strings|Website language glossary
+set database backups|schedule nightly dumps|Automated database snapshots|pg_dump cron job|reduce database latency|speed up slow queries|SQL execution plan|Missing index report
+tune a bicycle derailleur|fix skipping gears|Rear shifting adjustment|Gear cable tension|replace bike brakes|install new brake pads|Disc brake pad fitting|Caliper alignment
+arrange wedding flowers|select bridal bouquets|Florist proposal|Bouquet mood board|plan wedding seating|assign reception tables|Guest table chart|Reception seating planner
+train for a marathon|build running endurance|Long run progression|Marathon workout schedule|volunteer at marathon|join race support crew|Water station signup|Race marshal shifts
+send payroll|pay employees this month|Salary transfer batch|Payroll approval|recruit an accountant|hire a bookkeeper|Accounting job listing|Bookkeeper interview notes
+prepare for driving theory|study road signs|Highway code quiz|Theory mock test|lease a car|compare car rentals|Vehicle lease quotes|Monthly rental rates
+edit video subtitles|sync movie captions|Subtitle timing editor|Caption transcript|render video in 4k|export UHD footage|Encoder bitrate settings|4K render queue
+ship a parcel|mail a package|Postage label creator|Parcel drop off map|claim parcel damage|report broken delivery|Shipping damage claim|Proof of damage upload
+book pet grooming|arrange dog haircut|Groomer appointments|Dog trimming services|adopt a dog|apply for a shelter puppy|Rescue adoption form|Available puppies
+learn french pronunciation|practice spoken french|French vowel sounds|Pronouncing nasal consonants|cook french onion soup|prepare soupe a l'oignon|Caramelized onion recipe|Soup stock ingredients
+check train delays|track rail disruption|Live departures|Rail service alerts|request train refund|claim rail compensation|Delay repay form|Ticket reimbursement
+build a greenhouse|construct a glasshouse|Greenhouse frame plans|Glazing installation|control greenhouse pests|treat aphids on seedlings|Aphid treatment|Beneficial insects for pest control
+update mailing address|redirect my post|Mail forwarding form|Postal address change|unsubscribe from newsletters|stop promotional mail|Marketing email preferences|Newsletter opt out
+open savings account|start a deposit account|Savings application|Deposit rate comparison|dispute card charge|challenge a transaction|Card payment dispute|Report incorrect charge
+plan school lunches|pack meals for class|Lunchbox menu|School meal ideas|register for school bus|apply for student transport|Bus pass application|School route eligibility
+calibrate monitor|correct screen colours|ICC profile setup|Display calibration wizard|buy monitor arm|mount display on desk|VESA mounting brackets|Desk clamp comparison
+restring guitar|replace acoustic strings|Guitar string gauges|Bridge pin removal|record guitar solo|capture electric guitar track|Amp recording setup|Guitar solo take 3
+apply for scholarship|seek college funding|Scholarship essay|Student grant application|choose college dorm|compare campus housing|Residence hall tour|Dorm room rates
+fix water heater|restore hot water|Water heater reset|Thermostat troubleshooting|pay water bill|settle utility invoice|Water account balance|Meter billing portal
+design cafe menu|lay out breakfast menu|Menu typography|Breakfast price sheet|recruit barista|hire coffee shop staff|Barista job post|Cafe applicant shortlist
+reserve campsite|book tent pitch|Campsite availability|Pitch reservation|repair camping tent|patch torn flysheet|Tent seam sealant|Nylon patch instructions
+learn chess openings|study first moves|Sicilian defence lines|Opening repertoire|organize chess tournament|run a chess event|Tournament registration|Swiss pairing software
+prepare tax return|file income taxes|Tax deductions worksheet|Income filing portal|change tax withholding|adjust payroll deductions|Withholding calculator|Employee withholding form
+schedule blood donation|book donor slot|Blood drive calendar|Donor appointment|study blood anatomy|learn blood cell functions|Red blood cell diagrams|Platelet biology
+set email filters|sort incoming messages automatically|Inbox rule conditions|Mail filter setup|design email signature|add logo to signature|HTML signature generator|Email footer templates
+water indoor plants|schedule houseplant watering|Soil moisture chart|Indoor irrigation timer|identify indoor plants|recognize leaf species|Plant identification key|Leaf image search
+study lunar phases|understand moon cycles|Waxing moon diagram|Lunar phase calendar|photograph moon|capture lunar images|Moon exposure settings|Telephoto lens selection
+apply for building permit|get construction approval|Building permit checklist|Planning approval application|insure building|buy premises coverage|Building insurance quotes|Property coverage exclusions
+train puppy recall|teach dog to come back|Recall training drills|Long leash exercises|make puppy food|prepare homemade dog meals|Puppy nutrition guide|Dog food recipes
+reset phone pin|recover locked handset|Forgot screen passcode|Unlock phone instructions|move phone contacts|transfer address book|Export contacts as vCard|Import contacts wizard
+make sourdough starter|cultivate bread yeast|Starter feeding schedule|Wild yeast fermentation|buy bread slicer|shop for loaf cutter|Bread slicing machines|Adjustable slice guides
+write press release|draft launch announcement|Press statement draft|Media release guidelines|review press coverage|measure news mentions|Clipping report|Media monitoring dashboard
+reduce cloud costs|cut hosting bill|Cloud cost explorer|Reserved instance pricing|diagnose cloud outage|investigate service downtime|Cloud incident timeline|Regional service health
+replace car battery|install starter battery|Battery terminal removal|Cold cranking amp chart|change engine oil|service oil filter|Oil drain plug torque|Engine lubricant grades

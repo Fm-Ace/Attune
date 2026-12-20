@@ -1,6 +1,79 @@
 # Model comparison
 
-## V13 on model-training
+## V13 final on model-training
+
+### New challenge set
+
+[Blind13b](ml/blind13b.csv) contains 30 tasks with two useful and two
+distracting titles each. All titles are distinct. Many distractions
+share words with the task. For example, a comparison of screen reader
+market share does little to test checkout accessibility. These synthetic
+examples stress a failure mode and cannot estimate typical desktop accuracy.
+The candidate was frozen before scoring this set.
+
+| Model | Correct | Macro F1 | False alarms | Missed | Brier | ECE | Errors at 90%+ |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| v5 | 71/120 | 56.25% | 9 | 40 | .3064 | 25.71% | 23 |
+| v6 | 70/120 | 55.14% | 9 | 41 | .3144 | 27.46% | 25 |
+| v7 | 70/120 | 54.70% | 8 | 42 | .3254 | 29.37% | 29 |
+| v8 | 73/120 | 58.74% | 10 | 37 | .2891 | 24.46% | 20 |
+| v9 | 77/120 | 63.25% | 12 | 31 | .2672 | 21.42% | 14 |
+| v10 | 79/120 | 65.13% | 12 | 29 | .2572 | 19.37% | 16 |
+| v11 | 78/120 | 64.19% | 12 | 30 | .2567 | 20.25% | 16 |
+| v12 | 80/120 | 66.33% | 14 | 26 | .2434 | 17.79% | 11 |
+| v13 | 80/120 | 66.33% | 14 | 26 | .2471 | 19.00% | 16 |
+| v13 final | 83/120 | 69.11% | 16 | 21 | .2236 | 14.83% | 10 |
+
+The update fixed five labels and broke two. The task-level bootstrap
+95% interval for the macro F1 change spans -1.46 to +7.19 percentage
+points. A general improvement remains uncertain.
+
+### Training
+
+[50 pairs of goals](ml/contrasts13.txt) each supply four task phrasings
+and four titles. Five formats give 4,000 combinations, evenly split by
+label. Each title changes label with the task. Each generated pair gets
+a quarter of the weight of an ordinary scored development example.
+The former development sets now contribute to training. We excluded
+neutral predictions and kept windows_fit separate for calibration.
+
+We tried 28 combinations of regularization and sample weight for the
+three signals, plus 16 refits of the full feature vector. The selected
+logistic fit combines BGE features, cosine similarity and the MiniLM
+score. We folded the coefficients into the existing linear layer so
+runtime still needs only the two encoders. We selected the margin
+offset (+0.17) on older sets, including blind13. Those sets are now
+tuning data. The encoders stayed frozen.
+
+Across 1,622 older windows, correct calls rose from 1,457 to 1,463,
+misses fell from 112 to 86 and errors at 90% or higher fell from 56 to
+41. False alarms rose from 53 to 73. Brier improved from .0926 to .0887
+while ECE rose from 2.40% to 2.52%. On the earliest 942 windows,
+accuracy fell from 874 to 867 correct. On blind13 correct calls rose
+from 139 to 142 of 160 but ECE rose from 1.56% to 5.28%.
+
+### Do both models help?
+
+With the same fitting recipe, BGE alone scored 76/120, MiniLM alone
+82/120 and both 83/120. MiniLM alone had lower Brier (.1978) and ECE
+(8.92%) than the combination on this challenge. On the older 1,622
+windows the respective counts were 1,424, 1,383 and 1,463 correct.
+The combination missed 86 distractions versus 129 for BGE and 178
+for MiniLM. This comparison disables feature groups in the scoring
+layer. It retains the shared neutral rule and does not measure runtime
+savings or independently optimize each single-model threshold.
+
+After ML setup and the SciPy and v6 setup below, run the following
+commands. The first verifies the saved model and compares signal groups.
+The second evaluates all versions on the new set. Use `--v13` in
+place of `--only-new` for the older sets too.
+
+```powershell
+& $py -m ml.final13
+& $py -m ml.compare_v8 --only-new --v6 ml/data/v6
+```
+
+## Original v13
 
 ### Fresh evaluation
 
@@ -55,7 +128,7 @@ from 0.0918 to 0.0911 and ECE fell from 2.86% to 2.62%.
 
 After [ML setup](README.md#suggest-activity-labels-locally), run these
 commands from the project root. Skip the v6 rebuild if already present.
-Replace `--only-new` with `--v13` to include older benchmarks.
+Use `--v13` to include the original blind13 benchmark.
 
 ```powershell
 & $py -m pip install scipy==1.18.1

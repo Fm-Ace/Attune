@@ -1,0 +1,121 @@
+task,app,title,expected
+get a wheelchair through the station tomorrow,Chrome,Passenger assistance request,useful
+get a wheelchair through the station tomorrow,Chrome,Step free access map,useful
+get a wheelchair through the station tomorrow,Chrome,Wheelchair basketball final,distracting
+get a wheelchair through the station tomorrow,Chrome,Station retail leases,distracting
+figure out why our bread is flat,Chrome,Troubleshooting a collapsed loaf,useful
+figure out why our bread is flat,Chrome,Proofing times by room temperature,useful
+figure out why our bread is flat,Chrome,Flatbread wraps for lunch,distracting
+figure out why our bread is flat,Chrome,How to start a bakery,distracting
+rescue files from a dying sd card,Chrome,PhotoRec walkthrough,useful
+rescue files from a dying sd card,Chrome,Read errors on removable media,useful
+rescue files from a dying sd card,Chrome,Best microSD deals,distracting
+rescue files from a dying sd card,Chrome,Card trick tutorial,distracting
+estimate fabric for living room drapes,Chrome,Curtain yardage estimator,useful
+estimate fabric for living room drapes,Chrome,Window recess measurements.xlsx,useful
+estimate fabric for living room drapes,Chrome,Living room rug sale,distracting
+estimate fabric for living room drapes,Chrome,Fabric dyeing class,distracting
+build slides on coral bleaching,Chrome,Thermal stress on reefs,useful
+build slides on coral bleaching,Chrome,Ocean warming figures.pptx,useful
+build slides on coral bleaching,Chrome,Coral coloured slide themes for weddings,distracting
+build slides on coral bleaching,Chrome,Reef snorkel tours,distracting
+challenge a motorway speeding ticket,Chrome,Notice of intended prosecution,useful
+challenge a motorway speeding ticket,Chrome,Request camera evidence,useful
+challenge a motorway speeding ticket,Chrome,Speed limit quiz for kids,distracting
+challenge a motorway speeding ticket,Chrome,Motorway cafe rankings,distracting
+sort out the smell from the fridge,Chrome,Clean refrigerator drain hole,useful
+sort out the smell from the fridge,Chrome,Odour removal with baking soda,useful
+sort out the smell from the fridge,Chrome,Compare fridge capacities,distracting
+sort out the smell from the fridge,Chrome,Perfume samples,distracting
+make a quiet room for voiceovers,Chrome,DIY vocal booth,useful
+make a quiet room for voiceovers,Chrome,Acoustic foam placement calculator,useful
+make a quiet room for voiceovers,Chrome,Voice actor earnings,distracting
+make a quiet room for voiceovers,Chrome,Quiet rooms in airport lounges,distracting
+why do we lose carts when users sign in,Chrome,Merge guest basket on login,useful
+why do we lose carts when users sign in,Chrome,auth callback session trace,useful
+why do we lose carts when users sign in,Chrome,Shopping carts wholesale,distracting
+why do we lose carts when users sign in,Chrome,User signup conversion trends,distracting
+book a stall at the makers market,Chrome,Vendor application deadline,useful
+book a stall at the makers market,Chrome,Exhibitor fees and floor plan,useful
+book a stall at the makers market,Chrome,Market stall haul video,distracting
+book a stall at the makers market,Chrome,Stock market open times,distracting
+prep for a hearing test,Chrome,Audiogram appointment instructions,useful
+prep for a hearing test,Chrome,What to expect at audiology,useful
+prep for a hearing test,Chrome,Hearing aid clearance sale,distracting
+prep for a hearing test,Chrome,Court hearing dates,distracting
+add my partner to the tenancy,Chrome,Joint lease amendment,useful
+add my partner to the tenancy,Chrome,Additional occupant consent form,useful
+add my partner to the tenancy,Chrome,Find a flatmate near me,distracting
+add my partner to the tenancy,Chrome,Tenancy deposit refund,distracting
+make sure the twins can swim this summer,Chrome,Beginner lessons for siblings,useful
+make sure the twins can swim this summer,Chrome,Pool timetable ages 4 to 6,useful
+make sure the twins can swim this summer,Chrome,Olympic swimming records,distracting
+make sure the twins can swim this summer,Chrome,Summer sandals,distracting
+work out why my sour cherry tree has no fruit,Chrome,Cherry pollination partners,useful
+work out why my sour cherry tree has no fruit,Chrome,Late frost blossom damage,useful
+work out why my sour cherry tree has no fruit,Chrome,Sour cherry pie recipe,distracting
+work out why my sour cherry tree has no fruit,Chrome,Fruit delivery boxes,distracting
+print name badges for the meetup,Chrome,Attendees export.csv,useful
+print name badges for the meetup,Chrome,Mail merge label layout,useful
+print name badges for the meetup,Chrome,Badge collecting forum,distracting
+print name badges for the meetup,Chrome,Meetup venue reviews,distracting
+plan a low salt dinner for dad,Chrome,Sodium per serving database,useful
+plan a low salt dinner for dad,Chrome,Heart friendly evening recipes,useful
+plan a low salt dinner for dad,Chrome,Salt lamp discounts,distracting
+plan a low salt dinner for dad,Chrome,Dinner party playlists,distracting
+calculate overtime for the warehouse crew,Chrome,Night premium pay rules,useful
+calculate overtime for the warehouse crew,Chrome,Warehouse clock out report,useful
+calculate overtime for the warehouse crew,Chrome,Overtime in hockey,distracting
+calculate overtime for the warehouse crew,Chrome,Warehouse rack sale,distracting
+move our wiki off confluence,Chrome,Space export to markdown,useful
+move our wiki off confluence,Chrome,Import pages into BookStack,useful
+move our wiki off confluence,Chrome,Confluence product roadmap,distracting
+move our wiki off confluence,Chrome,Wikipedia random article,distracting
+find out if my flight allows a cello,Chrome,Cabin baggage for musicians,useful
+find out if my flight allows a cello,Chrome,Extra seat dimensions,useful
+find out if my flight allows a cello,Chrome,Cello concert tickets,distracting
+find out if my flight allows a cello,Chrome,Airline miles calculator,distracting
+deal with black mould in the bathroom,Chrome,Shower seal mildew remover,useful
+deal with black mould in the bathroom,Chrome,Extractor fan airflow test,useful
+deal with black mould in the bathroom,Chrome,Black bathroom tiles,distracting
+deal with black mould in the bathroom,Chrome,Chocolate mould shop,distracting
+stop spam in our blog comments,Chrome,Moderation queue settings,useful
+stop spam in our blog comments,Chrome,Akismet plugin setup,useful
+stop spam in our blog comments,Chrome,Blog writing prompts,distracting
+stop spam in our blog comments,Chrome,Spam musubi recipes,distracting
+check if my bike fits on the ferry,Chrome,Cycle carriage conditions,useful
+check if my bike fits on the ferry,Chrome,Bicycle space reservation,useful
+check if my bike fits on the ferry,Chrome,Ferry history archive,distracting
+check if my bike fits on the ferry,Chrome,Mountain bike fit guide,distracting
+write a thank you to grant donors,Chrome,Supporter acknowledgement draft,useful
+write a thank you to grant donors,Chrome,Foundation contact list,useful
+write a thank you to grant donors,Chrome,How to become a donor,distracting
+write a thank you to grant donors,Chrome,Grant writing course,distracting
+get the lab ready for a fire inspection,Chrome,Extinguisher service record,useful
+get the lab ready for a fire inspection,Chrome,Emergency exit checklist,useful
+get the lab ready for a fire inspection,Chrome,Lab coat sizes,distracting
+get the lab ready for a fire inspection,Chrome,Fireworks festival,distracting
+convert my garage into a home office,Chrome,Garage insulation options,useful
+convert my garage into a home office,Chrome,Desk layout floorplan,useful
+convert my garage into a home office,Chrome,Garage door remotes,distracting
+convert my garage into a home office,Chrome,Office jobs remote,distracting
+send an audiobook sample to the publisher,Chrome,Narration demo.wav,useful
+send an audiobook sample to the publisher,Chrome,Manuscript audio submission rules,useful
+send an audiobook sample to the publisher,Chrome,Audiobook listening stats,distracting
+send an audiobook sample to the publisher,Chrome,Publishing salaries,distracting
+test if checkout works with a screen reader,Chrome,NVDA shopping flow test,useful
+test if checkout works with a screen reader,Chrome,Missing accessible names on payment form,useful
+test if checkout works with a screen reader,Chrome,Screen reader market share,distracting
+test if checkout works with a screen reader,Chrome,Checkout queue memes,distracting
+learn to read weather maps,Chrome,Isobars and pressure fronts,useful
+learn to read weather maps,Chrome,Synoptic chart symbols,useful
+learn to read weather maps,Chrome,Weather presenter bloopers,distracting
+learn to read weather maps,Chrome,Map of local parks,distracting
+organize a blood pressure log for my GP,Chrome,Morning and evening readings,useful
+organize a blood pressure log for my GP,Chrome,Home BP diary template,useful
+organize a blood pressure log for my GP,Chrome,Medical school admission,distracting
+organize a blood pressure log for my GP,Chrome,Blood types explained,distracting
+see whether our concert broke even,Chrome,Ticket revenue summary,useful
+see whether our concert broke even,Chrome,Venue and sound expenses,useful
+see whether our concert broke even,Chrome,Concert bootleg recordings,distracting
+see whether our concert broke even,Chrome,Festival ticket presale,distracting

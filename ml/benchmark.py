@@ -11,12 +11,12 @@ import numpy as np
 from threadpoolctl import threadpool_limits
 
 from ml.classifier import (
-    HEAD, MODEL, REVISION, USEFUL_CUTOFF, V5, V7, V8, V9, V10, V11, V12,
+    HEAD, MODEL, REVISION, USEFUL_CUTOFF, V5, V7, V8, V9, V10, V11, V12, V13,
     decision, encoder_files, load_classifier,
 )
 from ml.confidence import (
     CONFIDENCE_WEIGHTS, V3_CONFIDENCE, V5_CONFIDENCE, V7_CONFIDENCE, V8_CONFIDENCE,
-    V9_CONFIDENCE, V10_CONFIDENCE, V11_CONFIDENCE, V12_CONFIDENCE, fit_confidence, model_confidence,
+    V9_CONFIDENCE, V10_CONFIDENCE, V11_CONFIDENCE, V12_CONFIDENCE, V13_CONFIDENCE, fit_confidence, model_confidence,
 )
 from ml.evaluation import metrics
 from ml.experiment import read
@@ -138,6 +138,7 @@ def main():
     # Heads produced by ml.experiment use the unmodified encoder.
     path = args.head.resolve()
     curves = {
+        V13.resolve(): V13_CONFIDENCE,
         HEAD.resolve(): CONFIDENCE_WEIGHTS,
         V5.resolve(): V5_CONFIDENCE,
         V7.resolve(): V7_CONFIDENCE,
