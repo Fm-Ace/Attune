@@ -17,6 +17,7 @@ from database_lock import database_startup_lock
 from database_migration import migrate_database
 from ml.predictions import Predictions
 from review import start_terminal
+from set_task import BASE_DIR, DB_PATH
 from tracker import (
     MediaPlaybackMonitor,
     another_copy_is_running,
@@ -25,8 +26,7 @@ from tracker import (
     stop_requested,
 )
 
-BASE_DIR = Path(__file__).resolve().parent
-DB_PATH = BASE_DIR / "attune.db"
+
 LOG_PATH = BASE_DIR / "attune.log"
 CHECK_INTERVAL = 0.5
 

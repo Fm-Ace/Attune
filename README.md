@@ -10,6 +10,43 @@ were just navigation.
 | Python web scraping tutorial | Write a wedding speech | Distracting |
 | Save As | Either task | Neutral |
 
+## Windows desktop preview
+
+Extract the entire **Attune-Windows.zip** into a writable folder and
+double-click **Attune.exe**. Keep the _internal folder beside it. The app
+uses Microsoft Edge WebView2. It stores attune.db and logs beside the
+executable, so keep that folder when upgrading. A new copy in another
+folder starts with a separate database.
+
+1. Enter a goal, choose 5, 15, 25 or 50 minutes and select **Start focus**.
+2. When time runs out, confirm the time you spent focusing or discard the
+   session. Closing the window keeps the timer running, including during
+   sleep. Your confirmation determines whether the time counts.
+3. Each confirmed minute earns one XP. You start at level 1 and gain a
+   level every 100 XP. There are no streak penalties. A session pays once.
+4. **Start tracking** optionally records app names and window titles.
+   Stop it explicitly when done, even if you close the dashboard.
+   **Activity** shows the last 40 windows and lets you correct saved
+   predictions. The portable preview ships without the optional ML runtime.
+
+Starting a session replaces the tracker's current task. Ending it clears
+that task unless you changed it elsewhere. Rewards never depend on labels.
+
+### Build the desktop app
+
+Use a fresh Python 3.12 environment, Node.js with npm and PowerShell on Windows.
+
+```powershell
+py -3.12 -m venv .desktop
+.\.desktop\Scripts\Activate.ps1
+python -m pip install -r requirements-desktop.txt
+.\build-desktop.ps1
+```
+
+The build produces `dist/Attune-Windows.zip`. For development run
+`python dashboard.py` after building the React bundle. This uses the
+project database, including predictions saved by the optional ML tracker.
+
 ## Start tracking
 
 Use PowerShell in the project folder on Windows 10 version 1809 or later,

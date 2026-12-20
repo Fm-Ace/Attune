@@ -14,9 +14,9 @@ import win32con
 import win32event
 import winerror
 
+from set_task import BASE_DIR
 from tracker import STOP_EVENT_NAME
 
-BASE_DIR = Path(__file__).resolve().parent
 ATTUNE_PATH = BASE_DIR / "attune.py"
 LOG_PATH = BASE_DIR / "attune.log"
 STARTUP_LOG_PATH = BASE_DIR / "attune.startup.log"
@@ -35,6 +35,14 @@ def _open_stop_event(access: int):
         if error_code == winerror.ERROR_FILE_NOT_FOUND:  # Other errors must block startup
             return None
         raise
+
+
+def is_running() -> bool:
+    event = _open_stop_event(win32con.SYNCHRONIZE)
+    if event is None:
+        return False
+    event.Close()
+    return True
 
 
 def request_stop() -> bool:
@@ -63,10 +71,10 @@ def wait_for_start(child: subprocess.Popen, ready_path: Path) -> bool:
     return False
 
 
-def main() -> int:
+def main(*, start_only=False) -> int:
     """Start the tracker, or request a graceful stop when it is already running."""
     try:
-        if request_stop():
+        if not start_only and request_stop():
             print("Stop requested. Attune is shutting down.")
             return 0
 
@@ -74,7 +82,7 @@ def main() -> int:
             ready_path = Path(directory) / "ready"  # Only this child can report its own readiness
             with STARTUP_LOG_PATH.open("ab") as diagnostics:
                 child = subprocess.Popen(
-                    [sys.executable, str(ATTUNE_PATH)],
+                    [sys.executable, "--tracker" if getattr(sys, "frozen", False) else str(ATTUNE_PATH)],
                     cwd=BASE_DIR,
                     stdin=subprocess.DEVNULL,
                     stdout=subprocess.DEVNULL,
