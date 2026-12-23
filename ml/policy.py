@@ -1,4 +1,4 @@
-"""Shared evidence thresholds for the scheduler, review API and terminal."""
+"""Shared evidence thresholds for the scheduler, review API and terminal"""
 
 from ml.classifier import HEAD, REVISION
 

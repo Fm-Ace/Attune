@@ -1,4 +1,4 @@
-"""Eligibility, held-out comparisons and task-level uncertainty for local training."""
+"""Check training eligibility and compare results on unseen tasks"""
 
 from collections import Counter, defaultdict
 from dataclasses import dataclass

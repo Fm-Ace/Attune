@@ -1,3 +1,5 @@
+"""Check set task behavior"""
+
 import os
 import shutil
 import sqlite3
@@ -12,8 +14,9 @@ from unittest.mock import patch
 from uuid import uuid4
 
 import set_task
-from activity_log import Activity, ActivityLog
-from task_state import get_current_task
+from tracking import database
+from tracking.activity_log import Activity, ActivityLog
+from tracking.task_state import get_current_task
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -23,8 +26,10 @@ class SetTaskTests(unittest.TestCase):
         self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
         self.project = self.root / "project"
         self.project.mkdir()
-        for name in ("set_task.py", "database_lock.py", "database_migration.py", "task_state.py"):
-            shutil.copyfile(ROOT / name, self.project / name)
+        shutil.copyfile(ROOT / "set_task.py", self.project / "set_task.py")
+        shutil.copytree(
+            ROOT / "tracking", self.project / "tracking", ignore=shutil.ignore_patterns("__pycache__")
+        )
         self.database = self.project / "attune.db"
 
     def run_task(self, *args, code=0, encoding=None):
@@ -120,8 +125,8 @@ class SetTaskTests(unittest.TestCase):
         original = legacy.read_bytes()
         with ExitStack() as stack:
             if sys.platform == "win32":
-                stack.enter_context(patch("tracker.MUTEX_NAME", f"Attune_Test_{uuid4().hex}"))
-            stack.enter_context(patch.object(set_task, "DB_PATH", self.database))
+                stack.enter_context(patch("tracking.tracker.MUTEX_NAME", f"Attune_Test_{uuid4().hex}"))
+            stack.enter_context(patch.object(database, "DB_PATH", self.database))
             stack.enter_context(redirect_stdout(StringIO()))
             self.assertEqual(set_task.main(["New task"]), 0)
 

@@ -1,4 +1,4 @@
-"""Export completed activity records to a local CSV file."""
+"""Export completed activity records to a local CSV file"""
 
 import argparse
 import csv

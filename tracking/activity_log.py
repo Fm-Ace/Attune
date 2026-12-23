@@ -1,0 +1,266 @@
+"""Turn repeated window checks into timed activity rows"""
+
+from __future__ import annotations
+
+import logging
+import re
+import sqlite3
+import time
+from dataclasses import dataclass, replace
+from pathlib import Path
+
+from tracking.database_migration import prepare_schema
+from tracking.task_state import get_current_task
+
+logger = logging.getLogger(__name__)
+
+# A change must last this long before it is logged, so quick glances at
+# another window don't create rows.
+SETTLE_SECONDS = 3
+
+# If record() isn't called for this long, the computer slept or the program
+# froze. We can't know what happened in between, so the open row is closed.
+GAP_SECONDS = 10
+
+# How often the open row's "last_seen" time is refreshed. After a crash, the
+# row is closed at that time the next time the program starts.
+HEARTBEAT_SECONDS = 10
+
+# The same database error is only written to the log this often (seconds).
+ERROR_REPEAT_SECONDS = 30
+
+NOTIFICATION_COUNT = re.compile(r"^\(\d+\)\s+")
+
+
+# frozen keeps each window snapshot unchanged after capture
+@dataclass(frozen=True)
+class Activity:
+    """One thing the user can be doing: an app and window title with optional task context."""
+
+    app: str
+    title: str
+    idle: bool = False
+    task_context: str | None = None
+
+    @property
+    def signature(self) -> tuple:
+        """What makes two activities 'the same'.
+
+        Ignore unread counts and save markers. Numbers in ticket IDs,
+        filenames and lesson names identify different activities.
+        """
+        title = NOTIFICATION_COUNT.sub("", self.title.strip("*● "))
+        return (self.app, title, self.task_context, self.idle)
+
+    def __str__(self) -> str:
+        text = f"[{self.app}] {self.title}"
+
+        if self.idle:
+            text += " (idle)"
+
+        return text
+
+
+def same_activity(first: Activity | None, second: Activity | None) -> bool:
+    """True if both are the same activity. None means "unknown window"."""
+    if first is None or second is None:
+        return first is second
+
+    return first.signature == second.signature
+
+
+@dataclass
+class _Pending:
+    """A change we have seen but haven't trusted yet."""
+
+    activity: Activity | None
+    since: float
+
+
+class ActivityLog:
+    """Turns a stream of "what is the user doing right now?" into rows.
+
+    Only one tracker may write activity rows at a time. Opening the log
+    closes any row that a crashed run left open.
+    """
+
+    def __init__(self, path: str | Path):
+        self.db = sqlite3.connect(path, timeout=5)
+
+        self.logged: Activity | None = None  # What the open row says.
+        self.row_id: int | None = None  # ID of the open row, if any.
+        self.pending: _Pending | None = None
+        self.last_call: float | None = None
+        self._gap_end: float | None = None
+        self.last_heartbeat = 0.0
+        self._last_error = ("", 0.0)
+
+        try:
+            self._prepare_database()
+        except sqlite3.Error:
+            self.db.close()
+            raise
+
+    def record(self, activity: Activity | None, now: float | None = None) -> Activity | None:
+        """Tell the log what the user is doing right now.
+
+        Returns the activity when a new row was just opened, otherwise None.
+
+        - A change only counts once it has lasted SETTLE_SECONDS. The new row
+          is dated from when the change first appeared.
+        - Going back to the logged activity before that cancels the change,
+          so a quick glance elsewhere never splits the row.
+        - If record() wasn't called for GAP_SECONDS (sleep, freeze), the open
+          row is closed at the last time we knew the user was there.
+        """
+        if now is None:
+            now = time.time()
+
+        self._close_after_gap(now)
+        self.last_call = now
+        if self._gap_end is None:  # Do not extend the heartbeat past an unresolved gap
+            self._heartbeat(now)
+
+        if activity is not None:
+            try:
+                task = get_current_task(self.db)
+            except sqlite3.Error as error:
+                self.pending = None
+                self._report(error)
+                return None
+            activity = replace(activity, task_context=task)
+
+        # An open row before a gap cannot absorb later activity
+        logged = self.logged if self._gap_end is None else None
+        if same_activity(activity, logged):
+            self.pending = None
+            return None
+
+        if self.pending is None or not same_activity(activity, self.pending.activity):
+            self.pending = _Pending(activity, since=now)  # A new candidate restarts the settle timer
+
+        if self._gap_end is not None or now - self.pending.since < SETTLE_SECONDS:
+            return None
+
+        if self._switch_to(activity, at=self.pending.since):
+            return activity
+
+        return None
+
+    def close(self) -> None:
+        """Close the open row and the database."""
+        now = time.time()
+        self._close_after_gap(now)
+        if self._gap_end is None:
+            self._close_row(at=now)
+        self.db.close()
+
+    def _prepare_database(self) -> None:
+        with self.db:
+            self.db.execute("BEGIN IMMEDIATE")  # Serialize schema changes with the task command
+            prepare_schema(self.db)
+
+            # A crash leaves the last row without an end time. Close it where
+            # the heartbeat last saw it; old rows without one get zero length.
+            self.db.execute(
+                """
+                UPDATE activity_log
+                SET end_time = MAX(start_time, COALESCE(last_seen, start_time))
+                WHERE end_time IS NULL
+                """
+            )
+
+    def _close_after_gap(self, now: float) -> None:
+        if self.last_call is not None and not self.last_call <= now <= self.last_call + GAP_SECONDS:
+            self.pending = None
+            # Another gap must not move the boundary of an earlier failed write
+            if self._gap_end is None:
+                self._gap_end = self.last_call
+
+        # Preserve the first gap's end time until the write succeeds.
+        if self._gap_end is not None and self._close_row(at=self._gap_end):
+            self.logged = None
+            self.row_id = None
+            self._gap_end = None
+
+    def _heartbeat(self, now: float) -> None:
+        if self.row_id is None or now - self.last_heartbeat < HEARTBEAT_SECONDS:
+            return
+
+        try:
+            with self.db:
+                self.db.execute(
+                    "UPDATE activity_log SET last_seen = ? WHERE id = ?",
+                    (now, self.row_id),
+                )
+            self.last_heartbeat = now  # Advance the retry timer only once the update commits
+        except sqlite3.Error as error:
+            self._report(error)
+
+    def _switch_to(self, activity: Activity | None, at: float) -> bool:
+        """Close the open row and open one for `activity`, in one transaction.
+
+        If the database refuses, nothing changes and the next record() call
+        tries again, so no time is lost and no row is left half-closed.
+        """
+        try:
+            with self.db:
+                if self.row_id is not None:
+                    self._end_row(self.row_id, at)
+
+                new_id = None
+                if activity is not None:
+                    cursor = self.db.execute(
+                        """
+                        INSERT INTO activity_log
+                            (start_time, last_seen, app, title, task_context, idle)
+                        VALUES (?, ?, ?, ?, ?, ?)
+                        """,
+                        (
+                            at,
+                            at,
+                            activity.app,
+                            activity.title,
+                            activity.task_context,
+                            int(activity.idle),
+                        ),
+                    )
+                    new_id = cursor.lastrowid
+        except sqlite3.Error as error:
+            self._report(error)
+            return False
+
+        self.row_id = new_id  # Update in-memory state only after the database commits
+        self.logged = activity
+        self.pending = None
+        self.last_heartbeat = at
+        return True
+
+    def _close_row(self, at: float) -> bool:
+        if self.row_id is None:
+            return True
+
+        try:
+            with self.db:
+                self._end_row(self.row_id, at)
+        except sqlite3.Error as error:
+            self._report(error)
+            return False
+        return True
+
+    def _end_row(self, row_id: int, at: float) -> None:
+        # MAX() keeps the end from landing before the start if the clock moved.
+        self.db.execute(
+            "UPDATE activity_log SET end_time = MAX(?, start_time) WHERE id = ?",
+            (at, row_id),
+        )
+
+    def _report(self, error: sqlite3.Error) -> None:
+        """Rate-limit repeated database errors while polling the foreground window."""
+        message = str(error)
+        now = time.monotonic()  # Clock adjustments should not affect error throttling
+        last_message, last_time = self._last_error
+
+        if message != last_message or now - last_time >= ERROR_REPEAT_SECONDS:
+            logger.error("Could not save to the database: %s", message)
+            self._last_error = (message, now)

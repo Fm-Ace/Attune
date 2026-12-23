@@ -1,4 +1,4 @@
-"""Attune: quietly logs the app and window you're using."""
+"""Run the tracker and optionally predict labels"""
 
 from __future__ import annotations
 
@@ -12,20 +12,19 @@ import time
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
 
-from activity_log import SETTLE_SECONDS, Activity, ActivityLog
-from database_lock import database_startup_lock
-from database_migration import migrate_database
 from ml.predictions import Predictions
 from review import start_terminal
-from set_task import BASE_DIR, DB_PATH
-from tracker import (
+from tracking.activity_log import SETTLE_SECONDS, Activity, ActivityLog
+from tracking.database import BASE_DIR, DB_PATH
+from tracking.database_lock import database_startup_lock
+from tracking.database_migration import migrate_database
+from tracking.tracker import (
     MediaPlaybackMonitor,
     another_copy_is_running,
     close_instance_handles,
     get_current_activity,
     stop_requested,
 )
-
 
 LOG_PATH = BASE_DIR / "attune.log"
 CHECK_INTERVAL = 0.5
@@ -43,7 +42,7 @@ def setup_logging() -> None:
     console.setFormatter(logging.Formatter("%(levelname)s: %(message)s"))
     root.addHandler(console)
 
-    # Keep the log small instead of letting it grow forever.
+    # Rotate older logs when the active file reaches one megabyte
     file = RotatingFileHandler(
         LOG_PATH,
         maxBytes=1_000_000,
@@ -85,6 +84,34 @@ def show_activity(activity, row_id, predictions):
         print(f"#{row_id} No prediction (empty window title).")
     else:
         predictions.submit(row_id)
+
+
+def start_predictions():
+    """Only load the model when the user requests it"""
+    if os.environ.get("ATTUNE_ML") != "1":
+        return None
+
+    # A background launch has no keyboard input
+    if sys.stdin and sys.stdin.isatty():
+        try:
+            start_terminal(DB_PATH)
+        except sqlite3.Error:
+            logger.exception("Could not start reviews. Use review.py to retry.")
+
+    print("Loading the local activity classifier...")
+    worker = Predictions(DB_PATH)
+    worker.start()
+    return worker
+
+
+def track_windows(log, media, predictions):
+    """Send only saved changes to the prediction worker"""
+    while not stop_requested():
+        # Check twice per second; ActivityLog filters out very short app switches.
+        started = log.record(read_activity(media))
+        if started:
+            show_activity(started, log.row_id, predictions)
+        time.sleep(CHECK_INTERVAL)
 
 
 def main() -> int:
@@ -131,15 +158,7 @@ def main() -> int:
         # Keep media checks separate so they never slow down activity tracking.
         media.start()
         media_started = True
-        if os.environ.get("ATTUNE_ML") == "1":
-            if sys.stdin and sys.stdin.isatty():
-                try:
-                    start_terminal(DB_PATH)
-                except sqlite3.Error:
-                    logger.exception("Could not start reviews. Use review.py to retry.")
-            print("Loading the local activity classifier...")
-            predictions = Predictions(DB_PATH)
-            predictions.start()
+        predictions = start_predictions()
         print("Attune is running.")
         print(f"A change is saved after {SETTLE_SECONDS} seconds.")
         print("With media detection enabled, playback in the foreground counts as active time.")
@@ -151,12 +170,7 @@ def main() -> int:
         if ready_path:
             Path(ready_path).mkdir()  # The log is open and the media thread start call returned
 
-        while not stop_requested():
-            # Check twice per second; ActivityLog filters out very short app switches.
-            started = log.record(read_activity(media))
-            if started:
-                show_activity(started, log.row_id, predictions)
-            time.sleep(CHECK_INTERVAL)
+        track_windows(log, media, predictions)
 
     except KeyboardInterrupt:
         pass  # Finish pending predictions before announcing shutdown.

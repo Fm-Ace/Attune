@@ -1,4 +1,4 @@
-"""Launch Attune as a background process and toggle it with repeated runs."""
+"""Launch Attune as a background process and toggle it with repeated runs"""
 
 from __future__ import annotations
 
@@ -14,8 +14,8 @@ import win32con
 import win32event
 import winerror
 
-from set_task import BASE_DIR
-from tracker import STOP_EVENT_NAME
+from tracking.database import BASE_DIR
+from tracking.tracker import STOP_EVENT_NAME
 
 ATTUNE_PATH = BASE_DIR / "attune.py"
 LOG_PATH = BASE_DIR / "attune.log"

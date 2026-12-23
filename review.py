@@ -1,4 +1,4 @@
-"""Review predictions while Attune runs or after it stops."""
+"""Review predictions while Attune runs or after it stops"""
 
 import sqlite3
 import sys
@@ -6,7 +6,7 @@ from pathlib import Path
 from threading import Thread
 
 from ml.predictions import confidence_text
-from reviews import LABELS, Reviews
+from ml.reviews import LABELS, Reviews
 
 HELP = """Enter a command using the activity number shown on screen.
   list        Show the latest predictions     42       Inspect the task and window

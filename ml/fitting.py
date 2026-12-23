@@ -1,4 +1,4 @@
-"""Numerical routines shared by offline experiments and idle retraining."""
+"""Fit scoring weights for experiments and personal training"""
 
 import numpy as np
 

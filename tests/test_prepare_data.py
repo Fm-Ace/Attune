@@ -1,3 +1,5 @@
+"""Check prepare data behavior"""
+
 import csv
 import shutil
 import subprocess

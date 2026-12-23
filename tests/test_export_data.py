@@ -1,3 +1,5 @@
+"""Check export data behavior"""
+
 import csv
 import hashlib
 import io
@@ -12,8 +14,8 @@ from contextlib import closing, redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
-from activity_log import ActivityLog
 from ml import export_data
+from tracking.activity_log import ActivityLog
 
 
 class ExportDataTests(unittest.TestCase):

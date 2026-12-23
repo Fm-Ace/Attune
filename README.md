@@ -10,6 +10,27 @@ were just navigation.
 | Python web scraping tutorial | Write a wedding speech | Distracting |
 | Save As | Either task | Neutral |
 
+## Run from source
+
+Use Windows 10 version 1809 or later, 64-bit Python 3.12, WebView2 and Node.js with npm.
+Open PowerShell in the project folder. Use a fresh virtual environment for the first setup.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+npm.cmd --prefix app/ui ci --ignore-scripts
+npm.cmd --prefix app/ui run build
+python dashboard.py
+```
+
+Activate the environment again in each new terminal. After editing a React screen,
+repeat the last two commands. Python changes only require restarting the app.
+
+Run `.\build-desktop.ps1` to create `dist/Attune-Windows.zip`. The build uses
+the active Python environment and rebuilds the React interface. The portable
+app includes saved example predictions. Live ML runs from Python.
+
 ## Windows desktop preview
 
 Extract the entire **Attune-Windows.zip** into a writable folder and
@@ -32,93 +53,79 @@ folder starts with a separate database.
 Starting a session replaces the tracker's current task. Ending it clears
 that task unless you changed it elsewhere. Rewards never depend on labels.
 
-### Build the desktop app
+## Track and predict
 
-Use a fresh Python 3.12 environment, Node.js with npm and PowerShell on Windows.
-
-```powershell
-py -3.12 -m venv .desktop
-.\.desktop\Scripts\Activate.ps1
-python -m pip install -r requirements-desktop.txt
-.\build-desktop.ps1
-```
-
-The build produces `dist/Attune-Windows.zip`. For development run
-`python dashboard.py` after building the React bundle. This uses the
-project database, including predictions saved by the optional ML tracker.
-
-## Start tracking
-
-Use PowerShell in the project folder on Windows 10 version 1809 or later,
-or Windows 11. Install 64-bit Python 3.12 first.
+Use `python attune.py` for tracking alone. For live suggestions stop any running
+tracker and run the following commands. The first command downloads the English
+encoder once. Predictions then run offline on the CPU.
 
 ```powershell
-py -3.12 -m venv .venv
-$py = ".\.venv\Scripts\python.exe"
-& $py -m pip install -r requirements.txt
-& $py set_task.py "Learn Python web scraping"
-& $py attune.py
+python -m ml.setup_model
+python set_task.py "Learn Python web scraping"
+python attune.py --ml
 ```
 
-Switch to another app for at least three seconds. Its name and window title
-should appear in the terminal. Press **Ctrl+C** to stop. In a new PowerShell
-window, set `$py` again before using the commands below.
+Wait for `Predictions ready`. Change tasks from a second terminal with
+`python set_task.py "New goal"`. Use `--show` or `--clear` instead of a goal
+to inspect or clear it. Press Ctrl+C to stop. For background tracking
+`python run_attune.py` toggles the tracker on or off.
 
-| To do this | Run |
+## Reviews and personal training
+
+A prediction can arrive after you switch windows. Match it by activity ID.
+For example, type `42 d` to mark window 42 as distracting. A correction applies
+to future matches of that exact app, title and task. Past scores stay recorded.
+Outside the tracker use `python review.py list` or `python review.py 42 d`.
+
+| Terminal command | Effect |
 | --- | --- |
-| Change tasks while tracking | `& $py set_task.py "Write a wedding speech"` |
-| Check the saved task | `& $py set_task.py --show` |
-| Clear it | `& $py set_task.py --clear` |
-| Start or stop background tracking | `& $py run_attune.py` |
-| Keep supported foreground media active during playback | `& $py -m pip install -r requirements-media.txt`, then restart |
+| `list` or `42` | Show recent predictions or inspect one |
+| `42 u`, `42 n`, `42 d` | Choose useful, neutral or distracting |
+| `42 ok`, `42 undo` | Confirm a suggestion or undo a review |
+| `train on`, `samples`, `42 skip` | Enable blind reviews, list questions or skip one |
+| `status`, `help` | Check eligibility or see all commands |
+| `auto on`, `auto off` | Allow or block activation after validation |
+| `rollback`, `train off` | Restore the previous model or return to bundled weights |
 
-Only one tracker can run at a time. A second launch asks the running copy
-to stop. In VS Code, **Run Code** on `attune.py` uses the background toggle.
-Wait for the launcher to finish before clicking again. **Stop Code Run** only
-stops the launcher.
+Training and automatic activation both start off. Blind reviews ask for your
+answer before revealing the prediction. The minimum is 60 eligible reviews
+over five days, split into 24 for fitting, 12 for confidence calibration and
+24 for evaluation. Task and label coverage also matter. A passing model runs
+silently for at least seven days and 24 more fresh blind answers before it
+can replace the active model. See [training controls](ml/training.py) and
+[validation](ml/retraining.py) for the exact rules.
 
-## Suggest activity labels locally
+## Find the code
 
-Stop the tracker before changing modes. The first setup needs internet access
-to download the Python packages and pinned English encoder. After that,
-predictions run offline on the CPU.
+Start with one path through the app. A click on **Start tracking** in
+[`App.jsx`](app/ui/App.jsx) calls `Desktop.toggle` in [desktop.py](app/desktop.py).
+[run_attune.py](run_attune.py) starts a separate Python process so closing
+the window leaves tracking running.
 
-```powershell
-& $py -m pip install -r requirements-ml.txt
-& $py -m ml.setup_model
-& $py set_task.py "Learn Python web scraping"
-& $py attune.py --ml
-```
-
-In VS Code you can also use **Terminal > Run Task > Run Attune with predictions**.
-Wait for `Predictions ready`. A result may arrive after you switch windows.
-Match it to the activity by number.
-
-```text
-#42 [Chrome] Python web scraping tutorial
-#42 Prediction: useful (~95% benchmark confidence)
-```
-
-If the tutorial was a distraction, type `42 d` and press Enter. Use the ID
-shown on your screen. The next time that exact app, title and task appear
-together, your choice takes priority. Past predictions keep their original
-model and score.
-
-| Command | What it does |
+| What you want to change | Where to start |
 | --- | --- |
-| `list` or `42` | List recent predictions or inspect one window and its saved task |
-| `42 u`, `42 n`, `42 d` | Mark it useful, neutral or distracting |
-| `42 ok` or `42 undo` | Confirm the original suggestion or undo the latest review |
-| `train on` | Start occasional blind reviews for optional personal training |
-| `samples` or `42 skip` | See pending questions or skip one and reveal its prediction |
-| `status` or `help` | See learning progress or all commands |
+| Read the active app, title or idle time | [tracking/tracker.py](tracking/tracker.py) |
+| Decide when to save a window | [tracking/activity_log.py](tracking/activity_log.py) → `ActivityLog.record` |
+| Open the database or change its tables | [tracking/database.py](tracking/database.py) and [database_migration.py](tracking/database_migration.py) |
+| Read or change the current goal | [tracking/task_state.py](tracking/task_state.py) |
+| See how a saved window gets a prediction | [ml/predictions.py](ml/predictions.py) → `predict` |
+| Change how the model decides | [ml/classifier.py](ml/classifier.py) → `decision` |
+| Understand corrections and personal training | [ml/reviews.py](ml/reviews.py) and [ml/training.py](ml/training.py) |
+| Change a screen or its colors | [app/ui](app/ui) → `App.jsx` for navigation and activity, `Focus.jsx` for the timer, `Example.jsx` and `Models.jsx` for the demos, `styles.css` for appearance |
+| Change what a desktop button does in Python | [app/desktop.py](app/desktop.py) and [app/focus.py](app/focus.py) |
 
-Outside the tracker, run `& $py review.py list` or `& $py review.py 42 d`.
-A single review changes future exact matches. Learning across different
-windows takes at least 60 eligible reviews over five days and a seven-day
-silent trial with at least 24 fresh scored answers. Training and automatic
-activation both start off. See [training and rollback](RETRAINING.md) for
-eligibility, `auto on`, `rollback`, `train off` and the [Python API](RETRAINING.md#ui-integration).
+To follow one window through the code, open [attune.py](attune.py) at
+`track_windows`. The tracker checks twice a second. A quick switch back
+to the previous window creates no new row. After three seconds the log
+accepts the change and saves the task. With ML enabled the worker gets
+the row ID and looks up that saved task even if the user has since changed goals.
+
+### Models and data
+
+- [ml/datasets](ml/datasets) holds the shared examples. Private exports stay in the ignored `ml/data` folder.
+- [ml/weights](ml/weights) holds learned parameters. V13 Final still loads parts from V9, V10 and V12. Keep those files together.
+- [ml/research](ml/research) holds training and comparison scripts. For older commands change `python -m ml.compare_v8` to `python -m ml.research.compare_v8`. See [experiments](#model-experiments) for the other commands.
+- [tests](tests) uses temporary databases. Run `python -m unittest discover -s tests` from the project root.
 
 ## How it works
 
@@ -149,21 +156,37 @@ synthetic examples. It rounds to five percentage points and tops out at 95%.
 Neutral rules and personal choices have no confidence score. Ambiguous titles,
 unfamiliar abbreviations and other languages can still lead to wrong labels.
 
-## Model results
+## Model experiments
 
-This branch runs **v13 final**. BGE compares the meaning of the task and
-title. MiniLM reads them together. A trained scoring layer combines their
-signals, and a separate calibration step estimates how often a prediction
-like this was right.
+V13 Final combines BGE and MiniLM. We fitted the scoring layer with 4,000
+weighted task and title combinations where a title can change labels with
+the goal. Older sets helped select the model.
 
-On 120 new hand-written windows with closely related distractions, the
-model caught 39 of 60 distractions, up from 34. It flagged 16 useful
-windows, up from 14. Overall accuracy rose from 66.7% to 69.2%.
-Ten predictions were wrong despite displaying at least 90% confidence.
-Use these suggestions as a starting point for review.
+The [fresh challenge](ml/datasets/blind13b.csv) covers 30 tasks and 120
+handwritten windows. It deliberately tests closely related distractions
+and excludes neutral windows. These scores cannot estimate everyday accuracy.
 
-Run `& $py -m ml.compare_v8 --only-new` for the bundled models.
-[See the full comparison](EXPERIMENTS.md) for v5 through v13 and rebuild steps.
+| Model | Correct | Distractions caught | Useful windows flagged |
+| --- | --- | --- | --- |
+| V5 | 71/120 | 20/60 | 9/60 |
+| V13 | 80/120 | 34/60 | 14/60 |
+| V13 Final | 83/120 | 39/60 | 16/60 |
+
+V13 Final fixed five predictions and broke two. Ten mistakes still showed
+at least 90% confidence. BGE alone scored 76/120 and MiniLM alone 82/120
+in the same scoring comparison. A broader improvement remains uncertain.
+
+After model setup, compare bundled versions or reproduce the final fit.
+
+```powershell
+python -m ml.research.compare_v8 --only-new
+python -m ml.research.final13
+```
+
+For V6 run `python -m ml.research.finetune --extend --output ml/data/v6`
+once and add `--v6 ml/data/v6` to the comparison. Run `python -m ml.demo`
+to refresh saved example predictions, rebuild the UI and run
+`node app/ui/export-example.cjs` to export the standalone example.
 
 Past scores and explicit reviews are preserved. Personal models trained
 on earlier versions are incompatible with v13 final. To try this version without
@@ -176,8 +199,8 @@ CSVs private. They can contain window titles, task text or reviews. Check
 `attune.startup.log` first if the background launcher fails.
 
 ```powershell
-& $py ml\export_data.py
-& $py ml\prepare_data.py inspect
+python ml\export_data.py
+python ml\prepare_data.py inspect
 ```
 
 The exporter reads completed rows into `ml/data/activities.csv`. Inspection
@@ -190,12 +213,12 @@ Stop the old tracker first. If only `focuscoach.db` exists, Attune copies it
 to `attune.db` using SQLite backup. It keeps the original. If both exist,
 Attune uses `attune.db` without merging them. The exporter can read the old
 file before migration. If the first backup takes longer than the launcher
-allows, run `& $py attune.py` once in the foreground.
+allows, run `python attune.py` once in the foreground.
 
 ## Tests
 
 ```powershell
-& $py -m unittest discover -s tests -v
+python -m unittest discover -s tests -v
 ```
 
 After ML setup, set `$env:ATTUNE_TEST_MODEL = "1"` and rerun the same command
@@ -203,3 +226,21 @@ to include the offline prediction worker. The tests use temporary databases.
 For a manual media check, play a video in a supported foreground browser,
 leave the keyboard and mouse alone for two minutes, then pause playback
 and wait for the idle threshold again.
+
+## Credits
+
+Attune’s pair scorer derives from [cross-encoder/ms-marco-MiniLM-L-6-v2](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/tree/233902d25c440f23af6f7d6e94d2946bac0bee0a)
+under the [Apache License 2.0](ml/weights/pair-v10/LICENSE). Attune fine-tuned all six layers
+on task and title pairs and saved the parameters in half precision.
+The local configuration omits the upstream training path. Inference
+uses float32 on CPU and the tokenizer already installed with BGE.
+
+V12 further fine-tunes the final transformer layer, pooler and classifier.
+These updated parameters are stored separately in `ml/weights/block-v12.safetensors`.
+
+The encoder is [BGE-base English v1.5](https://huggingface.co/BAAI/bge-base-en-v1.5) (MIT).
+Examples include titles from the [Git reference](https://git-scm.com/docs)
+and [Python library index](https://docs.python.org/3/library/index.html)
+under the [Python documentation license](https://docs.python.org/3/license.html).
+Contains public sector information licensed under the
+[Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).

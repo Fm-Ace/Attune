@@ -1,4 +1,4 @@
-"""Suggest a label after the tracker has saved a new activity."""
+"""Suggest a label after the tracker has saved a new activity"""
 
 import logging
 import random
@@ -13,7 +13,7 @@ from ml.confidence import model_confidence
 from ml.policy import SAMPLE_RATE, model_revision
 from ml.scheduler import Scheduler
 from ml.schema import prepare
-from training import pending_sample, state
+from ml.training import pending_sample, state
 
 logger = logging.getLogger(__name__)
 
@@ -129,6 +129,7 @@ class Predictions:
 
     def __init__(self, path):
         self.path = path
+        # Queue passes row IDs safely between threads
         self.rows = Queue()
         self.stopped = Event()
         self.thread = Thread(target=self._run, name="Attune predictions")
@@ -151,41 +152,55 @@ class Predictions:
         """Use a separate SQLite connection owned by this thread."""
         try:
             classifier = load_classifier()
+            # SQLite connections belong to the thread that opened them
             with closing(sqlite3.connect(self.path)) as db:
                 db.execute("PRAGMA foreign_keys = ON")
                 with db:
                     prepare(db)
                 print("Predictions ready. Use set_task.py to set or change your task.", flush=True)
-                scheduler = Scheduler(db, classifier)
-                while True:
-                    try:
-                        row_id = self.rows.get(timeout=0.1 if scheduler.job else 2)
-                    except Empty:
-                        # Process at most one training step before checking for new windows.
-                        try:
-                            scheduler.tick()
-                        except sqlite3.Error:
-                            logger.exception("Training database unavailable")
-                            scheduler.stop_job()
-                        continue
-                    if row_id is None:
-                        scheduler.stop_job()
-                        break
-                    try:
-                        suggestion = predict(db, row_id, classifier)
-                        if suggestion:
-                            print(f"#{row_id} Prediction: {suggestion}", flush=True)
-                    except Exception:
-                        logger.exception("Could not save an activity prediction.")
-                        scheduler.stop_job()
-                        # A dropped prediction invalidates any ongoing silent comparison.
-                        try:
-                            with db:
-                                db.execute("""UPDATE training_state SET trial=NULL,automatic=0,
-                                    reason='Missed a prediction. Activation disabled.' WHERE enabled=1""")
-                        except sqlite3.Error:
-                            logger.exception("Could not update training status.")
+                self._process_queue(db, classifier)
         except Exception:
             logger.exception("Predictions stopped. Activity tracking will continue.")
         finally:
             self.stopped.set()
+
+    def _process_queue(self, db, classifier):
+        scheduler = Scheduler(db, classifier)
+        while True:
+            # Give training one small step when no windows are waiting
+            try:
+                row_id = self.rows.get(timeout=0.1 if scheduler.job else 2)
+            except Empty:
+                self._train_when_idle(scheduler)
+                continue
+
+            # None marks the end of the queue
+            if row_id is None:
+                scheduler.stop_job()
+                return
+            try:
+                suggestion = predict(db, row_id, classifier)
+                if suggestion:
+                    print(f"#{row_id} Prediction: {suggestion}", flush=True)
+            except Exception:
+                logger.exception("Could not save an activity prediction.")
+                scheduler.stop_job()
+                self._cancel_trial(db)
+
+    @staticmethod
+    def _train_when_idle(scheduler):
+        try:
+            scheduler.tick()
+        except sqlite3.Error:
+            logger.exception("Training database unavailable")
+            scheduler.stop_job()
+
+    @staticmethod
+    def _cancel_trial(db):
+        # A missing prediction would make the model comparison unfair
+        try:
+            with db:
+                db.execute("""UPDATE training_state SET trial=NULL,automatic=0,
+                    reason='Missed a prediction. Activation disabled.' WHERE enabled=1""")
+        except sqlite3.Error:
+            logger.exception("Could not update training status.")

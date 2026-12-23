@@ -1,4 +1,4 @@
-"""Compare the window title with the task saved when the window opened."""
+"""Compare the window title with the task saved when the window opened"""
 
 import re
 from functools import lru_cache
@@ -6,21 +6,23 @@ from pathlib import Path
 
 MODEL = "BAAI/bge-base-en-v1.5"
 REVISION = "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a"
-ORIGINAL = Path(__file__).with_name("activity-v1.npy")
-V3 = ORIGINAL.with_name("activity-v3.npy")
-V5 = ORIGINAL.with_name("activity-v5.npy")
-V7 = ORIGINAL.with_name("activity-v7.npy")
-V8 = ORIGINAL.with_name("activity-v8.npy")
-V9 = ORIGINAL.with_name("activity-v9.npy")
-V10 = ORIGINAL.with_name("activity-v10.npy")
-V11 = ORIGINAL.with_name("activity-v11.npy")
-V12 = ORIGINAL.with_name("activity-v12.npy")
-V13 = ORIGINAL.with_name("activity-v13.npy")
-HEAD = ORIGINAL.with_name("activity-v13-final.npy")
-PAIR_V13 = ORIGINAL.with_name("pair-v13.npy")
-BLOCK = ORIGINAL.with_name("block-v12.safetensors")
-PAIR_HEAD = ORIGINAL.with_name("pair-v11.npy")
-PAIR = ORIGINAL.with_name("pair-v10")
+WEIGHTS = Path(__file__).parent / "weights"
+# Each head stores the final scoring weights for one version
+ORIGINAL = WEIGHTS / "activity-v1.npy"
+V3 = WEIGHTS / "activity-v3.npy"
+V5 = WEIGHTS / "activity-v5.npy"
+V7 = WEIGHTS / "activity-v7.npy"
+V8 = WEIGHTS / "activity-v8.npy"
+V9 = WEIGHTS / "activity-v9.npy"
+V10 = WEIGHTS / "activity-v10.npy"
+V11 = WEIGHTS / "activity-v11.npy"
+V12 = WEIGHTS / "activity-v12.npy"
+V13 = WEIGHTS / "activity-v13.npy"
+HEAD = WEIGHTS / "activity-v13-final.npy"
+PAIR_V13 = WEIGHTS / "pair-v13.npy"
+BLOCK = WEIGHTS / "block-v12.safetensors"
+PAIR_HEAD = WEIGHTS / "pair-v11.npy"
+PAIR = WEIGHTS / "pair-v10"
 # The last two training features are cosine similarity and a constant bias.
 SIMILARITY = -2
 USEFUL_CUTOFF = 0.1
@@ -53,7 +55,7 @@ def label(app, title, score, cutoff=0.55):
 
 
 def uses_pair(head):
-    return head.resolve() in (V10.resolve(), V11.resolve(), V12.resolve(), V13.resolve(), HEAD.resolve())
+    return head.resolve() in {path.resolve() for path in (V10, V11, V12, V13, HEAD)}
 
 
 def encoder_files(head):
@@ -88,6 +90,7 @@ def load_encoder(folder, use_cls=False, *, tuned=False, head=HEAD):
 
         model.encoder.layer[-1].load_state_dict(load_file(encoder_files(head)[0]))
 
+    # Reuse recent text and skip gradient tracking during prediction
     @lru_cache(maxsize=256)
     @torch.inference_mode()
     def encode(text):
@@ -103,6 +106,7 @@ def model_folder(model, revision, download=False):
     """Find a pinned Hugging Face model locally. Only setup and benchmarks download."""
     from huggingface_hub import snapshot_download
 
+    # Use the pinned version from the local cache unless setup allows a download
     return snapshot_download(
         model,
         revision=revision,
@@ -123,7 +127,7 @@ def features(task, title):
     """Build the same NumPy input for training and live predictions."""
     import numpy as np
 
-    # The saved weights depend on this order and the 10x scale for shared features.
+    # Join the title vector and comparison scores into one row
     return np.r_[title, abs(task - title), 10 * task * title, task @ title, 1.0]
 
 
@@ -150,6 +154,7 @@ def load_classifier(*, tuned=True, head=HEAD):
     def normalized(text):
         """Give each vector unit length so its dot product measures similarity."""
         vector = encode(text).numpy()
+        # Unit length lets a dot product measure text similarity
         return vector / np.linalg.norm(vector)
 
     pair = None
@@ -173,7 +178,7 @@ def load_classifier(*, tuned=True, head=HEAD):
 
     # The idle trainer and shadow evaluator reuse this encoder and its cache.
     def audit():
-        from ml.experiment import read
+        from ml.research.experiment import read
 
         return read("audit")
 
@@ -184,7 +189,7 @@ def load_classifier(*, tuned=True, head=HEAD):
 
 
 def load_similarity(model=MODEL, revision=REVISION, folder=None):
-    """Build the similarity-only scorer used by ml.compare."""
+    """Build the similarity-only scorer used by ml.research.compare."""
     from safetensors.torch import load_file  # Reads Leaf's optional projection weights.
     from torch.nn.functional import cosine_similarity
 

@@ -1,0 +1,123 @@
+{
+  "tasks": [
+    "Learn Python web scraping",
+    "Study chemical reactions",
+    "Practice playing guitar"
+  ],
+  "rows": [
+    {
+      "app": "YouTube",
+      "title": "Python web scraping tutorial",
+      "minutes": 7,
+      "predictions": [
+        {
+          "label": "useful",
+          "confidence": 0.95
+        },
+        {
+          "label": "distracting",
+          "confidence": 0.95
+        },
+        {
+          "label": "distracting",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "app": "Chrome",
+      "title": "How to balance chemical equations",
+      "minutes": 6,
+      "predictions": [
+        {
+          "label": "distracting",
+          "confidence": 0.95
+        },
+        {
+          "label": "useful",
+          "confidence": 0.85
+        },
+        {
+          "label": "distracting",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "app": "File Explorer",
+      "title": "Save As",
+      "minutes": 1,
+      "predictions": [
+        {
+          "label": "neutral",
+          "confidence": null
+        },
+        {
+          "label": "neutral",
+          "confidence": null
+        },
+        {
+          "label": "neutral",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "app": "YouTube",
+      "title": "Beginner guitar chords",
+      "minutes": 4,
+      "predictions": [
+        {
+          "label": "distracting",
+          "confidence": 0.95
+        },
+        {
+          "label": "distracting",
+          "confidence": 0.95
+        },
+        {
+          "label": "useful",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "app": "VS Code",
+      "title": "scraper.py",
+      "minutes": 3,
+      "predictions": [
+        {
+          "label": "useful",
+          "confidence": 0.95
+        },
+        {
+          "label": "distracting",
+          "confidence": 0.95
+        },
+        {
+          "label": "distracting",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "app": "Chrome",
+      "title": "Beautiful Soup documentation",
+      "minutes": 4,
+      "predictions": [
+        {
+          "label": "useful",
+          "confidence": 0.8
+        },
+        {
+          "label": "distracting",
+          "confidence": 0.95
+        },
+        {
+          "label": "distracting",
+          "confidence": 0.95
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-"""Exercise the trainer using temporary data, never a user's activity history."""
+"""Exercise the trainer using temporary data, never a user's activity history"""
 
 import importlib.util
 import tempfile
@@ -7,11 +7,11 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from activity_log import ActivityLog
 from ml.predictions import predict
+from ml.reviews import Reviews
+from ml.training import WEEK, state
 from review import command
-from reviews import Reviews
-from training import WEEK, state
+from tracking.activity_log import ActivityLog
 
 
 class Database(unittest.TestCase):

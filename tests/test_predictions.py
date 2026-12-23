@@ -1,12 +1,14 @@
+"""Check predictions behavior"""
+
 import os
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from activity_log import SETTLE_SECONDS, Activity, ActivityLog
 from ml.predictions import Predictions
-from task_state import set_current_task
+from tracking.activity_log import SETTLE_SECONDS, Activity, ActivityLog
+from tracking.task_state import set_current_task
 
 
 class PredictionTests(unittest.TestCase):

@@ -1,3 +1,5 @@
+"""Check windows smoke behavior"""
+
 import importlib.util
 import io
 import sqlite3
@@ -20,7 +22,7 @@ class WindowsSmokeTests(unittest.TestCase):
 
         import attune
         import run_attune
-        import tracker
+        from tracking import tracker
 
         suffix = uuid4().hex  # Isolate test IPC names from a live tracker
         with (
@@ -69,10 +71,9 @@ class WindowsSmokeTests(unittest.TestCase):
 
     def test_startup_waits_for_task_command_upgrade(self):
         import attune
-        import database_lock
         import set_task
-        import tracker
-        from task_state import get_current_task
+        from tracking import database, database_lock, tracker
+        from tracking.task_state import get_current_task
 
         for legacy_backup in (True, False):
             with self.subTest(legacy_backup=legacy_backup), tempfile.TemporaryDirectory() as directory:
@@ -87,7 +88,7 @@ class WindowsSmokeTests(unittest.TestCase):
                 upgrade_paused = threading.Event()
                 resume_upgrade = threading.Event()
                 startup_waiting = threading.Event()
-                original = set_task.migrate_database if legacy_backup else set_task.prepare_schema
+                original = database.migrate_database if legacy_backup else database.prepare_schema
 
                 def pause_upgrade(
                     *args,
@@ -119,9 +120,9 @@ class WindowsSmokeTests(unittest.TestCase):
                     patch.object(database_lock, "LOCK_TIMEOUT_MS", 8000),
                     patch.object(tracker, "MUTEX_NAME", f"Attune_Test_Tracker_{suffix}"),
                     patch.object(tracker, "STOP_EVENT_NAME", f"Attune_Test_Stop_{suffix}"),
-                    patch.object(set_task, "DB_PATH", path),
+                    patch.object(database, "DB_PATH", path),
                     patch.object(
-                        set_task,
+                        database,
                         "migrate_database" if legacy_backup else "prepare_schema",
                         side_effect=pause_upgrade,
                     ),
@@ -150,7 +151,7 @@ class WindowsSmokeTests(unittest.TestCase):
                     self.assertNotIn("Stop requested", output.getvalue())
 
     def test_second_process_uses_launcher_to_request_stop(self):
-        import tracker
+        from tracking import tracker
 
         mutex_name = f"Attune_Test_{uuid4().hex}"
         event_name = f"Attune_Stop_Test_{uuid4().hex}"
@@ -180,7 +181,7 @@ class WindowsSmokeTests(unittest.TestCase):
                 tracker.close_instance_handles()
 
     def test_concurrent_launch_keeps_stop_requested_before_first_launch_returns(self):
-        import tracker
+        from tracking import tracker
 
         mutex_name = f"Attune_Test_{uuid4().hex}"
         event_name = f"Attune_Stop_Test_{uuid4().hex}"
@@ -192,7 +193,7 @@ class WindowsSmokeTests(unittest.TestCase):
                 [
                     sys.executable,
                     "-c",
-                    "import sys, tracker; "
+                    "import sys; from tracking import tracker; "
                     "tracker.MUTEX_NAME, tracker.STOP_EVENT_NAME = sys.argv[1:]; "
                     "try_result = tracker.another_copy_is_running(); "
                     "tracker.close_instance_handles(); sys.exit(0 if try_result else 1)",
@@ -222,7 +223,7 @@ class WindowsSmokeTests(unittest.TestCase):
 
     def test_optional_media_bindings_import(self):
         if importlib.util.find_spec("winrt") is None:
-            self.skipTest("Install requirements-media.txt to check the optional bindings")
+            self.skipTest("Install requirements.txt to check the optional bindings")
         from winrt.windows.media.control import GlobalSystemMediaTransportControlsSessionManager
 
         self.assertTrue(callable(GlobalSystemMediaTransportControlsSessionManager.request_async))

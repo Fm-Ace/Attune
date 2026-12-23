@@ -1,4 +1,4 @@
-"""Map the classifier margin to estimated accuracy without loading Torch."""
+"""Map the classifier margin to estimated accuracy without loading Torch"""
 
 from math import exp
 

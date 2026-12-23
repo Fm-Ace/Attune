@@ -1,4 +1,4 @@
-"""Run bounded work only when the live prediction queue is empty."""
+"""Run bounded work only when the live prediction queue is empty"""
 
 import logging
 import time
@@ -6,13 +6,13 @@ import time
 import psutil
 
 from ml.policy import MIN_CHANGES, MIN_REVIEWS
-from training import WEEK, state
+from ml.training import WEEK, state
 
 logger = logging.getLogger(__name__)
 
 
 def idle_on_ac():
-    from tracker import get_idle_seconds
+    from tracking.tracker import get_idle_seconds
 
     battery = psutil.sensors_battery()
     return (battery is None or battery.power_plugged) and get_idle_seconds() >= 300

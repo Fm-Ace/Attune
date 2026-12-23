@@ -1,4 +1,4 @@
-"""Personal ridge adjustments, verified local weights and silent trials."""
+"""Train personal weights and check them against fresh reviews"""
 
 import hashlib
 import json
@@ -21,7 +21,7 @@ from ml.evaluation import (
 )
 from ml.fitting import adjust, calibrate_local
 from ml.policy import MIN_PER_CLASS, MIN_TASKS, TRIAL_ROWS, model_revision
-from training import WEEK, rollback, state
+from ml.training import WEEK, rollback, state
 
 
 def revision(base):
@@ -109,7 +109,9 @@ def live(db, settings, base, vector, app, title, row_id, sampled, shared_ms=0):
                     reason='Trial model unavailable. Kept the current model.'""")
             else:
                 # Do not pool measurements taken against different baselines.
-                db.execute("UPDATE training_trials SET consumed=1 WHERE run=? AND phase='monitor'", (active,))
+                db.execute(
+                    "UPDATE training_trials SET consumed=1 WHERE run=? AND phase='monitor'", (active,)
+                )
                 db.execute("""UPDATE training_state SET previous=NULL, automatic=0,
                     reason='Previous model unavailable. Monitoring against bundled weights.'""")
             return *result, active

@@ -1,4 +1,4 @@
-"""Download only the files Attune needs for offline predictions."""
+"""Download only the files Attune needs for offline predictions"""
 
 from ml.classifier import MODEL, REVISION, load_classifier, model_folder
 

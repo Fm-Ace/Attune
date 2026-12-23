@@ -1,38 +1,11 @@
-"""Set, show, or clear the task that Attune records with new activities."""
+"""Set, show, or clear the task that Attune records with new activities"""
 
 import argparse
 import sqlite3
 import sys
-from contextlib import closing, contextmanager
-from pathlib import Path
 
-from database_lock import database_startup_lock, require_tracker_stopped
-from database_migration import SCHEMA_VERSION, migrate_database, prepare_schema
-from task_state import get_current_task, set_current_task
-
-BASE_DIR = Path(sys.executable if getattr(sys, "frozen", False) else __file__).resolve().parent
-DB_PATH = BASE_DIR / "attune.db"
-
-
-@contextmanager
-def task_database():
-    """Open a short write transaction with the same migration checks as the CLI."""
-    with database_startup_lock():
-        needs_backup = not DB_PATH.exists() and DB_PATH.with_name("focuscoach.db").exists()
-        if needs_backup:
-            require_tracker_stopped(DB_PATH)
-            migrate_database(DB_PATH)
-        with closing(sqlite3.connect(DB_PATH, timeout=5)) as db, db:
-            db.execute("BEGIN IMMEDIATE")
-            version = db.execute("PRAGMA user_version").fetchone()[0]
-            if (
-                not needs_backup
-                and version < SCHEMA_VERSION
-                and db.execute("SELECT 1 FROM sqlite_master WHERE name = 'activity_log'").fetchone()
-            ):
-                require_tracker_stopped(DB_PATH)
-            prepare_schema(db)  # Do not recover open activity rows from this command
-            yield db
+from tracking.database import task_database
+from tracking.task_state import get_current_task, set_current_task
 
 
 def main(argv: list[str] | None = None) -> int:

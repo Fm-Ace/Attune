@@ -1,2 +1,24 @@
+# Attune for Windows with Python 3.12
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+# Window tracking and media playback
 psutil
 pywin32
+winrt-Windows.Media
+winrt-Windows.Media.Control
+
+# Desktop window and Windows packaging
+pywebview==6.2.1
+pyinstaller==6.16.0
+
+# Offline predictions and personal training
+torch==2.15.0+cpu
+transformers==4.57.6
+huggingface-hub==0.36.2
+safetensors
+numpy
+threadpoolctl==3.6.0
+
+# Model training and evaluation
+scipy==1.18.1
+scikit-learn==1.9.1

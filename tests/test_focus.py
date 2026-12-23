@@ -1,19 +1,21 @@
+"""Check focus behavior"""
+
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-import focus
-import set_task
-from task_state import set_current_task
+from app import focus
+from tracking import database
+from tracking.task_state import set_current_task
 
 
 class FocusTests(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
-        self.enterContext(patch.object(set_task, "DB_PATH", Path(folder.name) / "attune.db"))
-        self.clock = self.enterContext(patch("focus.time.time", return_value=1000))
+        self.enterContext(patch.object(database, "DB_PATH", Path(folder.name) / "attune.db"))
+        self.clock = self.enterContext(patch("app.focus.time.time", return_value=1000))
         self.assertEqual(focus.progress(), (0, None, None))
 
     def test_earned_once_after_deadline(self):
@@ -34,7 +36,7 @@ class FocusTests(unittest.TestCase):
         session = focus.progress()[1]
         with self.assertRaises(ValueError):
             focus.start("Write", 25)
-        with set_task.task_database() as db:
+        with database.task_database() as db:
             set_current_task(db, "Different task")
         focus.finish(session.id, confirm=False)
         self.assertEqual(focus.progress(), (0, None, "Different task"))

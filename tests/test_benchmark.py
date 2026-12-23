@@ -1,4 +1,4 @@
-"""Check benchmark reproducibility without downloading the encoder."""
+"""Check benchmark reproducibility without downloading the encoder"""
 
 import importlib.util
 import unittest
@@ -9,17 +9,32 @@ has_numerics = importlib.util.find_spec("numpy") and importlib.util.find_spec("t
 @unittest.skipUnless(has_numerics, "Install the numerical ML dependencies")
 class BenchmarkTests(unittest.TestCase):
     def test_candidate_splits_are_disjoint(self):
-        from ml.selection import DEV, TEST, V13_FIT, check_splits, datasets, read
-
-        from ml.final13 import contrasts
+        from ml.research.final13 import contrasts
+        from ml.research.selection import DEV, TEST, V13_FIT, check_splits, datasets, read
 
         pairs = list(contrasts())
         self.assertEqual(len(pairs), 4000)
         self.assertEqual(len({(r["task"], r["title"]) for r in pairs}), 4000)
         for label in ("useful", "distracting"):
             self.assertEqual(sum(r["expected"] == label for r in pairs), 2000)
-        checks = (*TEST, "fresh", "switchback", "nearby", "field10", "recheck", "check11", "blind12", "blind13", "blind13b")
-        groups = [datasets(V13_FIT) + pairs, read("windows_fit"), datasets(DEV), *(read(n) for n in checks)]
+        checks = (
+            *TEST,
+            "fresh",
+            "switchback",
+            "nearby",
+            "field10",
+            "recheck",
+            "check11",
+            "blind12",
+            "blind13",
+            "blind13b",
+        )
+        groups = [
+            datasets(V13_FIT) + pairs,
+            read("windows_fit"),
+            datasets(DEV),
+            *(read(n) for n in checks),
+        ]
         check_splits(groups)
         with self.assertRaisesRegex(ValueError, "Overlapping task"):
             check_splits([groups[0], groups[0]])
@@ -27,13 +42,24 @@ class BenchmarkTests(unittest.TestCase):
     def test_training_and_eval_examples_have_consistent_targets_and_task_switches(self):
         from collections import defaultdict
 
-        from ml.experiment import read
+        from ml.research.experiment import read
 
         sizes = {
-            "contrasts_v7": 288, "fresh": 150, "variety": 1056, "switchback": 160,
-            "intent": 900, "nearby": 66, "public": 304, "field10": 100, "recheck": 60,
-            "practical": 236, "check11": 60,
-            "diverse": 5000, "blind12": 300, "context13": 160, "blind13": 160,
+            "contrasts_v7": 288,
+            "fresh": 150,
+            "variety": 1056,
+            "switchback": 160,
+            "intent": 900,
+            "nearby": 66,
+            "public": 304,
+            "field10": 100,
+            "recheck": 60,
+            "practical": 236,
+            "check11": 60,
+            "diverse": 5000,
+            "blind12": 300,
+            "context13": 160,
+            "blind13": 160,
         }
         for name, size in sizes.items():
             rows = read(name)
@@ -47,7 +73,7 @@ class BenchmarkTests(unittest.TestCase):
     def test_final_holdout_is_balanced_per_task(self):
         from collections import Counter, defaultdict
 
-        from ml.experiment import read
+        from ml.research.experiment import read
 
         rows = read("blind13b")
         self.assertEqual(len({r["title"] for r in rows}), 120)
@@ -61,7 +87,7 @@ class BenchmarkTests(unittest.TestCase):
     def test_v8_tasks_have_balanced_labels_and_switches(self):
         from collections import Counter, defaultdict
 
-        from ml.experiment import read
+        from ml.research.experiment import read
 
         for name, count in (("variety", 264), ("switchback", 32)):
             tasks = defaultdict(Counter)
@@ -80,14 +106,23 @@ class BenchmarkTests(unittest.TestCase):
     def test_v12_training_mix_and_independent_tasks(self):
         from collections import Counter, defaultdict
 
-        from ml.experiment import read
+        from ml.research.experiment import read
 
         rows = read("diverse")
-        self.assertEqual(Counter(r["category"] for r in rows), {
-            "programming": 600, "school": 600, "office": 600, "entertainment": 500,
-            "research": 500, "personal": 500, "distractions": 800, "ambiguous": 500,
-            "switching": 400,
-        })
+        self.assertEqual(
+            Counter(r["category"] for r in rows),
+            {
+                "programming": 600,
+                "school": 600,
+                "office": 600,
+                "entertainment": 500,
+                "research": 500,
+                "personal": 500,
+                "distractions": 800,
+                "ambiguous": 500,
+                "switching": 400,
+            },
+        )
         titles = defaultdict(list)
         for row in rows:
             titles[row["title"]].append(row["expected"])
@@ -100,18 +135,27 @@ class BenchmarkTests(unittest.TestCase):
                 tasks[row["task"]][row["expected"]] += 1
             self.assertEqual(len(tasks), count)
             for labels in tasks.values():
-                self.assertEqual(labels, Counter(useful=2, distracting=2, neutral=int(name == "blind12")))
+                self.assertEqual(
+                    labels, Counter(useful=2, distracting=2, neutral=int(name == "blind12"))
+                )
 
     def test_public_sources_and_paired_labels(self):
         from collections import defaultdict
 
-        from ml.experiment import read
+        from ml.research.experiment import read
 
         for name, count in (("public", 152), ("field10", 26), ("practical", 118)):
             rows = read(name)
             sources = {r["source"] for r in rows if r["source"]}
             self.assertEqual(len(sources), count)
-            self.assertTrue(all(s.startswith(("https://www.gov.uk/", "https://docs.python.org/", "https://git-scm.com/")) for s in sources))
+            self.assertTrue(
+                all(
+                    s.startswith(
+                        ("https://www.gov.uk/", "https://docs.python.org/", "https://git-scm.com/")
+                    )
+                    for s in sources
+                )
+            )
             for key in ("task", "title"):
                 labels = defaultdict(list)
                 for row in rows:
@@ -134,10 +178,10 @@ class BenchmarkTests(unittest.TestCase):
     def test_weighted_ridge_matches_repeated_examples(self):
         import numpy as np
 
-        from ml.selection import fit_scaled
+        from ml.research.selection import fit_scaled
 
-        x = np.array([[1., 0., 1., .7, 1.], [0., 1., 1., .3, 1.]])
-        y = np.array([1., -1.])
+        x = np.array([[1.0, 0.0, 1.0, 0.7, 1.0], [0.0, 1.0, 1.0, 0.3, 1.0]])
+        y = np.array([1.0, -1.0])
         weighted = fit_scaled(x, y, sample_weight=[1, 2])
         repeated = fit_scaled(x[[0, 1, 1]], y[[0, 1, 1]])
         np.testing.assert_allclose(weighted, repeated, atol=1e-10)
@@ -149,7 +193,7 @@ class BenchmarkTests(unittest.TestCase):
 
         import numpy as np
 
-        from ml import benchmark
+        from ml.research import benchmark
 
         with tempfile.TemporaryDirectory() as folder:
             head = Path(folder) / "model.npy"
@@ -169,8 +213,8 @@ class BenchmarkTests(unittest.TestCase):
     def test_repeated_seeds_and_disjoint_groups(self):
         import numpy as np
 
-        from ml.benchmark import sample, scored
-        from ml.experiment import read
+        from ml.research.benchmark import sample, scored
+        from ml.research.experiment import read
 
         rows = read("windows_fit")
         rows, _ = scored(rows, np.zeros((len(rows), 3)), np.zeros(3))
@@ -228,8 +272,8 @@ class BenchmarkTests(unittest.TestCase):
             self.assertEqual(label(name, "Processes", 0.2), "neutral")
 
     def test_challenger_does_not_learn_from_its_checks(self):
-        from ml.challenger import CHECKS, training_rows
-        from ml.experiment import read
+        from ml.research.challenger import CHECKS, training_rows
+        from ml.research.experiment import read
 
         original, extra = training_rows()
         self.assertEqual(len(extra), 480)
@@ -259,8 +303,8 @@ class BenchmarkTests(unittest.TestCase):
             self.assertEqual(label("Chrome", title, 0.8), "neutral")
 
     def test_sessions_exclude_training_tasks_and_titles(self):
-        from ml.challenger import training_rows
-        from ml.experiment import read
+        from ml.research.challenger import training_rows
+        from ml.research.experiment import read
 
         original, extra = training_rows()
         learned = original + extra
@@ -272,8 +316,8 @@ class BenchmarkTests(unittest.TestCase):
             self.assertFalse(known & fresh)
 
     def test_release_tasks_and_titles_are_unseen(self):
-        from ml.challenger import training_rows
-        from ml.experiment import read
+        from ml.research.challenger import training_rows
+        from ml.research.experiment import read
 
         original, extra = training_rows()
         learned = original + extra + read("selection") + read("windows_fit")
@@ -285,8 +329,8 @@ class BenchmarkTests(unittest.TestCase):
     def test_candidate_is_separate_and_loads_without_pickle(self):
         import numpy as np
 
-        from ml.challenger import CANDIDATE
         from ml.classifier import HEAD
+        from ml.research.challenger import CANDIDATE
 
         live = np.load(HEAD, allow_pickle=False)
         with np.load(CANDIDATE, allow_pickle=False) as candidate:

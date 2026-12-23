@@ -1,10 +1,12 @@
+"""Check database migration behavior"""
+
 import sqlite3
 import tempfile
 import unittest
 from contextlib import closing
 from pathlib import Path
 
-from database_migration import migrate_database, prepare_schema
+from tracking.database_migration import migrate_database, prepare_schema
 
 
 class MigrationTests(unittest.TestCase):

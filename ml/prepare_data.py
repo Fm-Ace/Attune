@@ -1,4 +1,4 @@
-"""Inspect the exported Attune activity CSV without changing it."""
+"""Inspect the exported Attune activity CSV without changing it"""
 
 import argparse
 import csv

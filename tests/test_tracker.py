@@ -1,3 +1,5 @@
+"""Check tracker behavior"""
+
 import asyncio
 import importlib.util
 import os
@@ -26,7 +28,7 @@ class TrackerTests(unittest.TestCase):
         cls.modules = {name: types.ModuleType(name) for name in names}
         cls.modules["pywintypes"].error = OSError
         with patch.dict(sys.modules, cls.modules):
-            spec = importlib.util.find_spec("tracker")
+            spec = importlib.util.find_spec("tracking.tracker")
             cls.tracker = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(cls.tracker)
 
@@ -38,7 +40,7 @@ class TrackerTests(unittest.TestCase):
             patch.object(self.modules["win32event"], "CreateEvent", create=True),
             patch.object(self.modules["win32event"], "CreateMutex", side_effect=OSError, create=True),
         ):
-            with patch.dict(sys.modules, {"tracker": self.tracker}):
+            with patch.dict(sys.modules, {"tracking.tracker": self.tracker}):
                 spec = importlib.util.find_spec("attune")
                 app = importlib.util.module_from_spec(spec)
                 spec.loader.exec_module(app)
@@ -56,7 +58,7 @@ class TrackerTests(unittest.TestCase):
                 )
 
     def test_tracker_signals_readiness_only_after_initialization(self):
-        with patch.dict(sys.modules, {"tracker": self.tracker}):
+        with patch.dict(sys.modules, {"tracking.tracker": self.tracker}):
             spec = importlib.util.find_spec("attune")
             app = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(app)
@@ -100,7 +102,7 @@ class TrackerTests(unittest.TestCase):
                 self.assertEqual(ready.is_dir(), failure is None)
 
     def test_startup_initializes_new_or_migrates_legacy_database(self):
-        with patch.dict(sys.modules, {"tracker": self.tracker}):
+        with patch.dict(sys.modules, {"tracking.tracker": self.tracker}):
             spec = importlib.util.find_spec("attune")
             app = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(app)

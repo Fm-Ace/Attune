@@ -1,1 +1,0 @@
-{"name":"attune-desktop","private":true,"scripts":{"build":"esbuild src.jsx --bundle --minify --outfile=dist/app.js"},"dependencies":{"esbuild":"0.28.2","lucide-react":"1.94.0","react":"19.3.1","react-dom":"19.3.1"}}

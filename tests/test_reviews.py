@@ -1,14 +1,16 @@
+"""Check reviews behavior"""
+
 import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
 
-from activity_log import SETTLE_SECONDS, Activity, ActivityLog
 from ml.confidence import model_confidence
 from ml.predictions import predict
+from ml.reviews import Reviews
 from review import command
-from reviews import Reviews
-from task_state import set_current_task
+from tracking.activity_log import SETTLE_SECONDS, Activity, ActivityLog
+from tracking.task_state import set_current_task
 
 
 class ReviewTests(unittest.TestCase):

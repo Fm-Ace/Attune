@@ -1,3 +1,5 @@
+"""Check launcher behavior"""
+
 import contextlib
 import io
 import subprocess

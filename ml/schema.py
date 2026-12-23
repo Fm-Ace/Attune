@@ -1,8 +1,4 @@
-"""Add prediction and review tables to an existing activity database.
-
-The prediction worker and standalone review commands can start in either order.
-Create all dependent tables together under the caller's transaction.
-"""
+"""Create the prediction and review tables together"""
 
 
 def prepare(db):

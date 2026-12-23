@@ -1,0 +1,102 @@
+[
+  {
+    "model": "v5",
+    "correct": 71,
+    "f1": 56.25,
+    "false": 9,
+    "miss": 40,
+    "brier": 0.3064,
+    "ece": 25.71,
+    "high": 23
+  },
+  {
+    "model": "v6",
+    "correct": 70,
+    "f1": 55.14,
+    "false": 9,
+    "miss": 41,
+    "brier": 0.3144,
+    "ece": 27.46,
+    "high": 25
+  },
+  {
+    "model": "v7",
+    "correct": 70,
+    "f1": 54.7,
+    "false": 8,
+    "miss": 42,
+    "brier": 0.3254,
+    "ece": 29.37,
+    "high": 29
+  },
+  {
+    "model": "v8",
+    "correct": 73,
+    "f1": 58.74,
+    "false": 10,
+    "miss": 37,
+    "brier": 0.2891,
+    "ece": 24.46,
+    "high": 20
+  },
+  {
+    "model": "v9",
+    "correct": 77,
+    "f1": 63.25,
+    "false": 12,
+    "miss": 31,
+    "brier": 0.2672,
+    "ece": 21.42,
+    "high": 14
+  },
+  {
+    "model": "v10",
+    "correct": 79,
+    "f1": 65.13,
+    "false": 12,
+    "miss": 29,
+    "brier": 0.2572,
+    "ece": 19.37,
+    "high": 16
+  },
+  {
+    "model": "v11",
+    "correct": 78,
+    "f1": 64.19,
+    "false": 12,
+    "miss": 30,
+    "brier": 0.2567,
+    "ece": 20.25,
+    "high": 16
+  },
+  {
+    "model": "v12",
+    "correct": 80,
+    "f1": 66.33,
+    "false": 14,
+    "miss": 26,
+    "brier": 0.2434,
+    "ece": 17.79,
+    "high": 11
+  },
+  {
+    "model": "v13",
+    "correct": 80,
+    "f1": 66.33,
+    "false": 14,
+    "miss": 26,
+    "brier": 0.2471,
+    "ece": 19.0,
+    "high": 16
+  },
+  {
+    "model": "v13 final",
+    "correct": 83,
+    "f1": 69.11,
+    "false": 16,
+    "miss": 21,
+    "brier": 0.2236,
+    "ece": 14.83,
+    "high": 10
+  }
+]

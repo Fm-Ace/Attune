@@ -1,3 +1,5 @@
+"""Check activity log behavior"""
+
 import sqlite3
 import tempfile
 import unittest
@@ -5,7 +7,7 @@ from contextlib import closing
 from pathlib import Path
 from unittest.mock import patch
 
-from activity_log import Activity, ActivityLog
+from tracking.activity_log import Activity, ActivityLog
 
 
 class ActivityLogTests(unittest.TestCase):
@@ -22,7 +24,7 @@ class ActivityLogTests(unittest.TestCase):
         log = ActivityLog(self.path)
         log.record(self.editor, 100)
         log.record(self.editor, 103)
-        with patch("activity_log.time.time", return_value=600):
+        with patch("tracking.activity_log.time.time", return_value=600):
             log.close()
         self.assertEqual(self.rows(), [(100, 103, 100)])
 
@@ -31,13 +33,16 @@ class ActivityLogTests(unittest.TestCase):
         self.addCleanup(log.close)
         log.record(self.editor, 100)
         with (
-            patch("activity_log.get_current_task", side_effect=sqlite3.OperationalError("busy")),
-            self.assertLogs("activity_log", level="ERROR"),
+            patch(
+                "tracking.activity_log.get_current_task", side_effect=sqlite3.OperationalError("busy")
+            ),
+            self.assertLogs(ActivityLog.__module__, level="ERROR"),
         ):
             log.record(self.browser, 102)
         self.assertIsNone(log.record(self.editor, 103))
         self.assertEqual(log.record(self.editor, 106), self.editor)
         self.assertEqual(self.rows(), [(103, None, 103)])
+
     def setUp(self):
         directory = self.enterContext(tempfile.TemporaryDirectory())
         self.path = Path(directory) / "activity.db"
@@ -55,7 +60,7 @@ class ActivityLogTests(unittest.TestCase):
             BEGIN SELECT RAISE(ABORT, 'write failed'); END
         """)
 
-        with self.assertLogs("activity_log", level="ERROR"):
+        with self.assertLogs(ActivityLog.__module__, level="ERROR"):
             log.record(self.browser, 120)
         self.assertIsNone(log.record(self.browser, 123))
         self.assertEqual(self.rows(), [(100, None, 100)])
@@ -74,7 +79,7 @@ class ActivityLogTests(unittest.TestCase):
                 CREATE TEMP TRIGGER fail_close BEFORE UPDATE OF end_time ON activity_log
                 BEGIN SELECT RAISE(ABORT, 'write failed'); END
             """)
-            with self.assertLogs("activity_log", level="ERROR"):
+            with self.assertLogs(ActivityLog.__module__, level="ERROR"):
                 log.record(self.editor, 120)
             log.db.execute("DROP TRIGGER fail_close")
         finally:
