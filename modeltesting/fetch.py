@@ -1,5 +1,6 @@
 """Fetch pinned tokenizer files and safetensors only. Never load remote code."""
 
+import argparse
 import hashlib
 import json
 import shutil
@@ -70,5 +71,14 @@ def download(name, rev):
 
 
 if __name__ == "__main__":
-    for name, (rev, _license_name) in json.loads((ROOT / "pins.json").read_text()).items():
-        download(name, rev)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--round2", action="store_true")
+    args = parser.parse_args()
+    roster = "round2.txt" if args.round2 else "models.txt"
+    pins = json.loads((ROOT / "pins.json").read_text())
+    for line in (ROOT / roster).read_text().splitlines():
+        _, name = line.split()
+        download(name, pins[name][0])
+    if args.round2:
+        name = "BAAI/bge-base-en-v1.5"
+        download(name, pins[name][0])

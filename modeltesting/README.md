@@ -10,7 +10,62 @@ python -m modeltesting.run --final
 python -m modeltesting.baseline
 ```
 
-The two rounds write `cache/screen.jsonl` and `cache/final.jsonl`. Each command replaces its own output. The baseline uses Attune's existing local BGE installation. The original run used CPU PyTorch 2.15.0, Transformers 4.57.6, NumPy 2.5.5 and psutil 7.2.2.
+The two rounds write `cache/round1/screen.jsonl` and `cache/round1/final.jsonl`. Each command replaces its own output. The baseline uses Attune's existing local BGE installation. The original run used CPU PyTorch 2.15.0, Transformers 4.57.6, NumPy 2.5.5 and psutil 7.2.2.
+
+## Second shortlist
+
+[Research notes](research.csv) link to model cards. Sizes are for a single
+safetensors file, rounded down to decimal MB. A missing size means the listing
+did not confirm a single file of that name. File size alone cannot predict RAM.
+
+[Screening and final results](round2.csv) use the original training and
+screening splits. Finalists and the first BGE-base challenger all get the
+same 736 training labels. The new holdout has 36 synthetic tasks with three
+useful windows, one topical diversion and two titles borrowed from other
+tasks per task. The first 192 cases stay out of this round. V3 keeps its
+existing weights and calibration.
+
+```powershell
+python -m modeltesting.fetch --round2
+python -m modeltesting.run --round2
+python -m modeltesting.run --round2 --final
+python -m modeltesting.compare
+python -m modeltesting.baseline fresh
+python -m modeltesting.timing BAAI/bge-base-en-v1.5
+```
+
+The second round writes to `cache/round2`. The comparison resamples entire
+tasks 10,000 times and reports the central 95% of paired accuracy differences.
+This measures sensitivity to the mix of synthetic tasks. It cannot establish
+accuracy for real users. The same title sometimes appears in multiple tasks.
+
+The [timing check](timing.csv) runs one encoder per process on 18 uncached
+pairs at three-second intervals. CPU is measured across that loop. Memory
+includes model loading. Latency covers tokenization and feature extraction.
+The tracker, UI and database are excluded. Some screening jobs overlapped,
+so use this check for typical latency and the screening table for batch peaks.
+
+### Second round verdict
+
+Keep V3. The first BGE challenger got 192/216 versus 191/216 for V3.
+The paired interval for its advantage spans roughly -2.8 to +4.2 percentage
+points. It caught two more distractions but flagged one more useful window.
+The best new finalist, GTE-base, got 184 right and left little RAM for the UI.
+Granite was also trained while screening was in progress. Its exploratory
+result is reported separately because it fell outside the final selection.
+
+Twenty of the 23 additional checkpoints passed the initial resource checks.
+ModernBERT exceeded 1 GB in batch screening. ALBERT and the MoritzLaurer
+DeBERTa variant exceeded 500 ms. The latter was faster in the paced retest.
+The BGE challenger measured 512 ms during the concurrent final run and 240 ms
+in the paced check. None of the finalists reached 95% accuracy and 3% ECE.
+
+The shortlist includes general-purpose BERT baselines using mean pooling and
+retrieval models such as [Arctic](https://huggingface.co/Snowflake/snowflake-arctic-embed-s)
+and [E5](https://huggingface.co/intfloat/e5-base-v2) with query prefixes.
+As the [MTEB evaluation](https://arxiv.org/abs/2210.07316) illustrates, ranks
+depend on the task. This experiment evaluates frozen features with a specific
+classifier, so it cannot rank the potential of full encoder fine-tuning.
 
 ## What we tested
 

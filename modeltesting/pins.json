@@ -74,5 +74,97 @@
   "mixedbread-ai/mxbai-rerank-xsmall-v1": [
     "b5c6e9da73abc3711f593f705371cdbe9e0fe422",
     "apache-2.0"
+  ],
+  "ibm-granite/granite-embedding-30m-english": [
+    "9b5b096411652ec1189c68fcfb90d0a82c5b45af",
+    "apache-2.0"
+  ],
+  "mixedbread-ai/mxbai-embed-xsmall-v1": [
+    "e6ac24e5d6efb8782b59de1647b3ececb4ece94e",
+    "apache-2.0"
+  ],
+  "MoritzLaurer/deberta-v3-xsmall-zeroshot-v1.1-all-33": [
+    "262ae02f29173eec1c250f90804dc7edc677dcff",
+    "mit"
+  ],
+  "Snowflake/snowflake-arctic-embed-s": [
+    "e596f507467533e48a2e17c007f0e1dacc837b33",
+    "apache-2.0"
+  ],
+  "avsolatorio/GIST-small-Embedding-v0": [
+    "75e62fd210b9fde790430e0b2f040b0b00a021b1",
+    "mit"
+  ],
+  "intfloat/e5-small": [
+    "e272f3049e853b47cb5ca3952268c6662abda68f",
+    "mit"
+  ],
+  "BAAI/bge-small-en": [
+    "2275a7bdee235e9b4f01fa73aa60d3311983cfea",
+    "mit"
+  ],
+  "sentence-transformers/paraphrase-MiniLM-L12-v2": [
+    "2b9058918c3d228389532ccf813578658e4af706",
+    "apache-2.0"
+  ],
+  "cross-encoder/ms-marco-TinyBERT-L4": [
+    "77fdad72b1dc120e5aac6f876b3950b836e3470a",
+    "apache-2.0"
+  ],
+  "sentence-transformers/paraphrase-albert-small-v2": [
+    "9d490b476eb5291c7885bb6d4961318740493cf2",
+    "apache-2.0"
+  ],
+  "thenlper/gte-base": [
+    "c078288308d8dee004ab72c6191778064285ec0c",
+    "mit"
+  ],
+  "distilbert/distilbert-base-uncased": [
+    "12040accade4e8a0f71eabdb258fecc2e7e948be",
+    "apache-2.0"
+  ],
+  "albert/albert-base-v2": [
+    "8e2f239c5f8a2c0f253781ca60135db913e5c80c",
+    "apache-2.0"
+  ],
+  "sentence-transformers/all-distilroberta-v1": [
+    "842eaed40bee4d61673a81c92d5689a8fed7a09f",
+    "apache-2.0"
+  ],
+  "sentence-transformers/all-mpnet-base-v2": [
+    "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+    "apache-2.0"
+  ],
+  "intfloat/e5-base-v2": [
+    "f52bf8ec8c7124536f0efb74aca902b2995e5bcd",
+    "mit"
+  ],
+  "cross-encoder/nli-deberta-v3-xsmall": [
+    "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+    "apache-2.0"
+  ],
+  "sentence-transformers/msmarco-distilbert-base-v4": [
+    "b2f66c95aba1481a880479165582020c2b9b64d7",
+    "apache-2.0"
+  ],
+  "Alibaba-NLP/gte-modernbert-base": [
+    "e7f32e3c00f91d699e8c43b53106206bcc72bb22",
+    "apache-2.0"
+  ],
+  "intfloat/multilingual-e5-small": [
+    "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "mit"
+  ],
+  "google-bert/bert-base-uncased": [
+    "86b5e0934494bd15c9632b12f734a8a67f723594",
+    "apache-2.0"
+  ],
+  "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2": [
+    "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    "apache-2.0"
+  ],
+  "cross-encoder/stsb-distilroberta-base": [
+    "6b71347df6e2b34246b53e06d6bce70ef67de368",
+    "apache-2.0"
   ]
 }

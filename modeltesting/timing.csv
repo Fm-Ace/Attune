@@ -1,0 +1,8 @@
+model,mean_ms,p95_ms,cpu_percent,peak_mb
+ibm-granite/granite-embedding-30m-english,38.5678,64.7537,0.1338,511.5822
+avsolatorio/GIST-small-Embedding-v0,69.3248,96.6174,0.2893,420.7247
+thenlper/gte-base,198.8115,279.6655,0.8245,982.4911
+MoritzLaurer/deberta-v3-xsmall-zeroshot-v1.1-all-33,224.1136,297.6453,0.8824,839.5858
+cross-encoder/nli-deberta-v3-xsmall,229.6127,247.6312,0.8752,522.6742
+sentence-transformers/all-mpnet-base-v2,231.9651,309.5957,0.915,683.7494
+BAAI/bge-base-en-v1.5,240.3446,359.0168,0.9692,682.967

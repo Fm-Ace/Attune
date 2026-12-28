@@ -20,8 +20,8 @@ ROOT = Path(__file__).parent
 
 
 def examples(name):
-    if name == "blind":
-        with (ROOT / "blind.csv").open() as f:
+    if name in ("blind", "fresh"):
+        with (ROOT / f"{name}.csv").open() as f:
             return list(csv.DictReader(f))
     return [r for r in read(name) if r["expected"] != "neutral"]
 
@@ -64,13 +64,17 @@ def encoder(kind, folder):
         # Exclude padding so other titles in the same batch cannot change the average.
         mask = tokens.attention_mask.unsqueeze(-1)
         h = out.last_hidden_state
-        pooled = h[:, 0] if kind == "cls" else (h * mask).sum(1) / mask.sum(1)
+        pooled = h[:, 0] if kind in ("cls", "query_cls") else (h * mask).sum(1) / mask.sum(1)
         return torch.nn.functional.normalize(pooled).numpy()
 
     def vectors(rows, size=16):
         pairs = [(r["task"], r["title"]) for r in rows]
         if kind == "nli":
             pairs = [(b, "This activity helps me " + a + ".") for a, b in pairs]
+        if kind == "query_cls":
+            pairs = [
+                ("Represent this sentence for searching relevant passages: " + a, b) for a, b in pairs
+            ]
         if kind == "e5":
             pairs = [("query: " + a, "passage: " + b) for a, b in pairs]
         items = pairs if pair else [(s, None) for s in dict.fromkeys(t for p in pairs for t in p)]
@@ -84,7 +88,7 @@ def encoder(kind, folder):
     return vectors
 
 
-def run(kind, name, final):
+def run(kind, name, final, fresh=False):
     folder = ROOT / "cache" / name
     if (folder / "ready").read_text() != json.loads((ROOT / "pins.json").read_text())[name][0]:
         raise ValueError(name)
@@ -93,7 +97,7 @@ def run(kind, name, final):
     test = examples("windows_test")
     if final:
         fit += examples("switches")
-        test = examples("blind")
+        test = examples("fresh" if fresh else "blind")
     cal = examples("selection")
     rows = fit + cal + test
     encode(rows[:1])
@@ -131,9 +135,12 @@ def run(kind, name, final):
         n=n,
         test=len(test),
     )
+    if fresh and final:
+        # Keep the paired outcomes for comparison within each task.
+        result["correct"] = ((x[k:] @ weights >= 0.1) == y[k:]).astype(int).tolist()
     print(json.dumps(result), flush=True)
 
 
 if __name__ == "__main__":
     with threadpool_limits(limits=1):
-        run(sys.argv[1], sys.argv[2], "--final" in sys.argv)
+        run(sys.argv[1], sys.argv[2], "--final" in sys.argv, "--fresh" in sys.argv)

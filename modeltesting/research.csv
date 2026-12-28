@@ -1,0 +1,62 @@
+model_card,declared_license,weight_MB_floor,architecture,shortlist
+https://huggingface.co/Snowflake/snowflake-arctic-embed-xs,?,90,bert,license unclear
+https://huggingface.co/Snowflake/snowflake-arctic-embed-s,apache-2.0,132,bert,selected
+https://huggingface.co/Snowflake/snowflake-arctic-embed-m,apache-2.0,435,bert,outside shortlist
+https://huggingface.co/Snowflake/snowflake-arctic-embed-m-v1.5,apache-2.0,435,bert,outside shortlist
+https://huggingface.co/intfloat/e5-small,mit,133,bert,selected
+https://huggingface.co/intfloat/e5-base-v2,mit,437,bert,selected
+https://huggingface.co/intfloat/multilingual-e5-small,mit,470,bert,selected
+https://huggingface.co/intfloat/e5-base,mit,437,bert,outside shortlist
+https://huggingface.co/BAAI/bge-small-en,mit,133,bert,selected
+https://huggingface.co/BAAI/bge-base-en,mit,437,bert,outside shortlist
+https://huggingface.co/thenlper/gte-base,mit,218,bert,selected
+https://huggingface.co/Alibaba-NLP/gte-modernbert-base,apache-2.0,298,modernbert,selected
+https://huggingface.co/sentence-transformers/all-mpnet-base-v2,apache-2.0,437,mpnet,selected
+https://huggingface.co/sentence-transformers/all-distilroberta-v1,apache-2.0,328,roberta,selected
+https://huggingface.co/sentence-transformers/multi-qa-mpnet-base-dot-v1,?,437,mpnet,license unclear
+https://huggingface.co/sentence-transformers/multi-qa-distilbert-cos-v1,?,265,distilbert,license unclear
+https://huggingface.co/sentence-transformers/paraphrase-mpnet-base-v2,apache-2.0,437,mpnet,outside shortlist
+https://huggingface.co/sentence-transformers/msmarco-MiniLM-L6-cos-v5,?,90,bert,license unclear
+https://huggingface.co/sentence-transformers/paraphrase-MiniLM-L12-v2,apache-2.0,133,bert,selected
+https://huggingface.co/sentence-transformers/all-MiniLM-L6-v1,apache-2.0,90,bert,outside shortlist
+https://huggingface.co/sentence-transformers/all-MiniLM-L12-v1,apache-2.0,133,bert,outside shortlist
+https://huggingface.co/sentence-transformers/paraphrase-albert-small-v2,apache-2.0,46,albert,selected
+https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2,apache-2.0,470,bert,selected
+https://huggingface.co/sentence-transformers/msmarco-distilbert-base-v4,apache-2.0,265,distilbert,selected
+https://huggingface.co/sentence-transformers/msmarco-MiniLM-L12-cos-v5,?,133,bert,license unclear
+https://huggingface.co/google-bert/bert-base-uncased,apache-2.0,440,bert,selected
+https://huggingface.co/distilbert/distilbert-base-uncased,apache-2.0,267,distilbert,selected
+https://huggingface.co/distilbert/distilroberta-base,apache-2.0,331,roberta,outside shortlist
+https://huggingface.co/google/electra-small-discriminator,apache-2.0,,electra,no single safetensors file confirmed
+https://huggingface.co/albert/albert-base-v2,apache-2.0,47,albert,selected
+https://huggingface.co/FacebookAI/roberta-base,mit,498,roberta,outside shortlist
+https://huggingface.co/microsoft/MiniLM-L12-H384-uncased,mit,,bert,no single safetensors file confirmed
+https://huggingface.co/MoritzLaurer/deberta-v3-xsmall-zeroshot-v1.1-all-33,mit,141,deberta-v2,selected
+https://huggingface.co/MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli,mit,368,deberta-v2,outside shortlist
+https://huggingface.co/typeform/distilbert-base-uncased-mnli,?,267,distilbert,license unclear
+https://huggingface.co/cross-encoder/nli-deberta-v3-xsmall,apache-2.0,283,deberta-v2,selected
+https://huggingface.co/cross-encoder/nli-deberta-v3-small,apache-2.0,567,deberta-v2,above 500 MB screening cap
+https://huggingface.co/cross-encoder/nli-distilroberta-base,apache-2.0,328,roberta,outside shortlist
+https://huggingface.co/cross-encoder/stsb-distilroberta-base,apache-2.0,328,roberta,selected
+https://huggingface.co/cross-encoder/quora-MiniLM-L6-v2,?,,,no single safetensors file confirmed
+https://huggingface.co/cross-encoder/ms-marco-TinyBERT-L4,apache-2.0,57,bert,selected
+https://huggingface.co/jinaai/jina-embeddings-v2-small-en,apache-2.0,65,bert,outside shortlist
+https://huggingface.co/jinaai/jina-reranker-v1-tiny-en,apache-2.0,66,bert,outside shortlist
+https://huggingface.co/jinaai/jina-reranker-v1-turbo-en,apache-2.0,75,bert,outside shortlist
+https://huggingface.co/nomic-ai/nomic-embed-text-v1.5,apache-2.0,546,nomic_bert,above 500 MB screening cap
+https://huggingface.co/nomic-ai/nomic-embed-text-v1,apache-2.0,546,nomic_bert,above 500 MB screening cap
+https://huggingface.co/IBM/ibm-granite-embedding-30m-english,?,,,no single safetensors file confirmed
+https://huggingface.co/ibm-granite/granite-embedding-30m-english,apache-2.0,60,roberta,selected
+https://huggingface.co/ibm-granite/granite-embedding-125m-english,apache-2.0,249,roberta,outside shortlist
+https://huggingface.co/mixedbread-ai/mxbai-embed-xsmall-v1,apache-2.0,48,bert,selected
+https://huggingface.co/mixedbread-ai/mxbai-embed-small-v1,?,,,no single safetensors file confirmed
+https://huggingface.co/mixedbread-ai/mxbai-rerank-base-v1,apache-2.0,368,deberta-v2,outside shortlist
+https://huggingface.co/Alibaba-NLP/gte-base-en-v1.5,apache-2.0,547,gte,above 500 MB screening cap
+https://huggingface.co/answerdotai/ModernBERT-base,apache-2.0,598,modernbert,above 500 MB screening cap
+https://huggingface.co/MongoDB/mdbr-leaf-ir,apache-2.0,90,bert,outside shortlist
+https://huggingface.co/avsolatorio/GIST-small-Embedding-v0,mit,133,bert,selected
+https://huggingface.co/avsolatorio/GIST-Embedding-v0,mit,437,bert,outside shortlist
+https://huggingface.co/TaylorAI/gte-tiny,?,45,bert,license unclear
+https://huggingface.co/TaylorAI/gte-tiny-v2,?,,,no single safetensors file confirmed
+https://huggingface.co/NeuML/pubmedbert-base-embeddings,apache-2.0,437,bert,outside shortlist
+https://huggingface.co/prajjwal1/bert-tiny,['mit'],,,no single safetensors file confirmed

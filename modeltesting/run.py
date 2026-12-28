@@ -1,5 +1,6 @@
 """Run from the repository root. Each subprocess gets a fresh peak-memory counter."""
 
+import argparse
 import json
 import os
 import subprocess
@@ -33,17 +34,23 @@ def main():
     os.environ.update(
         HF_HUB_OFFLINE="1", TOKENIZERS_PARALLELISM="false", OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1"
     )
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--round2", action="store_true", help="Compare the second shortlist")
+    parser.add_argument(
+        "--final", action="store_true", help="Refit finalists and evaluate on reserved tasks"
+    )
+    args = parser.parse_args()
+    roster = "round2.txt" if args.round2 else "models.txt"
     pins = json.loads((ROOT / "pins.json").read_text())
     models = {
-        name: kind
-        for kind, name in (line.split() for line in (ROOT / "models.txt").read_text().splitlines())
+        name: kind for kind, name in (line.split() for line in (ROOT / roster).read_text().splitlines())
     }
-    if set(models) != set(pins):
+    if not models.keys() <= pins.keys():
         raise ValueError("Check pins against models.txt")
-    final = sys.argv[1:] == ["--final"]
-    if sys.argv[1:] and not final:
-        raise SystemExit("Pass --final or no arguments")
-    directory = ROOT / "cache"
+    final = args.final
+    directory = ROOT / "cache" / ("round2" if args.round2 else "round1")
+    directory.mkdir(parents=True, exist_ok=True)
+    flags = []
     screen = directory / "screen.jsonl"
     names = list(models)
     if final:
@@ -51,11 +58,17 @@ def main():
         if {r["model"] for r in rows} != set(names):
             raise ValueError("Finish screening first")
         names = choose(models, pins, rows)
+        flags.append("--final")
+        if args.round2:
+            # Compare the first winner with exactly the same new examples.
+            models["BAAI/bge-base-en-v1.5"] = "cls"
+            names.append("BAAI/bge-base-en-v1.5")
+            flags.append("--fresh")
     result = directory / "final.jsonl" if final else screen
     with result.open("w") as stream:
         for name in names:
             print(name, flush=True)
-            cmd = [sys.executable, "-m", "modeltesting.bench", models[name], name, *sys.argv[1:]]
+            cmd = [sys.executable, "-m", "modeltesting.bench", models[name], name, *flags]
             row = json.loads(subprocess.check_output(cmd, text=True))
             print(json.dumps(row), file=stream, flush=True)
             print(f"Accuracy {row['accuracy']:.2%}, ECE {row['ece']:.2%}", flush=True)
