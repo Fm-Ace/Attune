@@ -1,0 +1,78 @@
+{
+  "MoritzLaurer/xtremedistil-l6-h256-zeroshot-v1.1-all-33": [
+    "c07f66d9cbf781191bee66edfe8ad7856f045781",
+    "mit"
+  ],
+  "cross-encoder/ms-marco-TinyBERT-L2-v2": [
+    "81d1926f67cb8eee2c2be17ca9f793c7c3bd20cc",
+    "apache-2.0"
+  ],
+  "cross-encoder/ms-marco-MiniLM-L-4-v2": [
+    "777b2f369bc1c2f850df8bd367ed1654bda4497b",
+    "apache-2.0"
+  ],
+  "cross-encoder/ms-marco-MiniLM-L-2-v2": [
+    "1b5cd67b15209f24824c50370e0397743aa9b787",
+    "apache-2.0"
+  ],
+  "cross-encoder/ms-marco-MiniLM-L-6-v2": [
+    "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "apache-2.0"
+  ],
+  "cross-encoder/stsb-TinyBERT-L4": [
+    "1f478482145797a0cac02d6b9ab3c65c9d25fb1e",
+    "apache-2.0"
+  ],
+  "cross-encoder/ms-marco-MiniLM-L-12-v2": [
+    "7b0235231ca2674cb8ca8f022859a6eba2b1c968",
+    "apache-2.0"
+  ],
+  "sentence-transformers/all-MiniLM-L6-v2": [
+    "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "apache-2.0"
+  ],
+  "sentence-transformers/all-MiniLM-L12-v2": [
+    "a50ef00143b4d5391434df20ae11632588ac25be",
+    "apache-2.0"
+  ],
+  "sentence-transformers/paraphrase-MiniLM-L3-v2": [
+    "4ca70771034acceecb2e72475f72050fcdde4ddc",
+    "apache-2.0"
+  ],
+  "cross-encoder/nli-MiniLM2-L6-H768": [
+    "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+    "apache-2.0"
+  ],
+  "thenlper/gte-small": [
+    "17e1f347d17fe144873b1201da91788898c639cd",
+    "mit"
+  ],
+  "sentence-transformers/paraphrase-MiniLM-L6-v2": [
+    "c9a2bfebc254878aee8c3aca9e6844d5bbb102d1",
+    "apache-2.0"
+  ],
+  "BAAI/bge-base-en-v1.5": [
+    "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+    "mit"
+  ],
+  "sentence-transformers/multi-qa-MiniLM-L6-cos-v1": [
+    "b207367332321f8e44f96e224ef15bc607f4dbf0",
+    "unknown"
+  ],
+  "BAAI/bge-small-en-v1.5": [
+    "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "mit"
+  ],
+  "intfloat/e5-small-v2": [
+    "ffb93f3bd4047442299a41ebb6fa998a38507c52",
+    "mit"
+  ],
+  "TaylorAI/bge-micro-v2": [
+    "3edf6d7de0faa426b09780416fe61009f26ae589",
+    "mit"
+  ],
+  "mixedbread-ai/mxbai-rerank-xsmall-v1": [
+    "b5c6e9da73abc3711f593f705371cdbe9e0fe422",
+    "apache-2.0"
+  ]
+}

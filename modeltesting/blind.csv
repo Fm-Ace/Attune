@@ -1,0 +1,193 @@
+task,title,expected
+Audit the restaurant freezer inventory,Frozen stock count - Excel,useful
+Audit the restaurant freezer inventory,Walk in cooler SKU list - Sheets,useful
+Audit the restaurant freezer inventory,FIFO rotation labels - Google Search,useful
+Audit the restaurant freezer inventory,Restaurant makeover clips - YouTube,distracting
+Audit the restaurant freezer inventory,Carbonate chemistry infographic - Canva,distracting
+Audit the restaurant freezer inventory,RRULE edge cases - RFC 5545,distracting
+Prepare wedding photos for print,Album print proof - Lightroom,useful
+Prepare wedding photos for print,CMYK soft proof settings - Adobe,useful
+Prepare wedding photos for print,Bleed and crop marks explained - YouTube,useful
+Prepare wedding photos for print,Wedding dance fails - TikTok,distracting
+Prepare wedding photos for print,Door slam foley - Freesound,distracting
+Prepare wedding photos for print,Off leash area plan - AutoCAD,distracting
+Teach a class on Roman aqueducts,Ancient water supply - Britannica,useful
+Teach a class on Roman aqueducts,Pont du Gard photos - Wikimedia Commons,useful
+Teach a class on Roman aqueducts,Gravity fed channels - Slides,useful
+Teach a class on Roman aqueducts,Rome weekend itinerary - Tripadvisor,distracting
+Teach a class on Roman aqueducts,Article redirects - Zendesk,distracting
+Teach a class on Roman aqueducts,Negative splits - Strava,distracting
+Recover missing commits after rebase,git reflog lost commit - Stack Overflow,useful
+Recover missing commits after rebase,HEAD@{3} - Windows Terminal,useful
+Recover missing commits after rebase,Detached HEAD rescue - GitHub Docs,useful
+Recover missing commits after rebase,GitHub developer rankings - Reddit,distracting
+Recover missing commits after rebase,Plastron safety rating - Google Search,distracting
+Recover missing commits after rebase,Key assembly teardown - iFixit,distracting
+Arrange vaccinations for a rescue puppy,Canine vaccine appointment - Vet Portal,useful
+Arrange vaccinations for a rescue puppy,Rabies certificate requirements - City Hall,useful
+Arrange vaccinations for a rescue puppy,Re: booster dates - Gmail,useful
+Arrange vaccinations for a rescue puppy,Puppy agility highlights - Instagram,distracting
+Arrange vaccinations for a rescue puppy,Track foreign key constraints - SQLite,distracting
+Arrange vaccinations for a rescue puppy,Coral pH chart - NOAA,distracting
+Build a rainwater collection system,Rain barrel overflow design - YouTube,useful
+Build a rainwater collection system,Roof runoff calculator - EPA,useful
+Build a rainwater collection system,Downspout diverter kit - Lowe's,useful
+Build a rainwater collection system,Rain sounds for sleep - Spotify,distracting
+Build a rainwater collection system,Walk in cooler SKU list - Sheets,distracting
+Build a rainwater collection system,Episode dialogue takes - Audition,distracting
+Write an economics essay on inflation,CPI time series - FRED,useful
+Write an economics essay on inflation,Wage price spiral - JSTOR,useful
+Write an economics essay on inflation,Central bank response - Word,useful
+Write an economics essay on inflation,Highest paying economics jobs - Indeed,distracting
+Write an economics essay on inflation,CMYK soft proof settings - Adobe,distracting
+Write an economics essay on inflation,Help center taxonomy - Confluence,distracting
+Configure dual monitors on Linux,xrandr position display - ArchWiki,useful
+Configure dual monitors on Linux,Wayland scaling mismatch - Reddit,useful
+Configure dual monitors on Linux,DisplayPort not detected - Ubuntu Forums,useful
+Configure dual monitors on Linux,Ultrawide gaming benchmark - YouTube,distracting
+Configure dual monitors on Linux,Pont du Gard photos - Wikimedia Commons,distracting
+Configure dual monitors on Linux,Foil equipment rules - FIE,distracting
+Record a bass guitar cover,Bass DI track - Reaper,useful
+Record a bass guitar cover,Backing instrumental - YouTube,useful
+Record a bass guitar cover,Noise gate for pickups - Google Search,useful
+Record a bass guitar cover,Bass fishing tournament - ESPN,distracting
+Record a bass guitar cover,HEAD@{3} - Windows Terminal,distracting
+Record a bass guitar cover,Album artist ER diagram - draw.io,distracting
+Practice Mandarin ordering food,Restaurant dialogue in Chinese - YouTube,useful
+Practice Mandarin ordering food,Menu vocabulary - Pleco,useful
+Practice Mandarin ordering food,Measure words for drinks - Anki,useful
+Practice Mandarin ordering food,Best dumplings near me - Google Maps,distracting
+Practice Mandarin ordering food,Rabies certificate requirements - City Hall,distracting
+Practice Mandarin ordering food,Frozen stock count - Excel,distracting
+Calculate conference speaker reimbursements,Honorarium payments - Excel,useful
+Calculate conference speaker reimbursements,Guest train receipts - Drive,useful
+Calculate conference speaker reimbursements,Travel allowance rules - Faculty Portal,useful
+Calculate conference speaker reimbursements,Public speaking fails - Reddit,distracting
+Calculate conference speaker reimbursements,Roof runoff calculator - EPA,distracting
+Calculate conference speaker reimbursements,Album print proof - Lightroom,distracting
+Create a knitting pattern for mittens,Thumb gusset stitch count - Ravelry,useful
+Create a knitting pattern for mittens,Hand size grading - Sheets,useful
+Create a knitting pattern for mittens,Ribbed cuff chart - Stitch Fiddle,useful
+Create a knitting pattern for mittens,Winter coat clearance - ASOS,distracting
+Create a knitting pattern for mittens,Wage price spiral - JSTOR,distracting
+Create a knitting pattern for mittens,Ancient water supply - Britannica,distracting
+Redesign a museum ticket kiosk,Visitor ticket flow - Figma,useful
+Redesign a museum ticket kiosk,Touch target sizes - Nielsen Norman Group,useful
+Redesign a museum ticket kiosk,Admission checkout prototype - Framer,useful
+Redesign a museum ticket kiosk,Museum heist documentary - Netflix,distracting
+Redesign a museum ticket kiosk,Wayland scaling mismatch - Reddit,distracting
+Redesign a museum ticket kiosk,git reflog lost commit - Stack Overflow,distracting
+Prepare a biology lab on osmosis,Potato mass change - Excel,useful
+Prepare a biology lab on osmosis,Water potential worksheet - Google Docs,useful
+Prepare a biology lab on osmosis,Semipermeable membranes - Khan Academy,useful
+Prepare a biology lab on osmosis,Best roast potato recipes - YouTube,distracting
+Prepare a biology lab on osmosis,Backing instrumental - YouTube,distracting
+Prepare a biology lab on osmosis,Canine vaccine appointment - Vet Portal,distracting
+Resolve a stuck Windows print queue,Clear spooler service - Microsoft Support,useful
+Resolve a stuck Windows print queue,net stop spooler - PowerShell,useful
+Resolve a stuck Windows print queue,Pending jobs - Settings,useful
+Resolve a stuck Windows print queue,3D printed dragons timelapse - YouTube,distracting
+Resolve a stuck Windows print queue,Menu vocabulary - Pleco,distracting
+Resolve a stuck Windows print queue,Rain barrel overflow design - YouTube,distracting
+Organize a fundraiser bake sale,Cookie pricing spreadsheet - Excel,useful
+Organize a fundraiser bake sale,Allergen cards template - Canva,useful
+Organize a fundraiser bake sale,Donation table roster - Google Forms,useful
+Organize a fundraiser bake sale,Celebrity baking show - Netflix,distracting
+Organize a fundraiser bake sale,Guest train receipts - Drive,distracting
+Organize a fundraiser bake sale,CPI time series - FRED,distracting
+Learn the basics of rugby union,Ruck rules for beginners - YouTube,useful
+Learn the basics of rugby union,Offside line explained - World Rugby,useful
+Learn the basics of rugby union,Scoring a conversion - BBC Sport,useful
+Learn the basics of rugby union,Vintage rugby shirts - eBay,distracting
+Learn the basics of rugby union,Hand size grading - Sheets,distracting
+Learn the basics of rugby union,xrandr position display - ArchWiki,distracting
+Design a backyard chicken coop,Hen house plans - SketchUp,useful
+Design a backyard chicken coop,Predator proof hardware cloth - Home Depot,useful
+Design a backyard chicken coop,Roost spacing guide - Backyard Chickens,useful
+Design a backyard chicken coop,Fried chicken taste test - YouTube,distracting
+Design a backyard chicken coop,Touch target sizes - Nielsen Norman Group,distracting
+Design a backyard chicken coop,Bass DI track - Reaper,distracting
+Investigate a failing Android build,Gradle sync failed - Android Studio,useful
+Investigate a failing Android build,Kotlin plugin version matrix - Gradle Docs,useful
+Investigate a failing Android build,assembleDebug stacktrace - Terminal,useful
+Investigate a failing Android build,Pixel launch event - YouTube,distracting
+Investigate a failing Android build,Water potential worksheet - Google Docs,distracting
+Investigate a failing Android build,Restaurant dialogue in Chinese - YouTube,distracting
+Draft a library volunteer handbook,Book return procedures - Word,useful
+Draft a library volunteer handbook,Circulation desk policies - SharePoint,useful
+Draft a library volunteer handbook,Volunteer induction checklist - Notion,useful
+Draft a library volunteer handbook,Reading challenge trends - Goodreads,distracting
+Draft a library volunteer handbook,net stop spooler - PowerShell,distracting
+Draft a library volunteer handbook,Honorarium payments - Excel,distracting
+Plan a rail journey across Switzerland,Zurich to Chur timetable - SBB,useful
+Plan a rail journey across Switzerland,Bernina Express seat reservations,useful
+Plan a rail journey across Switzerland,Half fare card costs - Google Search,useful
+Plan a rail journey across Switzerland,Swiss watch auction - Chrono24,distracting
+Plan a rail journey across Switzerland,Allergen cards template - Canva,distracting
+Plan a rail journey across Switzerland,Thumb gusset stitch count - Ravelry,distracting
+Write a film critique of silent comedy,Keaton visual gags - Criterion,useful
+Write a film critique of silent comedy,Chaplin analysis draft - LibreOffice Writer,useful
+Write a film critique of silent comedy,Slapstick cinema sources - Zotero,useful
+Write a film critique of silent comedy,Comedy club tickets - Eventbrite,distracting
+Write a film critique of silent comedy,Offside line explained - World Rugby,distracting
+Write a film critique of silent comedy,Visitor ticket flow - Figma,distracting
+Make a household recycling guide,Plastic resin codes - EPA,useful
+Make a household recycling guide,Curbside sorting poster - Canva,useful
+Make a household recycling guide,Glass drop off locations - County Waste,useful
+Make a household recycling guide,Upcycled fashion haul - TikTok,distracting
+Make a household recycling guide,Predator proof hardware cloth - Home Depot,distracting
+Make a household recycling guide,Potato mass change - Excel,distracting
+Test recurring events in a calendar app,RRULE edge cases - RFC 5545,useful
+Test recurring events in a calendar app,Monthly repeat bug - Jira,useful
+Test recurring events in a calendar app,recurrence.spec.ts - VS Code,useful
+Test recurring events in a calendar app,Advent calendar unboxing - YouTube,distracting
+Test recurring events in a calendar app,Kotlin plugin version matrix - Gradle Docs,distracting
+Test recurring events in a calendar app,Clear spooler service - Microsoft Support,distracting
+Prepare a proposal for a dog park,Off leash area plan - AutoCAD,useful
+Prepare a proposal for a dog park,Fence installation estimate - Gmail,useful
+Prepare a proposal for a dog park,Community survey results - Forms,useful
+Prepare a proposal for a dog park,Amazing dog tricks - Facebook,distracting
+Prepare a proposal for a dog park,Circulation desk policies - SharePoint,distracting
+Prepare a proposal for a dog park,Cookie pricing spreadsheet - Excel,distracting
+Analyze marathon training pace,Negative splits - Strava,useful
+Analyze marathon training pace,Heart rate zones by mile - Garmin,useful
+Analyze marathon training pace,Running log trends - Excel,useful
+Analyze marathon training pace,Boston race gossip - X,distracting
+Analyze marathon training pace,Bernina Express seat reservations,distracting
+Analyze marathon training pace,Ruck rules for beginners - YouTube,distracting
+Replace a broken laptop keyboard,Key assembly teardown - iFixit,useful
+Replace a broken laptop keyboard,ThinkPad FRU lookup - Lenovo,useful
+Replace a broken laptop keyboard,Ribbon cable latch repair - YouTube,useful
+Replace a broken laptop keyboard,RGB keyboard sounds - Twitch,distracting
+Replace a broken laptop keyboard,Chaplin analysis draft - LibreOffice Writer,distracting
+Replace a broken laptop keyboard,Hen house plans - SketchUp,distracting
+Make a poster about ocean acidification,Coral pH chart - NOAA,useful
+Make a poster about ocean acidification,Carbonate chemistry infographic - Canva,useful
+Make a poster about ocean acidification,Marine CO2 uptake - Scholar,useful
+Make a poster about ocean acidification,Deep sea monster myths - YouTube,distracting
+Make a poster about ocean acidification,Curbside sorting poster - Canva,distracting
+Make a poster about ocean acidification,Gradle sync failed - Android Studio,distracting
+Edit a short audio drama,Episode dialogue takes - Audition,useful
+Edit a short audio drama,Door slam foley - Freesound,useful
+Edit a short audio drama,Voice track crossfade - YouTube,useful
+Edit a short audio drama,Cast interviews - Instagram,distracting
+Edit a short audio drama,Monthly repeat bug - Jira,distracting
+Edit a short audio drama,Book return procedures - Word,distracting
+Rebuild the customer support knowledge base,Help center taxonomy - Confluence,useful
+Rebuild the customer support knowledge base,Article redirects - Zendesk,useful
+Rebuild the customer support knowledge base,FAQ migration tracker - Airtable,useful
+Rebuild the customer support knowledge base,Tech support prank calls - YouTube,distracting
+Rebuild the customer support knowledge base,Fence installation estimate - Gmail,distracting
+Rebuild the customer support knowledge base,Zurich to Chur timetable - SBB,distracting
+Prepare a fencing competition kit,Foil equipment rules - FIE,useful
+Prepare a fencing competition kit,Plastron safety rating - Google Search,useful
+Prepare a fencing competition kit,Competition packing list - Notion,useful
+Prepare a fencing competition kit,Olympic sword fights - YouTube,distracting
+Prepare a fencing competition kit,Heart rate zones by mile - Garmin,distracting
+Prepare a fencing competition kit,Keaton visual gags - Criterion,distracting
+Design a database for a music collection,Album artist ER diagram - draw.io,useful
+Design a database for a music collection,Track foreign key constraints - SQLite,useful
+Design a database for a music collection,schema.sql - DataGrip,useful
+Design a database for a music collection,Record collection tour - YouTube,distracting
+Design a database for a music collection,ThinkPad FRU lookup - Lenovo,distracting
+Design a database for a music collection,Plastic resin codes - EPA,distracting
