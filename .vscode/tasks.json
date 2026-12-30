@@ -2,6 +2,25 @@
     "version": "2.0.0",
     "tasks": [
         {
+            "label": "Build Attune UI",
+            "type": "shell",
+            "command": "npm.cmd",
+            "args": [
+                "--prefix",
+                "app/ui",
+                "run",
+                "build"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
             "label": "Run Attune tracker",
             "type": "process",
             "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
@@ -12,15 +31,29 @@
                 "cwd": "${workspaceFolder}"
             },
             "problemMatcher": [],
-            "group": {
-                "kind": "build",
-                "isDefault": true
-            },
             "presentation": {
                 "reveal": "always",
                 "panel": "dedicated",
                 "clear": false
             }
+        },
+        {
+            "label": "Open Attune",
+            "type": "process",
+            "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+            "args": [
+                "${workspaceFolder}\\dashboard.py"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": false
+            },
+            "dependsOn": "Build Attune UI"
         }
     ]
 }

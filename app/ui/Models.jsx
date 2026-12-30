@@ -4,14 +4,15 @@ import results from "./benchmark.json";
 
 const models = results.map((r) => ({
   ...r,
+  precision: (100 * (60 - r.miss)) / (60 - r.miss + r.false),
   accuracy: (r.correct / 120) * 100,
   recall: ((60 - r.miss) / 60) * 100,
 }));
-const blue = "#3478f6",
-  pink = "#ed538f",
-  green = "#15ac83",
-  orange = "#ee9140",
-  purple = "#9364ed";
+const blue = "var(--series0, #3478f6)",
+  pink = "var(--series1, #ed538f)",
+  green = "var(--series2, #15ac83)",
+  orange = "var(--series3, #ee9140)",
+  purple = "var(--series4, #9364ed)";
 const metrics = {
   accuracy: ["Accuracy", blue],
   f1: ["Macro F1", purple],
@@ -20,11 +21,12 @@ const metrics = {
   miss: ["Missed distractions", pink],
   ece: ["Calibration error", purple],
   high: ["Errors at 90%+ confidence", pink],
-  brier: ["Brier score", blue],
+  precision: ["Correct distraction alerts", blue],
 };
 function value(row, key) {
-  if (key === "brier") return row[key].toFixed(4);
-  return ["accuracy", "recall", "f1", "ece"].includes(key) ? row[key].toFixed(2) + "%" : row[key];
+  return ["accuracy", "recall", "f1", "ece", "precision"].includes(key)
+    ? row[key].toFixed(2) + "%"
+    : row[key];
 }
 function Picker({ index, onChange, label }) {
   return (
@@ -132,12 +134,13 @@ function Plot({ fields, domain, type = "line", active, pick }) {
         {models.map((r, i) => (
           <g key={i}>
             <text
-              x={x(i)}
+              x={x(i) + (i === models.length - 1 ? 2 : 0)}
               y="183"
+              fontSize="9"
               textAnchor="middle"
               style={active === i ? { fill: "var(--ink)", fontWeight: 700 } : {}}
             >
-              {i === 9 ? "Final" : r.model}
+              {r.model}
             </text>
             <rect
               x={x(i) - 24}
@@ -255,18 +258,19 @@ export default function Models() {
           </p>
           {plot(["miss", "false"], [0, 50])}
         </section>
-        {["high", "ece", "brier"].map((key, i) => (
+        {["high", "ece", "precision"].map((key, i) => (
           <section key={key} className="half">
             <h2>{metrics[key][0]}</h2>
             <p>
-              {row.model} · {value(row, key)} · Lower is better
+              {row.model} · {value(row, key)} ·{" "}
+              {key === "precision" ? "Higher is better" : "Lower is better"}
             </p>
             {plot(
               [key],
               [
                 [0, 30],
                 [0, 32],
-                [0, 0.4],
+                [0, 100],
               ][i],
               ["bars", "steps", "line"][i],
             )}
@@ -301,8 +305,8 @@ export default function Models() {
           predictions. If 90% confidence matches 80% accuracy, that group is off by 10 percentage points.
         </p>
         <p>
-          <b>Brier score</b> averages squared probability errors. A wrong prediction at 90% confidence
-          costs 0.81. At 60% it costs 0.36. Lower is better for both measures.
+          <b>Correct distraction alerts</b> shows how often a distraction label was right. For{" "}
+          {row.model}, {60 - row.miss} of {60 - row.miss + row.false} alerts were correct.
         </p>
       </details>
       <details>

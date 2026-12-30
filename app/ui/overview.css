@@ -1,0 +1,2020 @@
+/* Overview and weekly activity */
+
+/* Preserve wheel and keyboard navigation on longer pages */
+* {
+  scrollbar-width: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
+:root {
+  --bg: #f2f3ef;
+  --card: #fff;
+  --line: #e2e4dd;
+  --hover: #eceee7;
+  --ink: #171a16;
+  --muted: #62665f;
+  --useful: #89be36;
+  --neutral: #6e9ba4;
+  --distracting: #f98a35;
+  --unknown: #a5a6a2;
+  --tone: #426711;
+  --wash: #edf6d9;
+  --grid: #e6e9e1;
+  --good: #486807;
+  --accent: var(--tone);
+  --green: var(--tone);
+  --pink: #9e4108;
+}
+:root[data-theme="dark"] {
+  --bg: #0a0b0a;
+  --card: #191a19;
+  --line: #2b2c2a;
+  --hover: #282928;
+  --ink: #f7f8f4;
+  --muted: #afb1a9;
+  --useful: #bcf86e;
+  --neutral: #86bdc6;
+  --distracting: #ff9c48;
+  --unknown: #81847e;
+  --tone: #c1fa79;
+  --wash: #344426;
+  --grid: #373936;
+  --good: #b8ed74;
+  --green: var(--tone);
+  --pink: #ffac6c;
+}
+main:has(.goal) {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+.sampleToggle button,
+.choices button {
+  border-radius: 30px;
+}
+section {
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.openActivity {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  font-size: 13px;
+  color: var(--muted);
+  margin: 10px auto;
+  padding: 8px 14px;
+  border-radius: 22px;
+}
+.openActivity svg {
+  width: 16px;
+  height: 16px;
+}
+.openActivity:hover {
+  color: var(--ink);
+}
+.current {
+  display: none;
+}
+.goal form,
+.goal label,
+.goalMeta,
+.goalMeta small,
+.balance h2,
+.weekly h2,
+.stat,
+.numbers,
+.period,
+.chartkey,
+.feed h2,
+.ranks h2,
+.lesson,
+.choices,
+.sampleToggle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+header:not(.browser-bar) {
+  height: 64px;
+  gap: 4px;
+}
+.pywebview-drag-region {
+  min-width: 56px;
+}
+.pageTitle {
+  margin: 0 0 18px;
+}
+.pageTitle h1,
+.introCard h1 {
+  font-size: 38px;
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  margin: 0;
+}
+.pageTitle span {
+  color: var(--muted);
+  font-size: 14px;
+}
+.goal,
+.feed,
+.insightGrid section,
+.ranks section {
+  background: var(--card);
+  padding: 20px 23px;
+  border-radius: 21px;
+}
+
+.goal {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--deep);
+  color: #fff;
+  padding: 20px 26px;
+  margin-bottom: 16px;
+}
+
+.goal form .goalField:hover {
+  box-shadow: inset 0 -1px #ffffff50;
+}
+
+.goal form > label {
+  flex: 1;
+  min-width: 0;
+  border-radius: 8px;
+  max-width: 100%;
+  margin-right: auto;
+}
+.goal form > label:focus-within {
+  outline: 1px solid var(--bright);
+  outline-offset: 0;
+  background: var(--deep);
+}
+.goal form .goalField {
+  width: 100%;
+  font-size: clamp(21px, 2.6vw, 34px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-height: 44px;
+  outline: none;
+  min-width: 0;
+  color: white;
+}
+.goal form .goalField::placeholder {
+  color: #f0f2e9;
+}
+.goal .stop {
+  background: #161915;
+  color: #fff;
+  border: 1px solid #ffffff47;
+}
+.goal .stop:hover {
+  background: #30352c;
+}
+.goal .goalMeta {
+  color: #cdd4c6;
+  margin: 10px 0 0;
+}
+
+.goal .goalMeta small:last-child {
+  color: white;
+  text-shadow: 0 1px 4px black;
+}
+.goal form svg,
+.weekly h2 svg,
+.balance h2 svg,
+.feed h2 svg,
+.ranks h2 svg {
+  width: 19px;
+  height: 19px;
+  color: var(--tone);
+  flex-shrink: 0;
+}
+.goal form button,
+.steps .primary {
+  padding: 0 21px;
+  height: 47px;
+  border-radius: 32px;
+  font-size: 15px;
+}
+.goal .primary,
+.steps .primary {
+  background: var(--bright);
+  color: #18220c;
+  border: 0;
+  box-shadow: none;
+}
+.goal .primary:hover,
+.steps .primary:hover {
+  background: color-mix(in srgb, var(--bright) 70%, white);
+}
+.goal .primary svg,
+.steps .primary svg {
+  color: inherit;
+  width: 16px;
+}
+.stop svg {
+  fill: var(--distracting);
+  stroke: none;
+}
+.goalMeta {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 11px 4px 0;
+  gap: 18px;
+}
+.goalMeta small {
+  color: inherit;
+  font-size: 13px;
+  white-space: nowrap;
+  gap: 6px;
+}
+.goalMeta small:last-child {
+  margin-left: auto;
+}
+.goalMeta svg {
+  height: 15px;
+  width: 15px;
+}
+.goalMeta label {
+  cursor: pointer;
+  gap: 6px;
+}
+.goalMeta input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--bright);
+}
+.goalMeta span,
+.ranking span,
+.event b,
+.event small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.liveDot {
+  display: inline-block;
+  border-radius: 100%;
+  background: var(--neutral);
+  height: 8px;
+  width: 8px;
+  margin-right: 8px;
+}
+.insightGrid,
+.ranks {
+  display: grid;
+  grid-template-columns: 1.96fr 1fr;
+  gap: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.insightGrid h2,
+.ranks h2,
+.feed h2 {
+  font-size: 18px;
+  letter-spacing: -0.035em;
+}
+.period,
+.filters select,
+.badge {
+  font: inherit;
+  font-size: 13px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  padding: 7px 9px;
+  border-radius: 10px;
+}
+.period select {
+  cursor: pointer;
+  background: none;
+  color: inherit;
+  border: none;
+  font: inherit;
+}
+.period svg {
+  width: 15px;
+  height: 15px;
+}
+option {
+  background: var(--card);
+  color: var(--ink);
+}
+.numbers {
+  gap: 28px;
+  margin-top: 16px;
+}
+.numbers b {
+  display: block;
+  font-weight: 500;
+}
+.numbers span {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--good);
+}
+.numbers .down {
+  color: var(--distracting);
+}
+.numbers svg {
+  width: 16px;
+}
+.columns {
+  position: relative;
+  height: clamp(120px, 18vh, 212px);
+  display: flex;
+  margin: 25px 0 42px 43px;
+}
+.gridline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-bottom: 1px dashed var(--grid);
+}
+.gridline small {
+  position: absolute;
+  right: calc(100% + 8px);
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-size: 11px;
+}
+.columns button {
+  flex: 1;
+  position: relative;
+  align-items: end;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  min-width: 0;
+}
+.columns button:hover,
+.columns button[aria-pressed="true"] {
+  background: linear-gradient(transparent, color-mix(in srgb, var(--useful) 8%, transparent));
+}
+.columns button span {
+  position: absolute;
+  top: calc(100% + 9px);
+  font-size: 13px;
+  font-weight: 450;
+  color: var(--muted);
+}
+.columns button[aria-pressed="true"] span {
+  color: var(--tone);
+  font-weight: 650;
+}
+.bar {
+  width: 39%;
+  max-width: 46px;
+  position: relative;
+  border-radius: 7px 7px 0 0;
+  background: var(--grid);
+  overflow: hidden;
+}
+.bar > div {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: var(--useful);
+  border-radius: 6px 6px 0 0;
+  transition: height 0.25s;
+}
+button[aria-pressed="true"] .bar > div {
+  background: repeating-linear-gradient(125deg, transparent 0 4px, #0002 4px 5px), var(--useful);
+}
+.bubble,
+.emptyChart {
+  position: absolute;
+  pointer-events: none;
+  white-space: nowrap;
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  z-index: 2;
+  top: -34px;
+  transform: translateX(-50%);
+  text-align: left;
+  line-height: 1.65;
+  box-shadow: 0 6px 24px #0002;
+}
+.emptyChart {
+  top: 38%;
+  left: 50%;
+  color: var(--muted);
+  box-shadow: none;
+}
+.chartkey,
+.stat {
+  font-size: 13px;
+  color: var(--muted);
+}
+.chartkey i,
+.stat i {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  background: var(--useful);
+}
+.chartkey i + i {
+  background: var(--grid);
+  margin-left: 9px;
+}
+.chartkey span,
+.stat b {
+  margin-left: auto;
+}
+.stat {
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.stat b,
+.event b,
+.ranking b {
+  color: var(--ink);
+  font-weight: 530;
+}
+.balance {
+  display: flex;
+  flex-direction: column;
+}
+
+.feed {
+  margin-top: 15px;
+}
+.feed > .line {
+  margin-bottom: 10px;
+}
+.feed button {
+  background: none;
+  color: var(--tone);
+  border: none;
+  box-shadow: none;
+  font-size: 13px;
+  padding: 6px;
+}
+.feed input {
+  width: 45%;
+  padding: 8px;
+  margin: 0;
+}
+.event {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 86px 68px 116px;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.event b,
+.event small {
+  display: block;
+}
+.appmark {
+  display: grid;
+  place-items: center;
+  background: var(--wash);
+  color: var(--tone);
+  border-radius: 10px;
+  width: 34px;
+  height: 34px;
+}
+.appmark svg {
+  width: 17px;
+}
+.badge {
+  cursor: pointer;
+  color: var(--muted);
+}
+.badge.useful,
+.lesson .useful {
+  color: var(--tone);
+  background: var(--wash);
+}
+.badge.distracting,
+.lesson .distracting {
+  color: #d65d21;
+  background: #ff814018;
+}
+.badge.neutral {
+  color: var(--good);
+}
+.ranks {
+  grid-template-columns: 1fr 1fr;
+}
+.filters {
+  margin: 18px 0;
+  font-size: 14px;
+}
+.filters p {
+  margin: 0;
+}
+.ranking {
+  margin-top: 16px;
+  font-size: 14px;
+}
+.ranking > div + div {
+  height: 7px;
+  background: var(--line);
+  margin-top: 7px;
+  border-radius: 4px;
+}
+.ranking > div > div {
+  background: var(--useful);
+  height: 100%;
+  border-radius: inherit;
+}
+.ranks section + section .ranking > div > div {
+  background: var(--neutral);
+}
+.introCard {
+  max-width: 620px;
+  margin: 6vh auto 0;
+  padding: 34px;
+  overflow: hidden;
+}
+.welcomeArt {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: -34px -34px 28px;
+  padding: 34px;
+  background:
+    radial-gradient(#94b66040 1px, transparent 1px) 0 0/15px 15px,
+    linear-gradient(110deg, #9acd4838, #b7eb4828, #ff98581a);
+  font-size: 15px;
+  font-weight: 550;
+}
+.welcomeArt svg {
+  width: 46px;
+  height: 46px;
+  color: var(--tone);
+  stroke-width: 1.6;
+}
+.introCard h1 {
+  font-size: 32px;
+}
+.introCard p {
+  font-size: 16px;
+}
+.choices,
+.steps {
+  margin-top: 24px;
+}
+.choices button {
+  flex: 1;
+  font-size: 14px;
+}
+.choices button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--card);
+}
+.lesson {
+  justify-content: flex-start;
+  margin-top: 15px;
+  padding: 15px;
+  border-radius: 12px;
+  background: var(--bg);
+}
+.lesson svg {
+  width: 16px;
+}
+.lesson b {
+  margin-left: auto;
+  font-size: 14px;
+  padding: 5px 9px;
+  border-radius: 8px;
+}
+.sampleToggle {
+  margin: 0 0 16px;
+}
+.sampleToggle button {
+  font-size: 14px;
+}
+@media (max-width: 1080px) {
+  .numbers {
+    gap: 16px;
+  }
+  .numbers b {
+    font-size: 25px;
+  }
+  .insightGrid section {
+    padding: 16px;
+  }
+  .numbers span {
+    max-width: 113px;
+  }
+  .pywebview-drag-region {
+    gap: 0;
+  }
+}
+@media (max-width: 920px) {
+  .window-buttons button {
+    width: 29px;
+  }
+  .pywebview-drag-region strong {
+    font-size: 0;
+    gap: 0;
+  }
+  .insightGrid {
+    grid-template-columns: 1.7fr 1fr;
+  }
+  .goalMeta {
+    gap: 9px;
+  }
+}
+@media (max-width: 720px) {
+  .insightGrid,
+  .ranks {
+    grid-template-columns: 1fr;
+  }
+
+  .chartkey span,
+  .numbers span {
+    display: none;
+  }
+  .numbers b {
+    font-size: 21px;
+  }
+  .sampleToggle button {
+    font-size: 12px;
+  }
+}
+button.selected:hover {
+  background: var(--ink);
+  color: var(--card);
+}
+header .pywebview-drag-region {
+  margin-right: auto;
+}
+
+@media (max-height: 760px) {
+  main:has(.goal) {
+    margin-top: 12px;
+  }
+  .pageTitle {
+    margin-bottom: 12px;
+  }
+  .pageTitle h1 {
+    font-size: 30px;
+  }
+  .goal {
+    padding: 13px 20px;
+    margin-bottom: 12px;
+  }
+
+  .goal .goalMeta {
+    margin-top: 4px;
+  }
+  .insightGrid section {
+    padding: 14px 18px;
+  }
+
+  .columns {
+    height: 112px;
+  }
+  .stat {
+    padding: 5px 0;
+  }
+  .openActivity {
+    margin: 4px auto;
+  }
+  .introCard {
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 950px) {
+}
+@media (max-height: 680px) {
+  main:has(.goal) .pageTitle h1 {
+    font-size: 26px;
+  }
+  .goal .goalMeta {
+    margin-top: 6px;
+  }
+}
+/* Accent palettes work in both light and dark mode */
+:root {
+  --bright: #c2fa7c;
+  --deep: #192318;
+  --bloom: #88b548;
+}
+:root[data-accent="orange"] {
+  --bright: #ffac69;
+  --deep: #311911;
+  --bloom: #ff641b;
+  --useful: #ed721c;
+  --neutral: #879cca;
+  --tone: #a6400d;
+  --good: var(--tone);
+  --wash: #ffe5d3;
+  --distracting: #d75088;
+  --pink: #a42756;
+}
+:root[data-accent="sky"] {
+  --bright: #85dbff;
+  --deep: #102438;
+  --bloom: #239dfa;
+  --useful: #189edd;
+  --neutral: #9481d9;
+  --tone: #056590;
+  --good: var(--tone);
+  --wash: #d9f1ff;
+}
+:root[data-theme="dark"][data-accent="orange"] {
+  --card: #211c19;
+  --bg: #100e0c;
+  --line: #403129;
+  --hover: #38261b;
+  --grid: #443731;
+  --useful: #ff9847;
+  --tone: #ffb87c;
+  --wash: #4c2d1b;
+  --neutral: #99b9e7;
+  --distracting: #ff81ac;
+  --pink: #ff9fb9;
+}
+:root[data-theme="dark"][data-accent="sky"] {
+  --card: #151e28;
+  --bg: #090e15;
+  --line: #283d51;
+  --hover: #1e3449;
+  --grid: #314359;
+  --useful: #6dcfff;
+  --tone: #96ddff;
+  --wash: #183c55;
+  --neutral: #b79cff;
+}
+.bubble {
+  background: color-mix(in srgb, var(--card) 85%, transparent);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 6px 28px #0002;
+}
+.plot text[y="183"] {
+  font-size: 9px;
+}
+.mix {
+  padding: 22px 26px;
+  border-radius: 22px;
+}
+.mix h2 {
+  font-size: 20px;
+}
+.mixDays,
+.composition,
+.timeline {
+  display: flex;
+  gap: 8px;
+  margin-top: 22px;
+}
+.mixDays button {
+  flex: 1;
+  padding: 9px 2px;
+  font-size: 13px;
+  border-radius: 22px;
+  white-space: nowrap;
+}
+.mixDays button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--card);
+}
+.composition > div {
+  flex: 1;
+}
+.composition span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.composition i {
+  height: 9px;
+  width: 9px;
+  background: var(--slice);
+  border-radius: 3px;
+}
+.composition b {
+  display: inline-block;
+  font-size: clamp(23px, 2.7vw, 34px);
+  font-weight: 500;
+  margin: 6px 9px 0 0;
+  letter-spacing: -0.04em;
+}
+.timeline {
+  gap: 5px;
+  margin: 15px 0 8px;
+}
+.timeline div {
+  flex: 1;
+  display: flex;
+  border-radius: 5px;
+  overflow: hidden;
+  background: var(--grid);
+  height: 16px;
+}
+.mixNote {
+  font-size: 13px;
+  color: var(--muted);
+}
+.mix + .ranks {
+  margin: 16px 0;
+}
+@media (max-width: 960px) {
+  .numbers {
+    gap: 12px;
+  }
+  .numbers b {
+    font-size: 21px;
+  }
+  .numbers small {
+    font-size: 11px;
+  }
+  .numbers span {
+    max-width: 88px;
+  }
+  .composition small {
+    font-size: 12px;
+  }
+  .mixDays {
+    gap: 4px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes revealGlass {
+    from {
+      opacity: 0.2;
+
+      filter: blur(3px);
+    }
+  }
+
+  @keyframes growBar {
+    from {
+      transform: scaleY(0.01);
+      filter: blur(4px);
+    }
+  }
+  @keyframes expandLine {
+    from {
+      transform: scaleX(0);
+      filter: blur(3px);
+    }
+  }
+  @keyframes glint {
+    from {
+      opacity: 0.3;
+      filter: blur(4px);
+      transform: scale(0.92);
+    }
+  }
+  .goal,
+  .mix,
+  .introCard,
+  .feed,
+  .example,
+  .vista,
+  .insightGrid > section,
+  .ranks > section,
+  .charts > section {
+    animation: revealGlass 0.24s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+  .insightGrid > section:nth-child(2),
+  .ranks > section:nth-child(2) {
+    animation-delay: 80ms;
+  }
+
+  .bar {
+    transform-origin: bottom;
+    animation: growBar 0.56s cubic-bezier(0.2, 0.75, 0.2, 1);
+    transition: height 0.5s;
+  }
+  .ranking > div > div,
+  .timeline div {
+    transform-origin: left;
+    animation: expandLine 0.6s ease-out;
+    transition: width 0.5s;
+  }
+  .wheel,
+  .lesson b,
+  .swatches,
+  .welcomeArt svg {
+    animation: glint 0.4s ease-out;
+  }
+  button,
+  .swatches,
+  .mixDays button {
+    transition:
+      background-color 0.25s,
+      box-shadow 0.25s,
+      transform 0.23s,
+      color 0.25s;
+  }
+
+  .columns button:hover .bar {
+    filter: brightness(1.1);
+  }
+}
+/* Center navigation independently of the Windows drag area */
+#root:has(.rail) main {
+  width: min(1060px, calc(100% - 122px));
+  margin-left: calc(40px + (100% - min(1060px, 100% - 122px)) / 2);
+}
+.rail,
+.swatches {
+  background: color-mix(in srgb, var(--card) 90%, transparent);
+  backdrop-filter: blur(32px) saturate(155%);
+  border: 1px solid var(--line);
+  box-shadow:
+    0 12px 40px #0002,
+    inset 0 1px #ffffff18;
+}
+.rail {
+  position: fixed;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  z-index: 5;
+  display: grid;
+  gap: 8px;
+  padding: 7px;
+  border-radius: 28px;
+}
+.rail button {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  position: relative;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  box-shadow: none;
+}
+.rail svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.75;
+}
+.rail button:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+.rail button[aria-current] {
+  background: var(--bright);
+  color: #171717;
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--bright) 21%, transparent);
+}
+.rail button:not([aria-current]):is(:hover, :focus-visible)::after {
+  content: attr(aria-label);
+  position: absolute;
+  left: 54px;
+  padding: 7px 12px;
+  font-size: 13px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--bg);
+  pointer-events: none;
+}
+.colors {
+  position: relative;
+}
+.colors > button {
+  color: var(--tone);
+}
+.swatches {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  width: 208px;
+  display: grid;
+  gap: 4px;
+  padding: 10px;
+  border-radius: 19px;
+  color: var(--ink);
+}
+.swatches b {
+  padding: 6px 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+header .swatches button {
+  margin: 0;
+  border: none;
+  box-shadow: none;
+  justify-content: flex-start;
+  background: none;
+  padding: 9px;
+  font-size: 14px;
+}
+.swatches button:is(:hover, [aria-pressed="true"]) {
+  background: var(--hover);
+}
+.swatches svg {
+  margin-left: auto;
+  width: 16px;
+}
+.swatches i {
+  width: 40px;
+  height: 28px;
+  border-radius: 9px;
+  box-shadow: inset 0 1px #fff6;
+}
+.swatches .lime {
+  background: linear-gradient(135deg, #305632, #adf466 70%, #eeffc2);
+}
+.swatches .orange {
+  background: linear-gradient(135deg, #862753, #ff8138 65%, #ffe4a1);
+}
+.swatches .sky {
+  background: linear-gradient(135deg, #38449b, #58c7ff 62%, #cffaff);
+}
+@media (min-width: 781px) and (max-width: 940px) {
+  .insightGrid {
+    grid-template-columns: 1.65fr 1fr;
+  }
+  .numbers .up,
+  .numbers .down {
+    font-size: 11px;
+  }
+  .numbers {
+    gap: 9px;
+  }
+  .numbers b {
+    font-size: 20px;
+  }
+  .rail {
+    left: 10px;
+  }
+}
+/* Keep the prompt and buttons in separate layout boxes */
+.goalField {
+  field-sizing: content;
+  resize: none;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  color: inherit;
+  border-radius: 9px;
+}
+.setup .goalField {
+  margin: 12px 0;
+  padding: 12px 15px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.goal form {
+  flex-wrap: wrap;
+  margin-top: 8px;
+  gap: 10px;
+}
+.goal form > label {
+  flex: 1 1 295px;
+  min-width: min(100%, 295px);
+  background: #0002;
+}
+.goal form .goalField {
+  padding: 8px 11px;
+  font-size: clamp(19px, 2.15vw, 26px);
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+.goal form button {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.goal .goalMeta {
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.numbers,
+.weekly > .line,
+.chartkey,
+.filters,
+.feed > .line,
+.pageTitle,
+.mix > .line {
+  flex-wrap: wrap;
+}
+.numbers > div,
+.stat b,
+.ranking b,
+.weekly h2 {
+  white-space: nowrap;
+}
+.numbers b {
+  display: block;
+  font-weight: 500;
+}
+.insightGrid > section,
+.ranks > section,
+.event > div {
+  min-width: 0;
+}
+.event small,
+.event b {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.mixDays {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+@media (max-width: 880px) {
+  .goal form button {
+    padding: 0 15px;
+    font-size: 14px;
+  }
+  .mixDays {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .event {
+    grid-template-columns: 34px minmax(0, 1fr) 78px 58px 116px;
+    gap: 8px;
+  }
+  .numbers {
+    gap: 10px;
+  }
+  .numbers span {
+    margin-left: 0;
+  }
+}
+@media (max-width: 780px) {
+  .insightGrid,
+  .ranks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .goal form:has(button + button) label {
+    flex-basis: 100%;
+  }
+  .goal form button {
+    flex-grow: 1;
+  }
+  .composition {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .feed input {
+    width: 100%;
+  }
+  .event {
+    grid-template-columns: minmax(0, 1fr) auto 116px;
+  }
+  .event .appmark {
+    display: none;
+  }
+  .event > div {
+    grid-column: 1/-1;
+  }
+  .event > small {
+    white-space: nowrap;
+  }
+  .mix,
+  .feed,
+  .goal {
+    padding: 16px;
+  }
+  .mixDays button {
+    font-size: 12px;
+  }
+  .weekly h2 {
+    font-size: 16px;
+  }
+  .weekly .period {
+    padding: 6px;
+  }
+
+  .filters p {
+    flex: 1 1 250px;
+  }
+  .controls {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 600px) {
+  #root:has(.rail) main {
+    width: calc(100% - 88px);
+    margin-left: 76px;
+  }
+  .rail {
+    left: 6px;
+    padding: 4px;
+  }
+  .goal form label {
+    flex-basis: 100%;
+  }
+  .goalMeta small:last-child {
+    margin-left: 0;
+  }
+  .numbers {
+    justify-content: space-between;
+  }
+  .introCard {
+    padding: 20px;
+  }
+  .welcomeArt {
+    margin: -20px -20px 20px;
+  }
+}
+/* Let WebView2 handle selection, keyboard navigation and edge placement */
+@supports (appearance: base-select) {
+  main select,
+  main .review select,
+  main select::picker(select) {
+    appearance: base-select;
+  }
+  main select::picker(select) {
+    background: color-mix(in srgb, var(--card) 96%, transparent);
+    color: var(--ink);
+    box-shadow:
+      0 12px 36px #0003,
+      inset 0 1px #ffffff12;
+    border: 1px solid var(--line);
+    border-radius: 17px;
+    backdrop-filter: blur(24px);
+    padding: 5px;
+    margin-block: 6px;
+    min-width: 178px;
+    max-height: min(350px, 60vh);
+  }
+  main select option {
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 11px;
+    font:
+      500 14px Geist,
+      sans-serif;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  main select option:checked {
+    background: var(--wash);
+    color: var(--tone);
+  }
+  main select option:is(:hover, :focus-visible) {
+    background: var(--hover);
+    color: var(--ink);
+  }
+  main select option::checkmark {
+    order: 1;
+    margin-left: auto;
+    color: var(--tone);
+  }
+  main select::picker-icon {
+    content: "";
+    align-self: center;
+    width: 6px;
+    height: 6px;
+    margin: -3px 4px 0 6px;
+    border: solid currentColor;
+    border-width: 0 1.6px 1.6px 0;
+    transform: rotate(45deg);
+    opacity: 0.8;
+  }
+  main select:open::picker-icon {
+    transform: rotate(225deg);
+    margin-top: 3px;
+  }
+  .review svg {
+    display: none;
+  }
+}
+main .period,
+main .filters select,
+main .report select {
+  font:
+    500 13px Geist,
+    sans-serif;
+  background: color-mix(in srgb, var(--hover) 63%, var(--card));
+  padding: 9px 13px;
+  border-radius: 24px;
+  cursor: pointer;
+  color: var(--ink);
+}
+main .period svg {
+  color: var(--tone);
+  flex-shrink: 0;
+}
+main .period select {
+  box-shadow: none;
+  padding: 0;
+  outline: none;
+}
+main :is(.period, .filters select, .report select, .badge, .review select):is(:hover, :focus-within) {
+  box-shadow: 0 0 0 1px var(--tone);
+}
+main .report .heading .controls {
+  background: none;
+  padding: 0;
+}
+main .review select,
+main .badge {
+  border-radius: 16px;
+  font-size: 13px;
+  font-weight: 550;
+  padding: 8px 10px;
+}
+main .badge.distracting {
+  color: var(--pink);
+}
+/* Timer and minute markings share a center */
+.timer .vista {
+  display: grid;
+  place-items: center;
+  padding: 14px 0;
+  background: radial-gradient(
+    ellipse at 50% 100%,
+    color-mix(in srgb, var(--bloom) 14%, transparent),
+    transparent 74%
+  );
+}
+.clockFace {
+  width: clamp(204px, 31vh, 284px);
+  aspect-ratio: 1;
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 6px;
+}
+.clockFace svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  fill: none;
+  stroke: var(--grid);
+}
+.clockFace .arc {
+  stroke: var(--useful);
+  stroke-width: 4;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.6s linear;
+}
+.clockFace .time {
+  font-size: clamp(43px, 6.6vh, 60px);
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+.clockFace span {
+  font-size: 11px;
+  letter-spacing: 1.4px;
+  color: var(--tone);
+}
+.timer .vista progress {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+.timer .setup {
+  padding: 16px 22px 18px;
+}
+.timer .controls {
+  border-radius: 16px;
+  background: var(--bg);
+  padding: 4px;
+  gap: 3px;
+}
+.timer .controls button {
+  border-radius: 12px;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.timer .controls button:hover {
+  background: var(--hover);
+}
+.timer .controls .selected {
+  background: var(--wash);
+  color: var(--tone);
+}
+.timer .setup .primary {
+  background: var(--bright);
+  color: #141916;
+  border: none;
+  border-radius: 16px;
+}
+.timer .primary:disabled {
+  background: var(--hover);
+  color: var(--muted);
+}
+.grid .rank svg,
+.grid .empty svg {
+  color: var(--tone);
+  background: var(--wash);
+}
+.grid .history small,
+.grid .history svg {
+  color: var(--tone);
+}
+.grid .rank progress::-webkit-progress-value {
+  background: var(--useful);
+}
+@media (max-height: 700px) {
+  .timer .vista {
+    padding: 6px 0;
+  }
+  .timer .setup {
+    padding: 12px 18px;
+  }
+  .timer .goalField {
+    margin: 8px 0;
+  }
+  .timer .setup > button:not(.hint) {
+    margin-top: 10px;
+    padding: 12px;
+  }
+}
+@media (max-width: 780px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .grid .setup .controls button {
+    white-space: nowrap;
+  }
+  .report .heading .controls {
+    flex-wrap: wrap;
+  }
+}
+
+/* Keep the calendar and its menu on one baseline */
+main label.period {
+  padding: 0 12px;
+  gap: 8px;
+}
+main label.period select {
+  padding: 8px 0;
+}
+main .review select,
+main .badge {
+  justify-content: space-between;
+}
+@media (max-height: 700px) {
+  .goal form {
+    margin-top: 6px;
+  }
+  .goal .goalMeta {
+    margin-top: 7px;
+  }
+}
+/* Base surfaces are independent of the optional accent */
+:root[data-theme="dark"][data-accent] {
+  color-scheme: dark;
+  --bg: #000;
+  --card: #0b0b0b;
+  --hover: #191919;
+  --line: #262626;
+  --grid: #292929;
+  --muted: #a3a3a3;
+  --ink: #fafafa;
+}
+:root[data-theme="light"][data-accent] {
+  color-scheme: light;
+  --bg: #f6f6f7;
+  --card: #fff;
+  --hover: #eeeef0;
+  --line: #dedee1;
+  --grid: #e6e6e9;
+  --muted: #626268;
+  --ink: #111;
+}
+:root[data-accent="violet"] {
+  --bright: #cbbaff;
+  --bloom: #9265f9;
+  --useful: #8862d5;
+  --tone: #6842ab;
+  --wash: #ece6fa;
+  --neutral: #3da3a1;
+  --good: var(--tone);
+}
+:root[data-theme="dark"][data-accent="violet"] {
+  --useful: #b6a1f7;
+  --tone: #d1c0ff;
+  --wash: #362e47;
+  --neutral: #7acac7;
+}
+:root[data-accent="mono"] {
+  --bright: #fafafa;
+  --deep: var(--bg);
+  --bloom: #999;
+  --tone: var(--ink);
+  --good: var(--ink);
+  --green: var(--ink);
+  --pink: var(--ink);
+  --wash: var(--hover);
+  --useful: var(--ink);
+  --neutral: #a4a4a4;
+  --distracting: #676767;
+  --unknown: #383838;
+}
+:root[data-theme="light"][data-accent="mono"] {
+  --neutral: #636363;
+  --distracting: #959595;
+  --unknown: #c9c9c9;
+}
+.swatches .mono {
+  background: linear-gradient(125deg, #090909 50%, #eee 51%);
+  border: 1px solid #666;
+}
+.swatches .violet {
+  background: linear-gradient(135deg, #402763, #a488f5 60%, #efd2ff);
+}
+body {
+  background: var(--bg);
+  letter-spacing: -0.012em;
+  font-weight: 410;
+}
+header:not(.browser-bar) {
+  height: 58px;
+}
+header {
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+}
+main section,
+main .charts section,
+main details,
+main .insightGrid section,
+main .ranks section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+main h2,
+main .insightGrid h2,
+main .feed h2,
+main .report h2,
+main .ranks h2 {
+  font-size: 17px;
+  font-weight: 540;
+  letter-spacing: -0.025em;
+}
+main .pageTitle h1,
+main .example h1,
+main .introCard h1,
+main .report .heading h1,
+main .rank h1,
+main .flowTop h1 {
+  font:
+    520 clamp(28px, 3vw, 38px)/1.14 Geist,
+    sans-serif;
+  letter-spacing: -0.05em;
+}
+.pageTitle span {
+  font-size: 13px;
+  font-weight: 440;
+}
+main button:not(.flowNode) {
+  box-shadow: none;
+}
+main button:focus-visible,
+main select:focus-visible {
+  outline: 2px solid var(--tone);
+  outline-offset: 3px;
+}
+main .goal {
+  padding: 0;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.goalBody {
+  padding: 18px 22px 15px;
+}
+.goal .goalBody form {
+  margin: 0;
+  gap: 12px;
+}
+.goal .goalBody form label {
+  gap: 12px;
+  background: none;
+  border: 0;
+  padding: 0 6px;
+  min-width: min(100%, 268px);
+}
+.goal .goalBody form label:focus-within {
+  outline: 0;
+  background: var(--bg);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.goal form label svg {
+  width: 23px;
+  height: 23px;
+}
+.goal .goalBody form .goalField {
+  font:
+    480 clamp(18px, 2.1vw, 24px)/1.35 Geist,
+    sans-serif;
+  letter-spacing: -0.025em;
+  padding: 8px 0;
+  color: var(--ink);
+  box-shadow: none;
+}
+.goal .goalBody form .goalField::placeholder {
+  color: var(--muted);
+}
+.goal .goalBody form button,
+.steps .primary {
+  border-radius: 10px;
+  height: 44px;
+  font-size: 14px;
+  padding: 0 18px;
+  font-weight: 560;
+}
+.goal .goalBody .primary,
+.steps .primary,
+.setup .primary:not(:disabled) {
+  background: var(--ink);
+  color: var(--bg);
+}
+.goal .goalBody .primary svg,
+.steps .primary svg {
+  color: inherit;
+}
+.goal .goalBody .stop {
+  background: var(--hover);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.goal .goalBody button:hover {
+  filter: brightness(0.88);
+}
+.goal .goalBody .goalMeta {
+  margin: 12px 0 0;
+  padding-top: 13px;
+  gap: 16px;
+  border-top: 1px solid var(--line);
+}
+.goal .goalBody .goalMeta,
+.goal .goalBody .goalMeta small {
+  font-size: 13px;
+  color: var(--muted);
+  text-shadow: none;
+}
+.goalMeta input {
+  accent-color: var(--tone);
+}
+.liveDot {
+  background: var(--useful);
+}
+.goalMeta label {
+  color: var(--ink);
+}
+.goal .goalBody p {
+  margin: 10px 0 0;
+  font-size: 13px;
+}
+main .weekly h2 svg,
+main .balance h2 svg,
+main .ranks h2 svg,
+main .feed h2 svg {
+  color: var(--ink);
+  background: var(--hover);
+  border-radius: 8px;
+  width: 30px;
+  height: 30px;
+  padding: 6px;
+}
+.insightGrid,
+.ranks {
+  gap: 14px;
+}
+.numbers,
+.dayTotal {
+  margin: 24px 0 0;
+  gap: clamp(16px, 2.75vw, 42px);
+}
+.numbers b,
+.dayTotal b,
+.composition b,
+.report .legend b {
+  font-weight: 490;
+  letter-spacing: -0.04em;
+}
+.numbers b,
+.dayTotal b {
+  display: block;
+  font-size: clamp(24px, 2.92vw, 37px);
+  line-height: 1.13;
+  margin-bottom: 5px;
+}
+.numbers small,
+.dayTotal small,
+.chartkey,
+.stat {
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+.numbers span {
+  font-size: 12px;
+  background: var(--wash);
+  padding: 6px 9px;
+  border-radius: 8px;
+}
+.columns {
+  height: clamp(132px, 21vh, 224px);
+  margin-top: 30px;
+}
+.bar {
+  width: 41%;
+  max-width: 38px;
+  border-radius: 5px 5px 0 0;
+}
+.bar > div {
+  border-radius: 5px 5px 0 0;
+  background: color-mix(in srgb, var(--useful) 78%, var(--card));
+}
+button[aria-pressed="true"] .bar > div {
+  background: var(--useful);
+}
+.columns button[aria-pressed="true"] {
+  background: linear-gradient(transparent, color-mix(in srgb, var(--useful) 7%, transparent));
+}
+.segments {
+  display: flex;
+  gap: 0;
+  height: 12px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--grid);
+  margin: 18px 0 14px;
+}
+.segments i {
+  mask: repeating-linear-gradient(90deg, black 0 4px, transparent 4px 6px);
+}
+.stat {
+  padding: 10px 0;
+  border-top: 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+.stat small {
+  margin-left: auto;
+  color: var(--muted);
+}
+.stat b {
+  margin-left: 0;
+  min-width: 66px;
+  text-align: right;
+}
+.balance .openActivity {
+  margin: auto 0 0;
+  padding: 13px 0 0;
+  justify-content: space-between;
+  color: var(--ink);
+  font-weight: 460;
+}
+.balance .openActivity span {
+  font-size: 19px;
+}
+.balance .openActivity:hover {
+  background: transparent;
+  color: var(--tone);
+  text-decoration: underline;
+}
+main .period,
+main .filters select,
+main .report select,
+main .review select,
+main .badge {
+  border-radius: 9px;
+}
+main .feed input {
+  background: var(--bg);
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-size: 14px;
+}
+.event,
+.sample-row {
+  border-color: var(--line);
+}
+.event b,
+.sample-title b {
+  font-weight: 500;
+  letter-spacing: -0.013em;
+}
+.event small,
+.sample-title small {
+  font-size: 12px;
+  margin-top: 3px;
+}
+.mixDays {
+  background: var(--bg);
+  border-radius: 11px;
+  padding: 4px;
+  gap: 3px;
+}
+.mixDays button {
+  border: 1px solid transparent;
+  background: none;
+  border-radius: 8px;
+  font-weight: 480;
+}
+.mixDays button[aria-pressed="true"] {
+  border-color: var(--line);
+  background: var(--hover);
+  color: var(--ink);
+}
+.composition {
+  margin: 28px 0 22px;
+}
+.timeline div {
+  height: 21px;
+  border-radius: 4px;
+}
+.ranking > div + div {
+  height: 6px;
+}
+.sampleToggle {
+  border-bottom: 1px solid var(--line);
+  gap: 22px;
+  margin-bottom: 20px;
+}
+.sampleToggle button {
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  color: var(--muted);
+  padding: 10px 0;
+}
+.sampleToggle button.selected {
+  background: none;
+  color: var(--ink);
+  border-color: var(--tone);
+}
+.example .goals button,
+.choices button {
+  border-radius: 10px;
+  font-weight: 500;
+}
+.example .goals button[aria-pressed="true"],
+.choices button[aria-pressed="true"] {
+  background: var(--wash);
+  color: var(--tone);
+  border-color: var(--tone);
+}
+.example .wheel > div {
+  background: var(--card);
+}
+.example .intro p,
+.introCard p {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.welcomeArt {
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+main .timer .vista {
+  padding: 24px 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.clockFace {
+  width: clamp(190px, 29vh, 268px);
+}
+.clockFace .time {
+  font-size: clamp(40px, 6.3vh, 59px);
+}
+.timer .controls,
+.timer .setup .primary {
+  border-radius: 10px;
+}
+.grid .rank h1 {
+  margin-block: 18px;
+}
+.report .heading .controls {
+  gap: 6px;
+}
+[data-accent="mono"] main :is(.app-mark, .badge, .review select, .lesson b) {
+  background: var(--hover);
+  color: var(--ink);
+}
+[data-accent="mono"] .app-mark svg {
+  color: inherit;
+  fill: none;
+}
+[data-accent="mono"] main .badge.useful,
+[data-accent="mono"] .review.useful select {
+  color: var(--bg);
+  background: var(--ink);
+}
+[data-accent="mono"] .stat i,
+[data-accent="mono"] .chartkey i {
+  border: 1px solid #8885;
+}
+[data-accent="mono"] .rail button[aria-current] {
+  box-shadow: none;
+}
+[data-accent="mono"] .flowCanvas {
+  background:
+    radial-gradient(circle, var(--line) 1px, transparent 1px) 0 0/18px 18px,
+    var(--bg);
+}
+@media (max-width: 1050px) {
+  .numbers {
+    gap: 15px;
+  }
+  .numbers b,
+  .dayTotal b {
+    font-size: 24px;
+  }
+  .numbers span {
+    padding: 4px 6px;
+    font-size: 11px;
+  }
+  .goal .goalBody form button {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  .numbers small,
+  .chartkey {
+    font-size: 12px;
+  }
+}
+@media (max-height: 760px) {
+  main .pageTitle {
+    margin-bottom: 13px;
+  }
+  .goalBody {
+    padding: 12px 16px;
+  }
+  .goal .goalBody .goalMeta {
+    margin-top: 8px;
+    padding-top: 10px;
+  }
+  .numbers,
+  .dayTotal {
+    margin-top: 14px;
+  }
+  .stat {
+    padding: 7px 0;
+  }
+  .segments {
+    margin: 12px 0 7px;
+  }
+  .columns {
+    height: 120px;
+  }
+  main .timer .vista {
+    padding: 12px 0;
+  }
+}
+@media (max-width: 780px) {
+  .goalBody {
+    padding: 14px;
+  }
+  .goal .goalBody form button {
+    flex-grow: 1;
+  }
+  .numbers {
+    gap: 12px;
+  }
+  .mixDays {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Monochrome charts still distinguish series by luminance */
+[data-accent="mono"] .report {
+  --series0: var(--ink);
+  --series1: var(--neutral);
+  --series2: var(--distracting);
+  --series3: var(--distracting);
+  --series4: var(--neutral);
+}
+[data-accent="mono"] header .brand {filter:grayscale(1)}
+[data-theme="light"][data-accent="mono"] .rail button[aria-current] {background:#121212;color:white}
+[data-accent="mono"] .clockFace .arc {stroke:var(--ink)}
+[data-accent="mono"] .goal .goalBody .primary:hover {background:var(--ink)}
+[data-accent="mono"] .review select option {background:var(--card);color:var(--ink)}
+[data-accent="mono"] .review select option:is(:hover,:checked) {background:var(--hover)}
+[data-accent="mono"] .review select option::checkmark {color:var(--ink)}

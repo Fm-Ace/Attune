@@ -1,31 +1,49 @@
-// Explore saved predictions without reading personal activity
+// Explore sample labels without reading personal activity
+import Insights from "./Insights";
 import React, { useState } from "react";
 import {
-  Code2,
-  FlaskConical,
-  Guitar,
+  Plane,
+  CookingPot,
+  Wallet,
   Play,
-  Globe,
+  Mail,
+  NotebookPen,
+  Landmark,
   Folder,
-  FileCode2,
   RotateCcw,
   ChevronDown,
 } from "lucide-react";
-import { tasks, rows } from "./examples.json";
 
-const goals = [Code2, FlaskConical, Guitar];
-const apps = { YouTube: Play, Chrome: Globe, "File Explorer": Folder, "VS Code": FileCode2 };
+// Sample labels follow the goal order below
+const tasks = ["Plan a trip", "Make dinner", "Pay bills"];
+const goals = [Plane, CookingPot, Wallet];
+const apps = {
+  YouTube: Play,
+  Outlook: Mail,
+  OneNote: NotebookPen,
+  Banking: Landmark,
+  "File Explorer": Folder,
+};
+const rows = [
+  { app: "YouTube", title: "A weekend in Rome", minutes: 12, match: 0 },
+  { app: "OneNote", title: "One-pan lemon chicken recipe", minutes: 8, match: 1 },
+  { app: "Banking", title: "Electricity bill · Make a payment", minutes: 5, match: 2 },
+  { app: "File Explorer", title: "Downloads", minutes: 2, match: null },
+  { app: "Outlook", title: "Train tickets to Rome", minutes: 6, match: 0 },
+];
 const labels = ["useful", "neutral", "distracting"];
 const total = rows.reduce((sum, row) => sum + row.minutes, 0);
 const display = (label) => label[0].toUpperCase() + label.slice(1);
 
-export default function Example() {
+function ContextExample() {
   const [goal, setGoal] = useState(0);
   const [reviews, setReviews] = useState({});
   const minutes = { useful: 0, neutral: 0, distracting: 0 };
   const activity = rows.map((row, index) => {
     const key = goal + "-" + index;
-    const prediction = row.predictions[goal];
+    const prediction = {
+      label: row.match === null ? "neutral" : row.match === goal ? "useful" : "distracting",
+    };
     const label = reviews[key] || prediction.label;
     minutes[label] += row.minutes;
     return { ...row, key, prediction, label };
@@ -42,7 +60,7 @@ export default function Example() {
   return (
     <div className="example">
       <div className="intro">
-        <h1>Same activity, different goals</h1>
+        <h1>What counts as time well spent?</h1>
         <p>Choose a goal to see how Attune labels the same {total} minutes.</p>
       </div>
       <div className="goals" role="group" aria-label="Example goal">
@@ -99,7 +117,7 @@ export default function Example() {
           </div>
           {activity.map((row) => {
             const Icon = apps[row.app];
-            const { label, confidence } = row.prediction;
+            const { label } = row.prediction;
             return (
               <div className="sample-row" key={row.key}>
                 <span className="app-mark" data-app={row.app}>
@@ -108,12 +126,7 @@ export default function Example() {
                 <div className="sample-title">
                   <b>{row.title}</b>
                   <small>
-                    {row.app} ·{" "}
-                    {reviews[row.key]
-                      ? "Edited · was " + display(label)
-                      : confidence === null
-                        ? "Navigation rule"
-                        : Math.round(confidence * 100) + "% confidence"}
+                    {row.app} · {reviews[row.key] ? "Edited · was " + display(label) : "Sample"}
                   </small>
                 </div>
                 <span className="duration">{row.minutes} min</span>
@@ -136,10 +149,66 @@ export default function Example() {
           })}
         </section>
       </div>
-      <p className="sample-note">
-        Saved V13 Final predictions on sample windows. Confidence comes from benchmark data. Edits stay
-        in this example.
-      </p>
+      <p className="sample-note">Try changing a label. Your edits only affect this example.</p>
     </div>
+  );
+}
+
+// Illustrative durations only — never write example data into SQLite
+function exampleWeek() {
+  return [2, 3, 1, 4, 1, 2, 2, 3, 4, 2, 5, 3, 1, 4].map((hours, index) => {
+    const day = new Date();
+    day.setDate(day.getDate() - 13 + index);
+    const date = [
+      day.getFullYear(),
+      String(day.getMonth() + 1).padStart(2, "0"),
+      String(day.getDate()).padStart(2, "0"),
+    ].join("-");
+    const useful = hours * 3600 + index * 90;
+    const neutral = 600 + 60 * index;
+    const distracting = 1200 + (index % 4) * 720;
+    return {
+      date,
+      useful,
+      neutral,
+      distracting,
+      unknown: 0,
+      apps: {
+        Outlook: useful * 0.24,
+        Maps: useful * 0.36,
+        OneNote: useful * 0.4,
+        "File Explorer": neutral,
+        YouTube: distracting * 0.6,
+        Spotify: distracting * 0.4,
+      },
+      goals: {
+        "Plan a trip": useful * 0.6,
+        "Make dinner": useful * 0.4 + neutral,
+        "Pay bills": distracting,
+      },
+    };
+  });
+}
+export default function Example() {
+  const [weekly, toggle] = useState(false);
+  return (
+    <>
+      <div className="sampleToggle">
+        <button className={weekly ? "" : "selected"} onClick={() => toggle(false)}>
+          Goal example
+        </button>
+        <button className={weekly ? "selected" : ""} onClick={() => toggle(true)}>
+          Sample week
+        </button>
+      </div>
+      {weekly ? (
+        <>
+          <Insights days={exampleWeek()} details />
+          <p>Illustrative activity only. Your personal records are unchanged.</p>
+        </>
+      ) : (
+        <ContextExample />
+      )}
+    </>
   );
 }

@@ -10,6 +10,7 @@ from threading import Event, Thread  # Signal failure without blocking the track
 
 from ml.classifier import SIMILARITY, load_classifier
 from ml.confidence import model_confidence
+from ml.window_text import window_vector
 from ml.policy import SAMPLE_RATE, model_revision
 from ml.scheduler import Scheduler
 from ml.schema import prepare
@@ -42,7 +43,7 @@ def predict(db, row_id, classifier):
         return
     # Encode outside the write lock. Read model pointers only after the vector is ready.
     started = time.perf_counter()
-    values = classifier.vector(task, title) if hasattr(classifier, "vector") else None
+    values = window_vector(classifier, task, title) if hasattr(classifier, "vector") else None
     if values is None:
         suggestion, score, margin = classifier(app, title, task)
         confidence = model_confidence(margin)
@@ -124,6 +125,17 @@ def predict(db, row_id, classifier):
     return model
 
 
+def model_status(path, status):
+    # A short message lets the desktop distinguish startup from failed loading
+    try:
+        with closing(sqlite3.connect(path)) as db, db:
+            db.execute(
+                "INSERT OR REPLACE INTO app_state(key,value) VALUES ('model_status',?)", (status,)
+            )
+    except sqlite3.Error:
+        logger.warning("Could not publish prediction status")
+
+
 class Predictions:
     """Keep model startup and inference off the window polling thread."""
 
@@ -151,15 +163,18 @@ class Predictions:
     def _run(self):
         """Use a separate SQLite connection owned by this thread."""
         try:
+            model_status(self.path, "Loading")
             classifier = load_classifier()
             # SQLite connections belong to the thread that opened them
             with closing(sqlite3.connect(self.path)) as db:
                 db.execute("PRAGMA foreign_keys = ON")
                 with db:
                     prepare(db)
+                model_status(self.path, "Ready")
                 print("Predictions ready. Use set_task.py to set or change your task.", flush=True)
                 self._process_queue(db, classifier)
         except Exception:
+            model_status(self.path, "Unavailable")
             logger.exception("Predictions stopped. Activity tracking will continue.")
         finally:
             self.stopped.set()

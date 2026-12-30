@@ -90,7 +90,7 @@
     "high": 16
   },
   {
-    "model": "v13 final",
+    "model": "v13 Tuned",
     "correct": 83,
     "f1": 69.11,
     "false": 16,

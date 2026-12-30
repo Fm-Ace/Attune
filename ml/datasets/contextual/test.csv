@@ -1,0 +1,145 @@
+group,task,app,title,expected
+donation,list old toys for charity pickup,EXCEL,Donation boxes and contents.xlsx,useful
+donation,list old toys for charity pickup,OUTLOOK,Toy drive collection time,useful
+donation,list old toys for charity pickup,Photos,Missing tokens from game tray.jpg,distracting
+donation,list old toys for charity pickup,firefox,Request replacement pawns - Firefox,distracting
+donation,list old toys for charity pickup,explorer,Move Items,neutral
+donation,list old toys for charity pickup,OneNote,Playroom,review
+donation,replace missing board game pieces,EXCEL,Donation boxes and contents.xlsx,distracting
+donation,replace missing board game pieces,OUTLOOK,Toy drive collection time,distracting
+donation,replace missing board game pieces,Photos,Missing tokens from game tray.jpg,useful
+donation,replace missing board game pieces,firefox,Request replacement pawns - Firefox,useful
+donation,replace missing board game pieces,explorer,Move Items,neutral
+donation,replace missing board game pieces,OneNote,Playroom,review
+mural,mix paint for the school mural,Photos,Matching the sky blue swatch.jpg,useful
+mural,mix paint for the school mural,Krita,Wall colour palette.kra,useful
+mural,mix paint for the school mural,WINWORD,Request for headteacher approval.docx,distracting
+mural,mix paint for the school mural,OUTLOOK,Mural consent deadline,distracting
+mural,mix paint for the school mural,explorer,Select a drive,neutral
+mural,mix paint for the school mural,Acrobat,Wall project.pdf,review
+mural,get permission to paint the school wall,Photos,Matching the sky blue swatch.jpg,distracting
+mural,get permission to paint the school wall,Krita,Wall colour palette.kra,distracting
+mural,get permission to paint the school wall,WINWORD,Request for headteacher approval.docx,useful
+mural,get permission to paint the school wall,OUTLOOK,Mural consent deadline,useful
+mural,get permission to paint the school wall,explorer,Select a drive,neutral
+mural,get permission to paint the school wall,Acrobat,Wall project.pdf,review
+bowling,reserve lanes for a bowling party,chrome,Group lane hire calendar - Google Chrome,useful
+bowling,reserve lanes for a bowling party,OUTLOOK,Birthday lane booking confirmation,useful
+bowling,reserve lanes for a bowling party,vlc,Wrist position at the foul line.mp4,distracting
+bowling,reserve lanes for a bowling party,Photos,Slow motion bowling swing,distracting
+bowling,reserve lanes for a bowling party,explorer,Restore previous versions,neutral
+bowling,reserve lanes for a bowling party,WhatsApp,Bowling,review
+bowling,improve my bowling release,chrome,Group lane hire calendar - Google Chrome,distracting
+bowling,improve my bowling release,OUTLOOK,Birthday lane booking confirmation,distracting
+bowling,improve my bowling release,vlc,Wrist position at the foul line.mp4,useful
+bowling,improve my bowling release,Photos,Slow motion bowling swing,useful
+bowling,improve my bowling release,explorer,Restore previous versions,neutral
+bowling,improve my bowling release,WhatsApp,Bowling,review
+chores,make a bin collection reminder,Calendar,Fortnightly bin alerts,useful
+chores,make a bin collection reminder,Acrobat,Council rubbish timetable.pdf,useful
+chores,make a bin collection reminder,Photos,Full recycling cart after truck passed.jpg,distracting
+chores,make a bin collection reminder,WINWORD,Uncollected waste complaint.docx,distracting
+chores,make a bin collection reminder,explorer,Choose a backup location,neutral
+chores,make a bin collection reminder,Notepad,Council ref 318.txt,review
+chores,dispute a missed recycling pickup,Calendar,Fortnightly bin alerts,distracting
+chores,dispute a missed recycling pickup,Acrobat,Council rubbish timetable.pdf,distracting
+chores,dispute a missed recycling pickup,Photos,Full recycling cart after truck passed.jpg,useful
+chores,dispute a missed recycling pickup,WINWORD,Uncollected waste complaint.docx,useful
+chores,dispute a missed recycling pickup,explorer,Choose a backup location,neutral
+chores,dispute a missed recycling pickup,Notepad,Council ref 318.txt,review
+camera,find a spare camera battery,Photos,Battery part number.jpg,useful
+camera,find a spare camera battery,firefox,Compatible camera power packs - Firefox,useful
+camera,find a spare camera battery,Recuva,Deleted images on removable drive,distracting
+camera,find a spare camera battery,WindowsTerminal,photorec - memory card recovery,distracting
+camera,find a spare camera battery,explorer,Insert disk,neutral
+camera,find a spare camera battery,Acrobat,Camera notes.pdf,review
+camera,recover pictures from my SD card,Photos,Battery part number.jpg,distracting
+camera,recover pictures from my SD card,firefox,Compatible camera power packs - Firefox,distracting
+camera,recover pictures from my SD card,Recuva,Deleted images on removable drive,useful
+camera,recover pictures from my SD card,WindowsTerminal,photorec - memory card recovery,useful
+camera,recover pictures from my SD card,explorer,Insert disk,neutral
+camera,recover pictures from my SD card,Acrobat,Camera notes.pdf,review
+taxi,claim a taxi ride from work,EXCEL,Work travel reimbursement.xlsx,useful
+taxi,claim a taxi ride from work,Acrobat,Cab fare expense claim.pdf,useful
+taxi,claim a taxi ride from work,OUTLOOK,Lost handset follow up with driver,distracting
+taxi,claim a taxi ride from work,msedge,Report missing item to taxi dispatch - Microsoft Edge,distracting
+taxi,claim a taxi ride from work,explorer,Confirm Save As,neutral
+taxi,claim a taxi ride from work,Photos,Cab 27.jpg,review
+taxi,report a phone left in a cab,EXCEL,Work travel reimbursement.xlsx,distracting
+taxi,report a phone left in a cab,Acrobat,Cab fare expense claim.pdf,distracting
+taxi,report a phone left in a cab,OUTLOOK,Lost handset follow up with driver,useful
+taxi,report a phone left in a cab,msedge,Report missing item to taxi dispatch - Microsoft Edge,useful
+taxi,report a phone left in a cab,explorer,Confirm Save As,neutral
+taxi,report a phone left in a cab,Photos,Cab 27.jpg,review
+lan,host a local multiplayer server,WindowsTerminal,Dedicated server console - LAN,useful
+lan,host a local multiplayer server,Code,multiplayer-server.cfg - Visual Studio Code,useful
+lan,host a local multiplayer server,Inkscape,Game night flyer.svg,distracting
+lan,host a local multiplayer server,GIMP,Tournament poster background.xcf,distracting
+lan,host a local multiplayer server,explorer,Connect to a network,neutral
+lan,host a local multiplayer server,Discord,Friday lobby,review
+lan,design a poster for game night,WindowsTerminal,Dedicated server console - LAN,distracting
+lan,design a poster for game night,Code,multiplayer-server.cfg - Visual Studio Code,distracting
+lan,design a poster for game night,Inkscape,Game night flyer.svg,useful
+lan,design a poster for game night,GIMP,Tournament poster background.xcf,useful
+lan,design a poster for game night,explorer,Connect to a network,neutral
+lan,design a poster for game night,Discord,Friday lobby,review
+market,choose fruit for jam,OneNote,Pectin levels in ripe berries,useful
+market,choose fruit for jam,Photos,Plum varieties at market.jpg,useful
+market,choose fruit for jam,Acrobat,Wall anchor load limits.pdf,distracting
+market,choose fruit for jam,vlc,Replace a bent shelf bracket.mp4,distracting
+market,choose fruit for jam,explorer,Change folder and search options,neutral
+market,choose fruit for jam,WhatsApp,Pantry,review
+market,repair the jam jar shelf,OneNote,Pectin levels in ripe berries,distracting
+market,repair the jam jar shelf,Photos,Plum varieties at market.jpg,distracting
+market,repair the jam jar shelf,Acrobat,Wall anchor load limits.pdf,useful
+market,repair the jam jar shelf,vlc,Replace a bent shelf bracket.mp4,useful
+market,repair the jam jar shelf,explorer,Change folder and search options,neutral
+market,repair the jam jar shelf,WhatsApp,Pantry,review
+hair,book a haircut before graduation,Calendar,Salon appointment openings,useful
+hair,book a haircut before graduation,OUTLOOK,Trim booking request,useful
+hair,book a haircut before graduation,vlc,Three strand braid for beginners.mp4,distracting
+hair,book a haircut before graduation,Photos,French plait steps.jpg,distracting
+hair,book a haircut before graduation,explorer,Select Picture,neutral
+hair,book a haircut before graduation,Signal,Hairstyles,review
+hair,help my cousin braid her hair,Calendar,Salon appointment openings,distracting
+hair,help my cousin braid her hair,OUTLOOK,Trim booking request,distracting
+hair,help my cousin braid her hair,vlc,Three strand braid for beginners.mp4,useful
+hair,help my cousin braid her hair,Photos,French plait steps.jpg,useful
+hair,help my cousin braid her hair,explorer,Select Picture,neutral
+hair,help my cousin braid her hair,Signal,Hairstyles,review
+bookshelf,sort my novels by author,Calibre,Fiction by surname,useful
+bookshelf,sort my novels by author,EXCEL,Novel authors A to Z.xlsx,useful
+bookshelf,sort my novels by author,Acrobat,Furniture restraint installation.pdf,distracting
+bookshelf,sort my novels by author,firefox,Bookcase anti tip straps - Firefox,distracting
+bookshelf,sort my novels by author,explorer,Select destination folder,neutral
+bookshelf,sort my novels by author,Photos,Living room 04.jpg,review
+bookshelf,keep the bookshelf from tipping,Calibre,Fiction by surname,distracting
+bookshelf,keep the bookshelf from tipping,EXCEL,Novel authors A to Z.xlsx,distracting
+bookshelf,keep the bookshelf from tipping,Acrobat,Furniture restraint installation.pdf,useful
+bookshelf,keep the bookshelf from tipping,firefox,Bookcase anti tip straps - Firefox,useful
+bookshelf,keep the bookshelf from tipping,explorer,Select destination folder,neutral
+bookshelf,keep the bookshelf from tipping,Photos,Living room 04.jpg,review
+choreshed,make a new shed key,Photos,Lock cylinder code.jpg,useful
+choreshed,make a new shed key,OUTLOOK,Locksmith duplicate key estimate,useful
+choreshed,make a new shed key,Acrobat,Outdoor electrical conduit plan.pdf,distracting
+choreshed,make a new shed key,Teams,Electrician site visit,distracting
+choreshed,make a new shed key,explorer,Network credentials,neutral
+choreshed,make a new shed key,OneNote,Back yard,review
+choreshed,get power to the garden shed,Photos,Lock cylinder code.jpg,distracting
+choreshed,get power to the garden shed,OUTLOOK,Locksmith duplicate key estimate,distracting
+choreshed,get power to the garden shed,Acrobat,Outdoor electrical conduit plan.pdf,useful
+choreshed,get power to the garden shed,Teams,Electrician site visit,useful
+choreshed,get power to the garden shed,explorer,Network credentials,neutral
+choreshed,get power to the garden shed,OneNote,Back yard,review
+rowing,set a rowing machine interval workout,EXCEL,Sprint and rest times.xlsx,useful
+rowing,set a rowing machine interval workout,ErgData,Custom workout intervals,useful
+rowing,set a rowing machine interval workout,vlc,Lubricate the seat rollers.mp4,distracting
+rowing,set a rowing machine interval workout,Acrobat,Noisy rail troubleshooting.pdf,distracting
+rowing,set a rowing machine interval workout,explorer,Copy Items,neutral
+rowing,set a rowing machine interval workout,Discord,Indoor rowing,review
+rowing,quiet the squeak in the rowing machine,EXCEL,Sprint and rest times.xlsx,distracting
+rowing,quiet the squeak in the rowing machine,ErgData,Custom workout intervals,distracting
+rowing,quiet the squeak in the rowing machine,vlc,Lubricate the seat rollers.mp4,useful
+rowing,quiet the squeak in the rowing machine,Acrobat,Noisy rail troubleshooting.pdf,useful
+rowing,quiet the squeak in the rowing machine,explorer,Copy Items,neutral
+rowing,quiet the squeak in the rowing machine,Discord,Indoor rowing,review

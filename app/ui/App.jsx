@@ -1,23 +1,25 @@
 // Control navigation and send user actions to Python
-import Focus, { useFocus } from "./Focus";
-import { Guide, Frame } from "./Window";
+import { Frame } from "./Window";
+import { Goal, History, Welcome } from "./Home";
+import Insights, { Patterns } from "./Insights";
+import overviewStyles from "./overview.css";
 import styles from "./styles.css";
 import Example from "./Example";
+import Flow from "./Flow";
+import flowStyles from "./flow.css";
 import Models from "./Models";
-import { ChartSpline, Layers } from "lucide-react";
+import { ChartSpline, Layers, Workflow } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Activity,
   Sun,
   Moon,
-  PanelLeft,
-  Workflow,
-  Target,
-  Play,
-  Square,
-  Trophy,
-  ShieldCheck,
+  LayoutDashboard,
+  ChartColumn,
+  CircleHelp,
+  Palette,
+  Check,
 } from "lucide-react";
 
 import pinwheel from "./icons/pinwheel-dark.ico";
@@ -26,7 +28,7 @@ import license from "./geist-license.txt";
 
 // Embed styles so the same bundle runs in WebView2 and offline HTML
 const style = document.createElement("style");
-style.textContent = styles;
+style.textContent = styles + overviewStyles + flowStyles;
 document.head.append(style);
 
 const favicon = document.createElement("link");
@@ -41,31 +43,95 @@ document.head.append(document.createComment(license));
 
 // pywebview turns calls from React into Python method calls
 const api = () => window.pywebview.api;
+function Colors({ initial = "mono", save }) {
+  const [color, choose] = useState(initial);
+  useEffect(() => {
+    document.documentElement.dataset.accent = color;
+  }, [color]);
+  const [open, toggle] = useState(false);
+  const trigger = React.useRef(null);
+  useEffect(() => {
+    if (!open) return;
+    function close(e) {
+      if (!trigger.current?.parentElement.contains(e.target)) toggle(false);
+    }
+    document.addEventListener("pointerdown", close);
+    return () => document.removeEventListener("pointerdown", close);
+  }, [open]);
+  return (
+    <div
+      className="colors"
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) toggle(false);
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          toggle(false);
+          trigger.current.focus();
+        }
+      }}
+    >
+      <button
+        ref={trigger}
+        title="Accent color"
+        aria-label="Accent color"
+        aria-expanded={open}
+        onClick={() => toggle(!open)}
+      >
+        <Palette />
+      </button>
+      {open && (
+        <div className="swatches" role="group" aria-label="Choose an accent">
+          <b>Accent color</b>
+          {Object.entries({
+            mono: "Monochrome",
+            lime: "Lime",
+            orange: "Orange",
+            sky: "Sky blue",
+            violet: "Violet",
+          }).map(([id, title]) => (
+            <button
+              key={id}
+              aria-pressed={id === color}
+              onClick={() => {
+                choose(id);
+                save?.(id);
+                toggle(false);
+                trigger.current.focus();
+              }}
+            >
+              <i className={id} />
+              {title}
+              {id === color && <Check />}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function App() {
-  const [page, setPage] = useState("Focus");
+  const [page, setPage] = useState("Overview");
+  const [snapshot, update] = useState(null);
+  const [tour, setTour] = useState(false);
+  const [dark, setDark] = useState(true);
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [page]);
-  const [open, setOpen] = useState(false);
-  const [dark, setDark] = useState(false);
+  }, [page, tour]);
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
-    api()
-      .set_window_icon(dark)
-      .catch((error) => console.warn("Window icon", error));
+    api().set_window_icon(dark).catch(console.warn);
   }, [dark]);
-  useEffect(() => {
-    const close = (e) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    window.addEventListener("keydown", close);
-    return () => window.removeEventListener("keydown", close);
-  }, []);
   const [data, setData] = useState(null);
-  const focus = useFocus();
-  const [rows, setRows] = useState(null);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
+  const revision = React.useRef(0);
+  async function refresh() {
+    const id = ++revision.current;
+    const next = await api().overview();
+    if (id === revision.current) update(next);
+  }
 
   async function run(action) {
     setBusy(true);
@@ -82,188 +148,143 @@ function App() {
   useEffect(() => {
     run(async () => {
       const current = await api().status();
-      focus.setTask(current.session?.task || current.task || "");
       setData(current);
+      setDark(current.dark ?? true);
+      await refresh();
     });
-    const tracker = setInterval(async () => {
-      const tracking = await api().tracking();
-      setData((previous) => previous && { ...previous, tracking });
-    }, 3000);
-    return () => {
-      clearInterval(tracker);
-    };
   }, []);
-
-  if (!data)
+  useEffect(() => {
+    // Keep the dashboard current even when the tracker runs in a separate process
+    function sync() {
+      if (!document.hidden && ["Overview", "Insights", "Activity"].includes(page))
+        refresh().catch((error) => setNotice(error.message));
+    }
+    const timer = setInterval(sync, 4000);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, [page]);
+  if (!data || !snapshot)
     return (
       <>
-        <Frame page={page} />
+        <Frame page="Overview" />
         <main>{notice || "Opening Attune..."}</main>
       </>
     );
-  const { session, xp, tracking } = data;
-  function finish(confirm) {
-    run(async () => {
-      const result = await api().finish(session.id, confirm);
-      setData(result);
-      focus.setDiscard(false);
-      if (confirm)
-        setNotice(
-          `Session saved. +${session.minutes} XP${Math.floor(xp / 100) < Math.floor(result.xp / 100) ? " · Level up!" : ""}`,
-        );
-    });
-  }
 
-  const showActivity = () => run(async () => setRows(await api().activities()));
+  const welcome = tour || !snapshot.welcomed;
+  function navigate(name) {
+    setNotice("");
+    setPage(name);
+    run(refresh);
+  }
+  const history = (
+    <History
+      rows={snapshot.rows}
+      full={page === "Activity"}
+      busy={busy}
+      open={() => navigate("Activity")}
+      review={(id, label) =>
+        run(async () => {
+          await api().review(id, label);
+          await refresh();
+        })
+      }
+    />
+  );
   return (
     <>
-      <div className="edge" onPointerEnter={() => setOpen(true)} onClick={() => setOpen(true)} />
-      <div
-        className={"drawer " + (open ? "visible" : "")}
-        onMouseLeave={() => setOpen(false)}
-        onBlur={(e) => {
-          if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
-        }}
-      >
-        <nav aria-label="Main navigation">
-          <strong aria-hidden="true">
-            <img className="brand" src={pinwheel} alt="" draggable={false} />
-          </strong>
+      {!welcome && (
+        <div className="rail" role="navigation" aria-label="Pages">
           {[
-            [Target, "Focus"],
+            [LayoutDashboard, "Overview"],
+            [ChartColumn, "Insights"],
+            [Activity, "Activity"],
             [Layers, "Example"],
             [ChartSpline, "Models"],
-            [Activity, "Activity"],
-            [Trophy, "Rewards"],
             [Workflow, "How it works"],
           ].map(([Icon, name]) => (
             <button
               key={name}
+              aria-current={page === name ? "page" : undefined}
+              onClick={() => navigate(name)}
               aria-label={name}
-              aria-current={name === page ? "page" : undefined}
-              disabled={busy}
-              className={name === page ? "selected" : ""}
-              onClick={() => {
-                setOpen(false);
-                setPage(name);
-                if (name === "Activity") showActivity();
-              }}
             >
-              <Icon aria-hidden="true" />
+              <Icon />
             </button>
           ))}
-        </nav>
-      </div>
-      <Frame
-        page={page}
-        menu={
-          <button
-            aria-label="Navigation"
-            aria-expanded={open}
-            onClick={() => {
-              setOpen(!open);
-              if (!open) requestAnimationFrame(() => document.querySelector("nav .selected")?.focus());
-            }}
-          >
-            <PanelLeft />
+        </div>
+      )}
+      <Frame page={welcome ? "Welcome" : page}>
+        {!welcome && (
+          <button aria-label="Open tour" title="How Attune works" onClick={() => setTour(true)}>
+            <CircleHelp />
           </button>
-        }
-      >
-        <button onClick={() => setPage(page === "Example" ? "Focus" : "Example")}>
-          {page === "Example" ? <Target /> : <Layers />}
-          {page === "Example" ? "Focus" : "Example"}
-        </button>
-        <button onClick={() => setPage(page === "Models" ? "Focus" : "Models")}>
-          {page === "Models" ? <Target /> : <ChartSpline />}
-          {page === "Models" ? "Focus" : "Models"}
-        </button>
-        <button aria-label="Switch theme" onClick={() => setDark(!dark)}>
-          {dark ? <Sun /> : <Moon />}
-        </button>
+        )}
+        <Colors initial={data.accent} save={(color) => run(() => api().accent(color))} />
         <button
-          disabled={busy}
-          title="Tracking records app names and window titles locally until stopped."
+          aria-label="Switch theme"
+          title="Switch theme"
           onClick={() => {
-            if (
-              tracking ||
-              window.confirm(
-                "Record app names and window titles locally? Tracking continues until you stop it.",
-              )
-            ) {
-              run(async () => setData(await api().toggle(!tracking)));
-            }
+            setDark(!dark);
+            api()
+              .theme(!dark)
+              .catch((error) => setNotice(error.message));
           }}
         >
-          {tracking ? <Square className="recording" /> : <Play />}
-          {tracking ? "Stop tracking" : "Start tracking"}
+          {dark ? <Sun /> : <Moon />}
         </button>
       </Frame>
-      <main key={page} onPointerDown={() => setOpen(false)}>
+      <main key={page}>
         {notice && <div role="status">{notice}</div>}
-        {page === "Example" ? (
-          <Example />
-        ) : page === "Models" ? (
-          <Models />
-        ) : page === "How it works" ? (
-          <Guide />
-        ) : page === "Activity" ? (
-          <section>
-            <div className="line">
-              <h2>Recent activity</h2>
-              <button disabled={busy} onClick={showActivity}>
-                Refresh
-              </button>
-            </div>
-            <p>
-              Tracking saves app names and window titles on this PC. Correcting a prediction never
-              changes XP.
-            </p>
-            {!rows?.length && (
-              <p>Start tracking and switch to another window for a few seconds to see it here.</p>
-            )}
-            {rows?.map((row) => (
-              <article key={row.id}>
-                <div className="line">
-                  <b>{row.app}</b>
-                  <small>{new Date(row.start_time * 1000).toLocaleString()}</small>
-                </div>
-                <div>{row.title}</div>
-                <small>{row.task_context || "No task"}</small>
-                {row.prediction && (
-                  <div className="controls">
-                    {["useful", "neutral", "distracting"].map((label) => (
-                      <button
-                        key={label}
-                        disabled={busy}
-                        className={row.prediction.label === label ? "selected" : ""}
-                        onClick={() => run(async () => setRows(await api().review(row.id, label)))}
-                      >
-                        {label}
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </article>
-            ))}
-          </section>
-        ) : (
-          <Focus
-            data={data}
-            page={page}
+        {welcome ? (
+          <Welcome
             busy={busy}
-            focus={focus}
-            finish={finish}
-            showExample={() => setPage("Example")}
-            start={() => run(async () => setData(await api().start(focus.task, focus.minutes)))}
+            finish={() =>
+              run(async () => {
+                await api().welcome_done();
+                await refresh();
+                setTour(false);
+              })
+            }
           />
-        )}
-        {(page !== "Example" || tracking) && (
-          <footer>
-            <ShieldCheck />{" "}
-            {tracking
-              ? "Tracking apps and titles locally. Tracking continues when this window closes."
-              : "Tracking is off. You can earn XP without it."}
-          </footer>
+        ) : (
+          <>
+            {["Overview", "Insights", "Activity"].includes(page) && (
+              <div className="line pageTitle">
+                <h1>{page}</h1>
+                <span>
+                  {new Date().toLocaleDateString("en-US", {
+                    weekday: "long",
+                    month: "long",
+                    day: "numeric",
+                  })}
+                </span>
+              </div>
+            )}
+            {page === "Overview" ? (
+              <>
+                <Goal {...{ snapshot, busy, run, refresh }} />
+                <Insights
+                  days={snapshot.days}
+                  running={snapshot.running}
+                  openActivity={() => navigate("Activity")}
+                />
+              </>
+            ) : page === "Insights" ? (
+              <Patterns days={snapshot.days} />
+            ) : page === "Activity" ? (
+              history
+            ) : page === "Example" ? (
+              <Example />
+            ) : page === "How it works" ? (
+              <Flow />
+            ) : (
+              <Models />
+            )}
+          </>
         )}
       </main>
     </>
@@ -271,8 +292,8 @@ function App() {
 }
 
 function BrowserExample() {
-  const [models, showModels] = useState(false);
-  const [dark, setDark] = useState(false);
+  const [page, show] = useState("Example");
+  const [dark, setDark] = useState(true);
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
   }, [dark]);
@@ -283,32 +304,32 @@ function BrowserExample() {
           <img className="brand" src={pinwheel} alt="" draggable={false} />
           Attune
         </strong>
-        <button
-          className={models ? "" : "selected"}
-          onClick={() => {
-            showModels(false);
-            window.scrollTo(0, 0);
-          }}
-        >
-          <Layers />
-          Example
-        </button>
-        <button
-          style={{ marginLeft: 0 }}
-          className={models ? "selected" : ""}
-          onClick={() => {
-            showModels(true);
-            window.scrollTo(0, 0);
-          }}
-        >
-          <ChartSpline />
-          Models
-        </button>
+        {[
+          [Layers, "Example"],
+          [ChartSpline, "Models"],
+          [Workflow, "How it works"],
+        ].map(([Icon, name], i) => (
+          <button
+            key={name}
+            style={{ marginLeft: i ? 0 : "auto" }}
+            className={page === name ? "selected" : ""}
+            onClick={() => {
+              show(name);
+              window.scrollTo(0, 0);
+            }}
+          >
+            <Icon />
+            {name}
+          </button>
+        ))}
+        <Colors />
         <button style={{ marginLeft: 0 }} aria-label="Switch theme" onClick={() => setDark(!dark)}>
           {dark ? <Sun /> : <Moon />}
         </button>
       </header>
-      <main key={models}>{models ? <Models /> : <Example />}</main>
+      <main key={page}>
+        {page === "Models" ? <Models /> : page === "Example" ? <Example /> : <Flow />}
+      </main>
     </>
   );
 }
@@ -328,6 +349,7 @@ if (root.hasAttribute("data-example")) {
           <img className="brand" src={pinwheel} alt="" draggable={false} />
         </strong>
         <span>/</span>Models
+        <Colors />
         <button
           aria-label="Switch theme"
           onClick={() => {

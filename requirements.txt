@@ -22,3 +22,8 @@ threadpoolctl==3.6.0
 # Model training and evaluation
 scipy==1.18.1
 scikit-learn==1.9.1
+onnx==1.24.0
+onnxruntime==1.32.0
+sentencepiece==0.2.3
+protobuf
+joblib

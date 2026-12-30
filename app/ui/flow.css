@@ -1,0 +1,434 @@
+/* Interactive guide shared by the desktop and offline demo */
+.flowTop,
+.flowTabs,
+.flowGoals,
+.flowDetail,
+.flowNav,
+.flowNode span,
+.flowDetail h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.flowTop,
+.flowDetail,
+.flowNode span {
+  justify-content: space-between;
+}
+.flowTop h1 {
+  margin: 0;
+  font-size: clamp(26px, 3vw, 39px);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+}
+.flowGoals {
+  padding: 4px;
+  border-radius: 32px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  gap: 2px;
+}
+.flowGoals button,
+.flowTabs button {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  padding: 9px 16px;
+  border-radius: 24px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.flowGoals button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+.flowTabs {
+  margin: 16px 0;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.flowTabs span {
+  color: var(--tone);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.flowTabs button[aria-pressed="true"],
+.flowTabs button:hover {
+  color: var(--ink);
+  background: var(--wash);
+}
+.flowCanvas {
+  position: relative;
+  height: clamp(325px, 45vh, 470px);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background:
+    radial-gradient(circle, color-mix(in srgb, var(--muted) 24%, transparent) 0.8px, transparent 1px) 0
+      0/18px 18px,
+    radial-gradient(
+      ellipse at 38% 55%,
+      color-mix(in srgb, var(--bloom) 14%, transparent),
+      transparent 58%
+    ),
+    radial-gradient(
+      ellipse at 90% 30%,
+      color-mix(in srgb, var(--neutral) 14%, transparent),
+      transparent 48%
+    ),
+    var(--bg);
+  box-shadow: inset 0 1px 5px #0001;
+}
+.flowCanvas > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  pointer-events: none;
+}
+.flowCanvas path {
+  stroke: var(--muted);
+  stroke-width: 1.6;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.56;
+}
+.flowCanvas .lit path {
+  stroke: var(--tone);
+  opacity: 0.9;
+}
+.flowCanvas .pulseLine {
+  stroke: var(--tone);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 4 64;
+  opacity: 0.9;
+}
+.flow .flowNode {
+  position: absolute;
+  translate: -50% -50%;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  width: 19%;
+  height: 31%;
+  padding: clamp(10px, 1.3vw, 18px);
+  gap: 5px;
+  border-radius: 18px;
+  background: linear-gradient(140deg, color-mix(in srgb, var(--hover) 75%, var(--card)), var(--card));
+  border: 1px solid var(--line);
+  box-shadow:
+    0 6px 16px #0001,
+    inset 0 1px #ffffff18;
+}
+.flowNode svg,
+.flowDetail svg {
+  height: 19px;
+  width: 19px;
+  color: var(--tone);
+}
+.flowNode small {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 450;
+}
+.flowNode b {
+  font-weight: 580;
+  font-size: clamp(14px, 1.4vw, 18px);
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+.flowNode em {
+  font:
+    450 clamp(11px, 1.05vw, 14px)/1.2 Geist,
+    sans-serif;
+  color: var(--muted);
+}
+.flow .flowNode[aria-pressed="true"] {
+  background: linear-gradient(145deg, var(--wash), var(--card));
+  border-color: var(--useful);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--useful) 12%, transparent),
+    0 10px 38px color-mix(in srgb, var(--bloom) 23%, transparent);
+}
+.flow .flowNode:hover {
+  border-color: var(--tone);
+}
+.flowNote {
+  position: absolute;
+  bottom: 2.5%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 12px;
+}
+.flowDetail {
+  padding: 20px 24px;
+  margin-top: 14px;
+  gap: 24px;
+}
+.flowDetail p {
+  margin: 7px 0 0;
+  line-height: 1.48;
+  font-size: 15px;
+  max-width: 76ch;
+  color: var(--muted);
+}
+.flowNav button {
+  border-radius: 30px;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.flowNav button:first-child {
+  padding: 10px;
+}
+.flowNav button:last-child {
+  color: #121913;
+  background: var(--bright);
+}
+.flowNav svg {
+  color: inherit;
+  width: 16px;
+  height: 16px;
+}
+@keyframes travelLine {
+  to {
+    stroke-dashoffset: -68;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pulseLine {
+    animation: travelLine 2.8s linear infinite;
+  }
+  .flowCanvas {
+    animation: revealGlass 0.36s ease-out;
+  }
+}
+@media (max-height: 710px) {
+  .flowTabs {
+    margin: 8px 0;
+  }
+  .flowCanvas {
+    height: 300px;
+  }
+  .flowDetail {
+    padding: 14px 18px;
+  }
+  .flowDetail p {
+    font-size: 14px;
+  }
+}
+@media (max-width: 990px) {
+  .flow .flowNode {
+    padding: 9px;
+    gap: 4px;
+    border-radius: 13px;
+  }
+  .flowDetail {
+    gap: 12px;
+  }
+  .flowTabs button {
+    padding: 8px 10px;
+  }
+  .flowNav {
+    gap: 5px;
+  }
+  .flowTabs {
+    gap: 2px;
+  }
+  .flowNode svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+@media (max-width: 800px) {
+  .flowTop,
+  .flowDetail {
+    flex-wrap: wrap;
+  }
+  .flowCanvas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: auto;
+    gap: 12px;
+    padding: 12px;
+  }
+  .flowCanvas > svg {
+    display: none;
+  }
+  .flow .flowNode {
+    position: static;
+    translate: none;
+    width: auto;
+    height: auto;
+    min-height: 96px;
+  }
+  .flowNote {
+    position: static;
+    grid-column: 1/-1;
+  }
+  .flowNav {
+    margin-left: auto;
+  }
+  .flowTabs button {
+    font-size: 12px;
+    padding: 7px;
+  }
+  .browser-bar {
+    gap: 4px;
+    padding: 0 8px;
+  }
+  .browser-bar button {
+    padding: 8px;
+  }
+  .browser-bar strong {
+    font-size: 0;
+  }
+}
+@media (max-height: 530px) {
+  .rail {
+    gap: 2px;
+  }
+  .rail button {
+    height: 35px;
+    width: 35px;
+  }
+}
+/* Center with translate so pressing a node never changes its coordinates */
+.flowTabs {
+  gap: 22px;
+  border-bottom: 1px solid var(--line);
+  margin: 14px 0 18px;
+}
+.flowTabs button,
+.flowTabs button[aria-pressed="true"],
+.flowTabs button:hover {
+  border-radius: 0;
+  background: none;
+  padding: 10px 0;
+  border-bottom: 2px solid transparent;
+}
+.flowTabs button[aria-pressed="true"] {
+  border-color: var(--tone);
+}
+.flowTabs span,
+.flowNode small {
+  font: 12px var(--mono);
+}
+.flowGoals,
+.flowGoals button,
+.flowNav button {
+  border-radius: 9px;
+}
+.flowCanvas {
+  border-radius: 15px 15px 0 0;
+  background:
+    radial-gradient(circle, color-mix(in srgb, var(--muted) 24%, transparent) 0.8px, transparent 1px) 0
+      0/16px 16px,
+    radial-gradient(
+      ellipse at 42% 60%,
+      color-mix(in srgb, var(--bloom) 10%, transparent),
+      transparent 67%
+    ),
+    var(--bg);
+}
+.flow .flowNode {
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: 0 3px 8px #0001;
+  transition:
+    background 0.18s,
+    border-color 0.18s,
+    box-shadow 0.18s;
+}
+.flow .flowNode[aria-pressed="true"] {
+  background: var(--card);
+  border-color: var(--tone);
+  box-shadow:
+    0 0 0 3px var(--wash),
+    0 6px 24px #0001;
+}
+.flowNode b {
+  font-weight: 550;
+  letter-spacing: -0.02em;
+}
+.flowNode svg {
+  color: var(--tone);
+}
+.flowNode span {
+  margin-bottom: 3px;
+}
+.flowNode[aria-pressed="true"] small {
+  color: var(--tone);
+}
+.flow main .flowNote,
+.flowNote {
+  font:
+    12px Geist,
+    sans-serif;
+}
+.flowCanvas > svg path {
+  stroke-width: 1.5;
+}
+.flowCanvas > svg .pulseLine {
+  stroke-width: 3;
+}
+.flow section.flowDetail {
+  margin: 0;
+  border-top: 0;
+  border-radius: 0 0 15px 15px;
+  align-items: flex-start;
+  min-height: 144px;
+}
+.flowDetail p {
+  line-height: 1.5;
+}
+.flowNav button:last-child {
+  width: 140px;
+  background: var(--ink);
+  color: var(--card);
+}
+.flowNav button:first-child {
+  background: var(--bg);
+}
+@media (max-height: 710px) {
+  .flowTabs {
+    margin: 6px 0 10px;
+  }
+  .flowCanvas {
+    height: 282px;
+  }
+  .flow section.flowDetail {
+    min-height: 142px;
+  }
+  .flowNode span {
+    margin-bottom: 0;
+  }
+}
+@media (max-width: 990px) {
+  .flowNode span {
+    margin-bottom: 0;
+  }
+  .flowDetail p {
+    font-size: 13px;
+  }
+  .flowTabs {
+    gap: 15px;
+  }
+  .flowNav button:last-child {
+    width: 128px;
+  }
+}
+@media (max-width: 800px) {
+  .flowCanvas {
+    height: auto;
+  }
+  .flowTabs {
+    gap: 8px;
+  }
+  .flowTabs button {
+    font-size: 12px;
+  }
+  .flow section.flowDetail {
+    min-height: 210px;
+  }
+}

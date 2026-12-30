@@ -1,48 +1,20 @@
-// Render the help diagram and Windows title bar
+// Handle the Windows title bar and resize controls
 import React, { useState } from "react";
 import { Minus, Copy, X, Square } from "lucide-react";
 import pinwheel from "./icons/pinwheel-dark.ico";
 const api = () => window.pywebview.api;
-export function Guide() {
-  return (
-    <section className="guide">
-      <h2>How Attune works</h2>
-      <p>Two paths, one session. Tracking is always optional.</p>
-      <div className="map">
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
-          <path d="M24 50 C35 50 30 23 40 23 H76 M24 50 C35 50 30 77 40 77 H76" />
-        </svg>
-        {[
-          ["Set a goal", "Choose a task and a duration."],
-          ["Focus", "Work until the timer ends."],
-          ["Confirm", "Earn 1 XP per minute. Every 100 XP adds a level."],
-          ["Track optionally", "Save app names and window titles on this PC."],
-          ["Review", "Correct any saved suggestions. Your XP stays yours."],
-        ].map(([title, detail], i) => (
-          <div className="node" key={title} style={{ animationDelay: i * 90 + "ms" }}>
-            <b>{title}</b>
-            <p>{detail}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-export function Frame({ page, children, menu }) {
+export function Frame({ page, children }) {
   const [large, setLarge] = useState(false);
   const maximize = async () => setLarge(await api().window_action("maximize"));
   return (
     <>
       <header>
-        {menu}
         <div className="pywebview-drag-region" onDoubleClick={maximize}>
           <strong>
             <img className="brand" src={pinwheel} alt="" draggable={false} />
             Attune
           </strong>
-          <span>/</span>
-          {page}
+          <span className="current">{page}</span>
         </div>
         {children}
         <div className="window-buttons">

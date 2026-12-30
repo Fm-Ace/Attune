@@ -1,4 +1,6 @@
 // Show the focus timer and XP earned from confirmed sessions
+import { GoalField } from "./Home";
+
 import React, { useEffect, useState } from "react";
 import { ArrowRight, CircleCheck, Clock3, Play, Trophy } from "lucide-react";
 const clock = (seconds) =>
@@ -30,18 +32,42 @@ export default function Focus({ data, page, busy, focus, finish, start, showExam
     <div className={page === "Rewards" ? "rewards" : "grid"}>
       <section hidden={page === "Rewards"} className="timer">
         <div className="vista" data-running={!!session}>
-          <div className="time">{clock(seconds)}</div>
-          <span>{!session ? "Focus timer" : seconds ? "Focusing" : "Time to check in"}</span>
+          <div className="clockFace">
+            <svg viewBox="0 0 240 240" aria-hidden="true">
+              <circle cx="120" cy="120" r="115" strokeWidth="4" />
+              <circle
+                className="arc"
+                cx="120"
+                cy="120"
+                r="115"
+                pathLength="100"
+                strokeDasharray="100"
+                strokeDashoffset={100 * progress}
+                transform="rotate(-90 120 120)"
+              />
+              {Array.from({ length: 60 }, (_, minute) => (
+                <path
+                  key={minute}
+                  transform={`rotate(${6 * minute} 120 120)`}
+                  d={minute % 5 ? "M120 16v4" : "M120 16v10"}
+                  stroke={minute % 5 ? "var(--grid)" : "var(--muted)"}
+                  strokeWidth="1.6"
+                />
+              ))}
+            </svg>
+            <div className="time">{clock(seconds)}</div>
+            <span>{!session ? "Ready" : seconds ? "Focusing" : "Complete"}</span>
+          </div>
           {session && <progress aria-label="Session progress" value={progress} max="1" />}
         </div>
         <div className="setup">
           <h2>{session ? "Current focus" : "What are you working on?"}</h2>
-          <input
+          <GoalField
             aria-label="Task"
             disabled={!!session || busy}
             placeholder="Give this session a goal"
             value={session?.task || task}
-            onChange={(event) => setTask(event.target.value)}
+            onEdit={setTask}
           />
           {!session ? (
             <>

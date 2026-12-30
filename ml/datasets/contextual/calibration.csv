@@ -1,0 +1,97 @@
+group,task,app,title,expected
+trail,mark the trail detour on a map,QGIS,Footpath diversion.gpkg,useful
+trail,mark the trail detour on a map,Acrobat,Bridge closure and alternate routes.pdf,useful
+trail,mark the trail detour on a map,Photos,Paw prints in mud.jpg,distracting
+trail,mark the trail detour on a map,firefox,Fox versus badger footprints - Firefox,distracting
+trail,mark the trail detour on a map,explorer,Confirm Folder Replace,neutral
+trail,mark the trail detour on a map,WhatsApp,Walking group,review
+trail,identify tracks I saw on the hike,QGIS,Footpath diversion.gpkg,distracting
+trail,identify tracks I saw on the hike,Acrobat,Bridge closure and alternate routes.pdf,distracting
+trail,identify tracks I saw on the hike,Photos,Paw prints in mud.jpg,useful
+trail,identify tracks I saw on the hike,firefox,Fox versus badger footprints - Firefox,useful
+trail,identify tracks I saw on the hike,explorer,Confirm Folder Replace,neutral
+trail,identify tracks I saw on the hike,WhatsApp,Walking group,review
+tshirt,order matching shirts for the team,EXCEL,Team shirt sizes.xlsx,useful
+tshirt,order matching shirts for the team,OUTLOOK,Bulk sportswear quote,useful
+tshirt,order matching shirts for the team,vlc,Pretreat turf marks.mp4,distracting
+tshirt,order matching shirts for the team,OneNote,Jersey fabric care instructions,distracting
+tshirt,order matching shirts for the team,explorer,Select a file to preview,neutral
+tshirt,order matching shirts for the team,Signal,Football kit,review
+tshirt,remove grass stains from a jersey,EXCEL,Team shirt sizes.xlsx,distracting
+tshirt,remove grass stains from a jersey,OUTLOOK,Bulk sportswear quote,distracting
+tshirt,remove grass stains from a jersey,vlc,Pretreat turf marks.mp4,useful
+tshirt,remove grass stains from a jersey,OneNote,Jersey fabric care instructions,useful
+tshirt,remove grass stains from a jersey,explorer,Select a file to preview,neutral
+tshirt,remove grass stains from a jersey,Signal,Football kit,review
+orchestra,audition for the youth orchestra,Acrobat,Audition excerpt list.pdf,useful
+orchestra,audition for the youth orchestra,Audacity,Cello tryout take 3.wav,useful
+orchestra,audition for the youth orchestra,chrome,Gala ticket checkout - Google Chrome,distracting
+orchestra,audition for the youth orchestra,Photos,Concert hall seating chart.jpg,distracting
+orchestra,audition for the youth orchestra,explorer,Search options,neutral
+orchestra,audition for the youth orchestra,Telegram,Music society,review
+orchestra,reserve seats for the orchestra gala,Acrobat,Audition excerpt list.pdf,distracting
+orchestra,reserve seats for the orchestra gala,Audacity,Cello tryout take 3.wav,distracting
+orchestra,reserve seats for the orchestra gala,chrome,Gala ticket checkout - Google Chrome,useful
+orchestra,reserve seats for the orchestra gala,Photos,Concert hall seating chart.jpg,useful
+orchestra,reserve seats for the orchestra gala,explorer,Search options,neutral
+orchestra,reserve seats for the orchestra gala,Telegram,Music society,review
+christmas,send holiday cards to my relatives,WINWORD,Christmas address stickers.docx,useful
+christmas,send holiday cards to my relatives,Photos,Family card front.png,useful
+christmas,send holiday cards to my relatives,vlc,Wrap string lights without tangles.mp4,distracting
+christmas,send holiday cards to my relatives,OneNote,Storage bins for fairy lights,distracting
+christmas,send holiday cards to my relatives,explorer,Add to archive,neutral
+christmas,send holiday cards to my relatives,WhatsApp,Christmas plans,review
+christmas,store the holiday lights safely,WINWORD,Christmas address stickers.docx,distracting
+christmas,store the holiday lights safely,Photos,Family card front.png,distracting
+christmas,store the holiday lights safely,vlc,Wrap string lights without tangles.mp4,useful
+christmas,store the holiday lights safely,OneNote,Storage bins for fairy lights,useful
+christmas,store the holiday lights safely,explorer,Add to archive,neutral
+christmas,store the holiday lights safely,WhatsApp,Christmas plans,review
+bread,feed my sourdough starter,OneNote,Daily levain feeding log,useful
+bread,feed my sourdough starter,EXCEL,Flour water ratios.xlsx,useful
+bread,feed my sourdough starter,firefox,Adjustable loaf slicing guides - Firefox,distracting
+bread,feed my sourdough starter,vlc,Serrated bread knife technique.mp4,distracting
+bread,feed my sourdough starter,ShellExperienceHost,Switch windows,neutral
+bread,feed my sourdough starter,Discord,Bread club,review
+bread,work out how to slice bread evenly,OneNote,Daily levain feeding log,distracting
+bread,work out how to slice bread evenly,EXCEL,Flour water ratios.xlsx,distracting
+bread,work out how to slice bread evenly,firefox,Adjustable loaf slicing guides - Firefox,useful
+bread,work out how to slice bread evenly,vlc,Serrated bread knife technique.mp4,useful
+bread,work out how to slice bread evenly,ShellExperienceHost,Switch windows,neutral
+bread,work out how to slice bread evenly,Discord,Bread club,review
+puppet,write a puppet show ending,WINWORD,Curtain call dialogue.docx,useful
+puppet,write a puppet show ending,Notepad,Last scene rewrite.txt,useful
+puppet,write a puppet show ending,Photos,Knotted control strings.jpg,distracting
+puppet,write a puppet show ending,Acrobat,Marionette restringing diagram.pdf,distracting
+puppet,write a puppet show ending,explorer,Open With,neutral
+puppet,write a puppet show ending,Teams,Theatre group,review
+puppet,fix a tangled marionette,WINWORD,Curtain call dialogue.docx,distracting
+puppet,fix a tangled marionette,Notepad,Last scene rewrite.txt,distracting
+puppet,fix a tangled marionette,Photos,Knotted control strings.jpg,useful
+puppet,fix a tangled marionette,Acrobat,Marionette restringing diagram.pdf,useful
+puppet,fix a tangled marionette,explorer,Open With,neutral
+puppet,fix a tangled marionette,Teams,Theatre group,review
+stamp,estimate the value of inherited stamps,Photos,Rare postmark closeup.jpg,useful
+stamp,estimate the value of inherited stamps,EXCEL,Collector auction results.xlsx,useful
+stamp,estimate the value of inherited stamps,Acrobat,Change of postal address.pdf,distracting
+stamp,estimate the value of inherited stamps,msedge,Forward my mail - Microsoft Edge,distracting
+stamp,estimate the value of inherited stamps,explorer,Choose a default app,neutral
+stamp,estimate the value of inherited stamps,OUTLOOK,Post office,review
+stamp,redirect letters to my new home,Photos,Rare postmark closeup.jpg,distracting
+stamp,redirect letters to my new home,EXCEL,Collector auction results.xlsx,distracting
+stamp,redirect letters to my new home,Acrobat,Change of postal address.pdf,useful
+stamp,redirect letters to my new home,msedge,Forward my mail - Microsoft Edge,useful
+stamp,redirect letters to my new home,explorer,Choose a default app,neutral
+stamp,redirect letters to my new home,OUTLOOK,Post office,review
+aquarium,measure ammonia in the fish tank,EXCEL,Water test log.xlsx,useful
+aquarium,measure ammonia in the fish tank,Photos,Ammonia colour scale.jpg,useful
+aquarium,measure ammonia in the fish tank,GIMP,Reef backdrop mockup.xcf,distracting
+aquarium,measure ammonia in the fish tank,firefox,Aquarium wallpaper rolls - Firefox,distracting
+aquarium,measure ammonia in the fish tank,explorer,Creating shortcut,neutral
+aquarium,measure ammonia in the fish tank,Discord,Fish keepers,review
+aquarium,choose a background for the aquarium,EXCEL,Water test log.xlsx,distracting
+aquarium,choose a background for the aquarium,Photos,Ammonia colour scale.jpg,distracting
+aquarium,choose a background for the aquarium,GIMP,Reef backdrop mockup.xcf,useful
+aquarium,choose a background for the aquarium,firefox,Aquarium wallpaper rolls - Firefox,useful
+aquarium,choose a background for the aquarium,explorer,Creating shortcut,neutral
+aquarium,choose a background for the aquarium,Discord,Fish keepers,review

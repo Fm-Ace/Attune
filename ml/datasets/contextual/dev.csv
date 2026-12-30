@@ -1,0 +1,97 @@
+group,task,app,title,expected
+soap,design wrappers for my handmade soaps,Inkscape,Soap sleeve dieline.svg,useful
+soap,design wrappers for my handmade soaps,Publisher,Bar label layout.pub,useful
+soap,design wrappers for my handmade soaps,EXCEL,Citrus scent blends.xlsx,distracting
+soap,design wrappers for my handmade soaps,firefox,Lavender oil sample set - Firefox,distracting
+soap,design wrappers for my handmade soaps,explorer,Send to,neutral
+soap,design wrappers for my handmade soaps,Teams,Soap workshop,review
+soap,choose fragrance oils for soap,Inkscape,Soap sleeve dieline.svg,distracting
+soap,choose fragrance oils for soap,Publisher,Bar label layout.pub,distracting
+soap,choose fragrance oils for soap,EXCEL,Citrus scent blends.xlsx,useful
+soap,choose fragrance oils for soap,firefox,Lavender oil sample set - Firefox,useful
+soap,choose fragrance oils for soap,explorer,Send to,neutral
+soap,choose fragrance oils for soap,Teams,Soap workshop,review
+cellar,catalogue the bottles in my cellar,EXCEL,Wine vintages and bin numbers.xlsx,useful
+cellar,catalogue the bottles in my cellar,Photos,Bottle labels 2024,useful
+cellar,catalogue the bottles in my cellar,HomeAssistant,Basement moisture sensor history,distracting
+cellar,catalogue the bottles in my cellar,Acrobat,Dehumidifier drainage manual.pdf,distracting
+cellar,catalogue the bottles in my cellar,explorer,Access denied,neutral
+cellar,catalogue the bottles in my cellar,OneNote,Downstairs,review
+cellar,keep cellar humidity down,EXCEL,Wine vintages and bin numbers.xlsx,distracting
+cellar,keep cellar humidity down,Photos,Bottle labels 2024,distracting
+cellar,keep cellar humidity down,HomeAssistant,Basement moisture sensor history,useful
+cellar,keep cellar humidity down,Acrobat,Dehumidifier drainage manual.pdf,useful
+cellar,keep cellar humidity down,explorer,Access denied,neutral
+cellar,keep cellar humidity down,OneNote,Downstairs,review
+ballet,sew ribbons on ballet shoes,Photos,Pointe shoe ribbon placement.jpg,useful
+ballet,sew ribbons on ballet shoes,vlc,Stitch elastic to slippers.mp4,useful
+ballet,sew ribbons on ballet shoes,Discord,#closing-number-rehearsal,distracting
+ballet,sew ribbons on ballet shoes,MediaPlayer,Finale counts 1 to 8.mp3,distracting
+ballet,sew ribbons on ballet shoes,explorer,Select Files to Import,neutral
+ballet,sew ribbons on ballet shoes,WhatsApp,Dance class,review
+ballet,learn the recital finale,Photos,Pointe shoe ribbon placement.jpg,distracting
+ballet,learn the recital finale,vlc,Stitch elastic to slippers.mp4,distracting
+ballet,learn the recital finale,Discord,#closing-number-rehearsal,useful
+ballet,learn the recital finale,MediaPlayer,Finale counts 1 to 8.mp3,useful
+ballet,learn the recital finale,explorer,Select Files to Import,neutral
+ballet,learn the recital finale,WhatsApp,Dance class,review
+badges,print volunteer name badges,WINWORD,Mail merge lanyard cards.docx,useful
+badges,print volunteer name badges,Acrobat,Badge insert sizes.pdf,useful
+badges,print volunteer name badges,EXCEL,Sandwich quantities per helper.xlsx,distracting
+badges,print volunteer name badges,OUTLOOK,Dietary needs of event helpers,distracting
+badges,print volunteer name badges,explorer,Advanced Sharing,neutral
+badges,print volunteer name badges,Signal,Volunteer desk,review
+badges,plan volunteer lunch portions,WINWORD,Mail merge lanyard cards.docx,distracting
+badges,plan volunteer lunch portions,Acrobat,Badge insert sizes.pdf,distracting
+badges,plan volunteer lunch portions,EXCEL,Sandwich quantities per helper.xlsx,useful
+badges,plan volunteer lunch portions,OUTLOOK,Dietary needs of event helpers,useful
+badges,plan volunteer lunch portions,explorer,Advanced Sharing,neutral
+badges,plan volunteer lunch portions,Signal,Volunteer desk,review
+parcel,find out where my parcel went,OUTLOOK,Courier proof of delivery,useful
+parcel,find out where my parcel went,chrome,Track a missing consignment - Google Chrome,useful
+parcel,find out where my parcel went,Acrobat,Recurring shipment cancellation form.pdf,distracting
+parcel,find out where my parcel went,Thunderbird,Terminate monthly box plan,distracting
+parcel,find out where my parcel went,explorer,Choose Details,neutral
+parcel,find out where my parcel went,Notepad,Order 582.txt,review
+parcel,cancel the monthly delivery subscription,OUTLOOK,Courier proof of delivery,distracting
+parcel,cancel the monthly delivery subscription,chrome,Track a missing consignment - Google Chrome,distracting
+parcel,cancel the monthly delivery subscription,Acrobat,Recurring shipment cancellation form.pdf,useful
+parcel,cancel the monthly delivery subscription,Thunderbird,Terminate monthly box plan,useful
+parcel,cancel the monthly delivery subscription,explorer,Choose Details,neutral
+parcel,cancel the monthly delivery subscription,Notepad,Order 582.txt,review
+astronomy,align the telescope mount,Stellarium,North celestial pole position,useful
+astronomy,align the telescope mount,Acrobat,Equatorial mount alignment guide.pdf,useful
+astronomy,align the telescope mount,GIMP,Lunar surface contrast.xcf,distracting
+astronomy,align the telescope mount,Photoshop,Full moon crop.psd,distracting
+astronomy,align the telescope mount,explorer,Safely Remove Hardware,neutral
+astronomy,align the telescope mount,Discord,Backyard astronomy,review
+astronomy,edit my photos of the moon,Stellarium,North celestial pole position,distracting
+astronomy,edit my photos of the moon,Acrobat,Equatorial mount alignment guide.pdf,distracting
+astronomy,edit my photos of the moon,GIMP,Lunar surface contrast.xcf,useful
+astronomy,edit my photos of the moon,Photoshop,Full moon crop.psd,useful
+astronomy,edit my photos of the moon,explorer,Safely Remove Hardware,neutral
+astronomy,edit my photos of the moon,Discord,Backyard astronomy,review
+pubquiz,write quiz questions about jazz,Spotify,Jazz standards for the audio round,useful
+pubquiz,write quiz questions about jazz,WINWORD,Trumpet player trivia.docx,useful
+pubquiz,write quiz questions about jazz,Photos,Bar receipt.jpg,distracting
+pubquiz,write quiz questions about jazz,EXCEL,Drinks owed per team.xlsx,distracting
+pubquiz,write quiz questions about jazz,explorer,Copy as path,neutral
+pubquiz,write quiz questions about jazz,WhatsApp,Quiz night,review
+pubquiz,settle the pub quiz bar tab,Spotify,Jazz standards for the audio round,distracting
+pubquiz,settle the pub quiz bar tab,WINWORD,Trumpet player trivia.docx,distracting
+pubquiz,settle the pub quiz bar tab,Photos,Bar receipt.jpg,useful
+pubquiz,settle the pub quiz bar tab,EXCEL,Drinks owed per team.xlsx,useful
+pubquiz,settle the pub quiz bar tab,explorer,Copy as path,neutral
+pubquiz,settle the pub quiz bar tab,WhatsApp,Quiz night,review
+tutor,explain fractions to my student,Whiteboard,Cutting a pie into eighths,useful
+tutor,explain fractions to my student,PowerPoint,Numerators and denominators.pptx,useful
+tutor,explain fractions to my student,EXCEL,Outstanding lesson invoices.xlsx,distracting
+tutor,explain fractions to my student,OUTLOOK,Reminder about unpaid lessons,distracting
+tutor,explain fractions to my student,explorer,File properties,neutral
+tutor,explain fractions to my student,Zoom,Tutoring,review
+tutor,collect overdue tutoring payments,Whiteboard,Cutting a pie into eighths,distracting
+tutor,collect overdue tutoring payments,PowerPoint,Numerators and denominators.pptx,distracting
+tutor,collect overdue tutoring payments,EXCEL,Outstanding lesson invoices.xlsx,useful
+tutor,collect overdue tutoring payments,OUTLOOK,Reminder about unpaid lessons,useful
+tutor,collect overdue tutoring payments,explorer,File properties,neutral
+tutor,collect overdue tutoring payments,Zoom,Tutoring,review

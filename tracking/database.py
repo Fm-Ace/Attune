@@ -12,6 +12,8 @@ from tracking.database_migration import SCHEMA_VERSION, migrate_database, prepar
 BASE_DIR = Path(__file__).resolve().parents[1]
 if getattr(sys, "frozen", False):
     BASE_DIR = Path(sys.executable).resolve().parent
+if (BASE_DIR / "python312._pth").exists() and BASE_DIR.name == "engine":
+    BASE_DIR = BASE_DIR.parent
 DB_PATH = BASE_DIR / "attune.db"
 
 

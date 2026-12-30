@@ -1,0 +1,241 @@
+group,task,app,title,expected
+choir,learn the alto part for choir,vlc,Alto rehearsal track - verse 2,useful
+choir,learn the alto part for choir,Acrobat,Evening hymn alto score.pdf,useful
+choir,learn the alto part for choir,EXCEL,Coach fare payments.xlsx,distracting
+choir,learn the alto part for choir,Thunderbird,Trip deposit reminders - Sent,distracting
+choir,learn the alto part for choir,explorer,Select Folder,neutral
+choir,learn the alto part for choir,WhatsApp,Choir committee,review
+choir,collect choir trip fees,vlc,Alto rehearsal track - verse 2,distracting
+choir,collect choir trip fees,Acrobat,Evening hymn alto score.pdf,distracting
+choir,collect choir trip fees,EXCEL,Coach fare payments.xlsx,useful
+choir,collect choir trip fees,Thunderbird,Trip deposit reminders - Sent,useful
+choir,collect choir trip fees,explorer,Select Folder,neutral
+choir,collect choir trip fees,WhatsApp,Choir committee,review
+kitchen,replace our broken fridge shelf,Photos,Cracked shelf model tag.jpg,useful
+kitchen,replace our broken fridge shelf,firefox,Glass shelf spares by model - Mozilla Firefox,useful
+kitchen,replace our broken fridge shelf,Acrobat,Freezer ice removal instructions.pdf,distracting
+kitchen,replace our broken fridge shelf,OneNote,Where to store frozen food overnight,distracting
+kitchen,replace our broken fridge shelf,ShellExperienceHost,Choose an app,neutral
+kitchen,replace our broken fridge shelf,msedge,Kitchen tips - Microsoft Edge,review
+kitchen,defrost the freezer tonight,Photos,Cracked shelf model tag.jpg,distracting
+kitchen,defrost the freezer tonight,firefox,Glass shelf spares by model - Mozilla Firefox,distracting
+kitchen,defrost the freezer tonight,Acrobat,Freezer ice removal instructions.pdf,useful
+kitchen,defrost the freezer tonight,OneNote,Where to store frozen food overnight,useful
+kitchen,defrost the freezer tonight,ShellExperienceHost,Choose an app,neutral
+kitchen,defrost the freezer tonight,msedge,Kitchen tips - Microsoft Edge,review
+puppy,teach Pepper to walk on a loose lead,Discord,#leash-training - Dog club,useful
+puppy,teach Pepper to walk on a loose lead,vlc,Stop pulling on walks.mp4,useful
+puppy,teach Pepper to walk on a loose lead,OUTLOOK,Puppy booster appointment slots,distracting
+puppy,teach Pepper to walk on a loose lead,Acrobat,Dog vaccination record.pdf,distracting
+puppy,teach Pepper to walk on a loose lead,explorer,Copying 2 items,neutral
+puppy,teach Pepper to walk on a loose lead,Photos,Pepper 003.jpg,review
+puppy,book Pepper's annual shots,Discord,#leash-training - Dog club,distracting
+puppy,book Pepper's annual shots,vlc,Stop pulling on walks.mp4,distracting
+puppy,book Pepper's annual shots,OUTLOOK,Puppy booster appointment slots,useful
+puppy,book Pepper's annual shots,Acrobat,Dog vaccination record.pdf,useful
+puppy,book Pepper's annual shots,explorer,Copying 2 items,neutral
+puppy,book Pepper's annual shots,Photos,Pepper 003.jpg,review
+marathon,make a half marathon pacing plan,EXCEL,Target splits per mile.xlsx,useful
+marathon,make a half marathon pacing plan,GarminExpress,PacePro strategy editor,useful
+marathon,make a half marathon pacing plan,Maps,Grandstand entrances and viewing areas,distracting
+marathon,make a half marathon pacing plan,firefox,Finish chute viewing passes - Firefox,distracting
+marathon,make a half marathon pacing plan,TextInputHost,Emoji panel,neutral
+marathon,make a half marathon pacing plan,Discord,Race weekend,review
+marathon,find a spectator spot at the finish line,EXCEL,Target splits per mile.xlsx,distracting
+marathon,find a spectator spot at the finish line,GarminExpress,PacePro strategy editor,distracting
+marathon,find a spectator spot at the finish line,Maps,Grandstand entrances and viewing areas,useful
+marathon,find a spectator spot at the finish line,firefox,Finish chute viewing passes - Firefox,useful
+marathon,find a spectator spot at the finish line,TextInputHost,Emoji panel,neutral
+marathon,find a spectator spot at the finish line,Discord,Race weekend,review
+hosting,find a dessert without eggs,OneNote,Aquafaba mousse recipe,useful
+hosting,find a dessert without eggs,chrome,Vegan pudding ideas - Google Chrome,useful
+hosting,find a dessert without eggs,Photos,Loose leg bracket.jpg,distracting
+hosting,find a dessert without eggs,Acrobat,Table levelling feet installation.pdf,distracting
+hosting,find a dessert without eggs,explorer,Extract Compressed Folders,neutral
+hosting,find a dessert without eggs,Signal,Saturday at ours,review
+hosting,fix the dining table wobble,OneNote,Aquafaba mousse recipe,distracting
+hosting,fix the dining table wobble,chrome,Vegan pudding ideas - Google Chrome,distracting
+hosting,fix the dining table wobble,Photos,Loose leg bracket.jpg,useful
+hosting,fix the dining table wobble,Acrobat,Table levelling feet installation.pdf,useful
+hosting,fix the dining table wobble,explorer,Extract Compressed Folders,neutral
+hosting,fix the dining table wobble,Signal,Saturday at ours,review
+books,return overdue library loans,OUTLOOK,Borrower notice - late items,useful
+books,return overdue library loans,firefox,Library drop boxes and return hours - Firefox,useful
+books,return overdue library loans,Kindle,Font size and page layout,distracting
+books,return overdue library loans,Calibre,Change EPUB base font size,distracting
+books,return overdue library loans,ApplicationFrameHost,Pick a file,neutral
+books,return overdue library loans,Notepad,reading notes.txt,review
+books,make the ebook text bigger,OUTLOOK,Borrower notice - late items,distracting
+books,make the ebook text bigger,firefox,Library drop boxes and return hours - Firefox,distracting
+books,make the ebook text bigger,Kindle,Font size and page layout,useful
+books,make the ebook text bigger,Calibre,Change EPUB base font size,useful
+books,make the ebook text bigger,ApplicationFrameHost,Pick a file,neutral
+books,make the ebook text bigger,Notepad,reading notes.txt,review
+quilts,work out how much batting to buy,EXCEL,Quilt backing and batting dimensions.xlsx,useful
+quilts,work out how much batting to buy,Acrobat,Wadding yardage chart.pdf,useful
+quilts,work out how much batting to buy,vlc,Testing the foot controller.mp4,distracting
+quilts,work out how much batting to buy,Photos,Pedal wiring closeup.jpg,distracting
+quilts,work out how much batting to buy,explorer,Confirm File Replace,neutral
+quilts,work out how much batting to buy,OneNote,Sewing room,review
+quilts,repair the sewing machine pedal,EXCEL,Quilt backing and batting dimensions.xlsx,distracting
+quilts,repair the sewing machine pedal,Acrobat,Wadding yardage chart.pdf,distracting
+quilts,repair the sewing machine pedal,vlc,Testing the foot controller.mp4,useful
+quilts,repair the sewing machine pedal,Photos,Pedal wiring closeup.jpg,useful
+quilts,repair the sewing machine pedal,explorer,Confirm File Replace,neutral
+quilts,repair the sewing machine pedal,OneNote,Sewing room,review
+garden,schedule watering for the allotment,Calendar,Drip irrigation timer schedule,useful
+garden,schedule watering for the allotment,OneNote,Watering rota for dry weeks,useful
+garden,schedule watering for the allotment,Photos,Slug damage on salad leaves.jpg,distracting
+garden,schedule watering for the allotment,msedge,Copper barriers for slugs - Microsoft Edge,distracting
+garden,schedule watering for the allotment,explorer,Browse For Folder,neutral
+garden,schedule watering for the allotment,WhatsApp,Plot neighbours,review
+garden,stop slugs eating my lettuce,Calendar,Drip irrigation timer schedule,distracting
+garden,stop slugs eating my lettuce,OneNote,Watering rota for dry weeks,distracting
+garden,stop slugs eating my lettuce,Photos,Slug damage on salad leaves.jpg,useful
+garden,stop slugs eating my lettuce,msedge,Copper barriers for slugs - Microsoft Edge,useful
+garden,stop slugs eating my lettuce,explorer,Browse For Folder,neutral
+garden,stop slugs eating my lettuce,WhatsApp,Plot neighbours,review
+school,organise lifts to school,WhatsApp,Morning carpool drivers,useful
+school,organise lifts to school,EXCEL,Pickup addresses and seats.xlsx,useful
+school,organise lifts to school,WINWORD,Iron on name tags.docx,distracting
+school,organise lifts to school,Acrobat,Uniform label printing template.pdf,distracting
+school,organise lifts to school,PrintDialog,Print options,neutral
+school,organise lifts to school,Teams,Parent group,review
+school,label the kids' school uniforms,WhatsApp,Morning carpool drivers,distracting
+school,label the kids' school uniforms,EXCEL,Pickup addresses and seats.xlsx,distracting
+school,label the kids' school uniforms,WINWORD,Iron on name tags.docx,useful
+school,label the kids' school uniforms,Acrobat,Uniform label printing template.pdf,useful
+school,label the kids' school uniforms,PrintDialog,Print options,neutral
+school,label the kids' school uniforms,Teams,Parent group,review
+bike,replace a snapped bike chain,Photos,Chain link count.jpg,useful
+bike,replace a snapped bike chain,firefox,Master link pliers for sale - Firefox,useful
+bike,replace a snapped bike chain,Acrobat,Stolen bicycle incident form.pdf,distracting
+bike,replace a snapped bike chain,OUTLOOK,Lost property case number - Inbox,distracting
+bike,replace a snapped bike chain,explorer,Rename File,neutral
+bike,replace a snapped bike chain,Signal,Cycling group,review
+bike,track down my stolen bike,Photos,Chain link count.jpg,distracting
+bike,track down my stolen bike,firefox,Master link pliers for sale - Firefox,distracting
+bike,track down my stolen bike,Acrobat,Stolen bicycle incident form.pdf,useful
+bike,track down my stolen bike,OUTLOOK,Lost property case number - Inbox,useful
+bike,track down my stolen bike,explorer,Rename File,neutral
+bike,track down my stolen bike,Signal,Cycling group,review
+ceramics,glaze my stoneware mugs,OneNote,Cone six glaze mixing ratios,useful
+ceramics,glaze my stoneware mugs,vlc,Dipping pots evenly.mp4,useful
+ceramics,glaze my stoneware mugs,EXCEL,Market stall margin per cup.xlsx,distracting
+ceramics,glaze my stoneware mugs,Inkscape,Mug price tags.svg,distracting
+ceramics,glaze my stoneware mugs,explorer,Folder Options,neutral
+ceramics,glaze my stoneware mugs,Discord,Pottery studio,review
+ceramics,price my mugs for the craft fair,OneNote,Cone six glaze mixing ratios,distracting
+ceramics,price my mugs for the craft fair,vlc,Dipping pots evenly.mp4,distracting
+ceramics,price my mugs for the craft fair,EXCEL,Market stall margin per cup.xlsx,useful
+ceramics,price my mugs for the craft fair,Inkscape,Mug price tags.svg,useful
+ceramics,price my mugs for the craft fair,explorer,Folder Options,neutral
+ceramics,price my mugs for the craft fair,Discord,Pottery studio,review
+guitar,tune the guitar to open D,GuitarPro,Open D tuning reference,useful
+guitar,tune the guitar to open D,Audacity,D A D F sharp A D tones.wav,useful
+guitar,tune the guitar to open D,Photos,Hard case listing photos,distracting
+guitar,tune the guitar to open D,chrome,Used gig bag resale prices - Google Chrome,distracting
+guitar,tune the guitar to open D,SystemSettings,Sound output selector,neutral
+guitar,tune the guitar to open D,Telegram,Guitar chat,review
+guitar,sell the spare guitar case,GuitarPro,Open D tuning reference,distracting
+guitar,sell the spare guitar case,Audacity,D A D F sharp A D tones.wav,distracting
+guitar,sell the spare guitar case,Photos,Hard case listing photos,useful
+guitar,sell the spare guitar case,chrome,Used gig bag resale prices - Google Chrome,useful
+guitar,sell the spare guitar case,SystemSettings,Sound output selector,neutral
+guitar,sell the spare guitar case,Telegram,Guitar chat,review
+podcast,cut the ad breaks from my episode,Audacity,Sponsor spot cuts.aup3,useful
+podcast,cut the ad breaks from my episode,Notepad,Midroll timestamps.txt,useful
+podcast,cut the ad breaks from my episode,Krita,Square podcast artwork.kra,distracting
+podcast,cut the ad breaks from my episode,Inkscape,Show logo outlines.svg,distracting
+podcast,cut the ad breaks from my episode,explorer,Choose Destination,neutral
+podcast,cut the ad breaks from my episode,Teams,Weekly show,review
+podcast,draw the cover for the podcast,Audacity,Sponsor spot cuts.aup3,distracting
+podcast,draw the cover for the podcast,Notepad,Midroll timestamps.txt,distracting
+podcast,draw the cover for the podcast,Krita,Square podcast artwork.kra,useful
+podcast,draw the cover for the podcast,Inkscape,Show logo outlines.svg,useful
+podcast,draw the cover for the podcast,explorer,Choose Destination,neutral
+podcast,draw the cover for the podcast,Teams,Weekly show,review
+camper,plan a campsite with wheelchair access,Acrobat,Accessible pitch map.pdf,useful
+camper,plan a campsite with wheelchair access,firefox,Step free washrooms at lake campground - Firefox,useful
+camper,plan a campsite with wheelchair access,Photos,Water stain over bunk.jpg,distracting
+camper,plan a campsite with wheelchair access,vlc,Replacing camper roof sealant.mp4,distracting
+camper,plan a campsite with wheelchair access,explorer,Map Network Drive,neutral
+camper,plan a campsite with wheelchair access,WhatsApp,Van life,review
+camper,seal the camper roof leak,Acrobat,Accessible pitch map.pdf,distracting
+camper,seal the camper roof leak,firefox,Step free washrooms at lake campground - Firefox,distracting
+camper,seal the camper roof leak,Photos,Water stain over bunk.jpg,useful
+camper,seal the camper roof leak,vlc,Replacing camper roof sealant.mp4,useful
+camper,seal the camper roof leak,explorer,Map Network Drive,neutral
+camper,seal the camper roof leak,WhatsApp,Van life,review
+piano,practise sight reading at the piano,MuseScore,Treble clef drills.mscz,useful
+piano,practise sight reading at the piano,Acrobat,Unseen piano excerpts grade 3.pdf,useful
+piano,practise sight reading at the piano,OUTLOOK,Upright piano mover quote,distracting
+piano,practise sight reading at the piano,Maps,Loading bay at new apartment,distracting
+piano,practise sight reading at the piano,explorer,Add a network location,neutral
+piano,practise sight reading at the piano,Zoom,Piano discussion,review
+piano,arrange piano transport to the new flat,MuseScore,Treble clef drills.mscz,distracting
+piano,arrange piano transport to the new flat,Acrobat,Unseen piano excerpts grade 3.pdf,distracting
+piano,arrange piano transport to the new flat,OUTLOOK,Upright piano mover quote,useful
+piano,arrange piano transport to the new flat,Maps,Loading bay at new apartment,useful
+piano,arrange piano transport to the new flat,explorer,Add a network location,neutral
+piano,arrange piano transport to the new flat,Zoom,Piano discussion,review
+scanner,digitise the family negatives,VueScan,35mm film batch scan,useful
+scanner,digitise the family negatives,Photos,Invert scanned negatives,useful
+scanner,digitise the family negatives,SystemSettings,Network discovery for scanner,distracting
+scanner,digitise the family negatives,Acrobat,Scanner wireless pairing steps.pdf,distracting
+scanner,digitise the family negatives,explorer,File Operation Progress,neutral
+scanner,digitise the family negatives,Notepad,Photo project.txt,review
+scanner,get the scanner back on wifi,VueScan,35mm film batch scan,distracting
+scanner,get the scanner back on wifi,Photos,Invert scanned negatives,distracting
+scanner,get the scanner back on wifi,SystemSettings,Network discovery for scanner,useful
+scanner,get the scanner back on wifi,Acrobat,Scanner wireless pairing steps.pdf,useful
+scanner,get the scanner back on wifi,explorer,File Operation Progress,neutral
+scanner,get the scanner back on wifi,Notepad,Photo project.txt,review
+tennis,book a restring for my racket,Thunderbird,Stringing service appointment,useful
+tennis,book a restring for my racket,OneNote,Recommended string tension for my frame,useful
+tennis,book a restring for my racket,WINWORD,Disputed doubles score.docx,distracting
+tennis,book a restring for my racket,firefox,League protest deadline - Firefox,distracting
+tennis,book a restring for my racket,explorer,Windows cannot open this file,neutral
+tennis,book a restring for my racket,Discord,Club members,review
+tennis,appeal a tennis league result,Thunderbird,Stringing service appointment,distracting
+tennis,appeal a tennis league result,OneNote,Recommended string tension for my frame,distracting
+tennis,appeal a tennis league result,WINWORD,Disputed doubles score.docx,useful
+tennis,appeal a tennis league result,firefox,League protest deadline - Firefox,useful
+tennis,appeal a tennis league result,explorer,Windows cannot open this file,neutral
+tennis,appeal a tennis league result,Discord,Club members,review
+kayak,patch a puncture in my kayak,vlc,Inflate and test for air leaks.mp4,useful
+kayak,patch a puncture in my kayak,Photos,PVC repair kit instructions.jpg,useful
+kayak,patch a puncture in my kayak,msedge,Paddling regatta entry portal - Microsoft Edge,distracting
+kayak,patch a puncture in my kayak,OUTLOOK,Race registration invoice,distracting
+kayak,patch a puncture in my kayak,explorer,File in Use,neutral
+kayak,patch a puncture in my kayak,OneNote,Paddling plans,review
+kayak,enter a kayak race,vlc,Inflate and test for air leaks.mp4,distracting
+kayak,enter a kayak race,Photos,PVC repair kit instructions.jpg,distracting
+kayak,enter a kayak race,msedge,Paddling regatta entry portal - Microsoft Edge,useful
+kayak,enter a kayak race,OUTLOOK,Race registration invoice,useful
+kayak,enter a kayak race,explorer,File in Use,neutral
+kayak,enter a kayak race,OneNote,Paddling plans,review
+wedding,choreograph our first dance,Spotify,Waltz practice slow mix,useful
+wedding,choreograph our first dance,vlc,First dance footwork.mp4,useful
+wedding,choreograph our first dance,EXCEL,Guest table assignments.xlsx,distracting
+wedding,choreograph our first dance,PowerPoint,Banquet layout.pptx,distracting
+wedding,choreograph our first dance,explorer,Select a location,neutral
+wedding,choreograph our first dance,WhatsApp,Big day,review
+wedding,assign wedding dinner seats,Spotify,Waltz practice slow mix,distracting
+wedding,assign wedding dinner seats,vlc,First dance footwork.mp4,distracting
+wedding,assign wedding dinner seats,EXCEL,Guest table assignments.xlsx,useful
+wedding,assign wedding dinner seats,PowerPoint,Banquet layout.pptx,useful
+wedding,assign wedding dinner seats,explorer,Select a location,neutral
+wedding,assign wedding dinner seats,WhatsApp,Big day,review
+keyboard,remap caps lock to escape,PowerToys,Keyboard Manager - Remap a key,useful
+keyboard,remap caps lock to escape,Code,caps_to_esc.ahk - Visual Studio Code,useful
+keyboard,remap caps lock to escape,Photos,Spacebar stabiliser clips.jpg,distracting
+keyboard,remap caps lock to escape,firefox,Remove a keycap safely - Firefox,distracting
+keyboard,remap caps lock to escape,ShellExperienceHost,Keyboard layout picker,neutral
+keyboard,remap caps lock to escape,Notepad,Keyboard notes.txt,review
+keyboard,clean a sticky space bar,PowerToys,Keyboard Manager - Remap a key,distracting
+keyboard,clean a sticky space bar,Code,caps_to_esc.ahk - Visual Studio Code,distracting
+keyboard,clean a sticky space bar,Photos,Spacebar stabiliser clips.jpg,useful
+keyboard,clean a sticky space bar,firefox,Remove a keycap safely - Firefox,useful
+keyboard,clean a sticky space bar,ShellExperienceHost,Keyboard layout picker,neutral
+keyboard,clean a sticky space bar,Notepad,Keyboard notes.txt,review

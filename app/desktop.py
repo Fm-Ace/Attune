@@ -3,13 +3,13 @@
 import sqlite3
 import time
 from contextlib import closing
-from dataclasses import asdict
 from pathlib import Path
 
 import run_attune
-from app import focus
 from ml.reviews import LABELS, Reviews
-from tracking.database import DB_PATH
+from tracking.database import DB_PATH, task_database
+from tracking.insights import summarize
+from tracking.task_state import set_current_task
 
 RESIZE_EDGES = ("w", "e", "n", "nw", "ne", "s", "sw", "se")
 
@@ -29,6 +29,7 @@ class Desktop:
             if theme not in self._icons:
                 path = Path(__file__).parent / "ui" / "icons" / f"pinwheel-{theme}.ico"
                 self._icons[theme] = Icon(str(path))
+            form.ShowIcon = True
             form.Icon = self._icons[theme]
 
         # Only the Windows UI thread can update the icon
@@ -56,35 +57,64 @@ class Desktop:
             )
         return str(window.native.WindowState) == "Maximized" if action == "maximize" else None
 
-    def status(self):
-        xp, session, task = focus.progress()
+    def accent(self, color):
+        if color not in ("mono", "lime", "orange", "sky", "violet"):
+            raise ValueError("Unknown accent")
+        with task_database() as db:
+            db.execute("INSERT OR REPLACE INTO app_state(key,value) VALUES ('accent',?)", (color,))
+
+    def theme(self, dark):
+        with task_database() as db:
+            db.execute(
+                "INSERT OR REPLACE INTO app_state(key,value) VALUES ('theme',?)",
+                ("dark" if dark else "light",),
+            )
+
+    def welcome_done(self):
+        with task_database() as db:
+            db.execute("INSERT OR REPLACE INTO app_state(key,value) VALUES ('welcomed','yes')")
+
+    def goal(self, value):
+        with task_database() as db:
+            set_current_task(db, value.strip() or None)
+        return self.status()
+
+    def overview(self):
         with closing(sqlite3.connect(DB_PATH)) as db:
-            recent = db.execute(
-                "SELECT task, minutes FROM focus_sessions WHERE confirmed = 1 ORDER BY id DESC LIMIT 6"
-            ).fetchall()
+            days = summarize(db)
+            settings = dict(db.execute("SELECT key,value FROM app_state"))
+        running = self.tracking()
         return dict(
-            xp=xp,
-            session=asdict(session) if session else None,
-            task=task,
-            recent=recent,
-            tracking=run_attune.is_running(),
-            durations=focus.DURATIONS,
+            days=days,
+            rows=self.activities(),
+            running=running,
+            task=settings.get("current_task", ""),
+            welcomed=settings.get("welcomed") == "yes",
+            model=settings.get("model_status", "Off") if running else "Off",
+            labels_failed=settings.get("model_status") == "Unavailable",
         )
 
-    def start(self, task, minutes):
-        focus.start(task, minutes)
-        return self.status()
-
-    def finish(self, session_id, confirm):
-        focus.finish(session_id, confirm=confirm)
-        return self.status()
+    def status(self):
+        with task_database() as db:
+            settings = dict(db.execute("SELECT key,value FROM app_state"))
+        return dict(
+            dark=settings.get("theme") != "light",
+            accent=settings.get("accent", "mono"),
+        )
 
     def tracking(self):
         return run_attune.is_running()
 
-    def toggle(self, enable):
+    def toggle(self, enable, predictions=True):
         if enable:
-            if not self.tracking() and run_attune.main(start_only=True):
+            if self.tracking():
+                return self.status()
+            with task_database() as db:
+                db.execute(
+                    "INSERT OR REPLACE INTO app_state(key,value) VALUES ('model_status',?)",
+                    ("Loading" if predictions else "Off",),
+                )
+            if run_attune.main(start_only=True, predictions=bool(predictions)):
                 raise RuntimeError("Could not change tracking. Check attune.startup.log.")
         else:
             run_attune.request_stop()
@@ -99,7 +129,7 @@ class Desktop:
         with closing(sqlite3.connect(DB_PATH)) as db:
             # Let us read columns by name instead of position
             db.row_factory = sqlite3.Row
-            rows = db.execute("""SELECT id, app, title, task_context, start_time
+            rows = db.execute("""SELECT id, app, title, task_context, start_time, idle, COALESCE(end_time,last_seen)-start_time AS seconds
                                  FROM activity_log ORDER BY id DESC LIMIT 40""").fetchall()
             predicted = db.execute(
                 "SELECT 1 FROM sqlite_master WHERE name='activity_predictions'"
@@ -128,10 +158,10 @@ def main():
         js_api=desktop,
         frameless=True,
         easy_drag=False,
-        width=1070,
-        height=760,
+        width=1180,
+        height=800,
         min_size=(820, 650),
-        background_color="#f6f6f7",
+        background_color="#000000",
     )
     desktop._icons = {}
     try:

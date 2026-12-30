@@ -7,7 +7,8 @@ import time
 import numpy as np
 
 from ml.classifier import USEFUL_CUTOFF, decision
-from ml.confidence import CONFIDENCE_WEIGHTS, model_confidence
+from ml.confidence import BUNDLED_CONFIDENCE, model_confidence
+from ml.window_text import window_vector
 from ml.evaluation import (
     check_counts,
     lower_bound,
@@ -62,7 +63,7 @@ def unpack(base, record):
 
 def load(db, base, run):
     if not run:
-        return base, CONFIDENCE_WEIGHTS
+        return base, BUNDLED_CONFIDENCE
     return unpack(
         base,
         db.execute(
@@ -144,7 +145,7 @@ def experiment(db, classifier, settings):
         for row in rows:
             if name == "fit" and row.label == "neutral":
                 continue
-            vector = classifier.vector(row.task, row.title)
+            vector = window_vector(classifier, row.task, row.title)
             if name == "test" or decision(row.app, row.title, vector, base)[1] is not None:
                 vectors[row.id] = vector
                 eligible.append(row)
@@ -207,7 +208,7 @@ def experiment(db, classifier, settings):
         # Never use the public audit to fit or calibrate a personal head.
         correct = [0, 0]
         for example in classifier.audit():
-            vector = classifier.vector(example["task"], example["title"])
+            vector = window_vector(classifier, example["task"], example["title"])
             for i, model in enumerate((candidate, bundled)):
                 label = score(model, example["app"], example["title"], vector)[0]
                 correct[i] += label == example["expected"]

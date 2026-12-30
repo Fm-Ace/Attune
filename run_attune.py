@@ -71,7 +71,21 @@ def wait_for_start(child: subprocess.Popen, ready_path: Path) -> bool:
     return False
 
 
-def main(*, start_only=False) -> int:
+def tracker_command():
+    if not getattr(sys, "frozen", False):
+        # The lightweight desktop build environment has no ML libraries
+        python = Path(sys.executable)
+        project_python = BASE_DIR / ".venv" / "Scripts" / "python.exe"
+        if python.parent.parent == BASE_DIR / ".desktop" and project_python.is_file():
+            python = project_python
+        return [str(python), str(ATTUNE_PATH)]
+    engine = BASE_DIR / "engine"
+    if (engine / "python.exe").is_file():
+        return [str(engine / "python.exe"), str(engine / "attune.py")]
+    return [sys.executable, "--tracker"]
+
+
+def main(*, start_only=False, predictions=None) -> int:
     """Start the tracker, or request a graceful stop when it is already running."""
     try:
         if not start_only and request_stop():
@@ -82,12 +96,16 @@ def main(*, start_only=False) -> int:
             ready_path = Path(directory) / "ready"  # Only this child can report its own readiness
             with STARTUP_LOG_PATH.open("ab") as diagnostics:
                 child = subprocess.Popen(
-                    [sys.executable, "--tracker" if getattr(sys, "frozen", False) else str(ATTUNE_PATH)],
+                    tracker_command(),
                     cwd=BASE_DIR,
                     stdin=subprocess.DEVNULL,
                     stdout=subprocess.DEVNULL,
                     stderr=diagnostics,  # Capture failures before the tracker can open its normal log
-                    env={**os.environ, "ATTUNE_READY_PATH": str(ready_path)},
+                    env={
+                        **os.environ,
+                        **({"ATTUNE_ML": str(int(predictions))} if predictions is not None else {}),
+                        "ATTUNE_READY_PATH": str(ready_path),
+                    },
                     creationflags=subprocess.CREATE_NO_WINDOW,
                 )
             started = False

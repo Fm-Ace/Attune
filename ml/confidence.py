@@ -18,6 +18,10 @@ V13_CONFIDENCE = (0.587987468727466, 3.9377391771444263, 0.06861783094566694)
 CONFIDENCE_WEIGHTS = (0.2405286932138785, 3.1573664489135926, 0.6487976385669155)
 
 
+# Fitted on windows_fit and contextual calibration only. Keep the old curve for replay.
+BUNDLED_CONFIDENCE = (0.46256246, 3.19193616, 0.04042507)
+
+
 def model_confidence(margin, coefficients=CONFIDENCE_WEIGHTS):
     """Estimate correctness separately for useful and distracting predictions."""
     if margin is None:

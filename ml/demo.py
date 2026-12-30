@@ -1,4 +1,4 @@
-"""Rebuild the offline context example with the installed v13 final model"""
+"""Rebuild the offline context example with the installed v13 Tuned model"""
 
 import json
 from pathlib import Path

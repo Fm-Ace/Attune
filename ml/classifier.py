@@ -104,6 +104,9 @@ def load_encoder(folder, use_cls=False, *, tuned=False, head=HEAD):
 
 def model_folder(model, revision, download=False):
     """Find a pinned Hugging Face model locally. Only setup and benchmarks download."""
+    bundled = Path(__file__).resolve().parents[1] / "encoder"
+    if model == MODEL and revision == REVISION and (bundled / "model.safetensors").is_file():
+        return bundled
     from huggingface_hub import snapshot_download
 
     # Use the pinned version from the local cache unless setup allows a download
