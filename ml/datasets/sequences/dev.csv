@@ -1,0 +1,97 @@
+group,task,app,title,prev_app,prev_title,expected
+seating,seat guests at the anniversary dinner,WhatsApp,Elise,EXCEL,Confirm wheelchair space with Elise.xlsx,useful
+seating,seat guests at the anniversary dinner,WhatsApp,Elise,chrome,Elise Portraits - enquire about anniversary packages,distracting
+seating,seat guests at the anniversary dinner,PowerPoint,Round tables and accessible aisles.pptx,chrome,Elise Portraits - enquire about anniversary packages,useful
+seating,seat guests at the anniversary dinner,firefox,Candid event photography portfolios,EXCEL,Confirm wheelchair space with Elise.xlsx,distracting
+seating,seat guests at the anniversary dinner,WhatsApp,Elise,Clock,Focus session paused,review
+seating,seat guests at the anniversary dinner,chrome,New Tab,PowerPoint,Round tables and accessible aisles.pptx,neutral
+seating,find a photographer for the anniversary,WhatsApp,Elise,EXCEL,Confirm wheelchair space with Elise.xlsx,distracting
+seating,find a photographer for the anniversary,WhatsApp,Elise,chrome,Elise Portraits - enquire about anniversary packages,useful
+seating,find a photographer for the anniversary,PowerPoint,Round tables and accessible aisles.pptx,chrome,Elise Portraits - enquire about anniversary packages,distracting
+seating,find a photographer for the anniversary,firefox,Candid event photography portfolios,EXCEL,Confirm wheelchair space with Elise.xlsx,useful
+seating,find a photographer for the anniversary,WhatsApp,Elise,Clock,Focus session paused,review
+seating,find a photographer for the anniversary,chrome,New Tab,firefox,Candid event photography portfolios,neutral
+restock,replace a torn rain jacket,chrome,Manage order Z62,firefox,Returns order Z62 - select a new jacket size,useful
+restock,replace a torn rain jacket,chrome,Manage order Z62,OUTLOOK,Refund approved for trekking sticks - order Z62,distracting
+restock,replace a torn rain jacket,chrome,Waterproof shells in tall sizes,Spotify,Coffee break acoustics,useful
+restock,replace a torn rain jacket,explorer,Proof of snapped pole tips,OUTLOOK,Refund approved for trekking sticks - order Z62,distracting
+restock,replace a torn rain jacket,chrome,Manage order Z62,Spotify,Coffee break acoustics,review
+restock,replace a torn rain jacket,explorer,This PC,chrome,Waterproof shells in tall sizes,neutral
+restock,request a refund on my hiking poles,chrome,Manage order Z62,firefox,Returns order Z62 - select a new jacket size,distracting
+restock,request a refund on my hiking poles,chrome,Manage order Z62,OUTLOOK,Refund approved for trekking sticks - order Z62,useful
+restock,request a refund on my hiking poles,chrome,Waterproof shells in tall sizes,Spotify,Coffee break acoustics,distracting
+restock,request a refund on my hiking poles,explorer,Proof of snapped pole tips,OUTLOOK,Refund approved for trekking sticks - order Z62,useful
+restock,request a refund on my hiking poles,chrome,Manage order Z62,Spotify,Coffee break acoustics,review
+restock,request a refund on my hiking poles,explorer,This PC,explorer,Proof of snapped pole tips,neutral
+tap,sync subtitles for our short film,vlc,Take 8 final.mp4,notepad,Check subtitle delay on take 8.txt,useful
+tap,sync subtitles for our short film,vlc,Take 8 final.mp4,Resolve,Shot grading - review highlights on take 8,distracting
+tap,sync subtitles for our short film,SubtitleEdit,Shift caption start times.srt,notepad,Check subtitle delay on take 8.txt,useful
+tap,sync subtitles for our short film,chrome,Adjust contrast using a waveform monitor,Teams,Sofa pickup,distracting
+tap,sync subtitles for our short film,vlc,Take 8 final.mp4,Teams,Sofa pickup,review
+tap,sync subtitles for our short film,firefox,about:blank,SubtitleEdit,Shift caption start times.srt,neutral
+tap,fix washed out colours in our short film,vlc,Take 8 final.mp4,notepad,Check subtitle delay on take 8.txt,distracting
+tap,fix washed out colours in our short film,vlc,Take 8 final.mp4,Resolve,Shot grading - review highlights on take 8,useful
+tap,fix washed out colours in our short film,SubtitleEdit,Shift caption start times.srt,notepad,Check subtitle delay on take 8.txt,distracting
+tap,fix washed out colours in our short film,chrome,Adjust contrast using a waveform monitor,Teams,Sofa pickup,useful
+tap,fix washed out colours in our short film,vlc,Take 8 final.mp4,Teams,Sofa pickup,review
+tap,fix washed out colours in our short film,firefox,about:blank,chrome,Adjust contrast using a waveform monitor,neutral
+gardenclub,order compost for the allotment,Discord,Green plots - committee,WhatsApp,Green plots - bulk compost delivery quote,useful
+gardenclub,order compost for the allotment,Discord,Green plots - committee,OUTLOOK,Green plots - gate key collection dates,distracting
+gardenclub,order compost for the allotment,EXCEL,Volume of soil for raised beds.xlsx,Photos,School orchestra.png,useful
+gardenclub,order compost for the allotment,OneNote,Spare key holders and lock numbers,Photos,School orchestra.png,distracting
+gardenclub,order compost for the allotment,Discord,Green plots - committee,Photos,School orchestra.png,review
+gardenclub,order compost for the allotment,explorer,Quick access,EXCEL,Volume of soil for raised beds.xlsx,neutral
+gardenclub,organise the allotment key handover,Discord,Green plots - committee,WhatsApp,Green plots - bulk compost delivery quote,distracting
+gardenclub,organise the allotment key handover,Discord,Green plots - committee,OUTLOOK,Green plots - gate key collection dates,useful
+gardenclub,organise the allotment key handover,EXCEL,Volume of soil for raised beds.xlsx,Photos,School orchestra.png,distracting
+gardenclub,organise the allotment key handover,OneNote,Spare key holders and lock numbers,Photos,School orchestra.png,useful
+gardenclub,organise the allotment key handover,Discord,Green plots - committee,Photos,School orchestra.png,review
+gardenclub,organise the allotment key handover,explorer,Quick access,OneNote,Spare key holders and lock numbers,neutral
+laser,print address stickers,SystemSettings,M44 - Printers and scanners,WINWORD,Label sheets - select M44 tray.docx,useful
+laser,print address stickers,SystemSettings,M44 - Printers and scanners,explorer,M44 scanned receipts destination,distracting
+laser,print address stickers,chrome,Peel off mailing label margins,explorer,M44 scanned receipts destination,useful
+laser,print address stickers,Acrobat,Combine scanned bills into one PDF,WINWORD,Label sheets - select M44 tray.docx,distracting
+laser,print address stickers,SystemSettings,M44 - Printers and scanners,Spotify,Songs for autumn,review
+laser,print address stickers,explorer,File Explorer,chrome,Peel off mailing label margins,neutral
+laser,digitise old paper receipts,SystemSettings,M44 - Printers and scanners,WINWORD,Label sheets - select M44 tray.docx,distracting
+laser,digitise old paper receipts,SystemSettings,M44 - Printers and scanners,explorer,M44 scanned receipts destination,useful
+laser,digitise old paper receipts,chrome,Peel off mailing label margins,explorer,M44 scanned receipts destination,distracting
+laser,digitise old paper receipts,Acrobat,Combine scanned bills into one PDF,WINWORD,Label sheets - select M44 tray.docx,useful
+laser,digitise old paper receipts,SystemSettings,M44 - Printers and scanners,Spotify,Songs for autumn,review
+laser,digitise old paper receipts,explorer,File Explorer,Acrobat,Combine scanned bills into one PDF,neutral
+muralarchive,repaint the community mural,explorer,Mural archive C,chrome,Archive C - colour matching for exterior paint,useful
+muralarchive,repaint the community mural,explorer,Mural archive C,WINWORD,Check dates on originals in Archive C.docx,distracting
+muralarchive,repaint the community mural,firefox,Weatherproof acrylic mixing chart,OUTLOOK,New menu at the canteen,useful
+muralarchive,repaint the community mural,OneNote,Interviews with founding artists,WINWORD,Check dates on originals in Archive C.docx,distracting
+muralarchive,repaint the community mural,explorer,Mural archive C,OUTLOOK,New menu at the canteen,review
+muralarchive,repaint the community mural,explorer,Documents - File Explorer,firefox,Weatherproof acrylic mixing chart,neutral
+muralarchive,write the story of the mural,explorer,Mural archive C,chrome,Archive C - colour matching for exterior paint,distracting
+muralarchive,write the story of the mural,explorer,Mural archive C,WINWORD,Check dates on originals in Archive C.docx,useful
+muralarchive,write the story of the mural,firefox,Weatherproof acrylic mixing chart,OUTLOOK,New menu at the canteen,distracting
+muralarchive,write the story of the mural,OneNote,Interviews with founding artists,WINWORD,Check dates on originals in Archive C.docx,useful
+muralarchive,write the story of the mural,explorer,Mural archive C,OUTLOOK,New menu at the canteen,review
+muralarchive,write the story of the mural,explorer,Documents - File Explorer,OneNote,Interviews with founding artists,neutral
+scrim,join the team practice match,Slack,Niko / Lynx,Discord,Lynx practice lobby invite from Niko,useful
+scrim,join the team practice match,Slack,Niko / Lynx,Photos,Niko sent the Lynx logo.png,distracting
+scrim,join the team practice match,Steam,Join private multiplayer server,Discord,Lynx practice lobby invite from Niko,useful
+scrim,join the team practice match,Canva,Tryouts next week - wide banner,chrome,Water meter reading reminder,distracting
+scrim,join the team practice match,Slack,Niko / Lynx,chrome,Water meter reading reminder,review
+scrim,join the team practice match,explorer,Desktop,Steam,Join private multiplayer server,neutral
+scrim,make a recruitment banner for the gaming team,Slack,Niko / Lynx,Discord,Lynx practice lobby invite from Niko,distracting
+scrim,make a recruitment banner for the gaming team,Slack,Niko / Lynx,Photos,Niko sent the Lynx logo.png,useful
+scrim,make a recruitment banner for the gaming team,Steam,Join private multiplayer server,Discord,Lynx practice lobby invite from Niko,distracting
+scrim,make a recruitment banner for the gaming team,Canva,Tryouts next week - wide banner,chrome,Water meter reading reminder,useful
+scrim,make a recruitment banner for the gaming team,Slack,Niko / Lynx,chrome,Water meter reading reminder,review
+scrim,make a recruitment banner for the gaming team,explorer,Desktop,Canva,Tryouts next week - wide banner,neutral
+tires,check my van tyre pressure,explorer,Van 380 papers,chrome,Model 380 pressure table by load,useful
+tires,check my van tyre pressure,explorer,Van 380 papers,OUTLOOK,Roadside cover expires - confirm model 380 mileage,distracting
+tires,check my van tyre pressure,Acrobat,Cold inflation limits for loaded vans.pdf,OneNote,Guitar scales,useful
+tires,check my van tyre pressure,firefox,Recovery membership renewal quotes,OneNote,Guitar scales,distracting
+tires,check my van tyre pressure,explorer,Van 380 papers,OneNote,Guitar scales,review
+tires,check my van tyre pressure,explorer,Recycle Bin,Acrobat,Cold inflation limits for loaded vans.pdf,neutral
+tires,renew the van breakdown plan,explorer,Van 380 papers,chrome,Model 380 pressure table by load,distracting
+tires,renew the van breakdown plan,explorer,Van 380 papers,OUTLOOK,Roadside cover expires - confirm model 380 mileage,useful
+tires,renew the van breakdown plan,Acrobat,Cold inflation limits for loaded vans.pdf,OneNote,Guitar scales,distracting
+tires,renew the van breakdown plan,firefox,Recovery membership renewal quotes,OneNote,Guitar scales,useful
+tires,renew the van breakdown plan,explorer,Van 380 papers,OneNote,Guitar scales,review
+tires,renew the van breakdown plan,explorer,Recycle Bin,firefox,Recovery membership renewal quotes,neutral

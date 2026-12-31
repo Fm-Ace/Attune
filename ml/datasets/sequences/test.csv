@@ -1,0 +1,217 @@
+group,task,app,title,prev_app,prev_title,expected
+espresso,descale the espresso machine,explorer,Steamline downloads,chrome,Steamline service video for mineral buildup,useful
+espresso,descale the espresso machine,explorer,Steamline downloads,OUTLOOK,Steamline spare frother jug - see attached catalogue,distracting
+espresso,descale the espresso machine,Acrobat,Citric acid cleaning cycle instructions.pdf,OUTLOOK,Steamline spare frother jug - see attached catalogue,useful
+espresso,descale the espresso machine,firefox,Stainless milk pitchers that fit under a short wand,chrome,Steamline service video for mineral buildup,distracting
+espresso,descale the espresso machine,explorer,Steamline downloads,Teams,Group lunch poll,review
+espresso,descale the espresso machine,chrome,New Tab,Acrobat,Citric acid cleaning cycle instructions.pdf,neutral
+espresso,order a spare milk jug,explorer,Steamline downloads,chrome,Steamline service video for mineral buildup,distracting
+espresso,order a spare milk jug,explorer,Steamline downloads,OUTLOOK,Steamline spare frother jug - see attached catalogue,useful
+espresso,order a spare milk jug,Acrobat,Citric acid cleaning cycle instructions.pdf,OUTLOOK,Steamline spare frother jug - see attached catalogue,distracting
+espresso,order a spare milk jug,firefox,Stainless milk pitchers that fit under a short wand,chrome,Steamline service video for mineral buildup,useful
+espresso,order a spare milk jug,explorer,Steamline downloads,Teams,Group lunch poll,review
+espresso,order a spare milk jug,chrome,New Tab,firefox,Stainless milk pitchers that fit under a short wand,neutral
+alertbanners,stop popups during my presentation,SystemSettings,Notifications - Apps and priority,PowerPoint,Enable quiet mode before the panel talk.pptx,useful
+alertbanners,stop popups during my presentation,SystemSettings,Notifications - Apps and priority,OUTLOOK,No calendar alerts - check permission for banners,distracting
+alertbanners,stop popups during my presentation,chrome,Hide notifications while sharing a screen,Photos,Used sofa listing.png,useful
+alertbanners,stop popups during my presentation,Teams,Calendar reminder preferences,OUTLOOK,No calendar alerts - check permission for banners,distracting
+alertbanners,stop popups during my presentation,SystemSettings,Notifications - Apps and priority,Photos,Used sofa listing.png,review
+alertbanners,stop popups during my presentation,explorer,This PC,chrome,Hide notifications while sharing a screen,neutral
+alertbanners,make meeting reminders show on screen,SystemSettings,Notifications - Apps and priority,PowerPoint,Enable quiet mode before the panel talk.pptx,distracting
+alertbanners,make meeting reminders show on screen,SystemSettings,Notifications - Apps and priority,OUTLOOK,No calendar alerts - check permission for banners,useful
+alertbanners,make meeting reminders show on screen,chrome,Hide notifications while sharing a screen,Photos,Used sofa listing.png,distracting
+alertbanners,make meeting reminders show on screen,Teams,Calendar reminder preferences,OUTLOOK,No calendar alerts - check permission for banners,useful
+alertbanners,make meeting reminders show on screen,SystemSettings,Notifications - Apps and priority,Photos,Used sofa listing.png,review
+alertbanners,make meeting reminders show on screen,explorer,This PC,Teams,Calendar reminder preferences,neutral
+parade,recruit marshals for the parade,WhatsApp,Ana - Parade committee,OUTLOOK,Meet Ana to discuss volunteers at road crossings,useful
+parade,recruit marshals for the parade,WhatsApp,Ana - Parade committee,Spotify,Ana's brass band shortlist,distracting
+parade,recruit marshals for the parade,WINWORD,Street steward signup form.docx,OUTLOOK,Meet Ana to discuss volunteers at road crossings,useful
+parade,recruit marshals for the parade,vlc,Marching band medley audition.flac,chrome,Flight status AZ122,distracting
+parade,recruit marshals for the parade,WhatsApp,Ana - Parade committee,chrome,Flight status AZ122,review
+parade,recruit marshals for the parade,firefox,about:blank,WINWORD,Street steward signup form.docx,neutral
+parade,choose music for the parade,WhatsApp,Ana - Parade committee,OUTLOOK,Meet Ana to discuss volunteers at road crossings,distracting
+parade,choose music for the parade,WhatsApp,Ana - Parade committee,Spotify,Ana's brass band shortlist,useful
+parade,choose music for the parade,WINWORD,Street steward signup form.docx,OUTLOOK,Meet Ana to discuss volunteers at road crossings,distracting
+parade,choose music for the parade,vlc,Marching band medley audition.flac,chrome,Flight status AZ122,useful
+parade,choose music for the parade,WhatsApp,Ana - Parade committee,chrome,Flight status AZ122,review
+parade,choose music for the parade,firefox,about:blank,vlc,Marching band medley audition.flac,neutral
+fishpond,clear green water in our pond,OUTLOOK,Message to Clearpool,chrome,Clearpool advice line - algae bloom,useful
+fishpond,clear green water in our pond,OUTLOOK,Message to Clearpool,firefox,Clearpool bird deterrents - get a quote,distracting
+fishpond,clear green water in our pond,Acrobat,UV clarifier flow rates.pdf,Spotify,Afternoon organ recital,useful
+fishpond,clear green water in our pond,explorer,Netting and floating decoys,Spotify,Afternoon organ recital,distracting
+fishpond,clear green water in our pond,OUTLOOK,Message to Clearpool,Spotify,Afternoon organ recital,review
+fishpond,clear green water in our pond,explorer,Quick access,Acrobat,UV clarifier flow rates.pdf,neutral
+fishpond,protect the pond from herons,OUTLOOK,Message to Clearpool,chrome,Clearpool advice line - algae bloom,distracting
+fishpond,protect the pond from herons,OUTLOOK,Message to Clearpool,firefox,Clearpool bird deterrents - get a quote,useful
+fishpond,protect the pond from herons,Acrobat,UV clarifier flow rates.pdf,Spotify,Afternoon organ recital,distracting
+fishpond,protect the pond from herons,explorer,Netting and floating decoys,Spotify,Afternoon organ recital,useful
+fishpond,protect the pond from herons,OUTLOOK,Message to Clearpool,Spotify,Afternoon organ recital,review
+fishpond,protect the pond from herons,explorer,Quick access,explorer,Netting and floating decoys,neutral
+dental,change my dental appointment,chrome,Dental Centre - Visit 864,Teams,Swap clinic slot with Mo - booking 864,useful
+dental,change my dental appointment,chrome,Dental Centre - Visit 864,Acrobat,Insurance claim - attach invoice 864.pdf,distracting
+dental,change my dental appointment,chrome,Choose a new hygienist appointment time,Acrobat,Insurance claim - attach invoice 864.pdf,useful
+dental,change my dental appointment,firefox,Benefits portal - submit treatment costs,Teams,Swap clinic slot with Mo - booking 864,distracting
+dental,change my dental appointment,chrome,Dental Centre - Visit 864,notepad,Ideas for the shed.txt,review
+dental,change my dental appointment,explorer,File Explorer,chrome,Choose a new hygienist appointment time,neutral
+dental,claim for a filling,chrome,Dental Centre - Visit 864,Teams,Swap clinic slot with Mo - booking 864,distracting
+dental,claim for a filling,chrome,Dental Centre - Visit 864,Acrobat,Insurance claim - attach invoice 864.pdf,useful
+dental,claim for a filling,chrome,Choose a new hygienist appointment time,Acrobat,Insurance claim - attach invoice 864.pdf,distracting
+dental,claim for a filling,firefox,Benefits portal - submit treatment costs,Teams,Swap clinic slot with Mo - booking 864,useful
+dental,claim for a filling,chrome,Dental Centre - Visit 864,notepad,Ideas for the shed.txt,review
+dental,claim for a filling,explorer,File Explorer,firefox,Benefits portal - submit treatment costs,neutral
+woods,label trees on our nature trail,Photos,L7.jpg,OneNote,Need bark detail from waypoint L7,useful
+woods,label trees on our nature trail,Photos,L7.jpg,WhatsApp,Does L7 have benches by the stream?,distracting
+woods,label trees on our nature trail,firefox,Identifying birch and aspen by leaves,EXCEL,Credit card totals.xlsx,useful
+woods,label trees on our nature trail,chrome,Picnic areas with tables near the brook,WhatsApp,Does L7 have benches by the stream?,distracting
+woods,label trees on our nature trail,Photos,L7.jpg,EXCEL,Credit card totals.xlsx,review
+woods,label trees on our nature trail,explorer,Documents - File Explorer,firefox,Identifying birch and aspen by leaves,neutral
+woods,choose a picnic spot on the trail,Photos,L7.jpg,OneNote,Need bark detail from waypoint L7,distracting
+woods,choose a picnic spot on the trail,Photos,L7.jpg,WhatsApp,Does L7 have benches by the stream?,useful
+woods,choose a picnic spot on the trail,firefox,Identifying birch and aspen by leaves,EXCEL,Credit card totals.xlsx,distracting
+woods,choose a picnic spot on the trail,chrome,Picnic areas with tables near the brook,WhatsApp,Does L7 have benches by the stream?,useful
+woods,choose a picnic spot on the trail,Photos,L7.jpg,EXCEL,Credit card totals.xlsx,review
+woods,choose a picnic spot on the trail,explorer,Documents - File Explorer,chrome,Picnic areas with tables near the brook,neutral
+dress,shorten my bridesmaid dress,Messenger,Ren W.,chrome,Stitch Circle tutorial - ask Ren about hemming chiffon,useful
+dress,shorten my bridesmaid dress,Messenger,Ren W.,OUTLOOK,Ren offered half the asking price for the gown,distracting
+dress,shorten my bridesmaid dress,vlc,Rolled hem sewing foot demo.mp4,chrome,Stitch Circle tutorial - ask Ren about hemming chiffon,useful
+dress,shorten my bridesmaid dress,firefox,Used wedding party outfits - sold prices,explorer,Early morning hikes,distracting
+dress,shorten my bridesmaid dress,Messenger,Ren W.,explorer,Early morning hikes,review
+dress,shorten my bridesmaid dress,explorer,Desktop,vlc,Rolled hem sewing foot demo.mp4,neutral
+dress,sell my bridesmaid dress online,Messenger,Ren W.,chrome,Stitch Circle tutorial - ask Ren about hemming chiffon,distracting
+dress,sell my bridesmaid dress online,Messenger,Ren W.,OUTLOOK,Ren offered half the asking price for the gown,useful
+dress,sell my bridesmaid dress online,vlc,Rolled hem sewing foot demo.mp4,chrome,Stitch Circle tutorial - ask Ren about hemming chiffon,distracting
+dress,sell my bridesmaid dress online,firefox,Used wedding party outfits - sold prices,explorer,Early morning hikes,useful
+dress,sell my bridesmaid dress online,Messenger,Ren W.,explorer,Early morning hikes,review
+dress,sell my bridesmaid dress online,explorer,Desktop,firefox,Used wedding party outfits - sold prices,neutral
+floors,calculate how many floorboards to buy,Photos,Oak boards - pack 27,EXCEL,Room area - check plank width on pack 27.xlsx,useful
+floors,calculate how many floorboards to buy,Photos,Oak boards - pack 27,chrome,Proof of purchase required for batch 27 guarantee,distracting
+floors,calculate how many floorboards to buy,firefox,How much waste to allow for staggered planks,Discord,Coffee addicts - brewing,useful
+floors,calculate how many floorboards to buy,Acrobat,Cover for warped timber after installation.pdf,Discord,Coffee addicts - brewing,distracting
+floors,calculate how many floorboards to buy,Photos,Oak boards - pack 27,Discord,Coffee addicts - brewing,review
+floors,calculate how many floorboards to buy,explorer,Recycle Bin,firefox,How much waste to allow for staggered planks,neutral
+floors,find out if the floorboards are under warranty,Photos,Oak boards - pack 27,EXCEL,Room area - check plank width on pack 27.xlsx,distracting
+floors,find out if the floorboards are under warranty,Photos,Oak boards - pack 27,chrome,Proof of purchase required for batch 27 guarantee,useful
+floors,find out if the floorboards are under warranty,firefox,How much waste to allow for staggered planks,Discord,Coffee addicts - brewing,distracting
+floors,find out if the floorboards are under warranty,Acrobat,Cover for warped timber after installation.pdf,Discord,Coffee addicts - brewing,useful
+floors,find out if the floorboards are under warranty,Photos,Oak boards - pack 27,Discord,Coffee addicts - brewing,review
+floors,find out if the floorboards are under warranty,explorer,Recycle Bin,Acrobat,Cover for warped timber after installation.pdf,neutral
+maths,revise fractions for a quiz,Discord,Campus tutor - post 15,chrome,Fraction drills from campus tutor - worksheet in post 15,useful
+maths,revise fractions for a quiz,Discord,Campus tutor - post 15,Teams,Campus tutor post 15 has the room booking link,distracting
+maths,revise fractions for a quiz,Whiteboard,Adding unlike denominators,Teams,Campus tutor post 15 has the room booking link,useful
+maths,revise fractions for a quiz,firefox,Seminar room availability after 5pm,chrome,Fraction drills from campus tutor - worksheet in post 15,distracting
+maths,revise fractions for a quiz,Discord,Campus tutor - post 15,notepad,Birthday toast notes.txt,review
+maths,revise fractions for a quiz,msedge,New Tab,Whiteboard,Adding unlike denominators,neutral
+maths,book a room for study group,Discord,Campus tutor - post 15,chrome,Fraction drills from campus tutor - worksheet in post 15,distracting
+maths,book a room for study group,Discord,Campus tutor - post 15,Teams,Campus tutor post 15 has the room booking link,useful
+maths,book a room for study group,Whiteboard,Adding unlike denominators,Teams,Campus tutor post 15 has the room booking link,distracting
+maths,book a room for study group,firefox,Seminar room availability after 5pm,chrome,Fraction drills from campus tutor - worksheet in post 15,useful
+maths,book a room for study group,Discord,Campus tutor - post 15,notepad,Birthday toast notes.txt,review
+maths,book a room for study group,msedge,New Tab,firefox,Seminar room availability after 5pm,neutral
+laundry,figure out why the washer leaks,Acrobat,Aqua 6 handbook.pdf,explorer,Aqua 6 inlet hose and perished seals,useful
+laundry,figure out why the washer leaks,Acrobat,Aqua 6 handbook.pdf,EXCEL,Annual electricity use - check Aqua 6 specs.xlsx,distracting
+laundry,figure out why the washer leaks,chrome,Water pooling under the soap drawer,WhatsApp,New walking boots,useful
+laundry,figure out why the washer leaks,firefox,Price per kWh by time of day,EXCEL,Annual electricity use - check Aqua 6 specs.xlsx,distracting
+laundry,figure out why the washer leaks,Acrobat,Aqua 6 handbook.pdf,WhatsApp,New walking boots,review
+laundry,figure out why the washer leaks,explorer,Downloads,chrome,Water pooling under the soap drawer,neutral
+laundry,compare running costs of washing machines,Acrobat,Aqua 6 handbook.pdf,explorer,Aqua 6 inlet hose and perished seals,distracting
+laundry,compare running costs of washing machines,Acrobat,Aqua 6 handbook.pdf,EXCEL,Annual electricity use - check Aqua 6 specs.xlsx,useful
+laundry,compare running costs of washing machines,chrome,Water pooling under the soap drawer,WhatsApp,New walking boots,distracting
+laundry,compare running costs of washing machines,firefox,Price per kWh by time of day,EXCEL,Annual electricity use - check Aqua 6 specs.xlsx,useful
+laundry,compare running costs of washing machines,Acrobat,Aqua 6 handbook.pdf,WhatsApp,New walking boots,review
+laundry,compare running costs of washing machines,explorer,Downloads,firefox,Price per kWh by time of day,neutral
+sprints,work on my sprint starts,Photos,Trackside - Heat 4.mp4,OneNote,Compare my knee angles in heat four,useful
+sprints,work on my sprint starts,Photos,Trackside - Heat 4.mp4,Resolve,Cut heat four down to twelve seconds,distracting
+sprints,work on my sprint starts,vlc,Block start drills with slow motion.mp4,OneNote,Compare my knee angles in heat four,useful
+sprints,work on my sprint starts,chrome,How to cut on the beat in a sports montage,OUTLOOK,Join the neighbourhood cleanup,distracting
+sprints,work on my sprint starts,Photos,Trackside - Heat 4.mp4,OUTLOOK,Join the neighbourhood cleanup,review
+sprints,work on my sprint starts,chrome,New Tab,vlc,Block start drills with slow motion.mp4,neutral
+sprints,edit an athletics highlight reel,Photos,Trackside - Heat 4.mp4,OneNote,Compare my knee angles in heat four,distracting
+sprints,edit an athletics highlight reel,Photos,Trackside - Heat 4.mp4,Resolve,Cut heat four down to twelve seconds,useful
+sprints,edit an athletics highlight reel,vlc,Block start drills with slow motion.mp4,OneNote,Compare my knee angles in heat four,distracting
+sprints,edit an athletics highlight reel,chrome,How to cut on the beat in a sports montage,OUTLOOK,Join the neighbourhood cleanup,useful
+sprints,edit an athletics highlight reel,Photos,Trackside - Heat 4.mp4,OUTLOOK,Join the neighbourhood cleanup,review
+sprints,edit an athletics highlight reel,chrome,New Tab,chrome,How to cut on the beat in a sports montage,neutral
+downloadshelf,free up disk space for a game,explorer,Polar Quest local data,Steam,Not enough room for Polar Quest - remove old textures,useful
+downloadshelf,free up disk space for a game,explorer,Polar Quest local data,chrome,Polar Quest - copy profiles before reinstalling,distracting
+downloadshelf,free up disk space for a game,SystemSettings,Storage usage - temporary installation files,OneNote,Lentil stew,useful
+downloadshelf,free up disk space for a game,7zFM,Archive player progress.zip,OneNote,Lentil stew,distracting
+downloadshelf,free up disk space for a game,explorer,Polar Quest local data,OneNote,Lentil stew,review
+downloadshelf,free up disk space for a game,explorer,This PC,SystemSettings,Storage usage - temporary installation files,neutral
+downloadshelf,back up my game saves,explorer,Polar Quest local data,Steam,Not enough room for Polar Quest - remove old textures,distracting
+downloadshelf,back up my game saves,explorer,Polar Quest local data,chrome,Polar Quest - copy profiles before reinstalling,useful
+downloadshelf,back up my game saves,SystemSettings,Storage usage - temporary installation files,OneNote,Lentil stew,distracting
+downloadshelf,back up my game saves,7zFM,Archive player progress.zip,OneNote,Lentil stew,useful
+downloadshelf,back up my game saves,explorer,Polar Quest local data,OneNote,Lentil stew,review
+downloadshelf,back up my game saves,explorer,This PC,7zFM,Archive player progress.zip,neutral
+ice,book a curling lesson,Teams,Rae - Cold End,chrome,Cold End coaching - call Rae for beginner slots,useful
+ice,book a curling lesson,Teams,Rae - Cold End,WhatsApp,Rae at Cold End can replace the slider sole,distracting
+ice,book a curling lesson,firefox,First time curling sessions for adults,WhatsApp,Rae at Cold End can replace the slider sole,useful
+ice,book a curling lesson,Photos,Split gripper sole detail.jpeg,chrome,Cold End coaching - call Rae for beginner slots,distracting
+ice,book a curling lesson,Teams,Rae - Cold End,explorer,Bank statements 2021,review
+ice,book a curling lesson,firefox,about:blank,firefox,First time curling sessions for adults,neutral
+ice,get my curling shoes repaired,Teams,Rae - Cold End,chrome,Cold End coaching - call Rae for beginner slots,distracting
+ice,get my curling shoes repaired,Teams,Rae - Cold End,WhatsApp,Rae at Cold End can replace the slider sole,useful
+ice,get my curling shoes repaired,firefox,First time curling sessions for adults,WhatsApp,Rae at Cold End can replace the slider sole,distracting
+ice,get my curling shoes repaired,Photos,Split gripper sole detail.jpeg,chrome,Cold End coaching - call Rae for beginner slots,useful
+ice,get my curling shoes repaired,Teams,Rae - Cold End,explorer,Bank statements 2021,review
+ice,get my curling shoes repaired,firefox,about:blank,Photos,Split gripper sole detail.jpeg,neutral
+bees,check whether bees are swarming,Lightroom,Hive images - May,firefox,Swarm inspection guide - see May hive pictures,useful
+bees,check whether bees are swarming,Lightroom,Hive images - May,Canva,Add a photo from the May hive shoot to jar artwork,distracting
+bees,check whether bees are swarming,chrome,Queen cells and signs of imminent swarming,Spotify,Morning traffic bulletin,useful
+bees,check whether bees are swarming,Inkscape,Wildflower honey 340g wrap.svg,Canva,Add a photo from the May hive shoot to jar artwork,distracting
+bees,check whether bees are swarming,Lightroom,Hive images - May,Spotify,Morning traffic bulletin,review
+bees,check whether bees are swarming,explorer,Quick access,chrome,Queen cells and signs of imminent swarming,neutral
+bees,design labels for jars of honey,Lightroom,Hive images - May,firefox,Swarm inspection guide - see May hive pictures,distracting
+bees,design labels for jars of honey,Lightroom,Hive images - May,Canva,Add a photo from the May hive shoot to jar artwork,useful
+bees,design labels for jars of honey,chrome,Queen cells and signs of imminent swarming,Spotify,Morning traffic bulletin,distracting
+bees,design labels for jars of honey,Inkscape,Wildflower honey 340g wrap.svg,Canva,Add a photo from the May hive shoot to jar artwork,useful
+bees,design labels for jars of honey,Lightroom,Hive images - May,Spotify,Morning traffic bulletin,review
+bees,design labels for jars of honey,explorer,Quick access,Inkscape,Wildflower honey 340g wrap.svg,neutral
+stamps,price my grandad's stamp collection,explorer,Album - page 41,chrome,Mint condition premiums - check album page 41,useful
+stamps,price my grandad's stamp collection,explorer,Album - page 41,OUTLOOK,Aunt Bea asked for page 41 by email,distracting
+stamps,price my grandad's stamp collection,EXCEL,Auction results for unused commemoratives.xlsx,chrome,Mint condition premiums - check album page 41,useful
+stamps,price my grandad's stamp collection,Acrobat,Compress scanned pages for email.pdf,Zoom,Residents association,distracting
+stamps,price my grandad's stamp collection,explorer,Album - page 41,Zoom,Residents association,review
+stamps,price my grandad's stamp collection,explorer,File Explorer,EXCEL,Auction results for unused commemoratives.xlsx,neutral
+stamps,send my aunt a scan of grandad's stamps,explorer,Album - page 41,chrome,Mint condition premiums - check album page 41,distracting
+stamps,send my aunt a scan of grandad's stamps,explorer,Album - page 41,OUTLOOK,Aunt Bea asked for page 41 by email,useful
+stamps,send my aunt a scan of grandad's stamps,EXCEL,Auction results for unused commemoratives.xlsx,chrome,Mint condition premiums - check album page 41,distracting
+stamps,send my aunt a scan of grandad's stamps,Acrobat,Compress scanned pages for email.pdf,Zoom,Residents association,useful
+stamps,send my aunt a scan of grandad's stamps,explorer,Album - page 41,Zoom,Residents association,review
+stamps,send my aunt a scan of grandad's stamps,explorer,File Explorer,Acrobat,Compress scanned pages for email.pdf,neutral
+shuttle,track the airport shuttle,msedge,Route 90 - City Transit,chrome,Shuttle 90 - view live location in the app,useful
+shuttle,track the airport shuttle,msedge,Route 90 - City Transit,WINWORD,Apply for the route 90 opening via operator portal.docx,distracting
+shuttle,track the airport shuttle,firefox,Terminal pickup delays and next arrivals,WhatsApp,Twins birthday photos,useful
+shuttle,track the airport shuttle,Acrobat,Passenger transport job application.pdf,WhatsApp,Twins birthday photos,distracting
+shuttle,track the airport shuttle,msedge,Route 90 - City Transit,WhatsApp,Twins birthday photos,review
+shuttle,track the airport shuttle,explorer,Documents - File Explorer,firefox,Terminal pickup delays and next arrivals,neutral
+shuttle,apply for a shuttle driver vacancy,msedge,Route 90 - City Transit,chrome,Shuttle 90 - view live location in the app,distracting
+shuttle,apply for a shuttle driver vacancy,msedge,Route 90 - City Transit,WINWORD,Apply for the route 90 opening via operator portal.docx,useful
+shuttle,apply for a shuttle driver vacancy,firefox,Terminal pickup delays and next arrivals,WhatsApp,Twins birthday photos,distracting
+shuttle,apply for a shuttle driver vacancy,Acrobat,Passenger transport job application.pdf,WhatsApp,Twins birthday photos,useful
+shuttle,apply for a shuttle driver vacancy,msedge,Route 90 - City Transit,WhatsApp,Twins birthday photos,review
+shuttle,apply for a shuttle driver vacancy,explorer,Documents - File Explorer,Acrobat,Passenger transport job application.pdf,neutral
+bikeshed,measure space for a bicycle shed,Slack,Eli - home projects,Photos,Fence clearance - check measurements with Eli.jpg,useful
+bikeshed,measure space for a bicycle shed,Slack,Eli - home projects,chrome,Eli recommends wood stain sample pots,distracting
+bikeshed,measure space for a bicycle shed,EXCEL,Footprint including door swing.xlsx,chrome,Eli recommends wood stain sample pots,useful
+bikeshed,measure space for a bicycle shed,firefox,Exterior stain colour tester packs,Photos,Fence clearance - check measurements with Eli.jpg,distracting
+bikeshed,measure space for a bicycle shed,Slack,Eli - home projects,Spotify,Long distance running,review
+bikeshed,measure space for a bicycle shed,explorer,Desktop,EXCEL,Footprint including door swing.xlsx,neutral
+bikeshed,paint the bike shed,Slack,Eli - home projects,Photos,Fence clearance - check measurements with Eli.jpg,distracting
+bikeshed,paint the bike shed,Slack,Eli - home projects,chrome,Eli recommends wood stain sample pots,useful
+bikeshed,paint the bike shed,EXCEL,Footprint including door swing.xlsx,chrome,Eli recommends wood stain sample pots,distracting
+bikeshed,paint the bike shed,firefox,Exterior stain colour tester packs,Photos,Fence clearance - check measurements with Eli.jpg,useful
+bikeshed,paint the bike shed,Slack,Eli - home projects,Spotify,Long distance running,review
+bikeshed,paint the bike shed,explorer,Desktop,firefox,Exterior stain colour tester packs,neutral
+townhall,write up the town hall minutes,firefox,Council replay - 48:00,WINWORD,Check final motion in replay at 48 minutes.docx,useful
+townhall,write up the town hall minutes,firefox,Council replay - 48:00,OBS,Audio dropout check - replay at minute 48,distracting
+townhall,write up the town hall minutes,OneNote,Attendance and votes on resolutions,explorer,Drum loops,useful
+townhall,write up the town hall minutes,chrome,Set the correct sample rate for streaming,OBS,Audio dropout check - replay at minute 48,distracting
+townhall,write up the town hall minutes,firefox,Council replay - 48:00,explorer,Drum loops,review
+townhall,write up the town hall minutes,explorer,Recycle Bin,OneNote,Attendance and votes on resolutions,neutral
+townhall,fix the town hall livestream audio,firefox,Council replay - 48:00,WINWORD,Check final motion in replay at 48 minutes.docx,distracting
+townhall,fix the town hall livestream audio,firefox,Council replay - 48:00,OBS,Audio dropout check - replay at minute 48,useful
+townhall,fix the town hall livestream audio,OneNote,Attendance and votes on resolutions,explorer,Drum loops,distracting
+townhall,fix the town hall livestream audio,chrome,Set the correct sample rate for streaming,OBS,Audio dropout check - replay at minute 48,useful
+townhall,fix the town hall livestream audio,firefox,Council replay - 48:00,explorer,Drum loops,review
+townhall,fix the town hall livestream audio,explorer,Recycle Bin,chrome,Set the correct sample rate for streaming,neutral

@@ -1,0 +1,313 @@
+group,task,app,title,prev_app,prev_title,expected
+ferry,reschedule our island crossing,firefox,Bluewake - Case BW831,OUTLOOK,Bluewake ferry change request BW831,useful
+ferry,reschedule our island crossing,firefox,Bluewake - Case BW831,chrome,Bluewake lost luggage claim BW831,distracting
+ferry,reschedule our island crossing,Acrobat,Amended sailing times for Saturday.pdf,chrome,Bluewake lost luggage claim BW831,useful
+ferry,reschedule our island crossing,explorer,Photos of missing suitcase,OUTLOOK,Bluewake ferry change request BW831,distracting
+ferry,reschedule our island crossing,firefox,Bluewake - Case BW831,Spotify,Rainy day piano,review
+ferry,reschedule our island crossing,chrome,New Tab,Acrobat,Amended sailing times for Saturday.pdf,neutral
+ferry,submit a missing bag report,firefox,Bluewake - Case BW831,OUTLOOK,Bluewake ferry change request BW831,distracting
+ferry,submit a missing bag report,firefox,Bluewake - Case BW831,chrome,Bluewake lost luggage claim BW831,useful
+ferry,submit a missing bag report,Acrobat,Amended sailing times for Saturday.pdf,chrome,Bluewake lost luggage claim BW831,distracting
+ferry,submit a missing bag report,explorer,Photos of missing suitcase,OUTLOOK,Bluewake ferry change request BW831,useful
+ferry,submit a missing bag report,firefox,Bluewake - Case BW831,Spotify,Rainy day piano,review
+ferry,submit a missing bag report,chrome,New Tab,explorer,Photos of missing suitcase,neutral
+loft,stop my upstairs window from rattling,WhatsApp,Ellis Hardware,chrome,Window latch sizes - Ellis Hardware,useful
+loft,stop my upstairs window from rattling,WhatsApp,Ellis Hardware,firefox,Shower bases in stock at Ellis Hardware,distracting
+loft,stop my upstairs window from rattling,vlc,Sash lock adjustment.mp4,notepad,Household list.txt,useful
+loft,stop my upstairs window from rattling,Acrobat,Fitting a low profile shower pan.pdf,firefox,Shower bases in stock at Ellis Hardware,distracting
+loft,stop my upstairs window from rattling,WhatsApp,Ellis Hardware,notepad,Household list.txt,review
+loft,stop my upstairs window from rattling,explorer,This PC,vlc,Sash lock adjustment.mp4,neutral
+loft,replace a cracked shower tray,WhatsApp,Ellis Hardware,chrome,Window latch sizes - Ellis Hardware,distracting
+loft,replace a cracked shower tray,WhatsApp,Ellis Hardware,firefox,Shower bases in stock at Ellis Hardware,useful
+loft,replace a cracked shower tray,vlc,Sash lock adjustment.mp4,notepad,Household list.txt,distracting
+loft,replace a cracked shower tray,Acrobat,Fitting a low profile shower pan.pdf,firefox,Shower bases in stock at Ellis Hardware,useful
+loft,replace a cracked shower tray,WhatsApp,Ellis Hardware,notepad,Household list.txt,review
+loft,replace a cracked shower tray,explorer,This PC,Acrobat,Fitting a low profile shower pan.pdf,neutral
+recital,fix echoes on the recital recording,explorer,Files from Jo,Teams,Remind Jo to send the dry vocal takes,useful
+recital,fix echoes on the recital recording,explorer,Files from Jo,OUTLOOK,Jo - concert poster artwork attached,distracting
+recital,fix echoes on the recital recording,audacity,Auditorium reverb reduction.aup3,Teams,Remind Jo to send the dry vocal takes,useful
+recital,fix echoes on the recital recording,Canva,Spring recital A3 print,chrome,Local bus departures,distracting
+recital,fix echoes on the recital recording,explorer,Files from Jo,chrome,Local bus departures,review
+recital,fix echoes on the recital recording,firefox,about:blank,audacity,Auditorium reverb reduction.aup3,neutral
+recital,make a poster for the spring recital,explorer,Files from Jo,Teams,Remind Jo to send the dry vocal takes,distracting
+recital,make a poster for the spring recital,explorer,Files from Jo,OUTLOOK,Jo - concert poster artwork attached,useful
+recital,make a poster for the spring recital,audacity,Auditorium reverb reduction.aup3,Teams,Remind Jo to send the dry vocal takes,distracting
+recital,make a poster for the spring recital,Canva,Spring recital A3 print,chrome,Local bus departures,useful
+recital,make a poster for the spring recital,explorer,Files from Jo,chrome,Local bus departures,review
+recital,make a poster for the spring recital,firefox,about:blank,Canva,Spring recital A3 print,neutral
+wages,check my overtime pay,Teams,Mona R.,OUTLOOK,Extra hours missing from payroll - reply to Mona,useful
+wages,check my overtime pay,Teams,Mona R.,Teams,Ask Mona about taking my shifts in July,distracting
+wages,check my overtime pay,EXCEL,Weekend hours and bonus rates.xlsx,Photos,River walk.jpg,useful
+wages,check my overtime pay,chrome,July leave requests - Staff Portal,Photos,River walk.jpg,distracting
+wages,check my overtime pay,Teams,Mona R.,Photos,River walk.jpg,review
+wages,check my overtime pay,explorer,Quick access,EXCEL,Weekend hours and bonus rates.xlsx,neutral
+wages,arrange holiday cover at work,Teams,Mona R.,OUTLOOK,Extra hours missing from payroll - reply to Mona,distracting
+wages,arrange holiday cover at work,Teams,Mona R.,Teams,Ask Mona about taking my shifts in July,useful
+wages,arrange holiday cover at work,EXCEL,Weekend hours and bonus rates.xlsx,Photos,River walk.jpg,distracting
+wages,arrange holiday cover at work,chrome,July leave requests - Staff Portal,Photos,River walk.jpg,useful
+wages,arrange holiday cover at work,Teams,Mona R.,Photos,River walk.jpg,review
+wages,arrange holiday cover at work,explorer,Quick access,chrome,July leave requests - Staff Portal,neutral
+skates,buy inline skates for Liam,chrome,Contact Orbit Sports - Google Chrome,chrome,Liam's skate fitting at Orbit,useful
+skates,buy inline skates for Liam,chrome,Contact Orbit Sports - Google Chrome,notepad,Orbit rink private hire rates.txt,distracting
+skates,buy inline skates for Liam,firefox,Converting junior shoe sizes to skate sizes,notepad,Orbit rink private hire rates.txt,useful
+skates,buy inline skates for Liam,OUTLOOK,Birthday party slot availability,chrome,Liam's skate fitting at Orbit,distracting
+skates,buy inline skates for Liam,chrome,Contact Orbit Sports - Google Chrome,explorer,Old postcards,review
+skates,buy inline skates for Liam,explorer,File Explorer,firefox,Converting junior shoe sizes to skate sizes,neutral
+skates,reserve the rink for a birthday,chrome,Contact Orbit Sports - Google Chrome,chrome,Liam's skate fitting at Orbit,distracting
+skates,reserve the rink for a birthday,chrome,Contact Orbit Sports - Google Chrome,notepad,Orbit rink private hire rates.txt,useful
+skates,reserve the rink for a birthday,firefox,Converting junior shoe sizes to skate sizes,notepad,Orbit rink private hire rates.txt,distracting
+skates,reserve the rink for a birthday,OUTLOOK,Birthday party slot availability,chrome,Liam's skate fitting at Orbit,useful
+skates,reserve the rink for a birthday,chrome,Contact Orbit Sports - Google Chrome,explorer,Old postcards,review
+skates,reserve the rink for a birthday,explorer,File Explorer,OUTLOOK,Birthday party slot availability,neutral
+duet,record a piano duet over the internet,Zoom,Studio B - Join meeting,Discord,Duet rehearsal - set audio input before joining Studio B,useful
+duet,record a piano duet over the internet,Zoom,Studio B - Join meeting,Teams,Chess standings discussion in Studio B tonight,distracting
+duet,record a piano duet over the internet,SystemSettings,Sound - Microphone input volume,EXCEL,Weekly chores.xlsx,useful
+duet,record a piano duet over the internet,firefox,County chess league round seven results,Teams,Chess standings discussion in Studio B tonight,distracting
+duet,record a piano duet over the internet,Zoom,Studio B - Join meeting,EXCEL,Weekly chores.xlsx,review
+duet,record a piano duet over the internet,explorer,Documents - File Explorer,SystemSettings,Sound - Microphone input volume,neutral
+duet,catch up on the chess league,Zoom,Studio B - Join meeting,Discord,Duet rehearsal - set audio input before joining Studio B,distracting
+duet,catch up on the chess league,Zoom,Studio B - Join meeting,Teams,Chess standings discussion in Studio B tonight,useful
+duet,catch up on the chess league,SystemSettings,Sound - Microphone input volume,EXCEL,Weekly chores.xlsx,distracting
+duet,catch up on the chess league,firefox,County chess league round seven results,Teams,Chess standings discussion in Studio B tonight,useful
+duet,catch up on the chess league,Zoom,Studio B - Join meeting,EXCEL,Weekly chores.xlsx,review
+duet,catch up on the chess league,explorer,Documents - File Explorer,firefox,County chess league round seven results,neutral
+herbs,identify bugs on my basil,OneNote,Balcony notes - 26,Photos,basil-leaf-damage_26.jpg,useful
+herbs,identify bugs on my basil,OneNote,Balcony notes - 26,explorer,Planter dimensions and balcony measurements - 26,distracting
+herbs,identify bugs on my basil,firefox,Tiny white flies under leaves,Photos,basil-leaf-damage_26.jpg,useful
+herbs,identify bugs on my basil,chrome,Self watering window boxes for herbs,OUTLOOK,Re: Yoga mat,distracting
+herbs,identify bugs on my basil,OneNote,Balcony notes - 26,OUTLOOK,Re: Yoga mat,review
+herbs,identify bugs on my basil,explorer,Desktop,firefox,Tiny white flies under leaves,neutral
+herbs,order a small herb planter,OneNote,Balcony notes - 26,Photos,basil-leaf-damage_26.jpg,distracting
+herbs,order a small herb planter,OneNote,Balcony notes - 26,explorer,Planter dimensions and balcony measurements - 26,useful
+herbs,order a small herb planter,firefox,Tiny white flies under leaves,Photos,basil-leaf-damage_26.jpg,distracting
+herbs,order a small herb planter,chrome,Self watering window boxes for herbs,OUTLOOK,Re: Yoga mat,useful
+herbs,order a small herb planter,OneNote,Balcony notes - 26,OUTLOOK,Re: Yoga mat,review
+herbs,order a small herb planter,explorer,Desktop,chrome,Self watering window boxes for herbs,neutral
+lease,dispute a cleaning deduction,OUTLOOK,RE: Eden Lettings,Acrobat,Eden Lettings - end of tenancy charges.pdf,useful
+lease,dispute a cleaning deduction,OUTLOOK,RE: Eden Lettings,chrome,Garage lease extension - Eden Lettings,distracting
+lease,dispute a cleaning deduction,explorer,Move out kitchen photos,vlc,Wild beaches.mkv,useful
+lease,dispute a cleaning deduction,WINWORD,Parking space extension agreement.docx,vlc,Wild beaches.mkv,distracting
+lease,dispute a cleaning deduction,OUTLOOK,RE: Eden Lettings,vlc,Wild beaches.mkv,review
+lease,dispute a cleaning deduction,explorer,Recycle Bin,explorer,Move out kitchen photos,neutral
+lease,renew the garage rental,OUTLOOK,RE: Eden Lettings,Acrobat,Eden Lettings - end of tenancy charges.pdf,distracting
+lease,renew the garage rental,OUTLOOK,RE: Eden Lettings,chrome,Garage lease extension - Eden Lettings,useful
+lease,renew the garage rental,explorer,Move out kitchen photos,vlc,Wild beaches.mkv,distracting
+lease,renew the garage rental,WINWORD,Parking space extension agreement.docx,vlc,Wild beaches.mkv,useful
+lease,renew the garage rental,OUTLOOK,RE: Eden Lettings,vlc,Wild beaches.mkv,review
+lease,renew the garage rental,explorer,Recycle Bin,WINWORD,Parking space extension agreement.docx,neutral
+flash,put my photos on a memory stick,explorer,Removable Disk (J:),explorer,Copy summer portraits to drive J,useful
+flash,put my photos on a memory stick,explorer,Removable Disk (J:),chrome,Create a bootable rescue disk on J:,distracting
+flash,put my photos on a memory stick,Lightroom,Family portraits - Export JPEG,chrome,Create a bootable rescue disk on J:,useful
+flash,put my photos on a memory stick,Rufus,Write rescue ISO to USB,explorer,Copy summer portraits to drive J,distracting
+flash,put my photos on a memory stick,explorer,Removable Disk (J:),Teams,Lunch near the office,review
+flash,put my photos on a memory stick,msedge,New Tab,Lightroom,Family portraits - Export JPEG,neutral
+flash,make a recovery USB for Dad,explorer,Removable Disk (J:),explorer,Copy summer portraits to drive J,distracting
+flash,make a recovery USB for Dad,explorer,Removable Disk (J:),chrome,Create a bootable rescue disk on J:,useful
+flash,make a recovery USB for Dad,Lightroom,Family portraits - Export JPEG,chrome,Create a bootable rescue disk on J:,distracting
+flash,make a recovery USB for Dad,Rufus,Write rescue ISO to USB,explorer,Copy summer portraits to drive J,useful
+flash,make a recovery USB for Dad,explorer,Removable Disk (J:),Teams,Lunch near the office,review
+flash,make a recovery USB for Dad,msedge,New Tab,Rufus,Write rescue ISO to USB,neutral
+kites,fix a snapped kite spar,Discord,Kite Club - #84,chrome,Carbon rod repair - Kite Club thread 84,useful
+kites,fix a snapped kite spar,Discord,Kite Club - #84,OUTLOOK,Kite Club post 84 - gust warnings at the field,distracting
+kites,fix a snapped kite spar,Acrobat,Joining hollow carbon tubes.pdf,notepad,New coffee grinder.txt,useful
+kites,fix a snapped kite spar,firefox,Hourly surface wind map - East Point,OUTLOOK,Kite Club post 84 - gust warnings at the field,distracting
+kites,fix a snapped kite spar,Discord,Kite Club - #84,notepad,New coffee grinder.txt,review
+kites,fix a snapped kite spar,explorer,Downloads,Acrobat,Joining hollow carbon tubes.pdf,neutral
+kites,check wind for the kite festival,Discord,Kite Club - #84,chrome,Carbon rod repair - Kite Club thread 84,distracting
+kites,check wind for the kite festival,Discord,Kite Club - #84,OUTLOOK,Kite Club post 84 - gust warnings at the field,useful
+kites,check wind for the kite festival,Acrobat,Joining hollow carbon tubes.pdf,notepad,New coffee grinder.txt,distracting
+kites,check wind for the kite festival,firefox,Hourly surface wind map - East Point,OUTLOOK,Kite Club post 84 - gust warnings at the field,useful
+kites,check wind for the kite festival,Discord,Kite Club - #84,notepad,New coffee grinder.txt,review
+kites,check wind for the kite festival,explorer,Downloads,firefox,Hourly surface wind map - East Point,neutral
+custard,scale up a custard recipe,WhatsApp,Pat - Cafe,OneNote,Ask Pat for the number of egg yolks per litre,useful
+custard,scale up a custard recipe,WhatsApp,Pat - Cafe,EXCEL,Ask Pat for wholesale cream price.xlsx,distracting
+custard,scale up a custard recipe,chrome,Convert five servings to thirty portions,OneNote,Ask Pat for the number of egg yolks per litre,useful
+custard,scale up a custard recipe,Acrobat,Supplier invoice - dairy unit costs.pdf,Photos,Canal ride.png,distracting
+custard,scale up a custard recipe,WhatsApp,Pat - Cafe,Photos,Canal ride.png,review
+custard,scale up a custard recipe,chrome,New Tab,chrome,Convert five servings to thirty portions,neutral
+custard,cost the desserts for the cafe,WhatsApp,Pat - Cafe,OneNote,Ask Pat for the number of egg yolks per litre,distracting
+custard,cost the desserts for the cafe,WhatsApp,Pat - Cafe,EXCEL,Ask Pat for wholesale cream price.xlsx,useful
+custard,cost the desserts for the cafe,chrome,Convert five servings to thirty portions,OneNote,Ask Pat for the number of egg yolks per litre,distracting
+custard,cost the desserts for the cafe,Acrobat,Supplier invoice - dairy unit costs.pdf,Photos,Canal ride.png,useful
+custard,cost the desserts for the cafe,WhatsApp,Pat - Cafe,Photos,Canal ride.png,review
+custard,cost the desserts for the cafe,chrome,New Tab,Acrobat,Supplier invoice - dairy unit costs.pdf,neutral
+pickup,collect my library reservation,Photos,7749.png,OUTLOOK,Hold ready - pickup barcode 7749,useful
+pickup,collect my library reservation,Photos,7749.png,chrome,Returns desk - bring QR code 7749,distracting
+pickup,collect my library reservation,firefox,Branch opening hours and pickup lockers,Spotify,Night train soundtrack,useful
+pickup,collect my library reservation,explorer,Book light fault evidence,Spotify,Night train soundtrack,distracting
+pickup,collect my library reservation,Photos,7749.png,Spotify,Night train soundtrack,review
+pickup,collect my library reservation,explorer,This PC,firefox,Branch opening hours and pickup lockers,neutral
+pickup,return a faulty book light,Photos,7749.png,OUTLOOK,Hold ready - pickup barcode 7749,distracting
+pickup,return a faulty book light,Photos,7749.png,chrome,Returns desk - bring QR code 7749,useful
+pickup,return a faulty book light,firefox,Branch opening hours and pickup lockers,Spotify,Night train soundtrack,distracting
+pickup,return a faulty book light,explorer,Book light fault evidence,Spotify,Night train soundtrack,useful
+pickup,return a faulty book light,Photos,7749.png,Spotify,Night train soundtrack,review
+pickup,return a faulty book light,explorer,This PC,explorer,Book light fault evidence,neutral
+paws,book a grooming visit for our terrier,chrome,Fur Loft contact form,chrome,Fur Loft grooming appointment calendar,useful
+paws,book a grooming visit for our terrier,chrome,Fur Loft contact form,Acrobat,Fur Loft puppy social group intake.pdf,distracting
+paws,book a grooming visit for our terrier,OUTLOOK,Hand stripping appointments for wire coats,Acrobat,Fur Loft puppy social group intake.pdf,useful
+paws,book a grooming visit for our terrier,firefox,Puppy socialisation class timetable,chrome,Fur Loft grooming appointment calendar,distracting
+paws,book a grooming visit for our terrier,chrome,Fur Loft contact form,OneNote,Takeaway favourites,review
+paws,book a grooming visit for our terrier,firefox,about:blank,OUTLOOK,Hand stripping appointments for wire coats,neutral
+paws,ask about puppy play classes,chrome,Fur Loft contact form,chrome,Fur Loft grooming appointment calendar,distracting
+paws,ask about puppy play classes,chrome,Fur Loft contact form,Acrobat,Fur Loft puppy social group intake.pdf,useful
+paws,ask about puppy play classes,OUTLOOK,Hand stripping appointments for wire coats,Acrobat,Fur Loft puppy social group intake.pdf,distracting
+paws,ask about puppy play classes,firefox,Puppy socialisation class timetable,chrome,Fur Loft grooming appointment calendar,useful
+paws,ask about puppy play classes,chrome,Fur Loft contact form,OneNote,Takeaway favourites,review
+paws,ask about puppy play classes,firefox,about:blank,firefox,Puppy socialisation class timetable,neutral
+prints,send postcards to my cousins,explorer,Lake Road batch,WINWORD,Postal addresses for Lake Road postcards.docx,useful
+prints,send postcards to my cousins,explorer,Lake Road batch,Lightroom,Lake Road - choose paper finish,distracting
+prints,send postcards to my cousins,chrome,Postage calculator for international cards,Teams,Monday check in,useful
+prints,send postcards to my cousins,firefox,Matte versus glossy enlargements,Lightroom,Lake Road - choose paper finish,distracting
+prints,send postcards to my cousins,explorer,Lake Road batch,Teams,Monday check in,review
+prints,send postcards to my cousins,explorer,Quick access,chrome,Postage calculator for international cards,neutral
+prints,order more prints of a landscape,explorer,Lake Road batch,WINWORD,Postal addresses for Lake Road postcards.docx,distracting
+prints,order more prints of a landscape,explorer,Lake Road batch,Lightroom,Lake Road - choose paper finish,useful
+prints,order more prints of a landscape,chrome,Postage calculator for international cards,Teams,Monday check in,distracting
+prints,order more prints of a landscape,firefox,Matte versus glossy enlargements,Lightroom,Lake Road - choose paper finish,useful
+prints,order more prints of a landscape,explorer,Lake Road batch,Teams,Monday check in,review
+prints,order more prints of a landscape,explorer,Quick access,firefox,Matte versus glossy enlargements,neutral
+rides,file a taxi expense claim,firefox,Ride 562 - View details,OUTLOOK,Upload ride 562 receipt to expenses,useful
+rides,file a taxi expense claim,firefox,Ride 562 - View details,chrome,Rate driver conduct for ride 562,distracting
+rides,file a taxi expense claim,Acrobat,Travel reimbursement form - taxi.pdf,OUTLOOK,Upload ride 562 receipt to expenses,useful
+rides,file a taxi expense claim,notepad,Driver behaviour complaint draft.txt,Notepad,Things to pack.txt,distracting
+rides,file a taxi expense claim,firefox,Ride 562 - View details,Notepad,Things to pack.txt,review
+rides,file a taxi expense claim,explorer,File Explorer,Acrobat,Travel reimbursement form - taxi.pdf,neutral
+rides,complain about a rude driver,firefox,Ride 562 - View details,OUTLOOK,Upload ride 562 receipt to expenses,distracting
+rides,complain about a rude driver,firefox,Ride 562 - View details,chrome,Rate driver conduct for ride 562,useful
+rides,complain about a rude driver,Acrobat,Travel reimbursement form - taxi.pdf,OUTLOOK,Upload ride 562 receipt to expenses,distracting
+rides,complain about a rude driver,notepad,Driver behaviour complaint draft.txt,Notepad,Things to pack.txt,useful
+rides,complain about a rude driver,firefox,Ride 562 - View details,Notepad,Things to pack.txt,review
+rides,complain about a rude driver,explorer,File Explorer,notepad,Driver behaviour complaint draft.txt,neutral
+schoolrun,set up a carpool for school,Teams,Oak Class parents,WhatsApp,Oak Class car seats and pickup rota,useful
+schoolrun,set up a carpool for school,Teams,Oak Class parents,chrome,Oak Class sweatshirt sizes poll,distracting
+schoolrun,set up a carpool for school,EXCEL,Morning drivers and spare seats.xlsx,explorer,Knitting patterns,useful
+schoolrun,set up a carpool for school,Photos,Navy hoodie colour samples.jpg,explorer,Knitting patterns,distracting
+schoolrun,set up a carpool for school,Teams,Oak Class parents,explorer,Knitting patterns,review
+schoolrun,set up a carpool for school,explorer,Documents - File Explorer,EXCEL,Morning drivers and spare seats.xlsx,neutral
+schoolrun,order a class hoodie,Teams,Oak Class parents,WhatsApp,Oak Class car seats and pickup rota,distracting
+schoolrun,order a class hoodie,Teams,Oak Class parents,chrome,Oak Class sweatshirt sizes poll,useful
+schoolrun,order a class hoodie,EXCEL,Morning drivers and spare seats.xlsx,explorer,Knitting patterns,distracting
+schoolrun,order a class hoodie,Photos,Navy hoodie colour samples.jpg,explorer,Knitting patterns,useful
+schoolrun,order a class hoodie,Teams,Oak Class parents,explorer,Knitting patterns,review
+schoolrun,order a class hoodie,explorer,Documents - File Explorer,Photos,Navy hoodie colour samples.jpg,neutral
+mic,stop video calls picking up keyboard noise,SystemSettings,Microphone - Privacy and sound settings,Teams,Check mic filters for mechanical keyboard clicks,useful
+mic,stop video calls picking up keyboard noise,SystemSettings,Microphone - Privacy and sound settings,firefox,Browser tuner - enable mic access in Windows settings,distracting
+mic,stop video calls picking up keyboard noise,chrome,Noise suppression during video meetings,firefox,Browser tuner - enable mic access in Windows settings,useful
+mic,stop video calls picking up keyboard noise,chrome,Acoustic guitar tuning meter,Teams,Check mic filters for mechanical keyboard clicks,distracting
+mic,stop video calls picking up keyboard noise,SystemSettings,Microphone - Privacy and sound settings,OUTLOOK,Package at reception,review
+mic,stop video calls picking up keyboard noise,explorer,Desktop,chrome,Noise suppression during video meetings,neutral
+mic,let my guitar tuner hear the guitar,SystemSettings,Microphone - Privacy and sound settings,Teams,Check mic filters for mechanical keyboard clicks,distracting
+mic,let my guitar tuner hear the guitar,SystemSettings,Microphone - Privacy and sound settings,firefox,Browser tuner - enable mic access in Windows settings,useful
+mic,let my guitar tuner hear the guitar,chrome,Noise suppression during video meetings,firefox,Browser tuner - enable mic access in Windows settings,distracting
+mic,let my guitar tuner hear the guitar,chrome,Acoustic guitar tuning meter,Teams,Check mic filters for mechanical keyboard clicks,useful
+mic,let my guitar tuner hear the guitar,SystemSettings,Microphone - Privacy and sound settings,OUTLOOK,Package at reception,review
+mic,let my guitar tuner hear the guitar,explorer,Desktop,chrome,Acoustic guitar tuning meter,neutral
+lineup,schedule sets for our open mic night,Discord,Lantern - backstage,EXCEL,Lantern stage slots and running order.xlsx,useful
+lineup,schedule sets for our open mic night,Discord,Lantern - backstage,OUTLOOK,Lantern artist travel refunds - bank details needed,distracting
+lineup,schedule sets for our open mic night,notepad,Set lengths and changeovers.txt,SystemSettings,Change display brightness at night,useful
+lineup,schedule sets for our open mic night,chrome,New bank transfer - performer mileage,OUTLOOK,Lantern artist travel refunds - bank details needed,distracting
+lineup,schedule sets for our open mic night,Discord,Lantern - backstage,SystemSettings,Change display brightness at night,review
+lineup,schedule sets for our open mic night,explorer,Recycle Bin,notepad,Set lengths and changeovers.txt,neutral
+lineup,repay the open mic performers,Discord,Lantern - backstage,EXCEL,Lantern stage slots and running order.xlsx,distracting
+lineup,repay the open mic performers,Discord,Lantern - backstage,OUTLOOK,Lantern artist travel refunds - bank details needed,useful
+lineup,repay the open mic performers,notepad,Set lengths and changeovers.txt,SystemSettings,Change display brightness at night,distracting
+lineup,repay the open mic performers,chrome,New bank transfer - performer mileage,OUTLOOK,Lantern artist travel refunds - bank details needed,useful
+lineup,repay the open mic performers,Discord,Lantern - backstage,SystemSettings,Change display brightness at night,review
+lineup,repay the open mic performers,explorer,Recycle Bin,chrome,New bank transfer - performer mileage,neutral
+bath,pick tiles for the bathroom,OUTLOOK,Grove customer service - New message,chrome,Grove showroom - tile sample request,useful
+bath,pick tiles for the bathroom,OUTLOOK,Grove customer service - New message,OneNote,Grove plumbing counter - ask for a replacement stopper,distracting
+bath,pick tiles for the bathroom,Photos,Sea green ceramic swatches.jpg,chrome,Grove showroom - tile sample request,useful
+bath,pick tiles for the bathroom,firefox,Matching pop up waste plug threads,Zoom,Catch up with Nan,distracting
+bath,pick tiles for the bathroom,OUTLOOK,Grove customer service - New message,Zoom,Catch up with Nan,review
+bath,pick tiles for the bathroom,msedge,New Tab,Photos,Sea green ceramic swatches.jpg,neutral
+bath,fix the bath drain,OUTLOOK,Grove customer service - New message,chrome,Grove showroom - tile sample request,distracting
+bath,fix the bath drain,OUTLOOK,Grove customer service - New message,OneNote,Grove plumbing counter - ask for a replacement stopper,useful
+bath,fix the bath drain,Photos,Sea green ceramic swatches.jpg,chrome,Grove showroom - tile sample request,distracting
+bath,fix the bath drain,firefox,Matching pop up waste plug threads,Zoom,Catch up with Nan,useful
+bath,fix the bath drain,OUTLOOK,Grove customer service - New message,Zoom,Catch up with Nan,review
+bath,fix the bath drain,msedge,New Tab,firefox,Matching pop up waste plug threads,neutral
+posters,hang my framed maps,Photos,Box19_03.jpg,OneNote,Instructions for hooks in box 19,useful
+posters,hang my framed maps,Photos,Box19_03.jpg,explorer,Scans in progress - archive box 19,distracting
+posters,hang my framed maps,chrome,Choosing wall anchors for heavy frames,WhatsApp,Wednesday five a side,useful
+posters,hang my framed maps,Acrobat,Large format scanner manual.pdf,WhatsApp,Wednesday five a side,distracting
+posters,hang my framed maps,Photos,Box19_03.jpg,WhatsApp,Wednesday five a side,review
+posters,hang my framed maps,explorer,Downloads,chrome,Choosing wall anchors for heavy frames,neutral
+posters,scan my old neighbourhood maps,Photos,Box19_03.jpg,OneNote,Instructions for hooks in box 19,distracting
+posters,scan my old neighbourhood maps,Photos,Box19_03.jpg,explorer,Scans in progress - archive box 19,useful
+posters,scan my old neighbourhood maps,chrome,Choosing wall anchors for heavy frames,WhatsApp,Wednesday five a side,distracting
+posters,scan my old neighbourhood maps,Acrobat,Large format scanner manual.pdf,WhatsApp,Wednesday five a side,useful
+posters,scan my old neighbourhood maps,Photos,Box19_03.jpg,WhatsApp,Wednesday five a side,review
+posters,scan my old neighbourhood maps,explorer,Downloads,Acrobat,Large format scanner manual.pdf,neutral
+pitch,practice a five minute sales pitch,Slack,Ira D,PowerPoint,Practice timings with Ira - sales deck.pptx,useful
+pitch,practice a five minute sales pitch,Slack,Ira D,OUTLOOK,Ask Ira for the missing screen capture,distracting
+pitch,practice a five minute sales pitch,Clock,Countdown timer - 5 minutes,OUTLOOK,Ask Ira for the missing screen capture,useful
+pitch,practice a five minute sales pitch,Resolve,Cut out loading screens - Product tour,PowerPoint,Practice timings with Ira - sales deck.pptx,distracting
+pitch,practice a five minute sales pitch,Slack,Ira D,EXCEL,Petty cash log.xlsx,review
+pitch,practice a five minute sales pitch,chrome,New Tab,Clock,Countdown timer - 5 minutes,neutral
+pitch,edit our product demo footage,Slack,Ira D,PowerPoint,Practice timings with Ira - sales deck.pptx,distracting
+pitch,edit our product demo footage,Slack,Ira D,OUTLOOK,Ask Ira for the missing screen capture,useful
+pitch,edit our product demo footage,Clock,Countdown timer - 5 minutes,OUTLOOK,Ask Ira for the missing screen capture,distracting
+pitch,edit our product demo footage,Resolve,Cut out loading screens - Product tour,PowerPoint,Practice timings with Ira - sales deck.pptx,useful
+pitch,edit our product demo footage,Slack,Ira D,EXCEL,Petty cash log.xlsx,review
+pitch,edit our product demo footage,chrome,New Tab,Resolve,Cut out loading screens - Product tour,neutral
+bonsai,work out why my bonsai is losing leaves,WhatsApp,Maple Lane Nursery,chrome,Elm leaf drop - Maple Lane Nursery help,useful
+bonsai,work out why my bonsai is losing leaves,WhatsApp,Maple Lane Nursery,Photos,Maple Lane Nursery glazed pot display.jpg,distracting
+bonsai,work out why my bonsai is losing leaves,firefox,Signs of underwatering in miniature elms,explorer,Archived lecture slides,useful
+bonsai,work out why my bonsai is losing leaves,Acrobat,Oval ceramic container size chart.pdf,Photos,Maple Lane Nursery glazed pot display.jpg,distracting
+bonsai,work out why my bonsai is losing leaves,WhatsApp,Maple Lane Nursery,explorer,Archived lecture slides,review
+bonsai,work out why my bonsai is losing leaves,explorer,This PC,firefox,Signs of underwatering in miniature elms,neutral
+bonsai,choose a bonsai pot,WhatsApp,Maple Lane Nursery,chrome,Elm leaf drop - Maple Lane Nursery help,distracting
+bonsai,choose a bonsai pot,WhatsApp,Maple Lane Nursery,Photos,Maple Lane Nursery glazed pot display.jpg,useful
+bonsai,choose a bonsai pot,firefox,Signs of underwatering in miniature elms,explorer,Archived lecture slides,distracting
+bonsai,choose a bonsai pot,Acrobat,Oval ceramic container size chart.pdf,Photos,Maple Lane Nursery glazed pot display.jpg,useful
+bonsai,choose a bonsai pot,WhatsApp,Maple Lane Nursery,explorer,Archived lecture slides,review
+bonsai,choose a bonsai pot,explorer,This PC,Acrobat,Oval ceramic container size chart.pdf,neutral
+tents,find a level campsite for our tent,explorer,Pine Ridge weekend,chrome,Pine Ridge - campsite slope photos,useful
+tents,find a level campsite for our tent,explorer,Pine Ridge weekend,OneNote,Pine Ridge packing up - mildew on tent floor,distracting
+tents,find a level campsite for our tent,firefox,Pitch map with elevation contours,chrome,Pine Ridge - campsite slope photos,useful
+tents,find a level campsite for our tent,chrome,Caring for damp canvas after a trip,OUTLOOK,Gym pass reminder,distracting
+tents,find a level campsite for our tent,explorer,Pine Ridge weekend,OUTLOOK,Gym pass reminder,review
+tents,find a level campsite for our tent,firefox,about:blank,firefox,Pitch map with elevation contours,neutral
+tents,dry out and store the tent,explorer,Pine Ridge weekend,chrome,Pine Ridge - campsite slope photos,distracting
+tents,dry out and store the tent,explorer,Pine Ridge weekend,OneNote,Pine Ridge packing up - mildew on tent floor,useful
+tents,dry out and store the tent,firefox,Pitch map with elevation contours,chrome,Pine Ridge - campsite slope photos,distracting
+tents,dry out and store the tent,chrome,Caring for damp canvas after a trip,OUTLOOK,Gym pass reminder,useful
+tents,dry out and store the tent,explorer,Pine Ridge weekend,OUTLOOK,Gym pass reminder,review
+tents,dry out and store the tent,firefox,about:blank,chrome,Caring for damp canvas after a trip,neutral
+fork,fix the gears on my bike,Teams,Pedal Works chat,Discord,Pedal Works - slipping chain on climbs,useful
+fork,fix the gears on my bike,Teams,Pedal Works chat,chrome,Pedal Works commuters - station cycle paths,distracting
+fork,fix the gears on my bike,vlc,Indexing a rear derailleur.mov,notepad,Cabin baggage allowance.txt,useful
+fork,fix the gears on my bike,firefox,Quiet streets to Central Station - cycle planner,notepad,Cabin baggage allowance.txt,distracting
+fork,fix the gears on my bike,Teams,Pedal Works chat,notepad,Cabin baggage allowance.txt,review
+fork,fix the gears on my bike,explorer,Quick access,vlc,Indexing a rear derailleur.mov,neutral
+fork,plan a bike route to the station,Teams,Pedal Works chat,Discord,Pedal Works - slipping chain on climbs,distracting
+fork,plan a bike route to the station,Teams,Pedal Works chat,chrome,Pedal Works commuters - station cycle paths,useful
+fork,plan a bike route to the station,vlc,Indexing a rear derailleur.mov,notepad,Cabin baggage allowance.txt,distracting
+fork,plan a bike route to the station,firefox,Quiet streets to Central Station - cycle planner,notepad,Cabin baggage allowance.txt,useful
+fork,plan a bike route to the station,Teams,Pedal Works chat,notepad,Cabin baggage allowance.txt,review
+fork,plan a bike route to the station,explorer,Quick access,firefox,Quiet streets to Central Station - cycle planner,neutral
+patch,install a patch for my racing game,explorer,Apex Loop,Steam,Apex Loop update failed - check local files,useful
+patch,install a patch for my racing game,explorer,Apex Loop,OBS,Apex Loop replay saved in game folder,distracting
+patch,install a patch for my racing game,firefox,Verify integrity of installed game files,OBS,Apex Loop replay saved in game folder,useful
+patch,install a patch for my racing game,chrome,Upload short racing clip - YouTube Studio,Steam,Apex Loop update failed - check local files,distracting
+patch,install a patch for my racing game,explorer,Apex Loop,OUTLOOK,Ticket giveaway closes soon,review
+patch,install a patch for my racing game,explorer,File Explorer,firefox,Verify integrity of installed game files,neutral
+patch,upload a highlight from my last race,explorer,Apex Loop,Steam,Apex Loop update failed - check local files,distracting
+patch,upload a highlight from my last race,explorer,Apex Loop,OBS,Apex Loop replay saved in game folder,useful
+patch,upload a highlight from my last race,firefox,Verify integrity of installed game files,OBS,Apex Loop replay saved in game folder,distracting
+patch,upload a highlight from my last race,chrome,Upload short racing clip - YouTube Studio,Steam,Apex Loop update failed - check local files,useful
+patch,upload a highlight from my last race,explorer,Apex Loop,OUTLOOK,Ticket giveaway closes soon,review
+patch,upload a highlight from my last race,explorer,File Explorer,chrome,Upload short racing clip - YouTube Studio,neutral
+voice,type up an interview with the baker,vlc,Riverside interview.wav,WINWORD,Riverside bakery interview transcript - rewind for names.docx,useful
+voice,type up an interview with the baker,vlc,Riverside interview.wav,notepad,Starter ratio from Riverside interview at 12m.txt,distracting
+voice,type up an interview with the baker,chrome,Auto punctuation in speech to text,Photos,Wall paint test.jpg,useful
+voice,type up an interview with the baker,OneNote,Hydration and feeding amounts for sourdough,notepad,Starter ratio from Riverside interview at 12m.txt,distracting
+voice,type up an interview with the baker,vlc,Riverside interview.wav,Photos,Wall paint test.jpg,review
+voice,type up an interview with the baker,explorer,Documents - File Explorer,chrome,Auto punctuation in speech to text,neutral
+voice,track down the baker's sourdough recipe,vlc,Riverside interview.wav,WINWORD,Riverside bakery interview transcript - rewind for names.docx,distracting
+voice,track down the baker's sourdough recipe,vlc,Riverside interview.wav,notepad,Starter ratio from Riverside interview at 12m.txt,useful
+voice,track down the baker's sourdough recipe,chrome,Auto punctuation in speech to text,Photos,Wall paint test.jpg,distracting
+voice,track down the baker's sourdough recipe,OneNote,Hydration and feeding amounts for sourdough,notepad,Starter ratio from Riverside interview at 12m.txt,useful
+voice,track down the baker's sourdough recipe,vlc,Riverside interview.wav,Photos,Wall paint test.jpg,review
+voice,track down the baker's sourdough recipe,explorer,Documents - File Explorer,OneNote,Hydration and feeding amounts for sourdough,neutral
